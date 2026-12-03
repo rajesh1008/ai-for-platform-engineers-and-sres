@@ -400,7 +400,7 @@ def load_epub_questions(epub_text_dir: Path, include_appY: bool = True) -> list[
         )
         app_files = sorted(epub_text_dir.glob("interview-app*.xhtml"))
         for p in ch_files + app_files:
-            if p.name == "interview-appY.xhtml":
+            if p.name in ("interview-appY.xhtml", "interview-appZ.xhtml"):
                 continue
             m_ch = re.search(r"interview-ch(\d+)\.xhtml$", p.name)
             m_app = re.search(r"interview-app([A-Z])\.xhtml$", p.name)
