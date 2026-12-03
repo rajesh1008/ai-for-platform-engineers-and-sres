@@ -1,0 +1,51 @@
+# As converted from the wiki page, before validation (Chapter 5 lab, step A). Seeded defect: dashboard gone (metric partner_gw_upstream_p99 no longer exists)
+id: rb-partner-gateway-timeouts
+version: 1
+owner: payments-core
+applies_to:
+  services:
+  - partner-gateway
+  alerts:
+  - PartnerGatewayTimeouts
+parameters:
+  service:
+    source: alert.labels:service
+    type: service
+  namespace:
+    source: alert.labels:namespace
+    type: namespace
+preconditions:
+- read: alert_firing
+  op: ==
+  value: true
+flags: []
+steps:
+- tool: query_metrics
+  tier: 1
+  args:
+    service: '{service}'
+    metric: partner_gw_upstream_p99
+- tool: get_recent_changes
+  tier: 1
+  args:
+    service: '{service}'
+- tool: get_events
+  tier: 1
+  args:
+    namespace: '{namespace}'
+- tool: post_incident_note
+  tier: 4
+  args:
+    incident: current
+    text: partner-gateway upstream p99 and changes attached; escalating to owner
+postconditions:
+- read: escalated
+  op: ==
+  value: true
+escalation:
+  rota: payments-core-primary
+  when: always
+tests:
+- fixture: partner-timeouts
+  expect: escalated
+notes: Read-only. The partner's side is not ours to change; the owner calls the partner.

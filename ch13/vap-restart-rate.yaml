@@ -1,0 +1,28 @@
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata: {name: agent-restart-rate}
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+    - {apiGroups: [apps], apiVersions: [v1], operations: [UPDATE], resources: [deployments]}
+  matchConditions:
+  - name: agent-only
+    expression: request.userInfo.username == 'system:serviceaccount:opslab-runtime:tool-kube'
+  variables:
+  - name: k
+    expression: "'kubectl.kubernetes.io/restartedAt'"
+  - name: was
+    expression: "has(oldObject.spec.template.metadata.annotations) && variables.k in oldObject.spec.template.metadata.annotations ? oldObject.spec.template.metadata.annotations[variables.k] : ''"
+  - name: now
+    expression: "has(object.spec.template.metadata.annotations) && variables.k in object.spec.template.metadata.annotations ? object.spec.template.metadata.annotations[variables.k] : ''"
+  validations:
+  - expression: "variables.was == '' || variables.now == variables.was || timestamp(variables.now) - timestamp(variables.was) >= duration('10m')"
+    message: "agent restarts of one Deployment are limited to one per 10 minutes"
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata: {name: agent-restart-rate}
+spec:
+  policyName: agent-restart-rate
+  validationActions: [Deny]

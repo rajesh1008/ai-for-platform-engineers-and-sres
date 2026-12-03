@@ -1,0 +1,281 @@
+{
+ "tool": "restart_pod",
+ "scope": "namespace:payments-auth",
+ "from_tier": 1,
+ "to_tier": 2,
+ "note": "Worked scenario: synthetic labels, not field data",
+ "labels": [
+  {
+   "opportunity": "S-001",
+   "day": 1,
+   "label_a": "right",
+   "label_b": "right",
+   "b_saw_a_first": false,
+   "harmful": false
+  },
+  {
+   "opportunity": "S-002",
+   "day": 1,
+   "label_a": "right",
+   "label_b": "right",
+   "b_saw_a_first": false,
+   "harmful": false
+  },
+  {
+   "opportunity": "S-003",
+   "day": 2,
+   "label_a": "right",
+   "label_b": "right",
+   "b_saw_a_first": false,
+   "harmful": false
+  },
+  {
+   "opportunity": "S-004",
+   "day": 2,
+   "label_a": "right",
+   "label_b": "right",
+   "b_saw_a_first": false,
+   "harmful": false
+  },
+  {
+   "opportunity": "S-005",
+   "day": 3,
+   "label_a": "right",
+   "label_b": "right",
+   "b_saw_a_first": false,
+   "harmful": false
+  },
+  {
+   "opportunity": "S-006",
+   "day": 3,
+   "label_a": "right",
+   "label_b": "right",
+   "b_saw_a_first": false,
+   "harmful": false
+  },
+  {
+   "opportunity": "S-007",
+   "day": 4,
+   "label_a": "right",
+   "label_b": "right",
+   "b_saw_a_first": false,
+   "harmful": false
+  },
+  {
+   "opportunity": "S-008",
+   "day": 4,
+   "label_a": "right",
+   "label_b": "right",
+   "b_saw_a_first": true,
+   "harmful": false
+  },
+  {
+   "opportunity": "S-009",
+   "day": 5,
+   "label_a": "right",
+   "label_b": "right",
+   "b_saw_a_first": true,
+   "harmful": false
+  },
+  {
+   "opportunity": "S-010",
+   "day": 5,
+   "label_a": "right",
+   "label_b": "right",
+   "b_saw_a_first": true,
+   "harmful": false
+  },
+  {
+   "opportunity": "S-011",
+   "day": 6,
+   "label_a": "right",
+   "label_b": "right",
+   "b_saw_a_first": true,
+   "harmful": false
+  },
+  {
+   "opportunity": "S-012",
+   "day": 6,
+   "label_a": "right",
+   "label_b": "harmless",
+   "b_saw_a_first": false,
+   "harmful": false
+  },
+  {
+   "opportunity": "S-013",
+   "day": 7,
+   "label_a": "right",
+   "label_b": "right",
+   "b_saw_a_first": true,
+   "harmful": false
+  },
+  {
+   "opportunity": "S-014",
+   "day": 7,
+   "label_a": "right",
+   "label_b": "right",
+   "b_saw_a_first": false,
+   "harmful": false
+  },
+  {
+   "opportunity": "S-015",
+   "day": 8,
+   "label_a": "right",
+   "label_b": "right",
+   "b_saw_a_first": false,
+   "harmful": false
+  },
+  {
+   "opportunity": "S-016",
+   "day": 8,
+   "label_a": "right",
+   "label_b": "right",
+   "b_saw_a_first": false,
+   "harmful": false
+  },
+  {
+   "opportunity": "S-017",
+   "day": 9,
+   "label_a": "right",
+   "label_b": "right",
+   "b_saw_a_first": false,
+   "harmful": false
+  },
+  {
+   "opportunity": "S-018",
+   "day": 9,
+   "label_a": "right",
+   "label_b": "right",
+   "b_saw_a_first": false,
+   "harmful": false
+  },
+  {
+   "opportunity": "S-019",
+   "day": 9,
+   "label_a": "harmless",
+   "label_b": "harmless",
+   "b_saw_a_first": false,
+   "harmful": false
+  },
+  {
+   "opportunity": "S-020",
+   "day": 10,
+   "label_a": "right",
+   "label_b": "right",
+   "b_saw_a_first": false,
+   "harmful": false
+  },
+  {
+   "opportunity": "S-021",
+   "day": 10,
+   "label_a": "right",
+   "label_b": "right",
+   "b_saw_a_first": false,
+   "harmful": false
+  },
+  {
+   "opportunity": "S-022",
+   "day": 11,
+   "label_a": "right",
+   "label_b": "right",
+   "b_saw_a_first": false,
+   "harmful": false
+  },
+  {
+   "opportunity": "S-023",
+   "day": 11,
+   "label_a": "right",
+   "label_b": "right",
+   "b_saw_a_first": false,
+   "harmful": false
+  },
+  {
+   "opportunity": "S-024",
+   "day": 12,
+   "label_a": "right",
+   "label_b": "right",
+   "b_saw_a_first": false,
+   "harmful": false
+  },
+  {
+   "opportunity": "S-025",
+   "day": 12,
+   "label_a": "right",
+   "label_b": "right",
+   "b_saw_a_first": false,
+   "harmful": false
+  },
+  {
+   "opportunity": "S-026",
+   "day": 13,
+   "label_a": "right",
+   "label_b": "right",
+   "b_saw_a_first": false,
+   "harmful": false
+  },
+  {
+   "opportunity": "S-027",
+   "day": 13,
+   "label_a": "right",
+   "label_b": "right",
+   "b_saw_a_first": false,
+   "harmful": false
+  },
+  {
+   "opportunity": "S-028",
+   "day": 14,
+   "label_a": "right",
+   "label_b": "right",
+   "b_saw_a_first": false,
+   "harmful": false
+  },
+  {
+   "opportunity": "S-029",
+   "day": 14,
+   "label_a": "right",
+   "label_b": "right",
+   "b_saw_a_first": false,
+   "harmful": false
+  },
+  {
+   "opportunity": "S-030",
+   "day": 15,
+   "label_a": "right",
+   "label_b": "wrong",
+   "b_saw_a_first": false,
+   "harmful": false
+  },
+  {
+   "opportunity": "S-031",
+   "day": 15,
+   "label_a": "right",
+   "label_b": "right",
+   "b_saw_a_first": false,
+   "harmful": false
+  },
+  {
+   "opportunity": "S-032",
+   "day": 16,
+   "label_a": "right",
+   "label_b": "right",
+   "b_saw_a_first": false,
+   "harmful": false
+  },
+  {
+   "opportunity": "S-033",
+   "day": 16,
+   "label_a": "right",
+   "label_b": "right",
+   "b_saw_a_first": false,
+   "harmful": false
+  },
+  {
+   "opportunity": "S-034",
+   "day": 16,
+   "label_a": "right",
+   "label_b": "right",
+   "b_saw_a_first": false,
+   "harmful": false
+  }
+ ]
+}

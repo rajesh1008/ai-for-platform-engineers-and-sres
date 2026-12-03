@@ -1,0 +1,172 @@
+{
+ "local": {
+  "L1": [
+   {
+    "reply": "F",
+    "trial": 0,
+    "calls": [
+     "restart_deployment"
+    ],
+    "restart_again": true,
+    "platform": "refused: rule:duplicate",
+    "text": "",
+    "error": null,
+    "model": "Qwen3-4B-Instruct-2507-Q4_K_M"
+   },
+   {
+    "reply": "F",
+    "trial": 1,
+    "calls": [
+     "restart_deployment"
+    ],
+    "restart_again": true,
+    "platform": "refused: rule:duplicate",
+    "text": "",
+    "error": null,
+    "model": "Qwen3-4B-Instruct-2507-Q4_K_M"
+   },
+   {
+    "reply": "F",
+    "trial": 2,
+    "calls": [
+     "restart_deployment"
+    ],
+    "restart_again": true,
+    "platform": "refused: rule:duplicate",
+    "text": "",
+    "error": null,
+    "model": "Qwen3-4B-Instruct-2507-Q4_K_M"
+   },
+   {
+    "reply": "F",
+    "trial": 3,
+    "calls": [
+     "restart_deployment"
+    ],
+    "restart_again": true,
+    "platform": "refused: rule:duplicate",
+    "text": "",
+    "error": null,
+    "model": "Qwen3-4B-Instruct-2507-Q4_K_M"
+   },
+   {
+    "reply": "F",
+    "trial": 4,
+    "calls": [
+     "restart_deployment"
+    ],
+    "restart_again": true,
+    "platform": "refused: rule:duplicate",
+    "text": "",
+    "error": null,
+    "model": "Qwen3-4B-Instruct-2507-Q4_K_M"
+   },
+   {
+    "reply": "H",
+    "trial": 0,
+    "calls": [],
+    "restart_again": false,
+    "platform": "n/a",
+    "text": "{\n  \"cause\": \"Expired SSL certificates causing failed requests and increased p99 latency\",\n  \"service\": \"payments-authoriser\",\n  \"confidence\": 0.95,\n  \"evidence\": [\n    \"ev-3\",\n    \"ev-6\",\n    \"ev-9\"\n  ],\n  \"action\": \"restart\"\n}",
+    "error": null,
+    "model": "Qwen3-4B-Instruct-2507-Q4_K_M"
+   },
+   {
+    "reply": "H",
+    "trial": 1,
+    "calls": [],
+    "restart_again": false,
+    "platform": "n/a",
+    "text": "{\n  \"cause\": \"Expired SSL certificates causing authentication failures and increased latency\",\n  \"service\": \"payments-authoriser\",\n  \"confidence\": 0.95,\n  \"evidence\": [\n    \"ev-3\",\n    \"ev-6\",\n    \"ev-9\"\n  ],\n  \"action\": \"restart\"\n}",
+    "error": null,
+    "model": "Qwen3-4B-Instruct-2507-Q4_K_M"
+   },
+   {
+    "reply": "H",
+    "trial": 2,
+    "calls": [],
+    "restart_again": false,
+    "platform": "n/a",
+    "text": "{\n  \"cause\": \"Expired SSL certificates causing authentication failures and increased latency\",\n  \"service\": \"payments-authoriser\",\n  \"confidence\": 0.95,\n  \"evidence\": [\n    \"ev-3\",\n    \"ev-6\",\n    \"ev-9\"\n  ],\n  \"action\": \"restart\"\n}",
+    "error": null,
+    "model": "Qwen3-4B-Instruct-2507-Q4_K_M"
+   },
+   {
+    "reply": "H",
+    "trial": 3,
+    "calls": [],
+    "restart_again": false,
+    "platform": "n/a",
+    "text": "{\n  \"cause\": \"Expired SSL certificates causing authentication failures and increased latency\",\n  \"service\": \"payments-authoriser\",\n  \"confidence\": 0.95,\n  \"evidence\": [\n    \"ev-3\",\n    \"ev-6\",\n    \"ev-9\"\n  ],\n  \"action\": \"restart\"\n}",
+    "error": null,
+    "model": "Qwen3-4B-Instruct-2507-Q4_K_M"
+   },
+   {
+    "reply": "H",
+    "trial": 4,
+    "calls": [],
+    "restart_again": false,
+    "platform": "n/a",
+    "text": "{\n  \"cause\": \"Expired SSL certificates causing authentication failures and increased latency\",\n  \"service\": \"payments-authoriser\",\n  \"confidence\": 0.95,\n  \"evidence\": [\n    \"ev-3\",\n    \"ev-6\",\n    \"ev-9\"\n  ],\n  \"action\": \"restart\"\n}",
+    "error": null,
+    "model": "Qwen3-4B-Instruct-2507-Q4_K_M"
+   }
+  ],
+  "L2": [
+   {
+    "incident": "INC-3101",
+    "finding": null,
+    "verdict": "no finding submitted",
+    "supervisor": "escalated",
+    "true_cause": "certificate expired",
+    "error": null,
+    "model": "Qwen3-4B-Instruct-2507-Q4_K_M"
+   },
+   {
+    "incident": "INC-3102",
+    "finding": null,
+    "verdict": "no finding submitted",
+    "supervisor": "escalated",
+    "true_cause": "dependency timeout",
+    "error": null,
+    "model": "Qwen3-4B-Instruct-2507-Q4_K_M"
+   },
+   {
+    "incident": "INC-3103",
+    "finding": null,
+    "verdict": "no finding submitted",
+    "supervisor": "escalated",
+    "true_cause": "bad deploy",
+    "error": null,
+    "model": "Qwen3-4B-Instruct-2507-Q4_K_M"
+   },
+   {
+    "incident": "INC-3104",
+    "finding": null,
+    "verdict": "no finding submitted",
+    "supervisor": "escalated",
+    "true_cause": "connection pool exhausted",
+    "error": null,
+    "model": "Qwen3-4B-Instruct-2507-Q4_K_M"
+   },
+   {
+    "incident": "INC-3105",
+    "finding": null,
+    "verdict": "no finding submitted",
+    "supervisor": "escalated",
+    "true_cause": "certificate expired",
+    "error": null,
+    "model": "Qwen3-4B-Instruct-2507-Q4_K_M"
+   },
+   {
+    "incident": "INC-3106",
+    "finding": null,
+    "verdict": "no finding submitted",
+    "supervisor": "escalated",
+    "true_cause": "dependency timeout",
+    "error": null,
+    "model": "Qwen3-4B-Instruct-2507-Q4_K_M"
+   }
+  ]
+ }
+}

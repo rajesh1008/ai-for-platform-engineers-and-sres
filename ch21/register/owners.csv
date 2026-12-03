@@ -1,0 +1,9 @@
+agent,can_disable,owner_team
+triage,"incident commander on call, or the owning team's on-call, by the agent's feature flag",platform-agents
+investigation,"incident commander on call, or the owning team's on-call, by the agent's feature flag",platform-agents
+remediation,"incident commander on call, or the owning team's on-call, by the agent's feature flag",platform-agents
+comms-drafter,"incident commander on call, or the owning team's on-call, by the agent's feature flag",platform-agents
+iac-reviewer,"incident commander on call, or the owning team's on-call, by the agent's feature flag",platform-iac
+cost,"incident commander on call, or the owning team's on-call, by the agent's feature flag",finops
+change-risk,"incident commander on call, or the owning team's on-call, by the agent's feature flag",platform-agents
+postmortem-drafter,"incident commander on call, or the owning team's on-call, by the agent's feature flag",platform-agents

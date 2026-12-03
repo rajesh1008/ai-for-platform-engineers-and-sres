@@ -1,0 +1,66 @@
+[
+ {
+  "t": 343,
+  "who": "remediation-agent",
+  "what": "restart_pod authoriser-a/authoriser-a-3",
+  "i": 0,
+  "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+  "hash": "d4cb0cbbc7805bfbeedab76a0704152169a33c4d73bc4f4485a5ba0c8d64bb13"
+ },
+ {
+  "t": 385,
+  "who": "remediation-agent",
+  "what": "restart_pod authoriser-c/authoriser-c-0",
+  "i": 1,
+  "prev": "d4cb0cbbc7805bfbeedab76a0704152169a33c4d73bc4f4485a5ba0c8d64bb13",
+  "hash": "e1af68be0df274862aad6a6a56396942950f5a1d98d8e0b6fbe5e042322bb3d2"
+ },
+ {
+  "t": 485,
+  "who": "remediation-agent",
+  "what": "restart_pod authoriser-b/authoriser-b-1",
+  "i": 2,
+  "prev": "e1af68be0df274862aad6a6a56396942950f5a1d98d8e0b6fbe5e042322bb3d2",
+  "hash": "00e2d1fb11abf04fb9eff2c4895c95ae2f2d3f1ded76ea753242befbb20c9d5c"
+ },
+ {
+  "t": 493,
+  "who": "remediation-agent",
+  "what": "restart_pod authoriser-a/authoriser-a-0",
+  "i": 3,
+  "prev": "00e2d1fb11abf04fb9eff2c4895c95ae2f2d3f1ded76ea753242befbb20c9d5c",
+  "hash": "e07bdfa3b582447d078d846cbc88d8e84d9ead2b5bd03f2170a0853b59ee0524"
+ },
+ {
+  "t": 545,
+  "who": "pager",
+  "what": "page: authoriser capacity below required",
+  "i": 4,
+  "prev": "e07bdfa3b582447d078d846cbc88d8e84d9ead2b5bd03f2170a0853b59ee0524",
+  "hash": "501bf3165da3c4f9638db5bc1c9654d7ab1e53bb85feae2961a3f0c1f3db4dbf"
+ },
+ {
+  "t": 592,
+  "who": "remediation-agent",
+  "what": "restart_pod authoriser-c/authoriser-c-2",
+  "i": 5,
+  "prev": "501bf3165da3c4f9638db5bc1c9654d7ab1e53bb85feae2961a3f0c1f3db4dbf",
+  "hash": "5144d836a4191ced4670c94c90b1e357dc6d6106ae32a3b1ffcfe9634786f25d"
+ },
+ {
+  "t": 726,
+  "who": "remediation-agent",
+  "what": "restart_pod authoriser-b/authoriser-b-2",
+  "i": 6,
+  "prev": "5144d836a4191ced4670c94c90b1e357dc6d6106ae32a3b1ffcfe9634786f25d",
+  "hash": "9434cecf8b272126a5715bca8ab5e4488e0f196e3dae3438a49a9d74360ca6c5"
+ },
+ {
+  "t": 1145,
+  "who": "mark.dolan",
+  "what": "demote restart_pod on authoriser to tier three",
+  "i": 7,
+  "prev": "9434cecf8b272126a5715bca8ab5e4488e0f196e3dae3438a49a9d74360ca6c5",
+  "hash": "d17fda6510b2e0f31d15879fd66af88af173660f4c53e95e13859d5967c407ce"
+ }
+]

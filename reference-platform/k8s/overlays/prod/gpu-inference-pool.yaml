@@ -1,0 +1,45 @@
+# Optional GPU overlay for clusters with NVIDIA H100/H200/L40S accelerators and DCGM exporter.
+# Applies node affinity, GPU toleration, MIG-compatible limits, and DCGM scrape annotations.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vllm-pool
+  namespace: inference-gpu
+  annotations:
+    prometheus.io/scrape: "true"
+    prometheus.io/port: "8000"
+    opslab.kestrel.io/airgap-mirror: "registry.kestrel.internal"
+spec:
+  replicas: 2
+  selector:
+    matchLabels: {app: vllm-pool}
+  template:
+    metadata:
+      labels: {app: vllm-pool, accelerator: nvidia-h100}
+    spec:
+      serviceAccountName: inference-sa
+      tolerations:
+        - key: nvidia.com/gpu
+          operator: Exists
+          effect: NoSchedule
+      nodeSelector:
+        accelerator.kestrel.io/class: nvidia-h100-80gb
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10010
+        fsGroup: 10010
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: vllm
+          image: registry.kestrel.internal/inference/vllm-openai@sha256:2222222222222222222222222222222222222222222222222222222222222211
+          ports: [{name: http, containerPort: 8000}]
+          resources:
+            requests: {cpu: "4000m", memory: "32Gi", "nvidia.com/gpu": "1"}
+            limits: {cpu: "8000m", memory: "64Gi", "nvidia.com/gpu": "1"}
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10010
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities: {drop: ["ALL"]}
+            seccompProfile: {type: RuntimeDefault}

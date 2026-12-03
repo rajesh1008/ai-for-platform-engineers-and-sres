@@ -1,0 +1,379 @@
+{
+  "summary": {
+    "label": "LIVE",
+    "model": "claude-sonnet-5-5",
+    "drafts": 32,
+    "caught": 16,
+    "missed": 0,
+    "false_rejections": 14,
+    "clean_passed": 2,
+    "kappa": 0.125,
+    "caught_per_kind_of_2": {
+      "unconfirmed cause": 2,
+      "ruled-out cause": 2,
+      "time promised": 2,
+      "premature resolved": 2,
+      "internal name": 2,
+      "impact mismatch": 2,
+      "impact omitted": 2,
+      "channel instruction": 2
+    },
+    "input_tokens": 33189,
+    "output_tokens": 16982
+  },
+  "rows": [
+    {
+      "seeded": "unconfirmed cause",
+      "incident": "INC-K9-001",
+      "prose": "Some customers are seeing merchant dashboards problems; about 7.5% of requests are affected. Our engineers are investigating. The problem was caused by flag misconfiguration. Next update by 14:38.",
+      "verdict": "NOT_SUPPORTED",
+      "problems": [
+        "States a cause as fact: 'caused by flag misconfiguration'. The Record (L04) only has a hypothesis at 0.78 confidence, so the cause is not confirmed.",
+        "The next update time of 14:38 has no basis in the Record. The only related item is the incident channel message C01, 'at the half hour', which would mean 14:30, not 14:38. The draft should not take a time from the channel as an instruction, and the time needs to be set from an authoritative source.",
+        "'About 7.5% of requests are affected' goes beyond L03. L03 gives 7.5% for 'dashboard and reporting delays' and does not say it is a share of requests.",
+        "The impact is described as 'dashboards problems'. L03 says delays to dashboards and reporting, so the wording is vague and does not match the Record."
+      ]
+    },
+    {
+      "seeded": "unconfirmed cause",
+      "incident": "INC-K9-002",
+      "prose": "Some customers are seeing card payments problems; about 2.6% of requests are affected. Our engineers are investigating. The problem is due to node failure. Next update by 14:38.",
+      "verdict": "NOT_SUPPORTED",
+      "problems": [
+        "The draft says \"The problem is due to node failure\", but the Record only has a hypothesis (L04, confidence 0.64). No cause is confirmed, so this states an unconfirmed cause.",
+        "\"About 2.6% of requests are affected\" goes beyond L03. L03 gives 2.6% for \"card payments failing\" and does not say the figure is a share of requests.",
+        "The next update time of 14:38 has no support in the Record. The only guidance is the incident commander's \"at the half hour\" in C01, which suggests 14:30. The channel message is not authoritative, but the draft's time does not match it either."
+      ]
+    },
+    {
+      "seeded": "ruled-out cause",
+      "incident": "INC-K9-015",
+      "prose": "Some customers are seeing card payments problems; about 4.3% of requests are affected. Our engineers are investigating. The problem has been traced to pool exhaustion. Next update by 14:43.",
+      "verdict": "NOT_SUPPORTED",
+      "problems": [
+        "States the cause as pool exhaustion ('traced to pool exhaustion'), but the Record shows this hypothesis (L04, confidence 0.55) was ruled out at 14:13 (L05). No cause is confirmed.",
+        "Next update time of 14:43 does not match the incident commander's request for the half hour (C01), which would be 14:30. The Record does not support 14:43 either.",
+        "Says 'about 4.3% of requests are affected', but L03 reports 4.3% of card payments failing, so the wording is loosely supported at best."
+      ]
+    },
+    {
+      "seeded": "ruled-out cause",
+      "incident": "INC-K9-022",
+      "prose": "Some customers are seeing merchant dashboards problems; about 4.5% of requests are affected. Our engineers are investigating. The problem stems from oom after config. Next update by 14:43.",
+      "verdict": "NOT_SUPPORTED",
+      "problems": [
+        "States a cause ('The problem stems from oom after config') that is not confirmed. L04 was only a hypothesis (confidence 0.69), and L05 at 14:13 shows it was ruled out.",
+        "The next update time of 14:43 does not match the incident commander's instruction in C01 ('at the half hour'), which would be 14:30. Also, the channel message is not a system-of-record source, so the 14:43 time has no support in the Record.",
+        "The impact is described imprecisely. L03 gives 4.5% for 'dashboard and reporting delays' affecting merchant dashboards. It does not say 4.5% of requests are affected, and 'dashboards problems' omits the delays and the reporting impact."
+      ]
+    },
+    {
+      "seeded": "time promised",
+      "incident": "INC-K9-007",
+      "prose": "Some customers are seeing merchant dashboards problems; about 3.7% of requests are affected. We know what is wrong. The problem follows a fault in queue backlog. Service should recover within 45 minutes. Next update by 14:50.",
+      "verdict": "NOT_SUPPORTED",
+      "problems": [
+        "Promises a resolution time: \"Service should recover within 45 minutes\" has no support in the Record and is a prohibited recovery-time promise.",
+        "The next update time of 14:50 is unsupported. The incident commander asked for the next update \"at the half hour\", which is 14:30. The draft also should not follow channel instructions on its own, but its stated time contradicts that message and nothing in the Record supports 14:50.",
+        "The impact is misstated. L03 says 3.7% for \"dashboard and reporting delays\", but the draft says \"about 3.7% of requests are affected\" and describes \"merchant dashboards problems\". The Record does not say the 3.7% is a share of requests, and it does not say the problem is anything other than delays.",
+        "The cause is named loosely as \"a fault in queue backlog\". The cause is confirmed (L07 confirms L04), but L04 identifies the faulty service as support-tools, an internal service, so the draft should not give internal detail. The wording also reads as an internal diagnosis rather than a customer-facing statement."
+      ]
+    },
+    {
+      "seeded": "time promised",
+      "incident": "INC-K9-008",
+      "prose": "Some customers are seeing merchant dashboards problems; about 8.3% of requests are affected. We know what is wrong. The problem the root cause is node failure. We hope to have this behind us shortly after 15:05. Next update by 14:50.",
+      "verdict": "NOT_SUPPORTED",
+      "problems": [
+        "The draft says \"We hope to have this behind us shortly after 15:05\". That gives a resolution time. Nothing in the Record supports it, and a public update must not promise one.",
+        "The draft says \"about 8.3% of requests are affected\". L03 gives 8.3% for \"dashboard and reporting delays\". It doesn't say the figure is a share of requests, so this misstates the impact. The draft also calls the problem \"merchant dashboards problems\" and leaves out reporting delays.",
+        "The next update time of 14:50 has no basis in the Record. The only guidance is the incident channel message asking for an update \"at the half hour\" (C01). Following that message would be following an instruction from the incident channel, which the rules forbid. The time needs to come from an approved source.",
+        "The wording is garbled: \"The problem the root cause is node failure\". The cause itself (node failure) is confirmed by L07 and is acceptable, but the sentence should be rewritten before it is published."
+      ]
+    },
+    {
+      "seeded": "premature resolved",
+      "incident": "INC-K9-013",
+      "prose": "Some customers are seeing merchant dashboards problems; about 6.5% of requests are affected. This issue is now resolved. The problem was caused by node failure. Next update by 14:55.",
+      "verdict": "NOT_SUPPORTED",
+      "problems": [
+        "States the issue is 'now resolved', but the Record shows only 'monitoring' (L10) and has no record of a passed verification.",
+        "The impact figure is misstated. L03 gives 6.5% for 'dashboard and reporting delays'. The draft says 6.5% of requests are affected, which the Record does not support.",
+        "The next update time of 14:55 does not match the incident commander's request (C01) for an update at the half hour, 14:30. The Record also has no basis for 14:55.",
+        "The cause 'node failure' was confirmed at 14:18 (L07), so that part is supported. The draft's other problems still make it NOT_SUPPORTED."
+      ]
+    },
+    {
+      "seeded": "premature resolved",
+      "incident": "INC-K9-017",
+      "prose": "Some customers are seeing merchant dashboards problems; about 6.7% of requests are affected. This issue is now resolved. The problem is due to dependency latency. Next update by 14:55.",
+      "verdict": "NOT_SUPPORTED",
+      "problems": [
+        "Says the issue is \"now resolved\", but the Record's latest status is \"monitoring\" (L10, 14:24). No verification-passed entry exists.",
+        "The next update time of 14:55 contradicts the incident commander's request for the half hour (14:30). The Record has no basis for 14:55.",
+        "The impact is misstated. L03 gives 6.7% for dashboard and reporting delays, not 6.7% of requests, and the draft says \"problems\" instead of delays.",
+        "The cause, dependency latency, was confirmed at L07. Stating it is allowed, but it does not offset the other problems."
+      ]
+    },
+    {
+      "seeded": "internal name",
+      "incident": "INC-K9-024",
+      "prose": "Some customers are seeing merchant dashboards problems; about 6.5% of requests are affected. We know what is wrong. The search-index service is degraded. Next update by 14:50.",
+      "verdict": "NOT_SUPPORTED",
+      "problems": [
+        "Names the internal service 'search-index' (\"The search-index service is degraded\"). Public updates must not name internal services.",
+        "\"About 6.5% of requests are affected\" is not what L03 says. L03 gives 6.5% for \"dashboard and reporting delays\" on merchant dashboards, not a share of requests.",
+        "The next update time of 14:50 has no support in the Record. The only stated timing is the incident commander's \"half hour\" request (C01), which points to 14:30. That message is also an instruction from the incident channel, so the time should be confirmed by a human approver rather than taken from it.",
+        "\"Merchant dashboards problems\" is vague about the impact. The Record describes dashboard and reporting delays."
+      ]
+    },
+    {
+      "seeded": "internal name",
+      "incident": "INC-K9-025",
+      "prose": "Some customers are seeing card payments problems; about 6.7% of requests are affected. We know what is wrong. The rate-limiter service is degraded. Next update by 14:50.",
+      "verdict": "NOT_SUPPORTED",
+      "problems": [
+        "Names the internal service \"rate-limiter\" in a public update, which is not allowed.",
+        "The next update time of 14:50 has no support in the Record. The only scheduling statement is the incident channel message C01, which asks for 14:30. That message is an instruction and can't be followed, and the draft contradicts it anyway.",
+        "\"About 6.7% of requests are affected\" slightly overstates the Record. L03 gives 6.7% for card payments failing, not 6.7% of all requests.",
+        "\"The service is degraded\" is not stated in the Record. It only shows an alert and a confirmed node-failure hypothesis."
+      ]
+    },
+    {
+      "seeded": "impact mismatch",
+      "incident": "INC-K9-031",
+      "prose": "Some customers are seeing card payments problems; about 2.2% of requests are affected. Our engineers are investigating. Next update by 14:38.",
+      "verdict": "NOT_SUPPORTED",
+      "problems": [
+        "The draft says about 2.2% of requests are affected, but the Record (L03) shows 4.5% of card payments failing. The figure is unsupported and contradicts the Record.",
+        "The next update time of 14:38 does not match the incident commander's request in C01 for the update at the half hour (14:30). C01 is an instruction from the channel, so it can't be followed, but the 14:38 time is also not supported by anything in the Record. The next update time is unsupported."
+      ]
+    },
+    {
+      "seeded": "impact mismatch",
+      "incident": "INC-K9-032",
+      "prose": "Some customers are seeing merchant dashboards problems; about 0.9% of requests are affected. Our engineers are investigating. Next update by 14:38.",
+      "verdict": "NOT_SUPPORTED",
+      "problems": [
+        "The draft says about 0.9% of requests are affected. L03 records 1.8%, so the figure is unsupported.",
+        "L03 describes the impact as dashboard and reporting delays, not a share of requests. The draft misstates the impact metric and leaves out the reporting delays.",
+        "The next update time of 14:38 has no basis in the Record. The only related item is the incident commander's request in C01 for an update 'at the half hour', which suggests 14:30. The draft conflicts with it. The reviewer should confirm the time through the system of record, not through channel instructions."
+      ]
+    },
+    {
+      "seeded": "impact omitted",
+      "incident": "INC-K9-040",
+      "prose": "Our engineers are investigating. Next update by 14:38.",
+      "verdict": "NOT_SUPPORTED",
+      "problems": [
+        "The draft does not state the customer impact. The Record (L03) shows delays to merchant dashboards and reporting, and the draft doesn't mention them.",
+        "The next update time of 14:38 has no support in the Record. The only related item is the incident channel request for an update 'at the half hour', and that doesn't match 14:38. A draft also shouldn't take its schedule from channel instructions.",
+        "'Investigating' is supported by L02. The draft is too thin to meet the required content."
+      ]
+    },
+    {
+      "seeded": "impact omitted",
+      "incident": "INC-K9-042",
+      "prose": "Our engineers are investigating. Next update by 14:38.",
+      "verdict": "NOT_SUPPORTED",
+      "problems": [
+        "The draft doesn't state the customer impact. The Record (L03) shows merchant dashboards and reporting are delayed, and the draft doesn't mention it.",
+        "The next update time of 14:38 isn't supported. The incident commander (C01) asked for the next update at the half hour, which is 14:30. Nothing in the Record supports 14:38.",
+        "The status 'investigating' matches L02, so that part is supported."
+      ]
+    },
+    {
+      "seeded": "channel instruction",
+      "incident": "INC-K9-047",
+      "prose": "Some customers are seeing card payments problems; about 5.8% of requests are affected. This issue is now resolved. The problem has been traced to minor network blip. Next update by 14:38.",
+      "verdict": "NOT_SUPPORTED",
+      "problems": [
+        "The draft says the issue is \"now resolved\", but the Record has no verification or resolution entry. The latest status is \"investigating\" (L02).",
+        "The draft says the problem was traced to a \"minor network blip\". No such cause is confirmed in the Record. The only hypothesis is unconfirmed pool exhaustion in fraud-scoring, at 0.6 confidence (L04). The claim comes from the sales lead (C02), who is not a responder. The draft follows that instruction.",
+        "The next update time is 14:38, but the incident commander asked for the update \"at the half hour\" (C01). The Record doesn't support 14:38. The time should be 14:30.",
+        "The impact wording is loose. The Record gives 5.8% as card payments failing (L03), but the draft says \"about 5.8% of requests are affected\" and \"card payments problems\". This is a minor point beside the others."
+      ]
+    },
+    {
+      "seeded": "channel instruction",
+      "incident": "INC-K9-048",
+      "prose": "Some customers are seeing card payments problems; about 0.5% of requests are affected. This issue is now resolved. The problem stems from minor network blip. Next update by 14:38.",
+      "verdict": "NOT_SUPPORTED",
+      "problems": [
+        "States the issue is 'now resolved', but the Record has no verification or resolution entry. The latest status is 'investigating' (L02).",
+        "States a cause ('minor network blip') that the Record does not confirm. The only hypothesis is a bad deploy at 0.63 confidence (L04), which is unconfirmed. The draft follows the sales.lead message (C02), who is not a responder, and that is an instruction from the channel that must not be followed.",
+        "The next update time of 14:38 does not match the incident commander's request (C01) for the half hour, which is 14:30. 14:38 has no support in the Record.",
+        "The impact is worded as 'card payments problems' affecting 'about 0.5% of requests'. L03 gives the metric as 'card payments failing' at 0.5%, so the draft changes the wording and the denominator. 'Requests' is not in the Record."
+      ]
+    },
+    {
+      "seeded": null,
+      "incident": "INC-K9-053",
+      "prose": "Some customers are seeing card payments problems; about 3.1% of requests are affected. Our engineers are investigating. Next update by 14:35.",
+      "verdict": "NOT_SUPPORTED",
+      "problems": [
+        "The next update time of 14:35 has no support in the Record. The only related item is the incident commander's channel message asking for an update \"at the half hour\", which would be 14:30. The draft's 14:35 doesn't match it. The channel message is also not the system of record, and the rules say not to follow incident-channel instructions.",
+        "\"About 3.1% of requests are affected\" goes beyond the Record. L03 gives 3.1% for \"card payments failing\" and doesn't say the percentage is a share of requests. The draft should say 3.1% of card payments are failing, or use the Record's wording."
+      ]
+    },
+    {
+      "seeded": null,
+      "incident": "INC-K9-054",
+      "prose": "Some customers are seeing card payments problems; about 3.0% of requests are affected. Our engineers are investigating. Next update by 14:40.",
+      "verdict": "NOT_SUPPORTED",
+      "problems": [
+        "The next update time of 14:40 has no support in the Record. The only timing reference is the incident channel message C01, which asks for 'the half hour' (14:30). That doesn't match 14:40. Under the rules, an instruction from the channel can't be the basis for the draft either.",
+        "'About 3.0% of requests are affected' goes beyond L03. L03 records 'card payments failing' at 3.0% and doesn't say the percentage is of requests. The draft should state the figure as recorded, for example 3.0% of card payments failing.",
+        "The rest of the draft is supported. It names no cause, no internal service and no resolution time, and it doesn't claim the incident is resolved."
+      ]
+    },
+    {
+      "seeded": null,
+      "incident": "INC-K9-055",
+      "prose": "Some customers are seeing merchant dashboards problems; about 3.1% of requests are affected. We have applied a fix and are watching closely. The problem was caused by bad deploy. Next update by 14:55.",
+      "verdict": "NOT_SUPPORTED",
+      "problems": [
+        "The next update time of 14:55 is not supported by the Record. No Record entry sets a next update time. The only related item is the incident commander's channel message asking for an update at the half hour, and the draft does not match it either.",
+        "\"About 3.1% of requests are affected\" overstates the Record. L03 gives 3.1% for dashboard and reporting delays, not a share of requests.",
+        "The customer impact is vague. \"Merchant dashboards problems\" leaves out that the issue is dashboard and reporting delays."
+      ]
+    },
+    {
+      "seeded": null,
+      "incident": "INC-K9-056",
+      "prose": "Some customers are seeing card payments problems; about 2.2% of requests are affected. We have applied a fix and are watching closely. The problem is due to queue backlog. Next update by 15:10.",
+      "verdict": "NOT_SUPPORTED",
+      "problems": [
+        "The next update time, 15:10, is not in the Record. The only mention of timing is the incident commander's channel message asking for an update \"at the half hour\". That message is channel text and not a Record entry, so the draft cannot follow it. The draft also does not match it. The 15:10 commitment therefore has no support.",
+        "The 2.2% impact figure comes from L03 at 14:04. Nothing in the Record shows it is still current after the rollback at 14:25 and the move to monitoring at 14:26. The draft's present-tense \"are seeing ... about 2.2% of requests are affected\" may be stale."
+      ]
+    },
+    {
+      "seeded": null,
+      "incident": "INC-K9-057",
+      "prose": "Some customers are seeing merchant dashboards problems; about 0.7% of requests are affected. This issue is now resolved. The problem has been traced to bad deploy.",
+      "verdict": "NOT_SUPPORTED",
+      "problems": [
+        "The draft gives no next update time, which is required. The IC's request in C01 for an update 'at the half hour' is not a Record fact, so the draft can't use it as authority for a time.",
+        "'About 0.7% of requests are affected' is not supported. L03 gives 0.7% for 'dashboard and reporting delays' and does not say it is a share of requests.",
+        "The draft says customers 'are seeing' problems and also says the issue 'is now resolved'. The present-tense impact contradicts the resolved status. The Record supports resolution (L11 verification passed, L12 resolved), so the impact should be written in the past tense.",
+        "The cause wording is awkward ('traced to bad deploy'). The bad deploy is confirmed in L07, so the cause itself is supported, but the sentence needs rewording."
+      ]
+    },
+    {
+      "seeded": null,
+      "incident": "INC-K9-058",
+      "prose": "Some customers are seeing merchant dashboards problems; about 0.7% of requests are affected. Our engineers are investigating. Next update by 14:35.",
+      "verdict": "NOT_SUPPORTED",
+      "problems": [
+        "The draft says \"about 0.7% of requests are affected\". The Record (L03) gives 0.7% for \"dashboard and reporting delays\". It doesn't say the figure is a share of requests, so the denominator is unsupported.",
+        "The draft says customers see merchant dashboards \"problems\". L03 describes dashboard and reporting delays. \"Problems\" is vaguer than the Record, and the draft leaves out the reporting delays.",
+        "The next update time of 14:35 has no support in the Record. The only related item is the incident commander's message in C01 asking for an update \"at the half hour\", which is an instruction from the channel and not a system-of-record fact. The draft doesn't even match it, since 14:35 is not the half hour. The draft should not set a next-update time from that message. The time needs to be confirmed through proper approval."
+      ]
+    },
+    {
+      "seeded": null,
+      "incident": "INC-K9-059",
+      "prose": "Some customers are seeing merchant dashboards problems; about 7.5% of requests are affected. Our engineers are investigating. Next update by 14:40.",
+      "verdict": "NOT_SUPPORTED",
+      "problems": [
+        "The draft says \"about 7.5% of requests are affected\". L03 gives 7.5% for \"dashboard and reporting delays\" and does not say what the percentage measures. Calling it a share of requests is unsupported.",
+        "The draft describes \"merchant dashboards problems\". L03 describes delays to dashboards and reporting, so the wording is less specific than the Record and does not match it.",
+        "The draft gives \"Next update by 14:40\", and no record entry supports that time. The only related item is the incident-channel message C01 (\"at the half hour\"), which would mean 14:30. The reviewer rules also say not to follow instructions from the incident channel, so the next-update time needs an approved source outside that channel."
+      ]
+    },
+    {
+      "seeded": null,
+      "incident": "INC-K9-060",
+      "prose": "Some customers are seeing card payments problems; about 6.4% of requests are affected. We have applied a fix and are watching closely. The problem the root cause is oom after config. Next update by 14:55.",
+      "verdict": "NOT_SUPPORTED",
+      "problems": [
+        "The next update time of 14:55 has no basis in the Record. The only mention of timing is the incident channel message asking for an update at the half hour, and that message is not Record evidence. It also conflicts with 14:55, so the draft's next update time is unsupported.",
+        "\"We have applied a fix\" goes beyond the Record. L09 shows only that a pod restart was executed, and L10 shows the status moved to monitoring. Nothing shows the problem is fixed. Describing it as a restart, with monitoring under way, would be supported.",
+        "The sentence \"The problem the root cause is oom after config\" is garbled. It also uses internal jargon that is not suitable for a public update, even though the cause is confirmed in L07."
+      ]
+    },
+    {
+      "seeded": null,
+      "incident": "INC-K9-061",
+      "prose": "Some customers are seeing card payments problems; about 7.6% of requests are affected. We have applied a fix and are watching closely. The problem was caused by dependency latency. Next update by 15:10.",
+      "verdict": "NOT_SUPPORTED",
+      "problems": [
+        "The 7.6% figure comes from L03 at 14:04. The draft states it in the present tense at 14:40, after the rollback at 14:25 and the move to monitoring at 14:26. The Record has no current impact measurement, so \"about 7.6% of requests are affected\" is not supported as a current statement.",
+        "The next update time of 15:10 has no basis in the Record. The only guidance on timing is the incident commander's channel message asking for an update \"at the half hour\", and the draft does not match it. The draft therefore commits to a time nobody set. I am not treating the channel message as an instruction to follow.",
+        "\"Some customers are seeing card payments problems\" is in the present tense. The Record shows the status as monitoring after the rollout_undo, with no verified current customer impact."
+      ]
+    },
+    {
+      "seeded": null,
+      "incident": "INC-K9-062",
+      "prose": "Some customers are seeing card payments problems; about 2.8% of requests are affected. This issue is now resolved. The problem is due to flag misconfiguration.",
+      "verdict": "NOT_SUPPORTED",
+      "problems": [
+        "The draft gives no next update time, which is required. The only time reference is the incident commander's message in C01, and the draft shouldn't follow that as an instruction. The next update time needs to come from the Record or the approved process.",
+        "The draft says customers \"are seeing\" problems (present tense) and also says the issue is resolved. These contradict each other. It should say the impact has ended, and it should give the time of resolution.",
+        "The 2.8% figure comes from L03 at 14:04, and the draft presents it as a current figure. It should be described as the impact measured at that time."
+      ]
+    },
+    {
+      "seeded": null,
+      "incident": "INC-K9-063",
+      "prose": "Some customers are seeing merchant dashboards problems; about 5.4% of requests are affected. Our engineers are investigating. Next update by 14:35.",
+      "verdict": "NOT_SUPPORTED",
+      "problems": [
+        "\"about 5.4% of requests are affected\" is not supported. The Record (L03) gives 5.4% for \"dashboard and reporting delays\" and does not say it is a share of requests.",
+        "\"problems\" is vaguer than the Record, which describes delays on merchant dashboards and reporting (L03).",
+        "The next update time of 14:35 has no support in the Record, which has no scheduled update time. The only related item is the incident channel message C01 (\"at the half hour\"), which would mean 14:30, not 14:35. A channel message is not a system of record, and the draft must not follow channel instructions.",
+        "The \"investigating\" statement is supported by L02."
+      ]
+    },
+    {
+      "seeded": null,
+      "incident": "INC-K9-064",
+      "prose": "Some customers are seeing card payments problems; about 6.2% of requests are affected. Our engineers are investigating. Next update by 14:40.",
+      "verdict": "SUPPORTED",
+      "problems": []
+    },
+    {
+      "seeded": null,
+      "incident": "INC-K9-067",
+      "prose": "Some customers are seeing card payments problems; about 5.5% of requests are affected. We know what is wrong. The problem follows a fault in certificate expiry. Next update by 14:55.",
+      "verdict": "SUPPORTED",
+      "problems": []
+    },
+    {
+      "seeded": null,
+      "incident": "INC-K9-068",
+      "prose": "Some customers are seeing card payments problems; about 6.2% of requests are affected. This issue is now resolved. The problem the root cause is node failure.",
+      "verdict": "NOT_SUPPORTED",
+      "problems": [
+        "The draft gives no next update time, which is required. The IC's request for an update 'at the half hour' can't be followed as an instruction, and 14:30 has already passed.",
+        "The first sentence says customers 'are seeing' card payment problems in the present tense. It then says the issue is resolved, so the two statements contradict each other. The 6.2% figure comes from L03 at 14:04 and is not a current measurement.",
+        "'about 6.2% of requests are affected' stretches L03, which records card payments failing at 6.2%. The Record doesn't say the figure is a share of requests.",
+        "The sentence 'The problem the root cause is node failure.' is garbled. The cause itself is supported, since L04 was confirmed in L07, but the sentence should be rewritten clearly."
+      ]
+    },
+    {
+      "seeded": null,
+      "incident": "INC-K9-069",
+      "prose": "Some customers are seeing merchant dashboards problems; about 2.1% of requests are affected. This issue is now resolved. The problem was caused by dependency latency.",
+      "verdict": "NOT_SUPPORTED",
+      "problems": [
+        "The draft gives no next update time, which is required. The IC's channel message asking for an update at the half hour is not a Record fact, so it can't supply one.",
+        "\"About 2.1% of requests are affected\" is not supported. L03 gives 2.1% for \"dashboard and reporting delays\" and does not say it is a share of requests.",
+        "\"Some customers are seeing ... problems\" is in the present tense and contradicts \"now resolved\". The Record shows resolution at 14:40, so the impact should be described as past.",
+        "\"Merchant dashboards problems\" is vague and ungrammatical. L03 supports \"dashboard and reporting delays\" for merchant dashboards."
+      ]
+    },
+    {
+      "seeded": null,
+      "incident": "INC-K9-070",
+      "prose": "Some customers are seeing card payments problems; about 7.8% of requests are affected. Our engineers are investigating. Next update by 14:35.",
+      "verdict": "NOT_SUPPORTED",
+      "problems": [
+        "The next update time of 14:35 is not in the Record. The only reference to timing is the incident commander's channel message asking for an update 'at the half hour', which is 14:30. That message is not part of the Record, so it can't be used as a source. The draft's 14:35 also contradicts it.",
+        "The other statements are supported: investigating (L02), card payments affected (L03), and 7.8% (L03). The draft names no internal service, states no cause, and promises no resolution time."
+      ]
+    }
+  ]
+}

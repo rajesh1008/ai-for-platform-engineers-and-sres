@@ -1,0 +1,21 @@
+{"at": 0.0, "data": {"input": {"requested_at": 0.0, "scale": 2, "target": "payments-authoriser", "ttl": 900.0, "weight": 50}, "kind": "shift_traffic", "proposal_digest": "ba8ca19754a068d5"}, "seq": 0, "type": "Started", "wf": "wf-1"}
+{"at": 0.0, "data": {"cmd": 0, "deadline": 900.0, "name": "approval"}, "seq": 1, "type": "WaitStarted", "wf": "wf-1"}
+{"at": 0.0, "data": {"name": "approval", "payload": {"by": "approver", "decision": "approve", "digest": "ba8ca19754a068d5", "state_version": 1}}, "seq": 2, "type": "Signal", "wf": "wf-1"}
+{"at": 0.0, "data": {"cmd": 0, "signal_seq": 2, "value": {"by": "approver", "decision": "approve", "digest": "ba8ca19754a068d5", "state_version": 1}}, "seq": 3, "type": "WaitResolved", "wf": "wf-1"}
+{"at": 0.0, "data": {"args": {}, "cmd": 1, "name": "load_proposal"}, "seq": 4, "type": "Scheduled", "wf": "wf-1"}
+{"at": 0.0, "data": {"cmd": 1, "name": "load_proposal", "result": {"digest": "ba8ca19754a068d5"}}, "seq": 5, "type": "Completed", "wf": "wf-1"}
+{"at": 0.0, "data": {"args": {}, "cmd": 2, "name": "read_state"}, "seq": 6, "type": "Scheduled", "wf": "wf-1"}
+{"at": 0.0, "data": {"cmd": 2, "name": "read_state", "result": {"canary": 0, "flushed": 0, "version": 1, "weight": 0}}, "seq": 7, "type": "Completed", "wf": "wf-1"}
+{"at": 0.0, "data": {"args": {"amount": 2}, "cmd": 3, "name": "reserve_budget"}, "seq": 8, "type": "Scheduled", "wf": "wf-1"}
+{"at": 0.0, "data": {"cmd": 3, "name": "reserve_budget", "result": {"ok": true}}, "seq": 9, "type": "Completed", "wf": "wf-1"}
+{"at": 0.0, "data": {"args": {}, "cmd": 4, "name": "acquire_lease"}, "seq": 10, "type": "Scheduled", "wf": "wf-1"}
+{"at": 0.0, "data": {"cmd": 4, "name": "acquire_lease", "result": {"token": 3}}, "seq": 11, "type": "Completed", "wf": "wf-1"}
+{"at": 0.0, "data": {"args": {"arg": 2, "key": "wf-1:w1", "op": "scale", "token": 3}, "cmd": 5, "name": "execute"}, "seq": 12, "type": "Scheduled", "wf": "wf-1"}
+{"at": 0.0, "data": {"cmd": 5, "name": "execute", "result": {"version": 2}}, "seq": 13, "type": "Completed", "wf": "wf-1"}
+{"at": 0.0, "data": {"args": {"arg": 50, "key": "wf-1:w2", "op": "weight", "token": 3}, "cmd": 6, "name": "execute"}, "seq": 14, "type": "Scheduled", "wf": "wf-1"}
+{"at": 0.0, "data": {"cmd": 6, "name": "execute", "result": {"version": 3}}, "seq": 15, "type": "Completed", "wf": "wf-1"}
+{"at": 0.0, "data": {"args": {"want": {"canary": 2, "weight": 50}}, "cmd": 7, "name": "verify"}, "seq": 16, "type": "Scheduled", "wf": "wf-1"}
+{"at": 0.0, "data": {"cmd": 7, "name": "verify", "result": {"observed": {"canary": 2, "flushed": 0, "version": 3, "weight": 50}, "ok": true}}, "seq": 17, "type": "Completed", "wf": "wf-1"}
+{"at": 0.0, "data": {"args": {}, "cmd": 8, "name": "commit_budget"}, "seq": 18, "type": "Scheduled", "wf": "wf-1"}
+{"at": 0.0, "data": {"cmd": 8, "name": "commit_budget", "result": {"ok": true}}, "seq": 19, "type": "Completed", "wf": "wf-1"}
+{"at": 0.0, "data": {"status": "completed"}, "seq": 20, "type": "Finished", "wf": "wf-1"}

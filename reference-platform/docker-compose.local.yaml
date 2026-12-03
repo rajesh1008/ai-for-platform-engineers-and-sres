@@ -1,0 +1,146 @@
+# Tier 1: Local containerised reference stack for AI for Platform Engineers and SREs
+# NOTE: All credentials below carry the explicit LOCAL_DEV_ONLY_ sentinel prefix and are
+# strictly forbidden in staging or production clusters (enforced by check X4).
+name: opslab-reference-stack
+
+networks:
+  app_net:
+    driver: bridge
+  telemetry_net:
+    driver: bridge
+  agent_net:
+    driver: bridge
+  governance_net:
+    driver: bridge
+
+services:
+  postgres:
+    image: docker.io/library/postgres@sha256:1111111111111111111111111111111111111111111111111111111111111101
+    environment:
+      POSTGRES_DB: kestrel_orders
+      POSTGRES_USER: kestrel_app
+      POSTGRES_PASSWORD: LOCAL_DEV_ONLY_postgres_pass
+    ports:
+      - "127.0.0.1:5432:5432"
+    networks: [app_net]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kestrel_app -d kestrel_orders"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: docker.io/library/redis@sha256:1111111111111111111111111111111111111111111111111111111111111102
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    ports:
+      - "127.0.0.1:6379:6379"
+    networks: [app_net]
+
+  kafka:
+    image: docker.io/apache/kafka@sha256:1111111111111111111111111111111111111111111111111111111111111103
+    environment:
+      KAFKA_NODE_ID: "1"
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: "1"
+    networks: [app_net]
+
+  checkout-service:
+    image: registry.kestrel.internal/app/checkout@sha256:1111111111111111111111111111111111111111111111111111111111111104
+    environment:
+      DB_HOST: postgres
+      REDIS_HOST: redis
+      KAFKA_BROKERS: kafka:9092
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4317
+    depends_on: [postgres, redis, kafka]
+    networks: [app_net, telemetry_net]
+
+  otel-collector:
+    image: ghcr.io/open-telemetry/opentelemetry-collector-releases/opentelemetry-collector-contrib@sha256:1111111111111111111111111111111111111111111111111111111111111105
+    volumes:
+      - ./observability/otel-collector.yaml:/etc/otelcol/config.yaml:ro
+    ports:
+      - "127.0.0.1:4317:4317"
+    networks: [telemetry_net, agent_net]
+
+  prometheus:
+    image: quay.io/prometheus/prometheus@sha256:1111111111111111111111111111111111111111111111111111111111111106
+    volumes:
+      - ./observability/prometheus.yaml:/etc/prometheus/prometheus.yml:ro
+      - ./observability/alert-rules.yaml:/etc/prometheus/alert-rules.yml:ro
+    ports:
+      - "127.0.0.1:9090:9090"
+    networks: [telemetry_net]
+
+  loki:
+    image: docker.io/grafana/loki@sha256:1111111111111111111111111111111111111111111111111111111111111107
+    ports:
+      - "127.0.0.1:3100:3100"
+    networks: [telemetry_net]
+
+  grafana:
+    image: docker.io/grafana/grafana@sha256:1111111111111111111111111111111111111111111111111111111111111108
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: LOCAL_DEV_ONLY_grafana_pass
+    ports:
+      - "127.0.0.1:3000:3000"
+    networks: [telemetry_net]
+
+  model-gateway:
+    image: registry.kestrel.internal/opslab/model-gateway@sha256:1111111111111111111111111111111111111111111111111111111111111109
+    environment:
+      GATEWAY_MODE: deterministic-stub
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4317
+    networks: [agent_net, telemetry_net]
+
+  context-builder:
+    image: registry.kestrel.internal/opslab/context-builder@sha256:1111111111111111111111111111111111111111111111111111111111111110
+    environment:
+      PROMETHEUS_URL: http://prometheus:9090
+      LOKI_URL: http://loki:3100
+      TOKEN_BUDGET_MAX: "16000"
+    networks: [agent_net, telemetry_net]
+
+  switch-controller:
+    image: registry.kestrel.internal/opslab/switch-controller@sha256:1111111111111111111111111111111111111111111111111111111111111111
+    environment:
+      SWITCH_DEFAULT_STATE: ARMED
+      ACTION_RECORD_SINK: http://action-record-sink:8095
+    networks: [governance_net]
+
+  approval-desk:
+    image: registry.kestrel.internal/opslab/approval-desk@sha256:1111111111111111111111111111111111111111111111111111111111111112
+    environment:
+      DWELL_FLOOR_SECONDS: "30"
+      REQUIRE_INDEPENDENT_APPROVER: "true"
+      ACTION_RECORD_SINK: http://action-record-sink:8095
+    ports:
+      - "127.0.0.1:8085:8085"
+    networks: [governance_net]
+
+  action-record-sink:
+    image: registry.kestrel.internal/opslab/action-record-sink@sha256:1111111111111111111111111111111111111111111111111111111111111113
+    environment:
+      HASH_CHAIN_ENABLED: "true"
+      FAIL_CLOSED_ON_WRITE_ERR: "true"
+    networks: [governance_net, telemetry_net]
+
+  tool-proxy:
+    image: registry.kestrel.internal/opslab/tool-proxy@sha256:1111111111111111111111111111111111111111111111111111111111111114
+    environment:
+      AUTHORITY_MATRIX_PATH: /etc/opslab/authority-platform30.yaml
+      SWITCH_URL: http://switch-controller:8090
+      APPROVAL_DESK_URL: http://approval-desk:8085
+      ACTION_RECORD_SINK: http://action-record-sink:8095
+    networks: [agent_net, governance_net, app_net]
+
+  agent-runtime:
+    image: registry.kestrel.internal/opslab/agent-runtime@sha256:1111111111111111111111111111111111111111111111111111111111111115
+    environment:
+      MODEL_GATEWAY_URL: http://model-gateway:8080
+      CONTEXT_BUILDER_URL: http://context-builder:8081
+      TOOL_PROXY_URL: http://tool-proxy:8082
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4317
+    networks: [agent_net]

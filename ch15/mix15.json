@@ -1,0 +1,25 @@
+{
+ "note": "derived from opslab.ch15.stream() (seed 2026), the same stream steps H and I used",
+ "tier1": {
+  "correlated": 8,
+  "bad-deploy+noise": 12,
+  "cert-expired": 13,
+  "bad-deploy": 3,
+  "pool-exhausted+noise": 22,
+  "pool-exhausted": 11,
+  "scaled-down": 3,
+  "missing-env": 8,
+  "missing-env+noise": 8,
+  "scaled-down+noise": 8
+ },
+ "canary": {
+  "pool-exhausted": 10,
+  "missing-env": 5,
+  "bad-deploy": 21,
+  "scaled-down": 12,
+  "cert-expired": 2,
+  "bad-deploy+noise": 1,
+  "scaled-down+noise": 1,
+  "missing-env+noise": 1
+ }
+}

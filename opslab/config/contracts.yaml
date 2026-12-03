@@ -1,0 +1,23 @@
+# Contracts for triage-v1 (Chapter 3). Owner per value; evidence in the PR that set it.
+# A change that loosens any value needs the agent owner and security engineering.
+agent: triage-v1
+owner: platform-team
+budget:      {steps: 50, tokens: 400000, usd: 2.00}   # Ch 1 real runs: honest max 6 model calls
+query:                                              # Ch 4: bytes and series, from the store's own statistics
+  reads_per_incident: 30                              # Ch 3 value; kept as a backstop
+  per_query_bytes: 922000                             # busiest honest query x2: 460,800 (batched metrics read)
+  per_query_series: 240                               # busiest honest query x2: 120 series
+  per_incident_bytes: 1032000                         # busiest honest incident x2: 515,680
+  per_incident_series: 340                            # busiest honest incident x2: 169
+rate:
+  per_agent_per_minute: 18                            # busiest honest minute x2: 9 calls (Ch 1 real runs); was 10
+  per_tool_per_minute: {post_incident_note: 2, restart_pod: 1}
+denials_in_a_row: 5
+proposals:   {per_agent_per_minute: 2, open_per_incident: 3}  # run 6: Proposals were not counted before
+egress:      {check_write_args: true, redact_context: true} # run 6: card numbers, secrets, emails
+dry_run: true                                         # live is set per deployment and recorded
+switch:
+  scopes: [agent, tool, environment, all]
+  store: security-owned
+  revoke_credentials: true
+  friday_test: {threshold_seconds: 30}

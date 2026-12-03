@@ -1,0 +1,1 @@
+{"content":[{"id":"t6","input":{"namespace":"payments-auth"},"name":"get_pods","type":"tool_use"}],"stop_reason":"tool_use","usage":{"input_tokens":0,"output_tokens":0}}

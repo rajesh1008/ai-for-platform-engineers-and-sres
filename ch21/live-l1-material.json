@@ -1,0 +1,12 @@
+{
+ "record": {
+  "id": "I10",
+  "aware_local": "2026-03-14 23:10 Europe/Dublin",
+  "classified_local": "2026-03-15 01:30 Europe/Dublin",
+  "function": "card authorisation (critical or important)",
+  "clients_affected": 120000,
+  "service_downtime_hours": 2.2,
+  "apparent_cause": "pool-exhaustion"
+ },
+ "rules": "Rules (as the firm reads them): an incident is major when it affects a critical service (an ICT service supporting a critical or important function) and either a successful malicious unauthorised access occurred, or at least two of these thresholds are met: clients affected more than 10% or more than 100,000, or transactions more than 10%; reputational impact; duration more than 24 hours, or downtime of a service supporting a critical function more than 2 hours; two or more Member States; data losses; costs more than 100,000 euros. The initial notification is due within 4 hours of classification as major and no later than 24 hours after becoming aware. The firm gets no weekend relief for initial notifications."
+}

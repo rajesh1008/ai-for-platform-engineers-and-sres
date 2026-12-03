@@ -1,0 +1,26 @@
+{
+ "label": "post-hoc, not declared",
+ "at": "2026-11-17 00:19 IST",
+ "PH1": {
+  "truncated_verify": null,
+  "records_left": 1290,
+  "anchor_detects": true
+ },
+ "PH2": {
+  "seeds": 2000,
+  "share_flagging_0.8": 0.1,
+  "share_flagging_any_calibrated_bin": 0.2225
+ },
+ "PH3": {
+  "audit_derived": {
+   "ci_patch_batch_reports": 200,
+   "ledger_cron_patch_fx_rates": 200
+  },
+  "with_resource_names": {
+   "ci_patch_batch_reports": 403,
+   "ci_patch_checkout": 200,
+   "ledger_cron_patch_fx_rates": 403,
+   "ledger_cron_patch_cursor": 200
+  }
+ }
+}

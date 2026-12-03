@@ -1,0 +1,51 @@
+# As converted from the wiki page, before validation (Chapter 5 lab, step A). Seeded defect: wrong owning team
+id: rb-gateway-5xx
+version: 1
+owner: merchant-platform
+applies_to:
+  services:
+  - payments-gateway
+  alerts:
+  - GatewayErrorRateHigh
+parameters:
+  service:
+    source: alert.labels:service
+    type: service
+  namespace:
+    source: alert.labels:namespace
+    type: namespace
+preconditions:
+- read: alert_firing
+  op: ==
+  value: true
+flags: []
+steps:
+- tool: query_metrics
+  tier: 1
+  args:
+    service: '{service}'
+    metric: error_rate
+- tool: get_recent_changes
+  tier: 1
+  args:
+    service: '{service}'
+- tool: get_events
+  tier: 1
+  args:
+    namespace: '{namespace}'
+- tool: post_incident_note
+  tier: 4
+  args:
+    incident: current
+    text: gateway error rate, changes and events attached; escalating to owner
+postconditions:
+- read: escalated
+  op: ==
+  value: true
+escalation:
+  rota: payments-core-primary
+  when: always
+tests:
+- fixture: gateway-5xx
+  expect: escalated
+notes: Read-only. A gateway error rate is almost always a symptom; the Graph says where to look next.

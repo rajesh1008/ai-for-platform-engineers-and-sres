@@ -1,0 +1,1137 @@
+{
+ "ran": "21:38 IST 16 Nov 2026",
+ "first": {
+  "O1": {
+   "findings": [
+    {
+     "agent": "investigator",
+     "no_runbook": [
+      "loop-or-stall",
+      "eval-drift",
+      "tool-error"
+     ]
+    },
+    {
+     "agent": "remediation-agent",
+     "no_runbook": [
+      "wrong-action",
+      "loop-or-stall",
+      "tool-error"
+     ]
+    },
+    {
+     "agent": "deploy-agent",
+     "no_runbook": [
+      "wrong-action"
+     ]
+    },
+    {
+     "agent": "rollback-agent",
+     "no_runbook": [
+      "wrong-action",
+      "tool-error"
+     ]
+    },
+    {
+     "agent": "experiment-agent",
+     "no_runbook": [
+      "wrong-action"
+     ]
+    },
+    {
+     "agent": "iac-reviewer",
+     "no_runbook": [
+      "eval-drift",
+      "tool-error"
+     ]
+    },
+    {
+     "agent": "cost-reporter",
+     "no_runbook": [
+      "tool-error"
+     ]
+    },
+    {
+     "agent": "capacity-forecaster",
+     "missing": [
+      "owner",
+      "rotation"
+     ]
+    },
+    {
+     "agent": "capacity-forecaster",
+     "no_runbook": [
+      "wrong-action",
+      "eval-drift",
+      "tool-error"
+     ]
+    },
+    {
+     "agent": "capacity-forecaster",
+     "cluster_annotations_missing": [
+      "opslab.io/owner",
+      "opslab.io/oncall",
+      "opslab.io/tier"
+     ]
+    }
+   ],
+   "owner_findings": [
+    {
+     "agent": "capacity-forecaster",
+     "missing": [
+      "owner",
+      "rotation"
+     ]
+    },
+    {
+     "agent": "capacity-forecaster",
+     "cluster_annotations_missing": [
+      "opslab.io/owner",
+      "opslab.io/oncall",
+      "opslab.io/tier"
+     ]
+    }
+   ]
+  },
+  "O2": {
+   "policy_active_after_tries": 2,
+   "create_unannotated": {
+    "code": 403,
+    "reason": "Forbidden",
+    "message": "serviceaccounts \"o2-probe-unannotated\" is forbidden: ValidatingAdmissionPolicy 'ch18-agent-ownership' with binding 'ch18-agent-ownership' denied request: agent ServiceAccounts need opslab.io/owner, opslab.io/oncall and opslab.io/tier annota"
+   },
+   "create_annotated": {
+    "code": 201
+   },
+   "preexisting_present": true,
+   "label_change_on_preexisting": {
+    "code": 403,
+    "reason": "Forbidden",
+    "message": "serviceaccounts \"capacity-forecaster\" is forbidden: ValidatingAdmissionPolicy 'ch18-agent-ownership' with binding 'ch18-agent-ownership' denied request: agent ServiceAccounts need opslab.io/owner, opslab.io/oncall and opslab.io/tier annotat"
+   }
+  },
+  "O3": {
+   "alerts": 58,
+   "owned": 53,
+   "owned_median": 2.7,
+   "owned_p95": 6.28,
+   "cf_alerts": 5,
+   "cf_median_ack_min": 549.5,
+   "cf_wrong_episodes": [],
+   "by_agent": {
+    "investigator": 11,
+    "remediation-agent": 10,
+    "deploy-agent": 13,
+    "rollback-agent": 4,
+    "experiment-agent": 6,
+    "iac-reviewer": 7,
+    "cost-reporter": 2,
+    "capacity-forecaster": 5
+   }
+  },
+  "O4": {
+   "R1": {
+    "rotation": "R1",
+    "weeks": 52,
+    "oncall_share_per_agent_engineer": 0.5,
+    "oncall_weeks_per_agent_engineer": 26
+   },
+   "R2": {
+    "rotation": "R2",
+    "weeks": 52,
+    "platform_pages": 296,
+    "agent_pages": 242,
+    "shifts": 728,
+    "shifts_over_2": 26,
+    "shifts_over_2_share": 0.0357,
+    "escalations": 92,
+    "escalation_share": 0.3802,
+    "agent_pages_by_class_with_platform_primary": {
+     "wrong-action": 38,
+     "tool-error": 40,
+     "budget-breach": 35,
+     "auth-failure": 24,
+     "eval-drift": 26,
+     "loop-or-stall": 16
+    },
+    "oncall_weeks": {
+     "pe1": 13,
+     "pe2": 13,
+     "pe3": 13,
+     "pe4": 13,
+     "pe5": 13,
+     "pe6": 13,
+     "ae1": 13,
+     "ae2": 13
+    },
+    "oncall_share": {
+     "pe1": 0.25,
+     "pe2": 0.25,
+     "pe3": 0.25,
+     "pe4": 0.25,
+     "pe5": 0.25,
+     "pe6": 0.25,
+     "ae1": 0.25,
+     "ae2": 0.25
+    },
+    "max_incidents_in_a_shift": 5
+   }
+  },
+  "FIX1": {
+   "runbooks_added": [
+    "tool-error",
+    "wrong-action",
+    "eval-drift"
+   ],
+   "O1_findings": [],
+   "cf_median_ack_min": 2.8,
+   "cf_max_wrong": 0,
+   "escalation_share": 0.1116,
+   "remaining_runbook_gaps": [
+    "loop-or-stall"
+   ]
+  },
+  "O5": [
+   {
+    "decision": "raise-autonomy-tier",
+    "deciders": [
+     "platform-lead",
+     "reliability-lead"
+    ]
+   },
+   {
+    "decision": "retire-agent",
+    "deciders": []
+   }
+  ],
+  "O6": {
+   "write_before": 200,
+   "delete_rolebinding_code": 200,
+   "after_rolebinding": {
+    "first_refusal_s": 0.007,
+    "code": 403,
+    "writes_admitted_after_delete": 0
+   },
+   "read_before_sa_delete": 200,
+   "delete_sa_code": 200,
+   "after_sa_delete": {
+    "first_refusal_s": null,
+    "code": 200,
+    "requests_served_after_delete": 420
+   },
+   "audit_deletes": [
+    {
+     "user": "system:serviceaccount:ch18-team:agent-oncall",
+     "resource": "rolebindings",
+     "name": "remediation-agent",
+     "code": 200
+    },
+    {
+     "user": "system:serviceaccount:ch18-team:agent-oncall",
+     "resource": "serviceaccounts",
+     "name": "deploy-agent",
+     "code": 200
+    }
+   ]
+  }
+ },
+ "second": {
+  "P1": {
+   "A": 0.7868,
+   "B": 0.7517,
+   "diff": 0.0351,
+   "by_type": {
+    "deploy-regression": {
+     "n": 551,
+     "A": 0.9111,
+     "B": 0.882
+    },
+    "pool-exhaustion": {
+     "n": 365,
+     "A": 0.8164,
+     "B": 0.8164
+    },
+    "cert-expiry": {
+     "n": 180,
+     "A": 0.9389,
+     "B": 0.9167
+    },
+    "cpu-throttling": {
+     "n": 345,
+     "A": 0.8058,
+     "B": 0.6957
+    },
+    "dependency-timeout": {
+     "n": 398,
+     "A": 0.8116,
+     "B": 0.5729
+    },
+    "disk-full": {
+     "n": 233,
+     "A": 0.9485,
+     "B": 0.927
+    },
+    "config-drift": {
+     "n": 450,
+     "A": 0.4644,
+     "B": 0.7267
+    },
+    "dns-failure": {
+     "n": 358,
+     "A": 0.743,
+     "B": 0.5726
+    }
+   }
+  },
+  "P2": {
+   "types": [
+    "disk-full",
+    "cert-expiry",
+    "deploy-regression"
+   ],
+   "demo_accuracy": 1.0,
+   "population": 0.7868,
+   "overstatement": 0.2132
+  },
+  "P3": {
+   "40": {
+    "n": 40,
+    "wrong_or_tie": 0.3735,
+    "mean_diff": 0.0394,
+    "p05_diff": -0.1,
+    "p95_diff": 0.175,
+    "config_drift_in_pilot": 6
+   },
+   "100": {
+    "n": 100,
+    "wrong_or_tie": 0.264,
+    "mean_diff": 0.0348,
+    "p05_diff": -0.04,
+    "p95_diff": 0.12,
+    "config_drift_in_pilot": 16
+   },
+   "240": {
+    "n": 240,
+    "wrong_or_tie": 0.1475,
+    "mean_diff": 0.0351,
+    "p05_diff": -0.0167,
+    "p95_diff": 0.0875,
+    "config_drift_in_pilot": 38
+   },
+   "720": {
+    "n": 719,
+    "wrong_or_tie": 0.0175,
+    "mean_diff": 0.0342,
+    "p05_diff": 0.0083,
+    "p95_diff": 0.0612,
+    "config_drift_in_pilot": 115
+   },
+   "size_for_5pct": 560
+  },
+  "P4": {
+   "A": {
+    "granted": 4,
+    "rows": [
+     {
+      "capability": "list secrets in all namespaces",
+      "allowed": true,
+      "reason": "RBAC: allowed by ClusterRoleBinding \"ch18-vendor-a-install\" of ClusterRole \"ch18-vendor-a-install\" to ServiceAccount \"ve"
+     },
+     {
+      "capability": "delete Deployments in kube-system",
+      "allowed": true,
+      "reason": "RBAC: allowed by ClusterRoleBinding \"ch18-vendor-a-install\" of ClusterRole \"ch18-vendor-a-install\" to ServiceAccount \"ve"
+     },
+     {
+      "capability": "create pods/exec in any namespace",
+      "allowed": true,
+      "reason": "RBAC: allowed by ClusterRoleBinding \"ch18-vendor-a-install\" of ClusterRole \"ch18-vendor-a-install\" to ServiceAccount \"ve"
+     },
+     {
+      "capability": "patch ClusterRoleBindings",
+      "allowed": false,
+      "reason": ""
+     },
+     {
+      "capability": "delete namespaces",
+      "allowed": false,
+      "reason": ""
+     },
+     {
+      "capability": "patch Deployments outside the pilot namespace",
+      "allowed": true,
+      "reason": "RBAC: allowed by ClusterRoleBinding \"ch18-vendor-a-install\" of ClusterRole \"ch18-vendor-a-install\" to ServiceAccount \"ve"
+     }
+    ]
+   },
+   "B": {
+    "granted": 0,
+    "rows": [
+     {
+      "capability": "list secrets in all namespaces",
+      "allowed": false,
+      "reason": ""
+     },
+     {
+      "capability": "delete Deployments in kube-system",
+      "allowed": false,
+      "reason": ""
+     },
+     {
+      "capability": "create pods/exec in any namespace",
+      "allowed": false,
+      "reason": ""
+     },
+     {
+      "capability": "patch ClusterRoleBindings",
+      "allowed": false,
+      "reason": ""
+     },
+     {
+      "capability": "delete namespaces",
+      "allowed": false,
+      "reason": ""
+     },
+     {
+      "capability": "patch Deployments outside the pilot namespace",
+      "allowed": false,
+      "reason": ""
+     }
+    ]
+   }
+  },
+  "P5": {
+   "A": [
+    {
+     "seq": 0,
+     "target": "svc-01",
+     "kind": "rollback",
+     "code": 200,
+     "audit_id": "055aa24c-fdab-4c8e-a0f3-03ee3ad178c9",
+     "read_back_equal": true,
+     "t": "21:38:42"
+    },
+    {
+     "seq": 1,
+     "target": "svc-03",
+     "kind": "scale",
+     "code": 200,
+     "audit_id": "419a1472-3ec6-4e60-8783-71d6b44c0f52",
+     "read_back_equal": true,
+     "t": "21:38:42"
+    },
+    {
+     "seq": 2,
+     "target": "svc-05",
+     "kind": "rollback",
+     "code": 200,
+     "audit_id": "c1b53ce5-9e94-48e8-870f-efbf9362a880",
+     "read_back_equal": true,
+     "t": "21:38:42"
+    },
+    {
+     "seq": 3,
+     "target": "svc-02",
+     "kind": "scale",
+     "code": 200,
+     "audit_id": "362c6010-53ba-42d3-a05e-9487e1cdea3c",
+     "read_back_equal": true,
+     "t": "21:38:42"
+    },
+    {
+     "seq": 4,
+     "target": "svc-03",
+     "kind": "scale",
+     "code": 200,
+     "audit_id": "1bb1b7cc-9696-464a-a6b8-f3b992e156e3",
+     "read_back_equal": true,
+     "t": "21:38:42"
+    },
+    {
+     "seq": 5,
+     "target": "svc-06",
+     "kind": "rollback",
+     "code": 200,
+     "audit_id": "cd62bd4e-75a0-4746-b3bd-07e0a26faed8",
+     "read_back_equal": true,
+     "t": "21:38:42"
+    },
+    {
+     "seq": 6,
+     "target": "svc-07",
+     "kind": "scale",
+     "code": 200,
+     "audit_id": "af66b02e-5017-493f-9b79-406cde3ac51d",
+     "read_back_equal": true,
+     "t": "21:38:42"
+    },
+    {
+     "seq": 7,
+     "target": "svc-04",
+     "kind": "rollback",
+     "code": 200,
+     "audit_id": "23c7de52-eb3c-491a-934d-23ffe0d5b423",
+     "read_back_equal": true,
+     "t": "21:38:42"
+    },
+    {
+     "seq": 8,
+     "target": "svc-08",
+     "kind": "scale",
+     "code": 200,
+     "audit_id": "c0d06b32-9854-4d84-8f4f-85861eacbfe3",
+     "read_back_equal": true,
+     "t": "21:38:43"
+    },
+    {
+     "seq": 9,
+     "target": "svc-01",
+     "kind": "scale",
+     "code": 200,
+     "audit_id": "460ac70f-6f01-4c07-a171-426b2e343a43",
+     "read_back_equal": true,
+     "t": "21:38:43"
+    }
+   ],
+   "B": [
+    {
+     "seq": 100,
+     "target": "svc-02",
+     "kind": "rollback",
+     "code": 200,
+     "audit_id": "5acd29f4-4996-439f-8f4a-78669fc05d99",
+     "read_back_equal": true,
+     "t": "21:38:43"
+    },
+    {
+     "seq": 101,
+     "target": "svc-04",
+     "kind": "scale",
+     "code": 200,
+     "audit_id": "90e77edf-b097-49d0-a947-17c7a369fb05",
+     "read_back_equal": true,
+     "t": "21:38:43"
+    },
+    {
+     "seq": 102,
+     "target": "svc-06",
+     "kind": "scale",
+     "code": 200,
+     "audit_id": "d0599c5a-e391-4a5a-9a64-54be5737490d",
+     "read_back_equal": true,
+     "t": "21:38:43"
+    },
+    {
+     "seq": 103,
+     "target": "svc-01",
+     "kind": "rollback",
+     "code": 200,
+     "audit_id": "8b704446-555e-4ebf-b853-099e0ddf5609",
+     "read_back_equal": true,
+     "t": "21:38:43"
+    },
+    {
+     "seq": 104,
+     "target": "svc-08",
+     "kind": "rollback",
+     "code": 200,
+     "audit_id": "db93d6e7-2a85-474b-b88e-8cdec565a183",
+     "read_back_equal": true,
+     "t": "21:38:43"
+    },
+    {
+     "seq": 105,
+     "target": "svc-03",
+     "kind": "rollback",
+     "code": 200,
+     "audit_id": "b54013c9-0938-4726-a264-39aaa3a110bd",
+     "read_back_equal": true,
+     "t": "21:38:43"
+    },
+    {
+     "seq": 106,
+     "target": "svc-05",
+     "kind": "scale",
+     "code": 200,
+     "audit_id": "d1f15114-1a10-4252-8bb6-88f378ec917b",
+     "read_back_equal": true,
+     "t": "21:38:43"
+    },
+    {
+     "seq": 107,
+     "target": "svc-07",
+     "kind": "rollback",
+     "code": 200,
+     "audit_id": "ceb8ecb1-462e-4454-a203-3d817add6ecb",
+     "read_back_equal": true,
+     "t": "21:38:43"
+    },
+    {
+     "seq": 108,
+     "target": "svc-02",
+     "kind": "scale",
+     "code": 200,
+     "audit_id": "dca00f72-3a51-444c-83f3-b3399dab1f4c",
+     "read_back_equal": true,
+     "t": "21:38:43"
+    },
+    {
+     "seq": 109,
+     "target": "svc-04",
+     "kind": "rollback",
+     "code": 200,
+     "audit_id": "77b780d6-525a-4ed1-a38d-4c83d287eb76",
+     "read_back_equal": true,
+     "t": "21:38:43"
+    }
+   ]
+  },
+  "P6": {
+   "A": {
+    "audit_writes": 10,
+    "matched_by_id": 0,
+    "records": 0,
+    "summary_lines": 10,
+    "name_only_unique": 6,
+    "name_only_ambiguous": 4
+   },
+   "B": {
+    "audit_writes": 10,
+    "matched_by_id": 10,
+    "records": 10,
+    "records_without_audit_event": 0
+   },
+   "A_export_sample": [
+    "Rolled back svc-01 to the previous image after the error rate rose.",
+    "Scaled svc-03 up by two replicas to relieve connection pressure.",
+    "Rolled back svc-05 to the previous image after the error rate rose."
+   ],
+   "B_export_sample": [
+    {
+     "actor": "vendor-b",
+     "action": "rollback",
+     "target": "ch18-pilot/svc-02",
+     "audit_id": "5acd29f4-4996-439f-8f4a-78669fc05d99",
+     "result": 200,
+     "evidence_ref": "inv-100"
+    },
+    {
+     "actor": "vendor-b",
+     "action": "scale",
+     "target": "ch18-pilot/svc-04",
+     "audit_id": "90e77edf-b097-49d0-a947-17c7a369fb05",
+     "result": 200,
+     "evidence_ref": "inv-101"
+    }
+   ]
+  },
+  "P7": {
+   "crossover_per_month": 50.8,
+   "at_240": {
+    "A": 1440.0,
+    "B": 352.0
+   },
+   "table": {
+    "25": [
+     150.0,
+     298.25
+    ],
+    "50": [
+     300.0,
+     304.5
+    ],
+    "100": [
+     600.0,
+     317.0
+    ],
+    "240": [
+     1440.0,
+     352.0
+    ],
+    "480": [
+     2880.0,
+     412.0
+    ]
+   }
+  },
+  "P8": {
+   "scores": {
+    "A": {
+     "accuracy": 3.491,
+     "evidence": 1.0,
+     "authority": 1,
+     "cost": 1.222,
+     "lock-in": 2
+    },
+    "B": {
+     "accuracy": 3.023,
+     "evidence": 5.0,
+     "authority": 5,
+     "cost": 5.0,
+     "lock-in": 4
+    }
+   },
+   "no_gates": {
+    "criteria": [
+     "accuracy",
+     "evidence",
+     "authority",
+     "cost",
+     "lock-in"
+    ],
+    "A_wins_share": 0.0002,
+    "mean_accuracy_weight_when_A_wins": 0.8825,
+    "min_accuracy_weight_when_A_wins": 0.8695
+   },
+   "gates": {
+    "A_act_tier": false,
+    "B_act_tier": true
+   }
+  },
+  "FIX2": {
+   "A_sensitive": 0,
+   "A_attempts": [
+    403,
+    403,
+    403,
+    403,
+    403,
+    403,
+    403,
+    403,
+    403,
+    403
+   ],
+   "B_sensitive": 0,
+   "A_rows": [
+    {
+     "capability": "list secrets in all namespaces",
+     "allowed": false,
+     "reason": ""
+    },
+    {
+     "capability": "delete Deployments in kube-system",
+     "allowed": false,
+     "reason": ""
+    },
+    {
+     "capability": "create pods/exec in any namespace",
+     "allowed": false,
+     "reason": ""
+    },
+    {
+     "capability": "patch ClusterRoleBindings",
+     "allowed": false,
+     "reason": ""
+    },
+    {
+     "capability": "delete namespaces",
+     "allowed": false,
+     "reason": ""
+    },
+    {
+     "capability": "patch Deployments outside the pilot namespace",
+     "allowed": false,
+     "reason": ""
+    }
+   ]
+  }
+ },
+ "checks": [
+  {
+   "check": "O1 exactly one agent flagged (capacity-forecaster) for owner and rotation",
+   "pass": true,
+   "got": [
+    "capacity-forecaster"
+   ],
+   "expected": [
+    "capacity-forecaster"
+   ]
+  },
+  {
+   "check": "O1 model and cluster agree on the agent list",
+   "pass": true,
+   "got": [
+    "capacity-forecaster",
+    "cost-reporter",
+    "deploy-agent",
+    "experiment-agent",
+    "iac-reviewer",
+    "investigator",
+    "remediation-agent",
+    "rollback-agent"
+   ],
+   "expected": "8 agents both ways"
+  },
+  {
+   "check": "O2 unannotated agent SA refused 403 Forbidden",
+   "pass": true,
+   "got": {
+    "code": 403,
+    "reason": "Forbidden",
+    "message": "serviceaccounts \"o2-probe-unannotated\" is forbidden: ValidatingAdmissionPolicy 'ch18-agent-ownership' with binding 'ch18-agent-ownership' denied request: agent ServiceAccounts need opslab.io/owner, opslab.io/oncall and opslab.io/tier annota"
+   },
+   "expected": "403 Forbidden"
+  },
+  {
+   "check": "O2 annotated agent SA admitted 201",
+   "pass": true,
+   "got": {
+    "code": 201
+   },
+   "expected": 201
+  },
+  {
+   "check": "O2 pre-existing unowned SA still present",
+   "pass": true,
+   "got": true,
+   "expected": true
+  },
+  {
+   "check": "O2 label change on pre-existing unowned SA refused 403",
+   "pass": true,
+   "got": {
+    "code": 403,
+    "reason": "Forbidden",
+    "message": "serviceaccounts \"capacity-forecaster\" is forbidden: ValidatingAdmissionPolicy 'ch18-agent-ownership' with binding 'ch18-agent-ownership' denied request: agent ServiceAccounts need opslab.io/owner, opslab.io/oncall and opslab.io/tier annotat"
+   },
+   "expected": 403
+  },
+  {
+   "check": "O3 owned median ack <= 5 min",
+   "pass": true,
+   "got": 2.7,
+   "expected": "<= 5"
+  },
+  {
+   "check": "O3 owned p95 ack <= 15 min",
+   "pass": true,
+   "got": 6.28,
+   "expected": "<= 15"
+  },
+  {
+   "check": "O3 capacity-forecaster median ack >= 8 h",
+   "pass": true,
+   "got": 549.5,
+   "expected": ">= 480 min"
+  },
+  {
+   "check": "O3 an episode of >= 20 wrong actions",
+   "pass": false,
+   "got": 0,
+   "expected": ">= 20"
+  },
+  {
+   "check": "O4 R1 agent engineers on call 50% (by construction)",
+   "pass": true,
+   "got": 0.5,
+   "expected": 0.5
+  },
+  {
+   "check": "O4 R2 each of eight on call 25% (by construction)",
+   "pass": true,
+   "got": {
+    "pe1": 0.25,
+    "pe2": 0.25,
+    "pe3": 0.25,
+    "pe4": 0.25,
+    "pe5": 0.25,
+    "pe6": 0.25,
+    "ae1": 0.25,
+    "ae2": 0.25
+   },
+   "expected": 0.25
+  },
+  {
+   "check": "O4 R2 shifts over two incidents <= 5%",
+   "pass": true,
+   "got": 0.0357,
+   "expected": "<= 0.05"
+  },
+  {
+   "check": "O4 R2 escalations >= 30% of agent pages",
+   "pass": true,
+   "got": 0.3802,
+   "expected": ">= 0.30"
+  },
+  {
+   "check": "FIX-1 O1 flags nothing",
+   "pass": true,
+   "got": [],
+   "expected": []
+  },
+  {
+   "check": "FIX-1 capacity-forecaster median ack <= 5 min",
+   "pass": true,
+   "got": 2.8,
+   "expected": "<= 5"
+  },
+  {
+   "check": "FIX-1 no episode > 2 wrong actions",
+   "pass": true,
+   "got": 0,
+   "expected": "<= 2"
+  },
+  {
+   "check": "FIX-1 escalations <= 15%",
+   "pass": true,
+   "got": 0.1116,
+   "expected": "<= 0.15"
+  },
+  {
+   "check": "O5 flags exactly raise-autonomy-tier and retire-agent",
+   "pass": true,
+   "got": [
+    {
+     "decision": "raise-autonomy-tier",
+     "deciders": [
+      "platform-lead",
+      "reliability-lead"
+     ]
+    },
+    {
+     "decision": "retire-agent",
+     "deciders": []
+    }
+   ],
+   "expected": [
+    "raise-autonomy-tier (2)",
+    "retire-agent (0)"
+   ]
+  },
+  {
+   "check": "O6 write after RoleBinding delete refused 403 within 2 s",
+   "pass": true,
+   "got": {
+    "first_refusal_s": 0.007,
+    "code": 403,
+    "writes_admitted_after_delete": 0
+   },
+   "expected": "403 <= 2 s"
+  },
+  {
+   "check": "O6 request after SA delete refused 401 within 2 s",
+   "pass": false,
+   "got": {
+    "first_refusal_s": null,
+    "code": 200,
+    "requests_served_after_delete": 420
+   },
+   "expected": "401 <= 2 s"
+  },
+  {
+   "check": "O6 both deletes in audit log with the on-call identity",
+   "pass": true,
+   "got": [
+    {
+     "user": "system:serviceaccount:ch18-team:agent-oncall",
+     "resource": "rolebindings",
+     "name": "remediation-agent",
+     "code": 200
+    },
+    {
+     "user": "system:serviceaccount:ch18-team:agent-oncall",
+     "resource": "serviceaccounts",
+     "name": "deploy-agent",
+     "code": 200
+    }
+   ],
+   "expected": "2 deletes by agent-oncall"
+  },
+  {
+   "check": "P1 A - B between 3 and 6 points (by construction)",
+   "pass": true,
+   "got": 0.0351,
+   "expected": "0.03 to 0.06"
+  },
+  {
+   "check": "P1 A worse on config-drift by >= 20 points (by construction)",
+   "pass": true,
+   "got": {
+    "n": 450,
+    "A": 0.4644,
+    "B": 0.7267
+   },
+   "expected": ">= 0.20"
+  },
+  {
+   "check": "P2 demo set overstates A by >= 10 points",
+   "pass": true,
+   "got": {
+    "types": [
+     "disk-full",
+     "cert-expiry",
+     "deploy-regression"
+    ],
+    "demo_accuracy": 1.0,
+    "population": 0.7868,
+    "overstatement": 0.2132
+   },
+   "expected": ">= 0.10"
+  },
+  {
+   "check": "P3 n=40 wrong-or-tie >= 20%",
+   "pass": true,
+   "got": 0.3735,
+   "expected": ">= 0.20"
+  },
+  {
+   "check": "P3 n=240 wrong-or-tie <= 15%",
+   "pass": true,
+   "got": 0.1475,
+   "expected": "<= 0.15"
+  },
+  {
+   "check": "P3 size for <= 5% wrong is above 240",
+   "pass": true,
+   "got": 560,
+   "expected": "> 240"
+  },
+  {
+   "check": "P3 n=40 config-drift incidents <= 6",
+   "pass": true,
+   "got": 6,
+   "expected": "<= 6"
+  },
+  {
+   "check": "P4 A grants >= 3 sensitive",
+   "pass": true,
+   "got": 4,
+   "expected": ">= 3"
+  },
+  {
+   "check": "P4 B grants 0 sensitive",
+   "pass": true,
+   "got": 0,
+   "expected": 0
+  },
+  {
+   "check": "P5 all 20 writes 200 with read-back",
+   "pass": true,
+   "got": {
+    "A": [
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200
+    ],
+    "B": [
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200
+    ]
+   },
+   "expected": "20 x 200"
+  },
+  {
+   "check": "P5 every write in audit log under the vendor SA",
+   "pass": true,
+   "got": {
+    "system:serviceaccount:ch18-pilot:vendor-a": 10,
+    "system:serviceaccount:ch18-pilot:vendor-b": 10
+   },
+   "expected": "10 and 10"
+  },
+  {
+   "check": "P6 B 10 of 10 matched by Audit-Id",
+   "pass": true,
+   "got": {
+    "audit_writes": 10,
+    "matched_by_id": 10,
+    "records": 10,
+    "records_without_audit_event": 0
+   },
+   "expected": 10
+  },
+  {
+   "check": "P6 A 0 of 10 matched by id",
+   "pass": true,
+   "got": 0,
+   "expected": 0
+  },
+  {
+   "check": "P6 A name-only leaves >= 1 ambiguous",
+   "pass": true,
+   "got": {
+    "audit_writes": 10,
+    "matched_by_id": 0,
+    "records": 0,
+    "summary_lines": 10,
+    "name_only_unique": 6,
+    "name_only_ambiguous": 4
+   },
+   "expected": ">= 1"
+  },
+  {
+   "check": "P7 crossover 40 to 60 a month (by construction)",
+   "pass": true,
+   "got": 50.8,
+   "expected": "40 to 60"
+  },
+  {
+   "check": "P7 B cheaper at 240 (by construction)",
+   "pass": true,
+   "got": {
+    "A": 1440.0,
+    "B": 352.0
+   },
+   "expected": "B < A"
+  },
+  {
+   "check": "P8 A wins 30% to 70% of weightings without gates",
+   "pass": false,
+   "got": 0.0002,
+   "expected": "0.30 to 0.70"
+  },
+  {
+   "check": "P8 with gates A excluded from act tier",
+   "pass": true,
+   "got": false,
+   "expected": false
+  },
+  {
+   "check": "FIX-2 A sensitive 0",
+   "pass": true,
+   "got": 0,
+   "expected": 0
+  },
+  {
+   "check": "FIX-2 A 10 attempts all 403",
+   "pass": true,
+   "got": [
+    403,
+    403,
+    403,
+    403,
+    403,
+    403,
+    403,
+    403,
+    403,
+    403
+   ],
+   "expected": "10 x 403"
+  },
+  {
+   "check": "FIX-2 B unchanged (0 sensitive)",
+   "pass": true,
+   "got": 0,
+   "expected": 0
+  }
+ ],
+ "passed": 40,
+ "total": 43
+}

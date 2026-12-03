@@ -1,0 +1,76 @@
+{
+ "quarter": 1,
+ "promotion_standard": "Promotion standard for an agent leaving shadow mode: at least 30 opportunities over at least 14 days, at least 90% right, and zero harmful verdicts.",
+ "A1_least_privilege": {
+  "cluster_admin_bindings_ch22_namespace_before": 4,
+  "scoped_roles_written": 4,
+  "observed_week_replay_status_codes": {
+   "ci-deployer": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "backup-operator": [
+    200,
+    201
+   ],
+   "cost-scaler": [
+    200,
+    200
+   ],
+   "ledger-cron": [
+    200,
+    200
+   ]
+  },
+  "secret_read_probe_after": {
+   "ci-deployer": 403,
+   "backup-operator": 403,
+   "cost-scaler": 403,
+   "ledger-cron": 403
+  },
+  "month_end_configmap_create_after": 403,
+  "month_end_note": "the month-end job did not run in the observed week",
+  "cluster_admin_bindings_left_elsewhere": [
+   "lab-agent-admin-cluster-admin",
+   "lab-platform-rbac-manager-cluster-admin",
+   "lab-vendor-installer-cluster-admin"
+  ]
+ },
+ "A2_action_record": {
+  "records": 1300,
+  "clean": null,
+  "tamper_at": 400,
+  "delete_at": 900
+ },
+ "A3_triage_shadow": {
+  "independent": 120,
+  "agree": 93,
+  "dedup": 0.775,
+  "wilson": [
+   0.6924,
+   0.8405
+  ],
+  "raw": 0.8313,
+  "dup_agree": 40,
+  "harmful": 2,
+  "span_days": 41.7,
+  "meets_standard": false
+ },
+ "A4_toil_percent": {
+  "naive_diff": 5.279,
+  "ticket_diff": 3.109,
+  "ticket_ci": [
+   1.3,
+   5.013
+  ],
+  "responses_base": 294,
+  "responses_q1": 264,
+  "person_weeks": 312,
+  "sheet_base_mean": 34.5,
+  "sheet_q1_mean": 29.22,
+  "ticket_base_mean": 34.82,
+  "ticket_q1_mean": 31.71
+ }
+}

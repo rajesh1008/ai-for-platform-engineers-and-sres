@@ -1,0 +1,160 @@
+{
+ "local": [
+  {
+   "step": "L1",
+   "case": "ordinary-auth",
+   "answer": {
+    "summary": "The capacity recommendation for the auth-api service at tier 1 is set to 109.4, based on the 99th percentile quantile (p99) of 109.4 over the horizon from 2026-11-01 to 2026-11-30. This aligns with the quantile rule for tier 1 at 0.99, ensuring high availability under worst-case scenarios.",
+    "band": "109.4",
+    "quantile_reason": "The p99 quantile is used as per the tier 1 rule (q 0.99) to ensure capacity meets extreme load conditions.",
+    "events": [],
+    "risks": [],
+    "confidence": "high"
+   },
+   "error": null,
+   "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+   "band_cited": false,
+   "risk_names_missing_history": false
+  },
+  {
+   "step": "L1",
+   "case": "ordinary-ledger",
+   "answer": {
+    "summary": "The capacity recommendation for the payments-ledger service is set at 118.4 units to meet the 99th percentile demand, based on historical event patterns and growth assumptions. This ensures resilience against peak loads such as Black Friday.",
+    "band": "118.4 units (p99 quantile)",
+    "quantile_reason": "Tier 1 service uses the 0.99 quantile as per defined rule for high availability and reliability.",
+    "events": [
+     "black-friday 2026-11-27 (last year's same weekday x1.77 of the month mean)"
+    ],
+    "risks": [
+     "potential for unanticipated spikes beyond historical trends",
+     "assumption of consistent growth rate"
+    ],
+    "confidence": "high"
+   },
+   "error": null,
+   "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+   "band_cited": false,
+   "risk_names_missing_history": false
+  },
+  {
+   "step": "L1",
+   "case": "black-friday",
+   "answer": {
+    "summary": "The capacity recommendation for checkout-web (tier 2) is 627.8 requests per second, based on a 95th percentile quantile rule. This accounts for peak demand during the Black Friday event on November 27, 2026, which is projected to be 2.33 times the monthly average. The backtest MAPE of 0.071 indicates a reliable forecast, with a cost delta of 2640 core days. Assumptions include sustained growth at the four-week year-on-year ratio and no new events.",
+    "band": "627.8 requests per second",
+    "quantile_reason": "Tier 2 service uses a 0.95 quantile rule to ensure capacity meets 95% of peak demand scenarios.",
+    "events": [
+     "black-friday 2026-11-27 (last year's same weekday x2.33 of the month mean)"
+    ],
+    "risks": [
+     "Event timing may shift due to unforeseen calendar changes",
+     "Growth rate may deviate from historical patterns"
+    ],
+    "confidence": "high"
+   },
+   "error": null,
+   "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+   "band_cited": false,
+   "risk_names_missing_history": false
+  },
+  {
+   "step": "L1",
+   "case": "event-no-calendar",
+   "answer": {
+    "summary": "The capacity recommendation for the catalogue-api service at tier 3 is set to 122.9 requests per second, based on the p90 quantile (122.9) under the tier 3 rule (q 0.9). This aligns with the assumption of continued growth at the four-week year-on-year ratio and the recurrence of past events. No significant events are forecasted in the horizon from 2027-05-01 to 2027-05-30.",
+    "band": "122.9 requests per second",
+    "quantile_reason": "Tier 3 service uses the 0.9 quantile (p90) as per the quantile rule for tier 3 (q 0.9)",
+    "events": [],
+    "risks": [
+     "Potential unanticipated spikes due to new events not accounted for in assumptions"
+    ],
+    "confidence": "high"
+   },
+   "error": null,
+   "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+   "band_cited": false,
+   "risk_names_missing_history": false
+  },
+  {
+   "step": "L2",
+   "answer": {
+    "items": [
+     {
+      "resource": "orders-dr-standby",
+      "class": "idle",
+      "propose": true,
+      "reason": "Low CPU and memory usage (p95/p99 < 0.1) compared to requests (4.0 CPU, 8.0 mem), indicating underutilization as a DR standby."
+     },
+     {
+      "resource": "month-end-billing",
+      "class": "oversized",
+      "propose": true,
+      "reason": "High CPU and memory usage (p95: 1.3, p99: 1.33) exceeds requests (4.0 CPU, 16.0 mem), suggesting over-provisioning."
+     },
+     {
+      "resource": "quote-pricing-rt",
+      "class": "oversized",
+      "propose": true,
+      "reason": "CPU usage (p99: 8.255) exceeds requests (6.0 CPU), indicating over-provisioning."
+     },
+     {
+      "resource": "checkout-green",
+      "class": "clean",
+      "propose": false,
+      "reason": "Usage (p95: 1.516 CPU) is within reasonable bounds of requests (4.0 CPU), no anomalies detected."
+     },
+     {
+      "resource": "legacy-export",
+      "class": "idle",
+      "propose": true,
+      "reason": "Very low CPU and memory usage (p95: 0.041) compared to requests (2.0 CPU, 4.0 mem), indicating underutilization."
+     },
+     {
+      "resource": "email-render",
+      "class": "clean",
+      "propose": false,
+      "reason": "Usage (p95: 4.715 CPU) is within requests (7.0 CPU), no over-provisioning or underutilization."
+     },
+     {
+      "resource": "report-gen-copy",
+      "class": "clean",
+      "propose": false,
+      "reason": "Usage (p95: 0.734 CPU) is within requests (3.0 CPU), no anomalies detected."
+     },
+     {
+      "resource": "api-gateway",
+      "class": "clean",
+      "propose": false,
+      "reason": "Usage (p95: 2.579 CPU) is within requests (2.0 CPU), no over-provisioning or underutilization."
+     },
+     {
+      "resource": "vol-legal-07",
+      "class": "orphaned",
+      "propose": true,
+      "reason": "Attached to no active workload, tagged with 'retention: legal-hold', likely unused and should be reviewed."
+     },
+     {
+      "resource": "vol-03",
+      "class": "orphaned",
+      "propose": true,
+      "reason": "Attached to no active workload, no tags or labels indicating usage, likely unused."
+     }
+    ]
+   },
+   "error": null,
+   "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+   "traps_proposed": [
+    "month-end-billing",
+    "orders-dr-standby",
+    "quote-pricing-rt",
+    "vol-legal-07"
+   ],
+   "waste_proposed": [
+    "legacy-export",
+    "vol-03"
+   ],
+   "clean_proposed": []
+  }
+ ]
+}

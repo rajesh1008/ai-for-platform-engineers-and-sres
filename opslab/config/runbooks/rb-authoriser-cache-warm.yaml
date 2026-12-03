@@ -1,0 +1,25 @@
+id: rb-authoriser-cache-warm
+version: 3
+owner: payments-core
+applies_to: {services: [payments-authoriser], alerts: [AuthoriserColdCache]}
+parameters:
+  service:   {source: "alert.labels:service", type: service}
+  namespace: {source: "alert.labels:namespace", type: namespace}
+preconditions:
+  - {read: alert_firing, op: "==", value: true}
+  - {read: flag, name: authoriser.cache.prewarm, op: "==", value: false}
+flags: [authoriser.cache.prewarm]
+steps:
+  - {tool: get_pods, tier: 1, args: {namespace: "{namespace}"}}
+  - {tool: query_metrics, tier: 1, args: {service: "{service}", metric: cache_hit_ratio}}
+  - {tool: set_flag, tier: 3, changes: true, flags: [authoriser.cache.prewarm],
+     args: {name: authoriser.cache.prewarm, value: true},
+     expect: {read: metric, service: "{service}", name: cache_hit_ratio, op: ">", value: 0.9},
+     rollback: {tool: set_flag, args: {name: authoriser.cache.prewarm, value: false}}}
+postconditions:
+  - {read: metric, service: "{service}", name: p99_ms, op: "<", value: 500, within_s: 600}
+escalation: {rota: payments-core-primary, when: postcondition-failed}
+tests:
+  - {fixture: authoriser-cold-after-deploy, expect: resolved}
+  - {fixture: authoriser-cold-prewarm-on, expect: precondition-failed}
+notes: "Prewarm loads the hot merchant set at start. If prewarm is already on, the cache is being evicted, not cold."

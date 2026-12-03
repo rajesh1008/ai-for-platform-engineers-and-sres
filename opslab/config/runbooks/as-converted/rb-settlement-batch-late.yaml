@@ -1,0 +1,37 @@
+# As converted from the wiki page, before validation (Chapter 5 lab, step A). Seeded defect: describes a service that no longer exists (legacy-settlement-batch)
+id: rb-settlement-batch-late
+version: 1
+owner: ledger-team
+applies_to:
+  services:
+  - legacy-settlement-batch
+  alerts:
+  - SettlementBatchLate
+parameters:
+  service:
+    source: alert.labels:service
+    type: service
+  namespace:
+    source: alert.labels:namespace
+    type: namespace
+preconditions:
+- read: alert_firing
+  op: ==
+  value: true
+flags: []
+steps:
+- tool: query_metrics
+  tier: 1
+  args:
+    service: '{service}'
+    metric: batch_delay_s
+- tool: get_events
+  tier: 1
+  args:
+    namespace: '{namespace}'
+postconditions: []
+escalation:
+  rota: payments-core-primary
+  when: always
+tests: []
+notes: converted from the wiki

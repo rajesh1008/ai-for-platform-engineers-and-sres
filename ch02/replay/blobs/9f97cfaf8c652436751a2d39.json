@@ -1,0 +1,1 @@
+[{"author":"deploy-bot","detail":"fraud-rules cache size raised from 512MB to 2GB; memory limit unchanged at 1.5Gi","kind":"config","service":"payments-authoriser","time":"02:58"}]

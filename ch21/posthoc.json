@@ -1,0 +1,75 @@
+{
+ "label": "post-hoc, not declared; written after the first run",
+ "PH1": {
+  "rho_low_all": -0.923,
+  "rho_low_without_planted": -0.86,
+  "n_low_without": 12,
+  "mean_abs_gap_low": 0.899,
+  "mean_abs_gap_high": 0.206,
+  "flags_by_quarter": {
+   "1": [
+    "card-network",
+    "ledger-ops"
+   ],
+   "2": [
+    "card-network",
+    "data-platform",
+    "ledger-ops",
+    "merchant-onboarding"
+   ],
+   "3": [
+    "card-network",
+    "data-platform",
+    "ledger-ops",
+    "merchant-onboarding"
+   ],
+   "4": [
+    "card-network",
+    "data-platform",
+    "ledger-ops"
+   ]
+  }
+ },
+ "PH2": {
+  "0.02": {
+   "by_month_4": 0.25,
+   "median_first": 5.0,
+   "catch_trials_per_month": 96
+  },
+  "0.05": {
+   "by_month_4": 0.415,
+   "median_first": 5.0,
+   "catch_trials_per_month": 240
+  },
+  "0.10": {
+   "by_month_4": 0.655,
+   "median_first": 4.0,
+   "catch_trials_per_month": 480
+  }
+ },
+ "PH3": {
+  "rework": {
+   "30": {
+    "outage_L1_within": 1.0,
+    "up_L0_within_approx": 1.0,
+    "wrong_ttr_L1": 59,
+    "wrong_ttr_L0": 56
+   },
+   "45": {
+    "outage_L1_within": 0.8,
+    "up_L0_within_approx": 0.875,
+    "wrong_ttr_L1": 74,
+    "wrong_ttr_L0": 71
+   }
+  },
+  "practised_4000": 0.832,
+  "practised_exact": 0.8264,
+  "out_of_practice_exact": 0.4069
+ },
+ "PH4": {
+  "c1_rc": 0,
+  "c1_message": "register check passed (1 changed files)",
+  "c1_all_rc": 1,
+  "c1_all_message": "register check FAILED: triage: provider P2 (other-medium) is not in the register for this agent"
+ }
+}

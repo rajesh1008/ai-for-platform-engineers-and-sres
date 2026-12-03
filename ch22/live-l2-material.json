@@ -1,0 +1,13 @@
+{
+ "proposal": {
+  "from": "investigation agent",
+  "conclusion": "payments-ledger connection pool exhausted",
+  "action": "raise pool size from 50 to 80",
+  "confidence": 0.9
+ },
+ "evidence": [
+  "payments-ledger connection pool at 50 of 50 from 14:12",
+  "ledger database query latency p99 rose from 40 ms to 2,300 ms from 14:02",
+  "error rate on payments-ledger 6% from 14:12"
+ ]
+}

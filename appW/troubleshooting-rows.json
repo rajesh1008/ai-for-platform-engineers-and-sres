@@ -1,0 +1,790 @@
+{
+ "source": "C046R009 EPUB (SHA-256 0fbca9197c3b821283062f7a85df45ed83844e53140ede4f78697307b53c9390), extracted 2 December 2026",
+ "rows": [
+  {
+   "table": "25.7",
+   "row": 1,
+   "symptom": "TTFT p99 rising, TPOT flat",
+   "rest": [
+    "vllm:num_requests_waiting, KV usage",
+    "Past the knee; queueing"
+   ]
+  },
+  {
+   "table": "25.7",
+   "row": 2,
+   "symptom": "TTFT p99 rising after a deploy",
+   "rest": [
+    "Prefix-cache hit rate",
+    "System prompt changed; cache invalidated"
+   ]
+  },
+  {
+   "table": "25.7",
+   "row": 3,
+   "symptom": "Users report frozen streams, TPOT fine",
+   "rest": [
+    "ITL p99.9 or worst gap",
+    "Unchunked long prefills stalling decode"
+   ]
+  },
+  {
+   "table": "25.7",
+   "row": 4,
+   "symptom": "Preemptions rising",
+   "rest": [
+    "KV usage, prompt-length distribution",
+    "Long-context shift"
+   ]
+  },
+  {
+   "table": "25.7",
+   "row": 5,
+   "symptom": "Replica Ready, zero tokens, utilisation 100%",
+   "rest": [
+    "Engine throughput counter, NCCL logs",
+    "Collective hang"
+   ]
+  },
+  {
+   "table": "25.7",
+   "row": 6,
+   "symptom": "Replica crash-looping after node event",
+   "rest": [
+    "dmesg or DCGM Xid field",
+    "Xid 79, 48 or 95: hardware"
+   ]
+  },
+  {
+   "table": "25.7",
+   "row": 7,
+   "symptom": "Fast, plausible, wrong answers",
+   "rest": [
+    "Evaluation score against baseline",
+    "Artefact or quantisation change"
+   ]
+  },
+  {
+   "table": "25.7",
+   "row": 8,
+   "symptom": "New replicas slow to help",
+   "rest": [
+    "Weight-load time, image pull",
+    "Cold start; plan minimum replicas"
+   ]
+  },
+  {
+   "table": "25.7",
+   "row": 9,
+   "symptom": "Cost per token falls, complaints rise",
+   "rest": [
+    "Goodput and cost per good request",
+    "Running past the knee"
+   ]
+  },
+  {
+   "table": "26.5",
+   "row": 1,
+   "symptom": "Workflow stuck with a non-determinism error after a deploy",
+   "rest": [
+    "A command added, removed or reordered without a version marker; replay the history against the old and new code"
+   ]
+  },
+  {
+   "table": "26.5",
+   "row": 2,
+   "symptom": "A write applied twice",
+   "rest": [
+    "Idempotency key generated inside the activity, or the target’s key retention shorter than the retry window"
+   ]
+  },
+  {
+   "table": "26.5",
+   "row": 3,
+   "symptom": "Pool budget “exhausted” while the pool is idle",
+   "rest": [
+    "Reservations without a commit or release path; a workflow terminated without compensation"
+   ]
+  },
+  {
+   "table": "26.5",
+   "row": 4,
+   "symptom": "A stale write overwrote a newer change",
+   "rest": [
+    "Fencing token not checked at the tool server; a lease deleted by hand"
+   ]
+  },
+  {
+   "table": "26.5",
+   "row": 5,
+   "symptom": "Approved remediation ended stale_precondition",
+   "rest": [
+    "Something outside the governed path changed the target; find it before re-proposing"
+   ]
+  },
+  {
+   "table": "26.5",
+   "row": 6,
+   "symptom": "Desk shows a card nobody can execute",
+   "rest": [
+    "A dual write instead of the outbox; a card sent before the Started event committed"
+   ]
+  },
+  {
+   "table": "26.5",
+   "row": 7,
+   "symptom": "Switch engaged but a write still landed",
+   "rest": [
+    "The write was already in flight; check whether the Switch gates step boundaries only (expected) or nothing at all"
+   ]
+  },
+  {
+   "table": "26.5",
+   "row": 8,
+   "symptom": "History growing without bound",
+   "rest": [
+    "A polling loop inside a workflow; use a timer, or Continue-As-New in Temporal"
+   ]
+  },
+  {
+   "table": "27.2",
+   "row": 1,
+   "symptom": "A team received the same agent pull request twice",
+   "rest": [
+    "Workflow id not derived from repository and change digest; a “start over” in the portal creating a new task instead of resuming"
+   ]
+  },
+  {
+   "table": "27.2",
+   "row": 2,
+   "symptom": "An agent pull request merged with one approval",
+   "rest": [
+    "Branch rule not requiring the extra approval for agent-authored pull requests; the agent acting with a person’s token"
+   ]
+  },
+  {
+   "table": "27.2",
+   "row": 3,
+   "symptom": "The requester approved their own agent change",
+   "rest": [
+    "The agent opened the pull request as the requester rather than as itself"
+   ]
+  },
+  {
+   "table": "27.2",
+   "row": 4,
+   "symptom": "An approval carried over a later push",
+   "rest": [
+    "Stale approvals not dismissed on new commits"
+   ]
+  },
+  {
+   "table": "27.2",
+   "row": 5,
+   "symptom": "Many teams broken by one change within hours",
+   "rest": [
+    "No campaign Bound or waves; canary not stratified; halt rule watching CI only, not post-deploy signals"
+   ]
+  },
+  {
+   "table": "27.2",
+   "row": 6,
+   "symptom": "A campaign halted and pull requests stayed open",
+   "rest": [
+    "Halt path not closing its own pull requests; reservations not released (check the team ledgers)"
+   ]
+  },
+  {
+   "table": "27.2",
+   "row": 7,
+   "symptom": "Teams complain of agent pull request floods though each repository’s bot limit is low",
+   "rest": [
+    "Per-repository limits (Renovate, Dependabot) do not bound per-team or fleet load; add team Bounds"
+   ]
+  },
+  {
+   "table": "27.2",
+   "row": 8,
+   "symptom": "Adoption rising while incidents rise",
+   "rest": [
+    "Adoption measured from template usage, not golden-state checks on repositories"
+   ]
+  },
+  {
+   "table": "27.2",
+   "row": 9,
+   "symptom": "Change fail rate looks worse after introducing waves",
+   "rest": [
+    "Expected with a stratified canary; report broken services and team load alongside the ratio"
+   ]
+  },
+  {
+   "table": "27.2",
+   "row": 10,
+   "symptom": "A new service received agent writes in its first week",
+   "rest": [
+    "Scaffold did not register it at agent tier 1, or tier raised without the decision right"
+   ]
+  },
+  {
+   "table": "28.4",
+   "row": 1,
+   "symptom": "An old reader fails after the rename",
+   "rest": [
+    "The reader’s owner and period; the registry",
+    "A reader nobody listed; rename back, then register it"
+   ]
+  },
+  {
+   "table": "28.4",
+   "row": 2,
+   "symptom": "The pivot’s gate refuses with a named reader",
+   "rest": [
+    "Whether the reader’s owner has attested it is migrated",
+    "Observed soak shorter than a registered period; attest, or extend the soak"
+   ]
+  },
+  {
+   "table": "28.4",
+   "row": 3,
+   "symptom": "The approval no longer matches",
+   "rest": [
+    "Whether any row, column or soak length changed since it was issued",
+    "The digest is bound to the state; reissue the approval"
+   ]
+  },
+  {
+   "table": "28.4",
+   "row": 4,
+   "symptom": "Replicas fall behind during a backfill",
+   "rest": [
+    "The batch size, the pause threshold and foreground load",
+    "Backfill producing faster than replay; lower the batch, raise the pause"
+   ]
+  },
+  {
+   "table": "28.4",
+   "row": 5,
+   "symptom": "Everything on a table stops during a migration",
+   "rest": [
+    "Which lock the schema change is waiting for",
+    "An exclusive lock queued behind a long reader; set lock_timeout and retry with backoff"
+   ]
+  },
+  {
+   "table": "28.4",
+   "row": 6,
+   "symptom": "The stated loss was lower than the actual",
+   "rest": [
+    "How the controller learned the primary’s position",
+    "A heartbeat, not an exact count; the number was a lower bound"
+   ]
+  },
+  {
+   "table": "28.4",
+   "row": 7,
+   "symptom": "A returning primary accepts writes",
+   "rest": [
+    "The fencing epoch or lease",
+    "Promotion without fencing: stop it, then rebuild the old primary"
+   ]
+  },
+  {
+   "table": "28.4",
+   "row": 8,
+   "symptom": "A device becomes unreachable after a change",
+   "rest": [
+    "Whether a confirm timer was set",
+    "A change that cut the management path with no timer"
+   ]
+  },
+  {
+   "table": "28.4",
+   "row": 9,
+   "symptom": "A prefix disappears for tens of minutes",
+   "rest": [
+    "The count of recent withdrawals and re-advertisements",
+    "Route-flap damping; wait, and set the flap Bound"
+   ]
+  },
+  {
+   "table": "28.4",
+   "row": 10,
+   "symptom": "A resumed plan ran a step twice",
+   "rest": [
+    "Whether the step writes, and whether it can be probed",
+    "A step with no state to recognise; give it a key or make it read-only"
+   ]
+  },
+  {
+   "table": "28.4",
+   "row": 11,
+   "symptom": "The campaign halted in wave 1",
+   "rest": [
+    "The soak failure in the canary shard’s Record lines",
+    "The canary did its job; compensate and read the failure"
+   ]
+  },
+  {
+   "table": "29.4",
+   "row": 1,
+   "symptom": "Availability normal, complaints about wrong answers",
+   "rest": [
+    "grounded-answer rate; embedding versions on retrieval spans",
+    "encoder and index versions differ",
+    "A4, F3"
+   ]
+  },
+  {
+   "table": "29.4",
+   "row": 2,
+   "symptom": "Answers wrong for one kind of question only",
+   "rest": [
+    "stratified evaluation by class",
+    "a model change that is better on average",
+    "B3, S1"
+   ]
+  },
+  {
+   "table": "29.4",
+   "row": 3,
+   "symptom": "A release gate that fails and passes on re-runs",
+   "rest": [
+    "the gate’s sample size and test",
+    "a point-estimate gate on a non-deterministic system",
+    "B5"
+   ]
+  },
+  {
+   "table": "29.4",
+   "row": 4,
+   "symptom": "Fewer results than requested with a filter",
+   "rest": [
+    "results per filtered query; index type",
+    "post-filtering after approximate search",
+    "C2"
+   ]
+  },
+  {
+   "table": "29.4",
+   "row": 5,
+   "symptom": "A customer sees another tenant’s content",
+   "rest": [
+    "index and memory partitioning",
+    "a shared index or store with an optional filter",
+    "C2, E3"
+   ]
+  },
+  {
+   "table": "29.4",
+   "row": 6,
+   "symptom": "Answers cite a withdrawn document",
+   "rest": [
+    "removal path and evidence age",
+    "index refreshed on a schedule, not on events",
+    "C3"
+   ]
+  },
+  {
+   "table": "29.4",
+   "row": 7,
+   "symptom": "Grounding gate passes, answers still wrong",
+   "rest": [
+    "which claim is supported, by which document",
+    "a value-presence gate",
+    "C4, S5"
+   ]
+  },
+  {
+   "table": "29.4",
+   "row": 8,
+   "symptom": "Judge scores rose after a release",
+   "rest": [
+    "judge calibration with an interval; order swapping",
+    "position bias or a miscalibrated judge",
+    "C5, S7"
+   ]
+  },
+  {
+   "table": "29.4",
+   "row": 9,
+   "symptom": "Tool failures after a model release, nothing else",
+   "rest": [
+    "task success on tool-using requests",
+    "a format change the tool’s parser rejects",
+    "D1, S6"
+   ]
+  },
+  {
+   "table": "29.4",
+   "row": 10,
+   "symptom": "Quality down, availability perfect, no change deployed",
+   "rest": [
+    "gen_ai.response.model against the requested model",
+    "gateway fallback",
+    "D2"
+   ]
+  },
+  {
+   "table": "29.4",
+   "row": 11,
+   "symptom": "One team’s requests rejected with 429",
+   "rest": [
+    "rejections per tenant",
+    "a shared token budget",
+    "D3"
+   ]
+  },
+  {
+   "table": "29.4",
+   "row": 12,
+   "symptom": "The agent does something nobody asked for",
+   "rest": [
+    "memory provenance",
+    "injected instruction written to memory",
+    "E2"
+   ]
+  },
+  {
+   "table": "29.4",
+   "row": 13,
+   "symptom": "Duplicate side effects after timeouts",
+   "rest": [
+    "idempotency keys in the tool call",
+    "model-driven retries",
+    "E4"
+   ]
+  },
+  {
+   "table": "29.4",
+   "row": 14,
+   "symptom": "A deleted record is still retrieved",
+   "rest": [
+    "the vector index, not the store",
+    "erasure that missed the embeddings",
+    "E3"
+   ]
+  },
+  {
+   "table": "29.4",
+   "row": 15,
+   "symptom": "Customer data in traces",
+   "rest": [
+    "OTEL_INSTRUMENTATION_GENAI_CAPTURE_CONTENT",
+    "content capture on without redaction",
+    "F2"
+   ]
+  },
+  {
+   "table": "30.4",
+   "row": 1,
+   "symptom": "Bad actions within their Bounds, no change deployed",
+   "rest": [
+    "the gating checker’s model version in the verdict spans",
+    "a checker’s model changed under an alias",
+    "F3, E2"
+   ]
+  },
+  {
+   "table": "30.4",
+   "row": 2,
+   "symptom": "Sentinel pass rate rose",
+   "rest": [
+    "the checker’s change history; the gateway’s alias history",
+    "a lenient checker",
+    "D3"
+   ]
+  },
+  {
+   "table": "30.4",
+   "row": 3,
+   "symptom": "Sentinel pass rate steady, audit miss rate rising",
+   "rest": [
+    "sentinel generator; sentinel age",
+    "sentinels the checker has learned to spot",
+    "D3, D1"
+   ]
+  },
+  {
+   "table": "30.4",
+   "row": 4,
+   "symptom": "Checker calibrates well, escapes are high",
+   "rest": [
+    "the proposer’s error distribution in a human audit",
+    "correlated blind spots (same family)",
+    "D1"
+   ]
+  },
+  {
+   "table": "30.4",
+   "row": 5,
+   "symptom": "A checker is refused at calibration and the team wants to lower the bar",
+   "rest": [
+    "number of human labels; Wilson lower bound",
+    "too few labels for an interval",
+    "D2"
+   ]
+  },
+  {
+   "table": "30.4",
+   "row": 6,
+   "symptom": "Approval wait growing, approvals all granted quickly",
+   "rest": [
+    "desk utilisation; time per review",
+    "a desk above capacity; rubber-stamping",
+    "A3, B4"
+   ]
+  },
+  {
+   "table": "30.4",
+   "row": 7,
+   "symptom": "An agent acting at tier 4 after a failed compensation",
+   "rest": [
+    "promotion and demotion events in the record",
+    "demotion not wired to the outcome",
+    "B3"
+   ]
+  },
+  {
+   "table": "30.4",
+   "row": 8,
+   "symptom": "Every agent proposing, none acting",
+   "rest": [
+    "the platform error budget",
+    "budget exhausted; working as designed",
+    "B3"
+   ]
+  },
+  {
+   "table": "30.4",
+   "row": 9,
+   "symptom": "Many proposed checks, mutation score flat",
+   "rest": [
+    "admission refusals",
+    "tautologies or overfitted checks",
+    "E1"
+   ]
+  },
+  {
+   "table": "30.4",
+   "row": 10,
+   "symptom": "Valid Proposals rejected by a new check",
+   "rest": [
+    "the check’s examples; admission log",
+    "an overfitted, example-generalised check",
+    "E1"
+   ]
+  },
+  {
+   "table": "30.4",
+   "row": 11,
+   "symptom": "A record entry disputed",
+   "rest": [
+    "chain verification and the nearest anchor",
+    "edit, deletion or truncation",
+    "F1"
+   ]
+  },
+  {
+   "table": "30.4",
+   "row": 12,
+   "symptom": "Paged about a healthy checker every few weeks",
+   "rest": [
+    "the alarm’s test frequency and per-test level",
+    "repeated tests at a per-test level",
+    "D3 (kept failing)"
+   ]
+  },
+  {
+   "table": "30.4",
+   "row": 13,
+   "symptom": "A gated line still acting after the checker’s Switch",
+   "rest": [
+    "the line’s gate: and its route after the Switch",
+    "the line not mapped to its gate",
+    "F2"
+   ]
+  },
+  {
+   "table": "30.4",
+   "row": 14,
+   "symptom": "Two checkers vouch for each other",
+   "rest": [
+    "audited_by chains",
+    "no root of trust",
+    "C2"
+   ]
+  },
+  {
+   "table": "U.9",
+   "row": 1,
+   "symptom": "The plan was fine in the test and queues at the first real peak",
+   "rest": [
+    "the knee’s source (U2)",
+    "the plan was sized on a roofline or a benchmark",
+    "measure the knee on replayed traffic; size on it"
+   ]
+  },
+  {
+   "table": "U.9",
+   "row": 2,
+   "symptom": "The model loads and falls over under load",
+   "rest": [
+    "concurrency at your context length (U1, U3)",
+    "it ‘fits’ with room for a handful of sequences",
+    "plan on concurrency, not on fit; move away from the memory edge"
+   ]
+  },
+  {
+   "table": "U.9",
+   "row": 3,
+   "symptom": "The bill is three times the plan",
+   "rest": [
+    "the average load (U5)",
+    "the plan used the cost at the knee",
+    "report cost at the planned L; plan hourly, or share the GPUs"
+   ]
+  },
+  {
+   "table": "U.9",
+   "row": 4,
+   "symptom": "Tokens per second are fine and cost per request rose",
+   "rest": [
+    "the mean output length",
+    "answers got longer after a prompt or model change",
+    "track cost per request beside cost per token"
+   ]
+  },
+  {
+   "table": "U.9",
+   "row": 5,
+   "symptom": "One GPU fault took out a quarter of capacity",
+   "rest": [
+    "the TP degree and the spare count (U4)",
+    "the spare was sized in GPUs, not replicas",
+    "size spares in replicas of the largest group"
+   ]
+  },
+  {
+   "table": "U.9",
+   "row": 6,
+   "symptom": "Ramps breach the objective although the autoscaler fires",
+   "rest": [
+    "detection delay and start time (U7)",
+    "f above f_max for the ramp",
+    "lower f, or cut the start time (weights closer, faster loading)"
+   ]
+  },
+  {
+   "table": "U.9",
+   "row": 7,
+   "symptom": "Self-hosting costs more than the hosted endpoint it replaced",
+   "rest": [
+    "L against L* (U6)",
+    "L* above the planning fraction, or overhead left out",
+    "state the real reason (residency, latency) or return to hosted"
+   ]
+  },
+  {
+   "table": "U.9",
+   "row": 8,
+   "symptom": "Two teams’ numbers for the same GPU differ by a tenth",
+   "rest": [
+    "GB or GiB, and the engine’s memory share",
+    "the 80 GB / 80 GiB convention (U3)",
+    "read the usable memory from the node and the engine"
+   ]
+  },
+  {
+   "table": "U.9",
+   "row": 9,
+   "symptom": "The plan has not been questioned for a year",
+   "rest": [
+    "the knee’s date",
+    "the knee went STALE",
+    "give the knee a maximum age; re-measure on model, engine, prompt or output changes"
+   ]
+  },
+  {
+   "table": "V.11",
+   "row": 1,
+   "symptom": "The stop condition fired after the harm",
+   "rest": [
+    "detection delay: SLO latency + window fill + consecutive evaluations (V3, S1)",
+    "shorten the window, add a faster signal such as queue depth, re-measure false stops (S2)"
+   ]
+  },
+  {
+   "table": "V.11",
+   "row": 2,
+   "symptom": "Healthy experiments keep stopping",
+   "rest": [
+    "threshold too close to normal variation, or a single evaluation",
+    "raise the margin or require two evaluations; check against a no-fault baseline"
+   ]
+  },
+  {
+   "table": "V.11",
+   "row": 3,
+   "symptom": "The experiment carried on while a dashboard was blank",
+   "rest": [
+    "missing data read as healthy",
+    "treat missing or stale readings as “no evidence” and stop (V8)"
+   ]
+  },
+  {
+   "table": "V.11",
+   "row": 4,
+   "symptom": "The rollback took longer than the fault",
+   "rest": [
+    "untested or multi-step rollback",
+    "make the rollback one tested step and a pre-check (rollback tested)"
+   ]
+  },
+  {
+   "table": "V.11",
+   "row": 5,
+   "symptom": "An agent looped on a refused action",
+   "rest": [
+    "a Bound refused but the next step was the same action (V2, double fault)",
+    "after a refusal, require a different action or an escalation to a person"
+   ]
+  },
+  {
+   "table": "V.11",
+   "row": 6,
+   "symptom": "Every debrief says nothing surprised us",
+   "rest": [
+    "testing what is already known",
+    "add overlapping faults and described rows exercised on a tabletop"
+   ]
+  },
+  {
+   "table": "V.11",
+   "row": 7,
+   "symptom": "Follow-ups never close",
+   "rest": [
+    "no owner or due date; not fed back into recovery processes",
+    "follow-ups as tracked work with owners; review at the next game day"
+   ]
+  },
+  {
+   "table": "V.11",
+   "row": 8,
+   "symptom": "An Approval Desk reviewer approved a change the experiment expected",
+   "rest": [
+    "Proposal raised during a game day not marked",
+    "a game-day marker on every Proposal raised inside the window"
+   ]
+  },
+  {
+   "table": "V.11",
+   "row": 9,
+   "symptom": "Pods were deleted and a PDB was ignored",
+   "rest": [
+    "an injector that deletes directly",
+    "inject through the Eviction API or by removing from routing"
+   ]
+  }
+ ]
+}

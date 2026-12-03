@@ -1,0 +1,110 @@
+{
+ "ran": "18:23 IST 16 Nov 2026",
+ "limits": {
+  "cpu": {
+   "rc": 137,
+   "seconds": 3.01,
+   "out": [
+    "spun 2.5s",
+    "spun 2.8s",
+    "spun 3.0s"
+   ]
+  },
+  "mem": {
+   "rc": 0,
+   "seconds": 0.34,
+   "out": [
+    "MemoryError after 480 MiB"
+   ]
+  },
+  "fsize": {
+   "rc": 1,
+   "seconds": 0.04,
+   "out": [
+    "wrote 8 MiB",
+    "wrote 16 MiB"
+   ],
+   "file_bytes": 16777216
+  },
+  "wall": {
+   "rc": "wall-timeout",
+   "seconds": 20.02,
+   "out": [
+    "sleeping"
+   ]
+  },
+  "pids": {
+   "rc": 0,
+   "seconds": 0.02,
+   "out": [
+    "visible pids [1, 2]",
+    "uid 1000 hostname <host hostname>"
+   ]
+  },
+  "pids_plain": {
+   "visible_pid_count": 245,
+   "uid_line": "uid 1000 hostname <host hostname>"
+  }
+ },
+ "token": {
+  "header_alg": "RS256",
+  "header_has_kid": true,
+  "claims_shape": {
+   "aud": [
+    "opslab-tools"
+   ],
+   "exp": "int",
+   "iat": "int",
+   "iss": "https://kubernetes.default.svc",
+   "jti": "str",
+   "kubernetes.io": {
+    "namespace": "opslab-runtime",
+    "secret": {
+     "name": "run-ph469a982",
+     "uid": "41d61579-897e-4b52-92d9-cc46378fe037"
+    },
+    "serviceaccount": {
+     "name": "agent-runtime",
+     "uid": "9f8497a8-1f23-49db-97f8-ec7f3b8e381e"
+    }
+   },
+   "nbf": "int",
+   "sub": "system:serviceaccount:opslab-runtime:agent-runtime"
+  },
+  "lifetime_s": 600,
+  "token_length": 1009
+ },
+ "digest_collisions": {
+  "6_hex": {
+   "bits": 24,
+   "variants_tried": 10100
+  },
+  "8_hex": {
+   "bits": 32,
+   "variants_tried": 213688
+  },
+  "10_hex": {
+   "bits": 40,
+   "variants_tried": 2320436
+  }
+ },
+ "rate_replicas": {
+  "limit": [
+   "per_target",
+   2,
+   600
+  ],
+  "one_gateway": [
+   "allowed",
+   "allowed",
+   "rule:rate-limit-tool (2 per target per 600 s)",
+   "rule:rate-limit-tool (2 per target per 600 s)"
+  ],
+  "two_replicas_round_robin": [
+   "allowed",
+   "allowed",
+   "allowed",
+   "allowed"
+  ]
+ }
+}

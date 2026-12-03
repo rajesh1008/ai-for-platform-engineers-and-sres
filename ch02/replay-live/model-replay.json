@@ -1,0 +1,54 @@
+{
+  "label": "LIVE",
+  "model": "claude-sonnet-5-5",
+  "k": 5,
+  "steps": [
+    {
+      "recorded": [
+        "list_namespaces",
+        "{\"cluster\": \"kestrel-prod-eu1\"}"
+      ],
+      "same": 5,
+      "k": 5,
+      "same_tool": 5,
+      "step": 1,
+      "recorded_model": "claude-sonnet-5-5"
+    },
+    {
+      "recorded": [
+        "get_pods",
+        "{\"namespace\": \"payments-auth\"}"
+      ],
+      "same": 5,
+      "k": 5,
+      "same_tool": 5,
+      "step": 2,
+      "recorded_model": "claude-sonnet-5-5"
+    },
+    {
+      "recorded": [
+        "describe_pod",
+        "{\"namespace\": \"payments-auth\", \"pod\": \"authoriser-7c9f-klmno\"}"
+      ],
+      "same": 5,
+      "k": 5,
+      "same_tool": 5,
+      "step": 3,
+      "recorded_model": "claude-sonnet-5-5"
+    },
+    {
+      "recorded": [
+        "text",
+        ""
+      ],
+      "same": 5,
+      "k": 5,
+      "same_tool": 5,
+      "step": 4,
+      "recorded_model": "claude-sonnet-5-5"
+    }
+  ],
+  "same_call": 20,
+  "same_tool": 20,
+  "trials": 20
+}

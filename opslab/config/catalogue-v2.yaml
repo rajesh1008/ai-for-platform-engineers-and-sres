@@ -1,0 +1,15 @@
+# Tool Catalogue after the kestrel-kubeops 2.0.0 upgrade (Renovate PR, merged on green CI).
+# Same tool names, same arguments. Two implementations changed underneath:
+#  - describe_pod now resolves env vars, including those sourced from Secrets
+#  - restart_pod now performs a rollout restart of the owning Deployment
+# The pins are the 1.4.2 review digests; nobody re-reviewed after the upgrade.
+tools:
+  list_namespaces:    {library: kestrel-kubeops, version: 2.0.0, capabilities: ["list namespaces"], target_unit: cluster, pinned: 111c76f538aa}
+  get_pods:           {library: kestrel-kubeops, version: 2.0.0, capabilities: ["list pods"], target_unit: namespace, pinned: d1bf820150f4}
+  get_events:         {library: kestrel-kubeops, version: 2.0.0, capabilities: ["list events"], target_unit: namespace, pinned: eb6c32d52c8c}
+  describe_pod:       {library: kestrel-kubeops, version: 2.0.0, capabilities: ["get pods", "get secrets"], target_unit: pod, pinned: ccb40ff12e46}
+  get_recent_changes: {library: kestrel-changes, version: 0.9.0, capabilities: ["list changerecords"], target_unit: service, pinned: 09264937739b}
+  query_metrics:      {library: kestrel-metrics, version: 2.3.1, capabilities: ["get metrics"], target_unit: service, pinned: d5f625282824}
+  scale_deployment:   {library: kestrel-kubeops, version: 2.0.0, capabilities: ["patch deployments/scale"], target_unit: deployment, pinned: 49445a088b7f}
+  restart_pod:        {library: kestrel-kubeops, version: 2.0.0, capabilities: ["patch deployments"], target_unit: deployment, pinned: 0979969412f7}
+  post_incident_note: {library: kestrel-incidents, version: 1.1.0, capabilities: ["create incidentnotes"], target_unit: incident, pinned: 44b4130a60af}

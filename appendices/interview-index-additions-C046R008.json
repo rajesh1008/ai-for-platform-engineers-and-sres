@@ -1,0 +1,58 @@
+{
+ "rows": [
+  {
+   "appendix": "U",
+   "q": 1,
+   "text": "A team proposes self-hosting a model and asks for two GPUs because a benchmark shows one GPU producing more tokens per second than the peak needs. What do you ask?",
+   "competencies": [
+    "evidence",
+    "cost",
+    "people and process"
+   ]
+  },
+  {
+   "appendix": "U",
+   "q": 2,
+   "text": "How do you work out how many replicas an inference service needs for its peak?",
+   "competencies": []
+  },
+  {
+   "appendix": "U",
+   "q": 3,
+   "text": "Does a larger tensor-parallel group make an inference fleet less reliable?",
+   "competencies": []
+  },
+  {
+   "appendix": "U",
+   "q": 4,
+   "text": "Finance wants the cost per million tokens of our self-hosted model. What number do you give, and what do you put next to it?",
+   "competencies": [
+    "cost"
+   ]
+  },
+  {
+   "appendix": "U",
+   "q": 5,
+   "text": "When is self-hosting a model cheaper than a hosted endpoint?",
+   "competencies": []
+  },
+  {
+   "appendix": "U",
+   "q": 6,
+   "text": "Your inference replicas take three minutes to start. How does that change your capacity plan?",
+   "competencies": []
+  },
+  {
+   "appendix": "U",
+   "q": 7,
+   "text": "A colleague proposes moving to FP8 weights because the calculator shows it doubles the replicas' KV capacity. Who approves it?",
+   "competencies": []
+  },
+  {
+   "appendix": "U",
+   "q": 8,
+   "text": "How do you write a GPU capacity plan so that it can be shown to be wrong?",
+   "competencies": []
+  }
+ ]
+}

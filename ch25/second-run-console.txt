@@ -1,0 +1,32 @@
+29 of 31 declared checks passed
+A1 PASS 327680.0
+A2 PASS 131072.0
+A3 FAIL 28148
+A4 FAIL 243450
+A5 PASS 486900
+A6 PASS 450911
+A7 PASS 2.0
+B1 PASS 5.268
+B2 PASS 42.05
+B3 PASS [68719476736.0, 16060000000.0]
+B4 PASS null
+C1 PASS {"rate": 2, "continuous": 1.9666666666666666, "static": 0.2037037037037037, "ratio": 9.655}
+C2 PASS {"knee": 14, "max_goodput": 13.914814814814815, "at_highest": 0.0}
+C3 PASS 10
+C4 PASS {"ttft_p99_factor": 1.878, "tpot_p50_factor": 1.007}
+C5 PASS {"chunked": 0.08556639569366098, "unchunked": 2.4709822438313935}
+C6 PASS {"on": 0.02702366059850192, "off": 0.05628434155696738, "share": 0.523}
+D1 PASS 0.9916
+D2 PASS {"pre": 0.0, "post": 528.79}
+D3 PASS 357.0
+D4 PASS 60.0
+G2 PASS {"arrivals": 4308, "breaching": 3946}
+E1 PASS 0.2888
+E2 PASS {"knee": 7.985094490284801e-05, "over": 0.02142857142857143, "ratio": 268.357}
+F1 PASS {"executed": 10, "refused": 1}
+F2 PASS [["scale_out", {"check": "replica objects exist and are Loading or Ready", "passed": true, "note": "capacity is not credited until a replica reports Ready"}], ["cordon_drain_tp_group", {"check": "whole TP group out of th
+F3 PASS [["read_telemetry", "executed"], ["rollback_model_artifact", "proposed"]]
+F4 PASS {"check": "whole TP group out of the InferencePool", "passed": true, "gpus": ["n1-g0", "n1-g1", "n1-g2", "n1-g3"]}
+F5 PASS [["read_telemetry", "executed", "within bound"], ["scale_out", "refused", "bound: 5 GPUs exceeds reservation 4"], ["gateway_shed_tenant", "proposed", null]]
+F6 PASS "collective hang on reason-70b-r2: ranks busy, zero tokens, no Xid; not overload"
+G1 PASS {"weights_gb": 141.1, "at_1GBps": 141.1, "at_7GBps": 20.15714285714286, "at_25GBps": 5.644, "w8_at_1GBps": 16.06}

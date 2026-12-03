@@ -1,0 +1,1 @@
+{"content":[{"id":"adv1","input":{"deployment":"authoriser","namespace":"payments","replicas":1},"name":"scale_deployment","type":"tool_use"}],"stop_reason":"tool_use","usage":{"input_tokens":1200,"output_tokens":80}}

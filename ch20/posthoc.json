@@ -1,0 +1,48 @@
+{
+ "label": "POST-HOC (designed after reading the first run)",
+ "PH1": {
+  "declared: 20 mixed, < 0.85 two days": {
+   "false_fires_days_1_44": 0,
+   "first_fire_after_change": 54,
+   "mean_before": 0.886,
+   "mean_after": 0.823
+  },
+  "20 configuration-drift only, < 0.75 two days": {
+   "false_fires_days_1_44": 0,
+   "first_fire_after_change": 46,
+   "mean_before": 0.875,
+   "mean_after": 0.473
+  },
+  "per-type slice of the mixed canary (4 drift), < 0.75 two days": {
+   "false_fires_days_1_44": 0,
+   "first_fire_after_change": 48,
+   "mean_before": 0.847,
+   "mean_after": 0.433
+  },
+  "expected_mixed_after": 0.83
+ },
+ "PH2": {
+  "3 consecutive failed calls": {
+   "median_calls_to_open": 58,
+   "p90_calls_to_open": 190,
+   "share_within_10_calls": 0.095
+  },
+  ">= 3 of last 10 calls failed": {
+   "median_calls_to_open": 11,
+   "p90_calls_to_open": 28,
+   "share_within_10_calls": 0.475
+  },
+  ">= 3 of last 10 attempts failed": {
+   "median_calls_to_open": 7,
+   "p90_calls_to_open": 8,
+   "share_within_10_calls": 0.97
+  },
+  "call_failure_probability": 0.25
+ },
+ "PH3": {
+  "observed": 0.58,
+  "p_at_most_observed": 0.00121,
+  "n": 50,
+  "p": 0.78
+ }
+}

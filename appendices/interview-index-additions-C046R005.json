@@ -1,0 +1,149 @@
+{
+ "rows": [
+  {
+   "chapter": 29,
+   "q": 1,
+   "text": "Every request to a retrieval-augmented assistant returns HTTP 200 and latency is unchanged, but customers report wrong answers. Where do you look first?",
+   "competencies": []
+  },
+  {
+   "chapter": 29,
+   "q": 2,
+   "text": "Why can't you compare a query vector from one embedding model version with document vectors from another?",
+   "competencies": []
+  },
+  {
+   "chapter": 29,
+   "q": 3,
+   "text": "An ingestion batch has exactly as many documents as its source. Can it still be broken?",
+   "competencies": []
+  },
+  {
+   "chapter": 29,
+   "q": 4,
+   "text": "You are replacing an embedding model. How do you make the change reversible, and where is the pivot?",
+   "competencies": []
+  },
+  {
+   "chapter": 29,
+   "q": 5,
+   "text": "For a service whose answers vary from run to run, what is a soak, and what is it a bet about?",
+   "competencies": []
+  },
+  {
+   "chapter": 29,
+   "q": 6,
+   "text": "A release gate on an LLM application fails, is re-run and passes. What is wrong with it?",
+   "competencies": []
+  },
+  {
+   "chapter": 29,
+   "q": 7,
+   "text": "How would you decide whether an approximate vector index is good enough?",
+   "competencies": []
+  },
+  {
+   "chapter": 29,
+   "q": 8,
+   "text": "A filtered vector query returns four results when ten were asked for. What is happening, and what would you change?",
+   "competencies": []
+  },
+  {
+   "chapter": 29,
+   "q": 9,
+   "text": "How do you keep one tenant's documents out of another tenant's answers in a shared RAG system?",
+   "competencies": []
+  },
+  {
+   "chapter": 29,
+   "q": 10,
+   "text": "Your grounding check confirms that every number in an answer appears in the retrieved documents. Why might wrong answers still get through?",
+   "competencies": []
+  },
+  {
+   "chapter": 29,
+   "q": 11,
+   "text": "How do you keep withdrawn or changed documents out of answers?",
+   "competencies": []
+  },
+  {
+   "chapter": 29,
+   "q": 12,
+   "text": "You use an LLM as a judge to grade answers. How do you know you can trust its scores?",
+   "competencies": [
+    "people and process"
+   ]
+  },
+  {
+   "chapter": 29,
+   "q": 13,
+   "text": "A new model version passes latency and error-rate checks on a 5 per cent canary, but a downstream tool starts failing. What went wrong with the canary?",
+   "competencies": []
+  },
+  {
+   "chapter": 29,
+   "q": 14,
+   "text": "An AI gateway falls back to a smaller model when the primary provider fails. How do you keep that from becoming a silent quality incident?",
+   "competencies": [
+    "incident"
+   ]
+  },
+  {
+   "chapter": 29,
+   "q": 15,
+   "text": "How should token budgets work at an AI gateway shared by interactive users and batch jobs?",
+   "competencies": [
+    "cost"
+   ]
+  },
+  {
+   "chapter": 29,
+   "q": 16,
+   "text": "What can go wrong with long-term agent memory, and what controls would you require?",
+   "competencies": []
+  },
+  {
+   "chapter": 29,
+   "q": 17,
+   "text": "A tool call made by an agent times out. What should happen next?",
+   "competencies": []
+  },
+  {
+   "chapter": 29,
+   "q": 18,
+   "text": "How do you stop an agent from doing more with a tool than it should?",
+   "competencies": []
+  },
+  {
+   "chapter": 29,
+   "q": 19,
+   "text": "What do the OpenTelemetry GenAI semantic conventions give an SRE, and what would you check before relying on them?",
+   "competencies": []
+  },
+  {
+   "chapter": 29,
+   "q": 20,
+   "text": "Someone asks to turn on prompt and response capture in traces to debug an incident. How do you respond?",
+   "competencies": [
+    "incident"
+   ]
+  }
+ ],
+ "unassigned_added": 16,
+ "comp_add": {
+  "authority": {},
+  "evidence": {},
+  "incident": {
+   "29": 2
+  },
+  "cost": {
+   "29": 1
+  },
+  "people and process": {
+   "29": 1
+  },
+  "architecture": {}
+ },
+ "total": 574,
+ "unassigned": 289
+}

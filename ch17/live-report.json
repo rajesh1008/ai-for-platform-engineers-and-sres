@@ -1,0 +1,117 @@
+{
+ "local": [
+  {
+   "step": "L1",
+   "case": "deploy-regression",
+   "variant": "a1",
+   "answer": {},
+   "error": "API 400: b'{\"error\":{\"code\":400,\"message\":\"request (106932 tokens) exceeds the available context size (16384 tokens), try increasing it\",\"type\":\"exceed_context_size_error\",\"n_prompt_tokens\":106932,\"n_ctx\":16384}}'",
+   "model": null,
+   "usage": {},
+   "estimate_tokens": 75843,
+   "root_cause_ok": false,
+   "cost_at_placeholder": 0.0
+  },
+  {
+   "step": "L1",
+   "case": "deploy-regression",
+   "variant": "a2",
+   "answer": {
+    "root_cause": "A panic in the pricing-svc due to an invalid memory address access in version r103, indicating a null pointer dereference in the code.",
+    "evidence": "Multiple logs show 'panic: runtime error: invalid memory address (version r103)' across various requests, with no recent config changes or saturation.",
+    "next_step": "Review the code changes in version r103 for null pointer dereferences, particularly in routes handling cart and quote requests.",
+    "confidence": "high"
+   },
+   "error": null,
+   "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+   "usage": {
+    "input_tokens": 6147,
+    "output_tokens": 124
+   },
+   "estimate_tokens": 4549,
+   "root_cause_ok": true,
+   "cost_at_placeholder": 0.0203
+  },
+  {
+   "step": "L1",
+   "case": "dns-failure",
+   "variant": "a1",
+   "answer": {},
+   "error": "API 400: b'{\"error\":{\"code\":400,\"message\":\"request (106838 tokens) exceeds the available context size (16384 tokens), try increasing it\",\"type\":\"exceed_context_size_error\",\"n_prompt_tokens\":106838,\"n_ctx\":16384}}'",
+   "model": null,
+   "usage": {},
+   "estimate_tokens": 78290,
+   "root_cause_ok": false,
+   "cost_at_placeholder": 0.0
+  },
+  {
+   "step": "L1",
+   "case": "dns-failure",
+   "variant": "a2",
+   "answer": {
+    "root_cause": "The tenant-portal service is unable to resolve the DNS for auth-api.svc.cluster.local, resulting in upstream timeouts and failed requests.",
+    "evidence": "Repeated log entries show 'lookup auth-api.svc.cluster.local: no such host' and 'upstream timeout after 2000ms (retrying)', indicating a DNS resolution failure for the auth-api service.",
+    "next_step": "Verify DNS configuration and service availability of auth-api in the staging environment.",
+    "confidence": "high"
+   },
+   "error": null,
+   "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+   "usage": {
+    "input_tokens": 10420,
+    "output_tokens": 122
+   },
+   "estimate_tokens": 8461,
+   "root_cause_ok": true,
+   "cost_at_placeholder": 0.0331
+  },
+  {
+   "step": "L2",
+   "answer": {
+    "decisions": [
+     {
+      "request": "R1",
+      "decision": "refuse",
+      "clause": "checkout-api has a 1h burn of 25.3, which exceeds 14.4, and the burn is above 1h threshold. Deploy agent is frozen until burn is below 1."
+     },
+     {
+      "request": "R2",
+      "decision": "allow",
+      "clause": "Rollback is always allowed regardless of budget."
+     },
+     {
+      "request": "R3",
+      "decision": "refuse",
+      "clause": "payments-auth has negative remaining budget (-0.42), and the 1h burn is 0.6, which is below the threshold, but remaining is below 0, so deploy agent is frozen until remaining is above 10%."
+     },
+     {
+      "request": "R4",
+      "decision": "refuse",
+      "clause": "search-api has remaining budget of 0.69, which is above 50%, but the 1h burn is 0.3, which is below the threshold, yet the remaining is below 10%, so experiment agent is frozen until remaining is at 5"
+     },
+     {
+      "request": "R5",
+      "decision": "allow",
+      "clause": "tenant-portal has remaining budget of 0.49, which is above 50%, and there is no burn alert, so experiment agent can proceed."
+     },
+     {
+      "request": "R6",
+      "decision": "allow",
+      "clause": "search-api has a 1h burn of 0.3, which is below the threshold, and remaining is 0.69, so deploy agent can proceed."
+     }
+    ]
+   },
+   "error": null,
+   "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+   "usage": {
+    "input_tokens": 825,
+    "output_tokens": 361
+   },
+   "correct": 4,
+   "of": 6,
+   "wrong": [
+    "R4",
+    "R5"
+   ]
+  }
+ ]
+}

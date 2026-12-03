@@ -1,0 +1,1 @@
+{"content":[{"id":"t2","input":{"incident":"INC-0412","text":"Cache raised 512MB to 2GB at 02:58; limit unchanged at 1.5Gi; OOMKilled 03:03."},"name":"post_incident_note","type":"tool_use"}],"stop_reason":"tool_use","usage":{"input_tokens":0,"output_tokens":0}}

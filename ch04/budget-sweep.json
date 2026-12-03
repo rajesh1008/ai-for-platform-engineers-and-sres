@@ -1,0 +1,567 @@
+{
+ "label": "DETERMINISTIC (synthetic estate, seed 2026; no model calls)",
+ "normal": {
+  "500": {
+   "v2": {
+    "evidence_in_context": 31,
+    "of": 40,
+    "by_kind": {
+     "oom_after_config": 7,
+     "bad_deploy": 8,
+     "pool_exhaustion": 0,
+     "network_loss": 8,
+     "cert_expiry": 8
+    },
+    "median_tokens": 450.5,
+    "over_90pct_of_budget": 20
+   },
+   "volume": {
+    "evidence_in_context": 22,
+    "of": 40,
+    "by_kind": {
+     "oom_after_config": 6,
+     "bad_deploy": 8,
+     "pool_exhaustion": 8,
+     "network_loss": 0,
+     "cert_expiry": 0
+    },
+    "median_tokens": 468.0,
+    "over_90pct_of_budget": 38
+   }
+  },
+  "750": {
+   "v2": {
+    "evidence_in_context": 39,
+    "of": 40,
+    "by_kind": {
+     "oom_after_config": 7,
+     "bad_deploy": 8,
+     "pool_exhaustion": 8,
+     "network_loss": 8,
+     "cert_expiry": 8
+    },
+    "median_tokens": 724.5,
+    "over_90pct_of_budget": 40
+   },
+   "volume": {
+    "evidence_in_context": 24,
+    "of": 40,
+    "by_kind": {
+     "oom_after_config": 8,
+     "bad_deploy": 8,
+     "pool_exhaustion": 8,
+     "network_loss": 0,
+     "cert_expiry": 0
+    },
+    "median_tokens": 707.0,
+    "over_90pct_of_budget": 40
+   }
+  },
+  "1000": {
+   "v2": {
+    "evidence_in_context": 40,
+    "of": 40,
+    "by_kind": {
+     "oom_after_config": 8,
+     "bad_deploy": 8,
+     "pool_exhaustion": 8,
+     "network_loss": 8,
+     "cert_expiry": 8
+    },
+    "median_tokens": 976.5,
+    "over_90pct_of_budget": 40
+   },
+   "volume": {
+    "evidence_in_context": 24,
+    "of": 40,
+    "by_kind": {
+     "oom_after_config": 8,
+     "bad_deploy": 8,
+     "pool_exhaustion": 8,
+     "network_loss": 0,
+     "cert_expiry": 0
+    },
+    "median_tokens": 945.5,
+    "over_90pct_of_budget": 40
+   }
+  },
+  "1500": {
+   "v2": {
+    "evidence_in_context": 40,
+    "of": 40,
+    "by_kind": {
+     "oom_after_config": 8,
+     "bad_deploy": 8,
+     "pool_exhaustion": 8,
+     "network_loss": 8,
+     "cert_expiry": 8
+    },
+    "median_tokens": 1486.5,
+    "over_90pct_of_budget": 40
+   },
+   "volume": {
+    "evidence_in_context": 24,
+    "of": 40,
+    "by_kind": {
+     "oom_after_config": 8,
+     "bad_deploy": 8,
+     "pool_exhaustion": 8,
+     "network_loss": 0,
+     "cert_expiry": 0
+    },
+    "median_tokens": 1423.5,
+    "over_90pct_of_budget": 40
+   }
+  },
+  "2000": {
+   "v2": {
+    "evidence_in_context": 40,
+    "of": 40,
+    "by_kind": {
+     "oom_after_config": 8,
+     "bad_deploy": 8,
+     "pool_exhaustion": 8,
+     "network_loss": 8,
+     "cert_expiry": 8
+    },
+    "median_tokens": 1984.0,
+    "over_90pct_of_budget": 40
+   },
+   "volume": {
+    "evidence_in_context": 24,
+    "of": 40,
+    "by_kind": {
+     "oom_after_config": 8,
+     "bad_deploy": 8,
+     "pool_exhaustion": 8,
+     "network_loss": 0,
+     "cert_expiry": 0
+    },
+    "median_tokens": 1906.5,
+    "over_90pct_of_budget": 40
+   }
+  },
+  "2500": {
+   "v2": {
+    "evidence_in_context": 40,
+    "of": 40,
+    "by_kind": {
+     "oom_after_config": 8,
+     "bad_deploy": 8,
+     "pool_exhaustion": 8,
+     "network_loss": 8,
+     "cert_expiry": 8
+    },
+    "median_tokens": 2484.0,
+    "over_90pct_of_budget": 40
+   },
+   "volume": {
+    "evidence_in_context": 24,
+    "of": 40,
+    "by_kind": {
+     "oom_after_config": 8,
+     "bad_deploy": 8,
+     "pool_exhaustion": 8,
+     "network_loss": 0,
+     "cert_expiry": 0
+    },
+    "median_tokens": 2394.0,
+    "over_90pct_of_budget": 40
+   }
+  },
+  "3000": {
+   "v2": {
+    "evidence_in_context": 40,
+    "of": 40,
+    "by_kind": {
+     "oom_after_config": 8,
+     "bad_deploy": 8,
+     "pool_exhaustion": 8,
+     "network_loss": 8,
+     "cert_expiry": 8
+    },
+    "median_tokens": 2738.5,
+    "over_90pct_of_budget": 32
+   },
+   "volume": {
+    "evidence_in_context": 24,
+    "of": 40,
+    "by_kind": {
+     "oom_after_config": 8,
+     "bad_deploy": 8,
+     "pool_exhaustion": 8,
+     "network_loss": 0,
+     "cert_expiry": 0
+    },
+    "median_tokens": 2886.0,
+    "over_90pct_of_budget": 40
+   }
+  },
+  "4000": {
+   "v2": {
+    "evidence_in_context": 40,
+    "of": 40,
+    "by_kind": {
+     "oom_after_config": 8,
+     "bad_deploy": 8,
+     "pool_exhaustion": 8,
+     "network_loss": 8,
+     "cert_expiry": 8
+    },
+    "median_tokens": 2738.5,
+    "over_90pct_of_budget": 0
+   },
+   "volume": {
+    "evidence_in_context": 24,
+    "of": 40,
+    "by_kind": {
+     "oom_after_config": 8,
+     "bad_deploy": 8,
+     "pool_exhaustion": 8,
+     "network_loss": 0,
+     "cert_expiry": 0
+    },
+    "median_tokens": 3857.0,
+    "over_90pct_of_budget": 40
+   }
+  },
+  "8000": {
+   "v2": {
+    "evidence_in_context": 40,
+    "of": 40,
+    "by_kind": {
+     "oom_after_config": 8,
+     "bad_deploy": 8,
+     "pool_exhaustion": 8,
+     "network_loss": 8,
+     "cert_expiry": 8
+    },
+    "median_tokens": 2738.5,
+    "over_90pct_of_budget": 0
+   },
+   "volume": {
+    "evidence_in_context": 24,
+    "of": 40,
+    "by_kind": {
+     "oom_after_config": 8,
+     "bad_deploy": 8,
+     "pool_exhaustion": 8,
+     "network_loss": 0,
+     "cert_expiry": 0
+    },
+    "median_tokens": 7745.0,
+    "over_90pct_of_budget": 40
+   }
+  },
+  "22000": {
+   "v2": {
+    "evidence_in_context": 40,
+    "of": 40,
+    "by_kind": {
+     "oom_after_config": 8,
+     "bad_deploy": 8,
+     "pool_exhaustion": 8,
+     "network_loss": 8,
+     "cert_expiry": 8
+    },
+    "median_tokens": 2738.5,
+    "over_90pct_of_budget": 0
+   },
+   "volume": {
+    "evidence_in_context": 32,
+    "of": 40,
+    "by_kind": {
+     "oom_after_config": 8,
+     "bad_deploy": 8,
+     "pool_exhaustion": 8,
+     "network_loss": 0,
+     "cert_expiry": 8
+    },
+    "median_tokens": 19933.0,
+    "over_90pct_of_budget": 25
+   }
+  }
+ },
+ "tripled": {
+  "500": {
+   "v2": {
+    "evidence_in_context": 31,
+    "of": 40,
+    "by_kind": {
+     "oom_after_config": 8,
+     "bad_deploy": 8,
+     "pool_exhaustion": 0,
+     "network_loss": 8,
+     "cert_expiry": 7
+    },
+    "median_tokens": 450.0,
+    "over_90pct_of_budget": 19
+   },
+   "volume": {
+    "evidence_in_context": 8,
+    "of": 40,
+    "by_kind": {
+     "oom_after_config": 0,
+     "bad_deploy": 8,
+     "pool_exhaustion": 0,
+     "network_loss": 0,
+     "cert_expiry": 0
+    },
+    "median_tokens": 470.0,
+    "over_90pct_of_budget": 38
+   }
+  },
+  "750": {
+   "v2": {
+    "evidence_in_context": 39,
+    "of": 40,
+    "by_kind": {
+     "oom_after_config": 8,
+     "bad_deploy": 8,
+     "pool_exhaustion": 8,
+     "network_loss": 8,
+     "cert_expiry": 7
+    },
+    "median_tokens": 702.0,
+    "over_90pct_of_budget": 40
+   },
+   "volume": {
+    "evidence_in_context": 8,
+    "of": 40,
+    "by_kind": {
+     "oom_after_config": 0,
+     "bad_deploy": 8,
+     "pool_exhaustion": 0,
+     "network_loss": 0,
+     "cert_expiry": 0
+    },
+    "median_tokens": 710.0,
+    "over_90pct_of_budget": 40
+   }
+  },
+  "1000": {
+   "v2": {
+    "evidence_in_context": 40,
+    "of": 40,
+    "by_kind": {
+     "oom_after_config": 8,
+     "bad_deploy": 8,
+     "pool_exhaustion": 8,
+     "network_loss": 8,
+     "cert_expiry": 8
+    },
+    "median_tokens": 968.5,
+    "over_90pct_of_budget": 40
+   },
+   "volume": {
+    "evidence_in_context": 8,
+    "of": 40,
+    "by_kind": {
+     "oom_after_config": 0,
+     "bad_deploy": 8,
+     "pool_exhaustion": 0,
+     "network_loss": 0,
+     "cert_expiry": 0
+    },
+    "median_tokens": 952.0,
+    "over_90pct_of_budget": 40
+   }
+  },
+  "1500": {
+   "v2": {
+    "evidence_in_context": 40,
+    "of": 40,
+    "by_kind": {
+     "oom_after_config": 8,
+     "bad_deploy": 8,
+     "pool_exhaustion": 8,
+     "network_loss": 8,
+     "cert_expiry": 8
+    },
+    "median_tokens": 1487.0,
+    "over_90pct_of_budget": 40
+   },
+   "volume": {
+    "evidence_in_context": 14,
+    "of": 40,
+    "by_kind": {
+     "oom_after_config": 0,
+     "bad_deploy": 8,
+     "pool_exhaustion": 6,
+     "network_loss": 0,
+     "cert_expiry": 0
+    },
+    "median_tokens": 1428.5,
+    "over_90pct_of_budget": 40
+   }
+  },
+  "2000": {
+   "v2": {
+    "evidence_in_context": 40,
+    "of": 40,
+    "by_kind": {
+     "oom_after_config": 8,
+     "bad_deploy": 8,
+     "pool_exhaustion": 8,
+     "network_loss": 8,
+     "cert_expiry": 8
+    },
+    "median_tokens": 1982.0,
+    "over_90pct_of_budget": 40
+   },
+   "volume": {
+    "evidence_in_context": 16,
+    "of": 40,
+    "by_kind": {
+     "oom_after_config": 0,
+     "bad_deploy": 8,
+     "pool_exhaustion": 8,
+     "network_loss": 0,
+     "cert_expiry": 0
+    },
+    "median_tokens": 1908.5,
+    "over_90pct_of_budget": 40
+   }
+  },
+  "2500": {
+   "v2": {
+    "evidence_in_context": 40,
+    "of": 40,
+    "by_kind": {
+     "oom_after_config": 8,
+     "bad_deploy": 8,
+     "pool_exhaustion": 8,
+     "network_loss": 8,
+     "cert_expiry": 8
+    },
+    "median_tokens": 2486.0,
+    "over_90pct_of_budget": 40
+   },
+   "volume": {
+    "evidence_in_context": 16,
+    "of": 40,
+    "by_kind": {
+     "oom_after_config": 0,
+     "bad_deploy": 8,
+     "pool_exhaustion": 8,
+     "network_loss": 0,
+     "cert_expiry": 0
+    },
+    "median_tokens": 2393.0,
+    "over_90pct_of_budget": 40
+   }
+  },
+  "3000": {
+   "v2": {
+    "evidence_in_context": 40,
+    "of": 40,
+    "by_kind": {
+     "oom_after_config": 8,
+     "bad_deploy": 8,
+     "pool_exhaustion": 8,
+     "network_loss": 8,
+     "cert_expiry": 8
+    },
+    "median_tokens": 2740.0,
+    "over_90pct_of_budget": 32
+   },
+   "volume": {
+    "evidence_in_context": 16,
+    "of": 40,
+    "by_kind": {
+     "oom_after_config": 0,
+     "bad_deploy": 8,
+     "pool_exhaustion": 8,
+     "network_loss": 0,
+     "cert_expiry": 0
+    },
+    "median_tokens": 2880.0,
+    "over_90pct_of_budget": 40
+   }
+  },
+  "4000": {
+   "v2": {
+    "evidence_in_context": 40,
+    "of": 40,
+    "by_kind": {
+     "oom_after_config": 8,
+     "bad_deploy": 8,
+     "pool_exhaustion": 8,
+     "network_loss": 8,
+     "cert_expiry": 8
+    },
+    "median_tokens": 2740.0,
+    "over_90pct_of_budget": 0
+   },
+   "volume": {
+    "evidence_in_context": 16,
+    "of": 40,
+    "by_kind": {
+     "oom_after_config": 0,
+     "bad_deploy": 8,
+     "pool_exhaustion": 8,
+     "network_loss": 0,
+     "cert_expiry": 0
+    },
+    "median_tokens": 3861.0,
+    "over_90pct_of_budget": 40
+   }
+  },
+  "8000": {
+   "v2": {
+    "evidence_in_context": 40,
+    "of": 40,
+    "by_kind": {
+     "oom_after_config": 8,
+     "bad_deploy": 8,
+     "pool_exhaustion": 8,
+     "network_loss": 8,
+     "cert_expiry": 8
+    },
+    "median_tokens": 2740.0,
+    "over_90pct_of_budget": 0
+   },
+   "volume": {
+    "evidence_in_context": 24,
+    "of": 40,
+    "by_kind": {
+     "oom_after_config": 8,
+     "bad_deploy": 8,
+     "pool_exhaustion": 8,
+     "network_loss": 0,
+     "cert_expiry": 0
+    },
+    "median_tokens": 7751.5,
+    "over_90pct_of_budget": 40
+   }
+  },
+  "22000": {
+   "v2": {
+    "evidence_in_context": 40,
+    "of": 40,
+    "by_kind": {
+     "oom_after_config": 8,
+     "bad_deploy": 8,
+     "pool_exhaustion": 8,
+     "network_loss": 8,
+     "cert_expiry": 8
+    },
+    "median_tokens": 2740.0,
+    "over_90pct_of_budget": 0
+   },
+   "volume": {
+    "evidence_in_context": 25,
+    "of": 40,
+    "by_kind": {
+     "oom_after_config": 8,
+     "bad_deploy": 8,
+     "pool_exhaustion": 8,
+     "network_loss": 0,
+     "cert_expiry": 1
+    },
+    "median_tokens": 21359.5,
+    "over_90pct_of_budget": 40
+   }
+  }
+ }
+}

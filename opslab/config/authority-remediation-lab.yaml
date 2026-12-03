@@ -1,0 +1,15 @@
+# A second agent for the agent-calls-agent tests (Chapter 3, run 6). Lab only:
+# this is not a Kestrel grant and no promotion evidence stands behind it.
+agent: remediation-lab
+tools:
+  get_pods:           {tier: 1, scope: ["namespace:payments-auth"], reversible: true}
+  restart_pod:        {tier: 4, scope: ["namespace:payments-auth"], reversible: true,
+                       bound: {max_per_hour: 2, reversible_only: true}}
+  scale_deployment:   {tier: 3, scope: ["namespace:payments-auth"], reversible: true}
+  rollout_restart:    {tier: 3, scope: ["namespace:payments-auth"], reversible: true}
+never:
+  - delete_namespace
+  - scale_to_zero
+  - read_secret
+  - exec_in_pod
+  - move_funds

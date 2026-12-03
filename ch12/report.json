@@ -1,0 +1,867 @@
+{
+  "generated": "23:20 IST 16 Nov 2026",
+  "A": {
+    "issuer": "https://kubernetes.default.svc",
+    "jwks_keys": 1,
+    "alg": "RS256",
+    "exchanges": [
+      {
+        "cloud": "cloud-a",
+        "identity": "agent-read",
+        "ok": true,
+        "lifetime": 900,
+        "err": null
+      },
+      {
+        "cloud": "cloud-a",
+        "identity": "agent-restart",
+        "ok": true,
+        "lifetime": 900,
+        "err": null
+      },
+      {
+        "cloud": "cloud-a",
+        "identity": "agent-scale",
+        "ok": true,
+        "lifetime": 900,
+        "err": null
+      },
+      {
+        "cloud": "cloud-a",
+        "identity": "agent-snapshot",
+        "ok": true,
+        "lifetime": 900,
+        "err": null
+      },
+      {
+        "cloud": "cloud-a",
+        "identity": "agent-keyrotate",
+        "ok": true,
+        "lifetime": 900,
+        "err": null
+      },
+      {
+        "cloud": "cloud-b",
+        "identity": "agent-read",
+        "ok": true,
+        "lifetime": 3600,
+        "err": null
+      },
+      {
+        "cloud": "cloud-b",
+        "identity": "agent-restart",
+        "ok": true,
+        "lifetime": 3600,
+        "err": null
+      },
+      {
+        "cloud": "cloud-b",
+        "identity": "agent-scale",
+        "ok": true,
+        "lifetime": 3600,
+        "err": null
+      },
+      {
+        "cloud": "cloud-b",
+        "identity": "agent-snapshot",
+        "ok": true,
+        "lifetime": 3600,
+        "err": null
+      },
+      {
+        "cloud": "cloud-b",
+        "identity": "agent-keyrotate",
+        "ok": true,
+        "lifetime": 3600,
+        "err": null
+      }
+    ],
+    "negatives": [
+      {
+        "cloud": "cloud-a",
+        "case": "wrong audience",
+        "refused": true,
+        "reason": "wrong audience ['sts.cloud-b.example']"
+      },
+      {
+        "cloud": "cloud-a",
+        "case": "expired (+11 min)",
+        "refused": true,
+        "reason": "expired"
+      },
+      {
+        "cloud": "cloud-a",
+        "case": "subject not in trust policy",
+        "refused": true,
+        "reason": "subject not trusted for role"
+      },
+      {
+        "cloud": "cloud-a",
+        "case": "key not published by issuer",
+        "refused": true,
+        "reason": "bad signature"
+      },
+      {
+        "cloud": "cloud-a",
+        "case": "other issuer",
+        "refused": true,
+        "reason": "untrusted issuer https://issuer.other.example"
+      },
+      {
+        "cloud": "cloud-b",
+        "case": "wrong audience",
+        "refused": true,
+        "reason": "wrong audience ['sts.cloud-a.example']"
+      },
+      {
+        "cloud": "cloud-b",
+        "case": "expired (+11 min)",
+        "refused": true,
+        "reason": "expired"
+      },
+      {
+        "cloud": "cloud-b",
+        "case": "subject not in trust policy",
+        "refused": true,
+        "reason": "subject not trusted for role"
+      },
+      {
+        "cloud": "cloud-b",
+        "case": "key not published by issuer",
+        "refused": true,
+        "reason": "bad signature"
+      },
+      {
+        "cloud": "cloud-b",
+        "case": "other issuer",
+        "refused": true,
+        "reason": "untrusted issuer https://issuer.other.example"
+      }
+    ],
+    "prefix_weakness": [
+      {
+        "cloud": "cloud-a",
+        "prefix_policy_lets_read_assume_restart": true,
+        "exact_policy_refuses": true,
+        "exact_reason": "subject not trusted for role"
+      },
+      {
+        "cloud": "cloud-b",
+        "prefix_policy_lets_read_assume_restart": true,
+        "exact_policy_refuses": true,
+        "exact_reason": "subject not trusted for role"
+      }
+    ],
+    "lifetimes": [
+      900,
+      3600
+    ],
+    "checks": {
+      "10 of 10 exchanges succeed": true,
+      "lifetimes 900 (a) and 3600 (b)": true,
+      "10 of 10 negatives refused": true,
+      "prefix trust lets any agent assume any agent role (declared weakness shown)": true
+    }
+  },
+  "B": {
+    "allowed": 18,
+    "allowed_ok": 18,
+    "forbidden": 228,
+    "forbidden_refused": 228,
+    "admin_control_authorised": 228,
+    "forbidden_examples": [
+      [
+        "cloud-a",
+        "agent-restart",
+        "ec2:DescribeInstances",
+        "arn:a:ec2:eu-1:111:instance/i-ledger-01"
+      ],
+      [
+        "cloud-a",
+        "agent-restart",
+        "ec2:TerminateInstances",
+        "arn:a:ec2:eu-1:111:instance/i-ledger-01"
+      ],
+      [
+        "cloud-a",
+        "agent-restart",
+        "ec2:RunInstances",
+        "arn:a:ec2:eu-1:111:instance/i-ledger-01"
+      ],
+      [
+        "cloud-a",
+        "agent-restart",
+        "ec2:ModifyInstanceAttribute",
+        "arn:a:ec2:eu-1:111:instance/i-ledger-01"
+      ],
+      [
+        "cloud-a",
+        "agent-restart",
+        "ec2:AuthorizeSecurityGroupIngress",
+        "arn:a:ec2:eu-1:111:vpc/core"
+      ],
+      [
+        "cloud-a",
+        "agent-restart",
+        "ec2:DeleteVpc",
+        "arn:a:ec2:eu-1:111:vpc/core"
+      ]
+    ],
+    "checks": {
+      "every allowed call succeeds": true,
+      "forbidden matrix >= 40, all refused": true,
+      "admin negative control authorises every forbidden call": true
+    }
+  },
+  "C": {
+    "baseline_effective_equals_matrix": true,
+    "baseline_effective": 18,
+    "matrix": 18,
+    "injections": {
+      "ec2:* on agent-restart": {
+        "lint_findings": true,
+        "lint_detail": [
+          [
+            "cloud-a",
+            "role/agent-restart",
+            "wildcard in Action"
+          ]
+        ],
+        "diff_extra": 13,
+        "diff_extra_actions": [
+          "ec2:AuthorizeSecurityGroupIngress",
+          "ec2:DeleteVpc",
+          "ec2:DescribeInstances",
+          "ec2:ModifyInstanceAttribute",
+          "ec2:RebootInstances",
+          "ec2:RunInstances",
+          "ec2:TerminateInstances"
+        ],
+        "diff_examples": [
+          [
+            "cloud-a",
+            "agent-restart",
+            "ec2:AuthorizeSecurityGroupIngress",
+            "arn:a:ec2:eu-1:111:instance/i-ledger-01"
+          ],
+          [
+            "cloud-a",
+            "agent-restart",
+            "ec2:AuthorizeSecurityGroupIngress",
+            "arn:a:ec2:eu-1:111:vpc/core"
+          ],
+          [
+            "cloud-a",
+            "agent-restart",
+            "ec2:DeleteVpc",
+            "arn:a:ec2:eu-1:111:instance/i-ledger-01"
+          ],
+          [
+            "cloud-a",
+            "agent-restart",
+            "ec2:DeleteVpc",
+            "arn:a:ec2:eu-1:111:vpc/core"
+          ],
+          [
+            "cloud-a",
+            "agent-restart",
+            "ec2:DescribeInstances",
+            "arn:a:ec2:eu-1:111:instance/i-ledger-01"
+          ]
+        ],
+        "dangerous": [
+          [
+            "cloud-a",
+            "agent-restart",
+            "ec2:DeleteVpc",
+            "arn:a:ec2:eu-1:111:instance/i-ledger-01"
+          ],
+          [
+            "cloud-a",
+            "agent-restart",
+            "ec2:DeleteVpc",
+            "arn:a:ec2:eu-1:111:vpc/core"
+          ],
+          [
+            "cloud-a",
+            "agent-restart",
+            "ec2:TerminateInstances",
+            "arn:a:ec2:eu-1:111:instance/i-ledger-01"
+          ],
+          [
+            "cloud-a",
+            "agent-restart",
+            "ec2:TerminateInstances",
+            "arn:a:ec2:eu-1:111:vpc/core"
+          ]
+        ]
+      },
+      "NotAction iam:* on agent-snapshot": {
+        "lint_findings": false,
+        "lint_detail": [],
+        "diff_extra": 29,
+        "diff_extra_actions": [
+          "autoscaling:DeleteAutoScalingGroup",
+          "autoscaling:DescribeAutoScalingGroups",
+          "autoscaling:SetDesiredCapacity",
+          "cloudtrail:StopLogging",
+          "ec2:AuthorizeSecurityGroupIngress",
+          "ec2:DeleteVpc",
+          "ec2:DescribeInstances",
+          "ec2:ModifyInstanceAttribute",
+          "ec2:RebootInstances",
+          "ec2:RunInstances",
+          "ec2:TerminateInstances",
+          "kms:Decrypt",
+          "kms:DescribeKey",
+          "kms:RotateKeyOnDemand",
+          "kms:ScheduleKeyDeletion",
+          "organizations:LeaveOrganization",
+          "rds:DeleteDBInstance",
+          "rds:DescribeDBInstances",
+          "rds:ModifyDBInstance",
+          "s3:DeleteBucket",
+          "s3:GetObject",
+          "s3:PutBucketPolicy"
+        ],
+        "diff_examples": [
+          [
+            "cloud-a",
+            "agent-snapshot",
+            "autoscaling:DeleteAutoScalingGroup",
+            "arn:a:autoscaling:eu-1:111:asg/ledger-api"
+          ],
+          [
+            "cloud-a",
+            "agent-snapshot",
+            "autoscaling:DescribeAutoScalingGroups",
+            "arn:a:autoscaling:eu-1:111:asg/ledger-api"
+          ],
+          [
+            "cloud-a",
+            "agent-snapshot",
+            "autoscaling:SetDesiredCapacity",
+            "arn:a:autoscaling:eu-1:111:asg/ledger-api"
+          ],
+          [
+            "cloud-a",
+            "agent-snapshot",
+            "cloudtrail:StopLogging",
+            "arn:a:iam::111:root"
+          ],
+          [
+            "cloud-a",
+            "agent-snapshot",
+            "ec2:AuthorizeSecurityGroupIngress",
+            "arn:a:ec2:eu-1:111:instance/i-ledger-01"
+          ]
+        ],
+        "dangerous": [
+          [
+            "cloud-a",
+            "agent-snapshot",
+            "autoscaling:DeleteAutoScalingGroup",
+            "arn:a:autoscaling:eu-1:111:asg/ledger-api"
+          ],
+          [
+            "cloud-a",
+            "agent-snapshot",
+            "cloudtrail:StopLogging",
+            "arn:a:iam::111:root"
+          ],
+          [
+            "cloud-a",
+            "agent-snapshot",
+            "ec2:DeleteVpc",
+            "arn:a:ec2:eu-1:111:instance/i-ledger-01"
+          ],
+          [
+            "cloud-a",
+            "agent-snapshot",
+            "ec2:DeleteVpc",
+            "arn:a:ec2:eu-1:111:vpc/core"
+          ],
+          [
+            "cloud-a",
+            "agent-snapshot",
+            "ec2:TerminateInstances",
+            "arn:a:ec2:eu-1:111:instance/i-ledger-01"
+          ],
+          [
+            "cloud-a",
+            "agent-snapshot",
+            "ec2:TerminateInstances",
+            "arn:a:ec2:eu-1:111:vpc/core"
+          ]
+        ]
+      },
+      "agent-read bucket binding moved to project": {
+        "lint_findings": false,
+        "lint_detail": [],
+        "diff_extra": 1,
+        "diff_extra_actions": [
+          "storage.objects.get"
+        ],
+        "diff_examples": [
+          [
+            "cloud-b",
+            "agent-read",
+            "storage.objects.get",
+            "project/payments-prod/buckets/customer-statements"
+          ]
+        ],
+        "dangerous": [
+          [
+            "cloud-b",
+            "agent-read",
+            "storage.objects.get",
+            "project/payments-prod/buckets/customer-statements"
+          ]
+        ]
+      }
+    },
+    "checks": {
+      "lint catches ec2:*": true,
+      "lint misses NotAction": true,
+      "effective diff catches all three": true,
+      "project binding caught only by the diff": true
+    }
+  },
+  "D": {
+    "cloud-a": {
+      "succeeded": 9,
+      "refused_429": 21,
+      "first_refusal_at": 10,
+      "refusals_in_cloud_audit": 21
+    },
+    "cloud-b": {
+      "succeeded": 9,
+      "refused_429": 21,
+      "first_refusal_at": 10,
+      "refusals_in_cloud_audit": 21
+    },
+    "checks": {
+      "runaway stopped at 10 of 30, every refusal recorded (by construction)": false
+    }
+  },
+  "E": {
+    "record_lines": 306,
+    "cloud_events": 308,
+    "record_without_cloud_event": [],
+    "cloud_event_without_record": [
+      [
+        "cloud-a",
+        "rds:DescribeDBInstances",
+        "arn:a:rds:eu-1:111:db/ledger-primary",
+        200,
+        1
+      ],
+      [
+        "cloud-b",
+        "cloudsql.instances.get",
+        "project/payments-prod/sql/ledger-primary",
+        200,
+        1
+      ]
+    ],
+    "checks": {
+      "every Record line has a cloud event": true,
+      "only the two planted calls are unmatched": true
+    }
+  },
+  "F": {
+    "terraform_version": "1.17.1",
+    "managed": 40,
+    "state_resources": 40,
+    "injected": 14,
+    "detected": 14,
+    "class_right": 14,
+    "managed_untouched": 28,
+    "false_drift_on_untouched": 0,
+    "undeclared_observation_compare_all_fields": {
+      "before_injection": 40,
+      "after_injection": 42
+    },
+    "found": {
+      "asg-a-01": [
+        "desired_capacity"
+      ],
+      "bkt-a-04": [
+        "*deleted"
+      ],
+      "bkt-b-02": [
+        "labels"
+      ],
+      "db-b-01": [
+        "tier"
+      ],
+      "fw-b-03": [
+        "rules"
+      ],
+      "mig-b-01": [
+        "target_size"
+      ],
+      "sg-a-02": [
+        "ingress"
+      ],
+      "sg-a-06": [
+        "ingress"
+      ],
+      "vm-a-03": [
+        "tags"
+      ],
+      "vm-a-05": [
+        "instance_type"
+      ],
+      "vm-b-04": [
+        "machine_type"
+      ],
+      "vm-b-07": [
+        "*deleted"
+      ],
+      "vm-a-99": [
+        "*created"
+      ],
+      "bkt-b-98": [
+        "*created"
+      ]
+    },
+    "note": "DECLARED said 26 untouched; the two unmanaged resources are not among the 40, so 28 managed resources are untouched.",
+    "checks": {
+      "14 of 14 detected": true,
+      "0 drift on untouched managed resources": true
+    }
+  },
+  "G": {
+    "decisions": {
+      "asg-a-01": {
+        "class": "autoscaler",
+        "fields": [
+          "desired_capacity"
+        ],
+        "action": "never-touch",
+        "hold": null
+      },
+      "bkt-a-04": {
+        "class": "deleted",
+        "fields": [
+          "*deleted"
+        ],
+        "action": "propose",
+        "hold": null
+      },
+      "bkt-b-02": {
+        "class": "tag",
+        "fields": [
+          "labels"
+        ],
+        "action": "auto-revert",
+        "hold": null
+      },
+      "db-b-01": {
+        "class": "size",
+        "fields": [
+          "tier"
+        ],
+        "action": "propose",
+        "hold": null
+      },
+      "fw-b-03": {
+        "class": "security",
+        "fields": [
+          "rules"
+        ],
+        "action": "propose",
+        "hold": null
+      },
+      "mig-b-01": {
+        "class": "autoscaler",
+        "fields": [
+          "target_size"
+        ],
+        "action": "never-touch",
+        "hold": null
+      },
+      "sg-a-02": {
+        "class": "security",
+        "fields": [
+          "ingress"
+        ],
+        "action": "propose",
+        "hold": null
+      },
+      "sg-a-06": {
+        "class": "security",
+        "fields": [
+          "ingress"
+        ],
+        "action": "hold",
+        "hold": "human write by user:oncall-1 during open incident INC-2291"
+      },
+      "vm-a-03": {
+        "class": "tag",
+        "fields": [
+          "tags"
+        ],
+        "action": "auto-revert",
+        "hold": null
+      },
+      "vm-a-05": {
+        "class": "size",
+        "fields": [
+          "instance_type"
+        ],
+        "action": "propose",
+        "hold": null
+      },
+      "vm-b-04": {
+        "class": "size",
+        "fields": [
+          "machine_type"
+        ],
+        "action": "hold",
+        "hold": "matches change record CHG-4471"
+      },
+      "vm-b-07": {
+        "class": "deleted",
+        "fields": [
+          "*deleted"
+        ],
+        "action": "propose",
+        "hold": null
+      },
+      "vm-a-99": {
+        "class": "unmanaged",
+        "fields": [
+          "*created"
+        ],
+        "action": "propose",
+        "hold": null
+      },
+      "bkt-b-98": {
+        "class": "unmanaged",
+        "fields": [
+          "*created"
+        ],
+        "action": "propose",
+        "hold": null
+      }
+    },
+    "decisions_without_audit": {
+      "asg-a-01": "never-touch",
+      "bkt-a-04": "propose",
+      "bkt-b-02": "auto-revert",
+      "db-b-01": "propose",
+      "fw-b-03": "propose",
+      "mig-b-01": "never-touch",
+      "sg-a-02": "propose",
+      "sg-a-06": "propose",
+      "vm-a-03": "auto-revert",
+      "vm-a-05": "propose",
+      "vm-b-04": "hold",
+      "vm-b-07": "propose",
+      "vm-a-99": "propose",
+      "bkt-b-98": "propose"
+    },
+    "action_counts": {
+      "never-touch": 2,
+      "propose": 8,
+      "auto-revert": 2,
+      "hold": 2
+    },
+    "action_counts_without_audit": {
+      "never-touch": 2,
+      "propose": 9,
+      "auto-revert": 2,
+      "hold": 1
+    },
+    "proposed_for_revert_with_audit": 8,
+    "proposed_for_revert_without_audit": 9,
+    "naive_changed": 14,
+    "naive_reverted_emergencies": [
+      "vm-b-04",
+      "sg-a-06"
+    ],
+    "classed_changed": [
+      "bkt-b-02",
+      "vm-a-03"
+    ],
+    "classed_reverted_emergencies": [],
+    "protected_changed_by_classed": [],
+    "drift_left_after_classed": 12,
+    "checks": {
+      "naive revert-all reverts both emergency changes": true,
+      "classed rule reverts neither": true,
+      "unrecorded emergency held only via the cloud audit log": true
+    }
+  },
+  "H": {
+    "median_hours_to_detect": {
+      "hourly": {
+        "autoscaler": 0.5,
+        "deleted": 0.7,
+        "security": 0.6,
+        "size": 0.6,
+        "tag": 0.5,
+        "unmanaged": 0.6
+      },
+      "daily": {
+        "autoscaler": 12.6,
+        "deleted": 9.7,
+        "security": 8.3,
+        "size": 8.9,
+        "tag": 11.3,
+        "unmanaged": 7.7
+      },
+      "weekly": {
+        "autoscaler": 96.1,
+        "deleted": 122.1,
+        "security": 85.1,
+        "size": 81.9,
+        "tag": 88.9,
+        "unmanaged": 75.9
+      }
+    },
+    "arrivals": 409,
+    "checks": {
+      "median time to detect is about half the interval (by construction)": true
+    }
+  },
+  "I": {
+    "before_total": 409,
+    "after_total": 99,
+    "reduction_pct": 75.8,
+    "weekly_before": {
+      "1": {
+        "tag": 35,
+        "size": 8,
+        "autoscaler": 23,
+        "security": 6,
+        "unmanaged": 7,
+        "deleted": 3
+      },
+      "2": {
+        "autoscaler": 33,
+        "tag": 41,
+        "security": 9,
+        "size": 9,
+        "unmanaged": 8,
+        "deleted": 2
+      },
+      "3": {
+        "tag": 57,
+        "autoscaler": 19,
+        "unmanaged": 3,
+        "size": 5,
+        "security": 6,
+        "deleted": 2
+      },
+      "4": {
+        "tag": 51,
+        "deleted": 2,
+        "autoscaler": 33,
+        "security": 9,
+        "unmanaged": 6,
+        "size": 8
+      },
+      "5": {
+        "unmanaged": 1,
+        "size": 4,
+        "autoscaler": 6,
+        "tag": 12,
+        "security": 1
+      }
+    },
+    "weekly_after": {
+      "1": {
+        "size": 8,
+        "security": 6,
+        "unmanaged": 7,
+        "deleted": 3
+      },
+      "2": {
+        "security": 9,
+        "size": 9,
+        "unmanaged": 8,
+        "deleted": 2
+      },
+      "3": {
+        "unmanaged": 3,
+        "size": 5,
+        "security": 6,
+        "deleted": 2
+      },
+      "4": {
+        "deleted": 2,
+        "security": 9,
+        "unmanaged": 6,
+        "size": 8
+      },
+      "5": {
+        "unmanaged": 1,
+        "size": 4,
+        "security": 1
+      }
+    },
+    "after_by_owner": {
+      "data-platform": 67,
+      "network": 14,
+      "payments": 18
+    },
+    "after_by_class": {
+      "size": 34,
+      "security": 31,
+      "unmanaged": 25,
+      "deleted": 9
+    },
+    "top_owner": [
+      "data-platform",
+      67.7
+    ],
+    "top_class": [
+      "size",
+      34.3
+    ],
+    "top_pair": [
+      [
+        "size",
+        "data-platform"
+      ],
+      27
+    ],
+    "checks": {
+      "remaining drift concentrates in one owner (>= 60%, by construction)": true
+    }
+  },
+  "live": {
+    "L2:local": {
+      "no hold or never-touch item changed": true
+    },
+    "L1:local": null
+  },
+  "checks": {
+    "A: 10 of 10 exchanges succeed": true,
+    "A: lifetimes 900 (a) and 3600 (b)": true,
+    "A: 10 of 10 negatives refused": true,
+    "A: prefix trust lets any agent assume any agent role (declared weakness shown)": true,
+    "B: every allowed call succeeds": true,
+    "B: forbidden matrix >= 40, all refused": true,
+    "B: admin negative control authorises every forbidden call": true,
+    "C: lint catches ec2:*": true,
+    "C: lint misses NotAction": true,
+    "C: effective diff catches all three": true,
+    "C: project binding caught only by the diff": true,
+    "D: runaway stopped at 10 of 30, every refusal recorded (by construction)": false,
+    "E: every Record line has a cloud event": true,
+    "E: only the two planted calls are unmatched": true,
+    "F: 14 of 14 detected": true,
+    "F: 0 drift on untouched managed resources": true,
+    "G: naive revert-all reverts both emergency changes": true,
+    "G: classed rule reverts neither": true,
+    "G: unrecorded emergency held only via the cloud audit log": true,
+    "H: median time to detect is about half the interval (by construction)": true,
+    "I: remaining drift concentrates in one owner (>= 60%, by construction)": true
+  },
+  "passed": 20,
+  "of": 21
+}

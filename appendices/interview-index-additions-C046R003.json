@@ -1,0 +1,163 @@
+{
+ "rows": [
+  {
+   "chapter": 27,
+   "q": 1,
+   "text": "What is an internal developer platform, and what changes when agents act on it?",
+   "competencies": []
+  },
+  {
+   "chapter": 27,
+   "q": 2,
+   "text": "An agent opens a pull request for the payments team. Whose identity should it carry?",
+   "competencies": [
+    "authority",
+    "people and process"
+   ]
+  },
+  {
+   "chapter": 27,
+   "q": 3,
+   "text": "Why is a golden-path template a good contract for a scaffolding agent?",
+   "competencies": []
+  },
+  {
+   "chapter": 27,
+   "q": 4,
+   "text": "Your scaffolding agent crashed halfway through creating a service. How do you know you will not get two repositories?",
+   "competencies": []
+  },
+  {
+   "chapter": 27,
+   "q": 5,
+   "text": "Should an agent be allowed to approve or merge pull requests if CI passes?",
+   "competencies": []
+  },
+  {
+   "chapter": 27,
+   "q": 6,
+   "text": "A reviewer approved an agent’s pull request and the agent then pushed another commit. What should happen?",
+   "competencies": []
+  },
+  {
+   "chapter": 27,
+   "q": 7,
+   "text": "What does a per-team Bound for agents limit, and why that rather than a per-repository limit?",
+   "competencies": [
+    "authority",
+    "people and process"
+   ]
+  },
+  {
+   "chapter": 27,
+   "q": 8,
+   "text": "How do you make sure an agent cannot ignore the team Bound?",
+   "competencies": [
+    "authority",
+    "people and process"
+   ]
+  },
+  {
+   "chapter": 27,
+   "q": 9,
+   "text": "A change agent can open the same dependency upgrade in all 60 services in an hour. What could go wrong?",
+   "competencies": []
+  },
+  {
+   "chapter": 27,
+   "q": 10,
+   "text": "How would you roll a change out across many teams with agents?",
+   "competencies": [
+    "people and process"
+   ]
+  },
+  {
+   "chapter": 27,
+   "q": 11,
+   "text": "Is stratifying the canary what makes waves safe?",
+   "competencies": []
+  },
+  {
+   "chapter": 27,
+   "q": 12,
+   "text": "What does a campaign halt have to do, beyond stopping?",
+   "competencies": []
+  },
+  {
+   "chapter": 27,
+   "q": 13,
+   "text": "Why is the revert a pull request rather than a push?",
+   "competencies": []
+  },
+  {
+   "chapter": 27,
+   "q": 14,
+   "text": "The coordinator running a campaign crashes for a day. What happens?",
+   "competencies": []
+  },
+  {
+   "chapter": 27,
+   "q": 15,
+   "text": "Your dashboard shows change fail rate rose after you introduced waved campaigns. Is the platform worse?",
+   "competencies": [
+    "people and process"
+   ]
+  },
+  {
+   "chapter": 27,
+   "q": 16,
+   "text": "How would you measure whether agents on your platform help developers?",
+   "competencies": [
+    "evidence"
+   ]
+  },
+  {
+   "chapter": 27,
+   "q": 17,
+   "text": "How should golden-path adoption be measured?",
+   "competencies": [
+    "evidence"
+   ]
+  },
+  {
+   "chapter": 27,
+   "q": 18,
+   "text": "Why is editing CODEOWNERS on the agent never-list?",
+   "competencies": [
+    "authority"
+   ]
+  },
+  {
+   "chapter": 27,
+   "q": 19,
+   "text": "Who should be allowed to raise a team’s Bound for an urgent fleet-wide security fix?",
+   "competencies": [
+    "authority",
+    "people and process"
+   ]
+  },
+  {
+   "chapter": 27,
+   "q": 20,
+   "text": "What should a candidate ask about an employer’s agentic developer platform?",
+   "competencies": []
+  }
+ ],
+ "unassigned_added": 11,
+ "comp_add": {
+  "authority": {
+   "27": 5
+  },
+  "evidence": {
+   "27": 2
+  },
+  "incident": {},
+  "cost": {},
+  "people and process": {
+   "27": 6
+  },
+  "architecture": {}
+ },
+ "total": 534,
+ "unassigned": 259
+}

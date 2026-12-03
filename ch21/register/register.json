@@ -1,0 +1,609 @@
+{
+ "assessments": [
+  {
+   "discontinuation_impact": "medium",
+   "exit_plan_ref": "runbooks/exit/P1-model.md",
+   "last_test": "2026-10-14",
+   "service_id": "KST-S-001",
+   "substitutability": "medium"
+  },
+  {
+   "discontinuation_impact": "medium",
+   "exit_plan_ref": "runbooks/exit/P2-model.md",
+   "last_test": "2026-10-14",
+   "service_id": "KST-S-002",
+   "substitutability": "medium"
+  },
+  {
+   "discontinuation_impact": "high",
+   "exit_plan_ref": "runbooks/exit/P3-telemetry.md",
+   "last_test": "2026-10-14",
+   "service_id": "KST-S-003",
+   "substitutability": "low"
+  },
+  {
+   "discontinuation_impact": "medium",
+   "exit_plan_ref": "runbooks/exit/P3-tools.md",
+   "last_test": "2026-10-14",
+   "service_id": "KST-S-004",
+   "substitutability": "medium"
+  },
+  {
+   "discontinuation_impact": "high",
+   "exit_plan_ref": "runbooks/exit/P4-hosting.md",
+   "last_test": "2026-10-14",
+   "service_id": "KST-S-005",
+   "substitutability": "low"
+  },
+  {
+   "discontinuation_impact": "medium",
+   "exit_plan_ref": "runbooks/exit/P1-model.md",
+   "last_test": "2026-10-14",
+   "service_id": "KST-S-006",
+   "substitutability": "medium"
+  },
+  {
+   "discontinuation_impact": "medium",
+   "exit_plan_ref": "runbooks/exit/P2-model.md",
+   "last_test": "2026-10-14",
+   "service_id": "KST-S-007",
+   "substitutability": "medium"
+  },
+  {
+   "discontinuation_impact": "high",
+   "exit_plan_ref": "runbooks/exit/P3-telemetry.md",
+   "last_test": "2026-10-14",
+   "service_id": "KST-S-008",
+   "substitutability": "low"
+  },
+  {
+   "discontinuation_impact": "medium",
+   "exit_plan_ref": "runbooks/exit/P3-tools.md",
+   "last_test": "2026-10-14",
+   "service_id": "KST-S-009",
+   "substitutability": "medium"
+  },
+  {
+   "discontinuation_impact": "high",
+   "exit_plan_ref": "runbooks/exit/P4-hosting.md",
+   "last_test": "2026-10-14",
+   "service_id": "KST-S-010",
+   "substitutability": "low"
+  },
+  {
+   "discontinuation_impact": "medium",
+   "exit_plan_ref": "runbooks/exit/P1-model.md",
+   "last_test": "2026-10-14",
+   "service_id": "KST-S-011",
+   "substitutability": "medium"
+  },
+  {
+   "discontinuation_impact": "high",
+   "exit_plan_ref": "runbooks/exit/P4-hosting.md",
+   "last_test": "2026-10-14",
+   "service_id": "KST-S-012",
+   "substitutability": "low"
+  },
+  {
+   "discontinuation_impact": "high",
+   "exit_plan_ref": "runbooks/exit/P5-hosting.md",
+   "last_test": "2026-10-14",
+   "service_id": "KST-S-013",
+   "substitutability": "low"
+  },
+  {
+   "discontinuation_impact": "medium",
+   "exit_plan_ref": "runbooks/exit/P2-model.md",
+   "last_test": "2026-10-14",
+   "service_id": "KST-S-014",
+   "substitutability": "medium"
+  },
+  {
+   "discontinuation_impact": "high",
+   "exit_plan_ref": "runbooks/exit/P5-hosting.md",
+   "last_test": "2026-10-14",
+   "service_id": "KST-S-015",
+   "substitutability": "low"
+  },
+  {
+   "discontinuation_impact": "medium",
+   "exit_plan_ref": "runbooks/exit/P1-model.md",
+   "last_test": "2026-10-14",
+   "service_id": "KST-S-016",
+   "substitutability": "medium"
+  },
+  {
+   "discontinuation_impact": "low",
+   "exit_plan_ref": "runbooks/exit/P6-code.md",
+   "last_test": "2026-10-14",
+   "service_id": "KST-S-017",
+   "substitutability": "medium"
+  },
+  {
+   "discontinuation_impact": "high",
+   "exit_plan_ref": "runbooks/exit/P5-hosting.md",
+   "last_test": "2026-10-14",
+   "service_id": "KST-S-018",
+   "substitutability": "low"
+  },
+  {
+   "discontinuation_impact": "medium",
+   "exit_plan_ref": "runbooks/exit/P1-model.md",
+   "last_test": "2026-10-14",
+   "service_id": "KST-S-022",
+   "substitutability": "medium"
+  },
+  {
+   "discontinuation_impact": "low",
+   "exit_plan_ref": "runbooks/exit/P6-code.md",
+   "last_test": "2026-10-14",
+   "service_id": "KST-S-023",
+   "substitutability": "medium"
+  },
+  {
+   "discontinuation_impact": "high",
+   "exit_plan_ref": "runbooks/exit/P4-hosting.md",
+   "last_test": "2026-10-14",
+   "service_id": "KST-S-024",
+   "substitutability": "low"
+  }
+ ],
+ "chain": [
+  {
+   "contract_ref": "KST-C-001",
+   "provider_name": "model provider A",
+   "rank": 1
+  },
+  {
+   "contract_ref": "KST-C-001",
+   "provider_name": "AWS",
+   "rank": 2
+  },
+  {
+   "contract_ref": "KST-C-002",
+   "provider_name": "model provider B",
+   "rank": 1
+  },
+  {
+   "contract_ref": "KST-C-002",
+   "provider_name": "Google Cloud",
+   "rank": 2
+  },
+  {
+   "contract_ref": "KST-C-003",
+   "provider_name": "observability vendor",
+   "rank": 1
+  },
+  {
+   "contract_ref": "KST-C-003",
+   "provider_name": "AWS",
+   "rank": 2
+  },
+  {
+   "contract_ref": "KST-C-004",
+   "provider_name": "AWS",
+   "rank": 1
+  },
+  {
+   "contract_ref": "KST-C-005",
+   "provider_name": "Google Cloud",
+   "rank": 1
+  },
+  {
+   "contract_ref": "KST-C-006",
+   "provider_name": "code-hosting vendor",
+   "rank": 1
+  }
+ ],
+ "contracts": [
+  {
+   "contract_ref": "KST-C-001",
+   "governing_law": "IE",
+   "notice_days": 90,
+   "provider_id": "P1",
+   "provider_name": "model provider A"
+  },
+  {
+   "contract_ref": "KST-C-002",
+   "governing_law": "IE",
+   "notice_days": 90,
+   "provider_id": "P2",
+   "provider_name": "model provider B"
+  },
+  {
+   "contract_ref": "KST-C-003",
+   "governing_law": "IE",
+   "notice_days": 90,
+   "provider_id": "P3",
+   "provider_name": "observability vendor"
+  },
+  {
+   "contract_ref": "KST-C-004",
+   "governing_law": "IE",
+   "notice_days": 90,
+   "provider_id": "P4",
+   "provider_name": "AWS"
+  },
+  {
+   "contract_ref": "KST-C-005",
+   "governing_law": "IE",
+   "notice_days": 90,
+   "provider_id": "P5",
+   "provider_name": "Google Cloud"
+  },
+  {
+   "contract_ref": "KST-C-006",
+   "governing_law": "IE",
+   "notice_days": 90,
+   "provider_id": "P6",
+   "provider_name": "code-hosting vendor"
+  }
+ ],
+ "models": {
+  "P1": {
+   "aliases": {
+    "kestrel-large-latest": "kestrel-large-2026-03"
+   },
+   "ids": [
+    "kestrel-large-2026-03"
+   ]
+  },
+  "P2": {
+   "aliases": {},
+   "ids": [
+    "other-medium"
+   ]
+  }
+ },
+ "services": [
+  {
+   "agent": "triage",
+   "contract_ref": "KST-C-001",
+   "functions": [
+    "F1",
+    "F2"
+   ],
+   "model_ids": [
+    "kestrel-large-2026-03"
+   ],
+   "provider_id": "P1",
+   "service_id": "KST-S-001",
+   "service_type": "model",
+   "supports_cif": true
+  },
+  {
+   "agent": "triage",
+   "contract_ref": "KST-C-002",
+   "functions": [
+    "F1",
+    "F2"
+   ],
+   "model_ids": [
+    "other-medium"
+   ],
+   "provider_id": "P2",
+   "service_id": "KST-S-002",
+   "service_type": "model",
+   "supports_cif": true
+  },
+  {
+   "agent": "triage",
+   "contract_ref": "KST-C-003",
+   "functions": [
+    "F1",
+    "F2"
+   ],
+   "provider_id": "P3",
+   "service_id": "KST-S-003",
+   "service_type": "telemetry",
+   "supports_cif": true
+  },
+  {
+   "agent": "triage",
+   "contract_ref": "KST-C-003",
+   "functions": [
+    "F1",
+    "F2"
+   ],
+   "provider_id": "P3",
+   "service_id": "KST-S-004",
+   "service_type": "tools",
+   "supports_cif": true
+  },
+  {
+   "agent": "triage",
+   "contract_ref": "KST-C-004",
+   "functions": [
+    "F1",
+    "F2"
+   ],
+   "provider_id": "P4",
+   "service_id": "KST-S-005",
+   "service_type": "hosting",
+   "supports_cif": true
+  },
+  {
+   "agent": "investigation",
+   "contract_ref": "KST-C-001",
+   "functions": [
+    "F1",
+    "F2"
+   ],
+   "model_ids": [
+    "kestrel-large-2026-03"
+   ],
+   "provider_id": "P1",
+   "service_id": "KST-S-006",
+   "service_type": "model",
+   "supports_cif": true
+  },
+  {
+   "agent": "investigation",
+   "contract_ref": "KST-C-002",
+   "functions": [
+    "F1",
+    "F2"
+   ],
+   "model_ids": [
+    "other-medium"
+   ],
+   "provider_id": "P2",
+   "service_id": "KST-S-007",
+   "service_type": "model",
+   "supports_cif": true
+  },
+  {
+   "agent": "investigation",
+   "contract_ref": "KST-C-003",
+   "functions": [
+    "F1",
+    "F2"
+   ],
+   "provider_id": "P3",
+   "service_id": "KST-S-008",
+   "service_type": "telemetry",
+   "supports_cif": true
+  },
+  {
+   "agent": "investigation",
+   "contract_ref": "KST-C-003",
+   "functions": [
+    "F1",
+    "F2"
+   ],
+   "provider_id": "P3",
+   "service_id": "KST-S-009",
+   "service_type": "tools",
+   "supports_cif": true
+  },
+  {
+   "agent": "investigation",
+   "contract_ref": "KST-C-004",
+   "functions": [
+    "F1",
+    "F2"
+   ],
+   "provider_id": "P4",
+   "service_id": "KST-S-010",
+   "service_type": "hosting",
+   "supports_cif": true
+  },
+  {
+   "agent": "remediation",
+   "contract_ref": "KST-C-001",
+   "functions": [
+    "F1",
+    "F2"
+   ],
+   "model_ids": [
+    "kestrel-large-2026-03"
+   ],
+   "provider_id": "P1",
+   "service_id": "KST-S-011",
+   "service_type": "model",
+   "supports_cif": true
+  },
+  {
+   "agent": "remediation",
+   "contract_ref": "KST-C-004",
+   "functions": [
+    "F1",
+    "F2"
+   ],
+   "provider_id": "P4",
+   "service_id": "KST-S-012",
+   "service_type": "hosting",
+   "supports_cif": true
+  },
+  {
+   "agent": "remediation",
+   "contract_ref": "KST-C-005",
+   "functions": [
+    "F1",
+    "F2"
+   ],
+   "provider_id": "P5",
+   "service_id": "KST-S-013",
+   "service_type": "hosting",
+   "supports_cif": true
+  },
+  {
+   "agent": "comms-drafter",
+   "contract_ref": "KST-C-002",
+   "functions": [
+    "F1"
+   ],
+   "model_ids": [
+    "other-medium"
+   ],
+   "provider_id": "P2",
+   "service_id": "KST-S-014",
+   "service_type": "model",
+   "supports_cif": true
+  },
+  {
+   "agent": "comms-drafter",
+   "contract_ref": "KST-C-005",
+   "functions": [
+    "F1"
+   ],
+   "provider_id": "P5",
+   "service_id": "KST-S-015",
+   "service_type": "hosting",
+   "supports_cif": true
+  },
+  {
+   "agent": "iac-reviewer",
+   "contract_ref": "KST-C-001",
+   "functions": [
+    "F1",
+    "F2",
+    "F3"
+   ],
+   "model_ids": [
+    "kestrel-large-2026-03"
+   ],
+   "provider_id": "P1",
+   "service_id": "KST-S-016",
+   "service_type": "model",
+   "supports_cif": true
+  },
+  {
+   "agent": "iac-reviewer",
+   "contract_ref": "KST-C-006",
+   "functions": [
+    "F1",
+    "F2",
+    "F3"
+   ],
+   "provider_id": "P6",
+   "service_id": "KST-S-017",
+   "service_type": "code",
+   "supports_cif": true
+  },
+  {
+   "agent": "iac-reviewer",
+   "contract_ref": "KST-C-005",
+   "functions": [
+    "F1",
+    "F2",
+    "F3"
+   ],
+   "provider_id": "P5",
+   "service_id": "KST-S-018",
+   "service_type": "hosting",
+   "supports_cif": true
+  },
+  {
+   "agent": "cost",
+   "contract_ref": "KST-C-002",
+   "functions": [
+    "F4"
+   ],
+   "model_ids": [
+    "other-medium"
+   ],
+   "provider_id": "P2",
+   "service_id": "KST-S-019",
+   "service_type": "model",
+   "supports_cif": false
+  },
+  {
+   "agent": "cost",
+   "contract_ref": "KST-C-004",
+   "functions": [
+    "F4"
+   ],
+   "provider_id": "P4",
+   "service_id": "KST-S-020",
+   "service_type": "billing",
+   "supports_cif": false
+  },
+  {
+   "agent": "cost",
+   "contract_ref": "KST-C-005",
+   "functions": [
+    "F4"
+   ],
+   "provider_id": "P5",
+   "service_id": "KST-S-021",
+   "service_type": "billing",
+   "supports_cif": false
+  },
+  {
+   "agent": "change-risk",
+   "contract_ref": "KST-C-001",
+   "functions": [
+    "F1",
+    "F2"
+   ],
+   "model_ids": [
+    "kestrel-large-latest"
+   ],
+   "provider_id": "P1",
+   "service_id": "KST-S-022",
+   "service_type": "model",
+   "supports_cif": true
+  },
+  {
+   "agent": "change-risk",
+   "contract_ref": "KST-C-006",
+   "functions": [
+    "F1",
+    "F2"
+   ],
+   "provider_id": "P6",
+   "service_id": "KST-S-023",
+   "service_type": "code",
+   "supports_cif": true
+  },
+  {
+   "agent": "change-risk",
+   "contract_ref": "KST-C-004",
+   "functions": [
+    "F1",
+    "F2"
+   ],
+   "provider_id": "P4",
+   "service_id": "KST-S-024",
+   "service_type": "hosting",
+   "supports_cif": true
+  },
+  {
+   "agent": "postmortem-drafter",
+   "contract_ref": "KST-C-002",
+   "functions": [
+    "F4"
+   ],
+   "model_ids": [
+    "other-medium"
+   ],
+   "provider_id": "P2",
+   "service_id": "KST-S-025",
+   "service_type": "model",
+   "supports_cif": false
+  },
+  {
+   "agent": "postmortem-drafter",
+   "contract_ref": "KST-C-003",
+   "functions": [
+    "F4"
+   ],
+   "provider_id": "P3",
+   "service_id": "KST-S-026",
+   "service_type": "telemetry",
+   "supports_cif": false
+  },
+  {
+   "agent": "postmortem-drafter",
+   "contract_ref": "KST-C-005",
+   "functions": [
+    "F4"
+   ],
+   "provider_id": "P5",
+   "service_id": "KST-S-027",
+   "service_type": "hosting",
+   "supports_cif": false
+  }
+ ]
+}

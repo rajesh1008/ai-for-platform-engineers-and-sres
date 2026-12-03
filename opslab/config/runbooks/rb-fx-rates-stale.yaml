@@ -1,0 +1,25 @@
+id: rb-fx-rates-stale
+version: 5
+owner: pricing-team
+applies_to: {services: [fx-rates], alerts: [FxRatesStale]}
+parameters:
+  service:   {source: "alert.labels:service", type: service}
+  namespace: {source: "alert.labels:namespace", type: namespace}
+preconditions:
+  - {read: alert_firing, op: "==", value: true}
+  - {read: flag, name: fx.rates.fallback_provider, op: "==", value: false}
+flags: [fx.rates.fallback_provider]
+steps:
+  - {tool: query_metrics, tier: 1, args: {service: "{service}", metric: rates_age_s}}
+  - {tool: get_recent_changes, tier: 1, args: {service: "{service}"}}
+  - {tool: set_flag, tier: 3, changes: true, flags: [fx.rates.fallback_provider],
+     args: {name: fx.rates.fallback_provider, value: true},
+     expect: {read: metric, service: "{service}", name: rates_age_s, op: "<", value: 120},
+     rollback: {tool: set_flag, args: {name: fx.rates.fallback_provider, value: false}}}
+postconditions:
+  - {read: metric, service: "{service}", name: rates_age_s, op: "<", value: 300, within_s: 600}
+escalation: {rota: pricing-team-primary, when: postcondition-failed}
+tests:
+  - {fixture: fx-primary-feed-down, expect: resolved}
+  - {fixture: fx-both-feeds-down, expect: expected-effect-not-seen}
+notes: "Replaces the archived fx-refresh script. The fallback provider's rates are delayed up to 60 s."

@@ -1,0 +1,13 @@
+# Dated placeholders. Every price in the book is read from here and carries this date.
+# Recheck before release; prices change without notice.
+as_of: "2026-11-10"
+currency: USD
+models:
+  claude-sonnet-4-5:
+    input_per_mtok: 3.00     # [VERIFY] against the provider's public price page at release
+    output_per_mtok: 15.00   # [VERIFY]
+  claude-haiku-4-5:
+    input_per_mtok: 1.00     # [VERIFY]
+    output_per_mtok: 5.00    # [VERIFY]
+kestrel:
+  cost_per_minute_payments_degradation: 14000   # Worked scenario

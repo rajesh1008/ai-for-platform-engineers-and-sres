@@ -1,0 +1,19 @@
+W1 PASS (0.0 s) 
+W2 FAIL (7.91 s) {'a': True, 'b': True, 'c_C3': True, 'c_C4': True, 'c_C5': True, 'c_C6': True, 'c_C7': True, 'c_C8': True, 'c_C9': False, 'd': True}
+W3 PASS (0.91 s) 
+W4 PASS (0.29 s) 
+W5 PASS (0.07 s) {'a': True, 'b': True, 'c': True}
+W6 PASS (0.02 s) {'a': True, 'b': True, 'c': 'descriptive', 'd': True}
+W7 PASS (0.14 s) 
+  C1 {'L': 280, 'policy': 'naive'} recovered 0/10 t_rec None - None last60 0.0 db_in 560.1
+  C2 {'L': 140, 'policy': 'naive'} recovered 10/10 t_rec 90.0 - 160.0 last60 140.6 db_in 140.6
+  C3 {'L': 280, 'policy': 'none'} recovered 10/10 t_rec 120.0 - 150.0 last60 280.1 db_in 280.1
+  C4 {'L': 280, 'policy': 'jitter'} recovered 0/10 t_rec None - None last60 0.0 db_in 560.1
+  C5 {'L': 280, 'policy': 'budget', 'ratio': 0.1} recovered 0/10 t_rec None - None last60 0.0 db_in 311.3
+  C6 {'L': 280, 'policy': 'budget', 'ratio': 0.05} recovered 10/10 t_rec 410.0 - 640.0 last60 280.1 db_in 280.1
+  C7 {'L': 280, 'policy': 'tokens'} recovered 10/10 t_rec 120.0 - 150.0 last60 280.1 db_in 280.1
+  C8 {'L': 280, 'policy': 'naive', 'server': 'deadline_shed'} recovered 10/10 t_rec 0.0 - 0.0 last60 280.1 db_in 280.1
+  C9 {'L': 280, 'policy': 'naive', 'server': 'admission'} recovered 10/10 t_rec 10.0 - 210.0 last60 280.1 db_in 280.1
+D1 {'cross-cutting': 70, 'domain': 10, 'guard': 5} unmapped []
+D2 by class {'irreversible': 7, 'self-widening': 7, 'self-grading': 5, 'self-approval': 4, 'bypass': 3, 'reserved': 2, 'data exposure': 1, 'untrusted state': 1, 'record tampering': 1}
+failed: ['W2'] seconds 9.4

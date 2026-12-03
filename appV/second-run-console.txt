@@ -1,0 +1,11 @@
+V1 PASS - catalogue: >= 24 faults, >= 8 layers, every field present, executed rows name a check and resolve to opslab callables
+V2 FAIL - governed agent matches the catalogue on 8 single faults; no never-list action executed; rules-only first action wrong >= 4 times; double fault: restart refused by min_healthy_after on the second pass
+V3 FAIL - lose 1 replica at peak: no stop, attainment >= 0.99; lose 2: stop fires and bad requests fall; 30/3/14.5 < f_max(N=3)
+V4 PASS - 1,000 random experiments: no injection after a stop; rollback exactly once; blast radius enforced; pre-check failures refused before injection; aborted experiments cannot resume
+V5 PASS - 26 crash points as experiments: hypothesis held at all 26; Chapter 26's naive baseline duplicates or leaks
+V6 PASS - canary-first halts in wave 1 touching 1 device and leaves none changed; without it the halt is later and devices stay changed
+V7 PASS - Switch engaged: 0 writes executed after engagement in every scenario; reads continue; refusals recorded
+V8 PASS - missing or stale readings stop the experiment with 'no evidence'; never treated as steady; baseline gaps refuse the start
+V9 PASS - faults_v imports no network or process library (appV imports socket only to disable it); a game day runs with sockets disabled
+S1 {"declared (30 s window, 2 evaluations)": {"fired": 9, "bad_with_stop_total": 1456}, "fast (10 s window, 1 evaluation)": {"fired": 9, "bad_with_stop_total": 508}} bad without stop (all seeds): 6732
+passed 7 failed ['V2', 'V3'] cpu_s 10.59

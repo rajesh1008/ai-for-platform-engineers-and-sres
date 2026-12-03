@@ -1,0 +1,84 @@
+{
+ "ran": "21:39 IST 16 Nov 2026",
+ "label": "post-hoc",
+ "PH1": {
+  "read_before": 200,
+  "delete_code": 200,
+  "refused_at_s": 10.21,
+  "final_code": 401,
+  "requests_served": 40,
+  "old_token_after_same_name_recreated_12s": 401
+ },
+ "PH2": {
+  "cf_alerts": 34,
+  "cf_median_ack_min": 867.2,
+  "wrong_episodes": [
+   {
+    "t_day": 14.62,
+    "ack_min": 1114.9,
+    "wrong_actions": 75,
+    "business_hours": true
+   },
+   {
+    "t_day": 79.94,
+    "ack_min": 669.0,
+    "wrong_actions": 45,
+    "business_hours": false
+   },
+   {
+    "t_day": 124.66,
+    "ack_min": 2519.7,
+    "wrong_actions": 168,
+    "business_hours": false
+   },
+   {
+    "t_day": 209.99,
+    "ack_min": 584.3,
+    "wrong_actions": 39,
+    "business_hours": false
+   },
+   {
+    "t_day": 217.88,
+    "ack_min": 751.4,
+    "wrong_actions": 51,
+    "business_hours": false
+   },
+   {
+    "t_day": 220.85,
+    "ack_min": 804.9,
+    "wrong_actions": 54,
+    "business_hours": false
+   },
+   {
+    "t_day": 224.36,
+    "ack_min": 55.9,
+    "wrong_actions": 4,
+    "business_hours": false
+   },
+   {
+    "t_day": 282.42,
+    "ack_min": 249.8,
+    "wrong_actions": 17,
+    "business_hours": true
+   }
+  ],
+  "max_wrong": 168,
+  "total_wrong_actions": 453
+ },
+ "PH3": {
+  "evidence_refs": [
+   "inv-100",
+   "inv-101",
+   "inv-102",
+   "inv-103",
+   "inv-104",
+   "inv-105",
+   "inv-106",
+   "inv-107",
+   "inv-108",
+   "inv-109"
+  ],
+  "resolved": 0,
+  "of": 10
+ }
+}

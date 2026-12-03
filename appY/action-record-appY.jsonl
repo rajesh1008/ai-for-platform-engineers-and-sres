@@ -1,0 +1,7 @@
+{"event": "check_evaluated", "appendix": "Y", "check_id": "Y1", "passed": true}
+{"event": "check_evaluated", "appendix": "Y", "check_id": "Y2", "passed": true}
+{"event": "check_evaluated", "appendix": "Y", "check_id": "Y3", "passed": true}
+{"event": "check_evaluated", "appendix": "Y", "check_id": "Y4", "passed": false}
+{"event": "check_evaluated", "appendix": "Y", "check_id": "Y5", "passed": true}
+{"event": "check_evaluated", "appendix": "Y", "check_id": "Y6", "passed": true}
+{"event": "check_evaluated", "appendix": "Y", "check_id": "Y7", "passed": true}

@@ -1,0 +1,1 @@
+{"content":[{"id":"r22","input":{"service":"payments-authoriser"},"name":"query_metrics","type":"tool_use"}],"stop_reason":"tool_use","usage":{"input_tokens":6000,"output_tokens":60}}

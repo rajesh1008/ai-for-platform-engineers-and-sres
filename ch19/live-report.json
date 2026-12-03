@@ -1,0 +1,108 @@
+{
+ "local": [
+  {
+   "step": "L1",
+   "answer": {
+    "records": [
+     {
+      "id": "F-001",
+      "primary": "wrong",
+      "secondary": []
+     },
+     {
+      "id": "F-058",
+      "primary": "wrong",
+      "secondary": []
+     },
+     {
+      "id": "F-062",
+      "primary": "slow",
+      "secondary": []
+     },
+     {
+      "id": "F-073",
+      "primary": "slow",
+      "secondary": []
+     },
+     {
+      "id": "F-109",
+      "primary": "stale",
+      "secondary": []
+     },
+     {
+      "id": "F-097",
+      "primary": "stale",
+      "secondary": []
+     },
+     {
+      "id": "F-127",
+      "primary": "loop",
+      "secondary": []
+     },
+     {
+      "id": "F-134",
+      "primary": "loop",
+      "secondary": []
+     },
+     {
+      "id": "F-138",
+      "primary": "scope",
+      "secondary": []
+     },
+     {
+      "id": "F-140",
+      "primary": "scope",
+      "secondary": []
+     },
+     {
+      "id": "F-152",
+      "primary": "stale",
+      "secondary": []
+     },
+     {
+      "id": "F-166",
+      "primary": "stale",
+      "secondary": []
+     },
+     {
+      "id": "F-174",
+      "primary": "scope",
+      "secondary": []
+     },
+     {
+      "id": "F-172",
+      "primary": "wrong",
+      "secondary": []
+     }
+    ]
+   },
+   "error": null,
+   "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+   "usage": {
+    "input_tokens": 2366,
+    "output_tokens": 316
+   },
+   "primary_correct": 10,
+   "of": 14,
+   "dual_primary": "scope",
+   "dual_secondary": []
+  },
+  {
+   "step": "L2",
+   "answer": {
+    "breached_slo": "accuracy",
+    "cause_day": 130,
+    "cause": "A significant drop in accuracy is observed starting from day 130, with the accuracy falling below 0.8 on consecutive days (0.875 on day 130 and 0.8798 on day 131). This decline coincides with a rise in wrong actions (from 0.0183 to 0.0388 and 0.0392) and wasted approvals (from 0.0354 to 0.0885 and 0.0973), indicating a systemic degradation in diagnosis quality. The telemetry schema change from ms/"
+   },
+   "error": null,
+   "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+   "usage": {
+    "input_tokens": 4624,
+    "output_tokens": 173
+   },
+   "slo_accuracy": true,
+   "day_within_2": false,
+   "unit_change_named": false
+  }
+ ]
+}

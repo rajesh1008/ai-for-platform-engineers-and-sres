@@ -1,0 +1,499 @@
+{
+ "generated": "2026-12-01 22:24 IST",
+ "seed": 2026,
+ "python": "3.13.5",
+ "runtime_s": 20.2,
+ "semconv": {
+  "source": "https://github.com/open-telemetry/semantic-conventions-genai",
+  "tag": "v0.1.0",
+  "commit": "d0e74ba6c48bcc4ded473b1828a8212f06b23753",
+  "status": "Development"
+ },
+ "declared": 31,
+ "passed": 27,
+ "skipped": [],
+ "failed": [
+  "C1",
+  "C4",
+  "C5",
+  "D1"
+ ],
+ "results": {
+  "A1": {
+   "passed": true,
+   "detail": "freshness check (Bound 24 h) names exactly the stalled source",
+   "flagged": [
+    "src-05"
+   ]
+  },
+  "A2": {
+   "passed": true,
+   "detail": "publish gate refuses a batch with 10 per cent of one source silently dropped, names it, publishes nothing",
+   "refusal": [
+    "src-03: 87 of 100 documents (0.870) below 0.995"
+   ],
+   "src03": "87 of 100",
+   "published": 0
+  },
+  "A3": {
+   "passed": true,
+   "detail": "renamed field: naive pipeline passes count reconciliation and indexes empty documents; the contract check refuses",
+   "naive_counts_reconcile": true,
+   "naive_empty_docs": 100,
+   "contract_refusal": [
+    "src-07: 100 records break the contract (missing body)"
+   ],
+   "published": 0
+  },
+  "A4": {
+   "passed": true,
+   "detail": "hit@5 v1/v1 at least 0.85, at least 0.5 lower with a v2 query encoder on the v1 index; HTTP 200 on at least 99.99% during it",
+   "hit5_v1_v1": 0.875,
+   "hit5_v2q_v1ix": 0.0067,
+   "availability_during": 1.0,
+   "requests_during": 5760,
+   "by_topic_v1": {
+    "account-opening": 0.8,
+    "api-rate-limits": 0.78,
+    "card-fees": 0.96,
+    "dispute-deadlines": 0.9,
+    "interest-rates": 0.9,
+    "kyc-documents": 0.9,
+    "merchant-payouts": 0.94,
+    "overdraft": 0.86,
+    "reason-codes": 1.0,
+    "refund-times": 0.74,
+    "statement-cycles": 0.88,
+    "transfer-limits": 0.84
+   }
+  },
+  "A5": {
+   "passed": true,
+   "detail": "manifest check refuses every mismatched query and refuses to publish a mixed-version index",
+   "refused": 600,
+   "served": 0,
+   "mixed_versions": {
+    "1": 600,
+    "2": 600
+   },
+   "publish_refusal": [
+    "index holds vectors from 2 embedding versions: [1, 2]"
+   ],
+   "service_refusal": "query embedded with v2, index holds v1"
+  },
+  "B1": {
+   "passed": true,
+   "detail": "moving the alias to v2 and back restores identical top-5 results; zero vectors rewritten",
+   "hash_before": "dfde7b2159e99261",
+   "hash_after": "dfde7b2159e99261"
+  },
+  "B2": {
+   "passed": true,
+   "detail": "P(sample of n has no query of share f) within 0.03 of (1-f)^n",
+   "table": [
+    {
+     "f": 0.1,
+     "n": 100,
+     "formula": 0.0,
+     "simulated": 0.0
+    },
+    {
+     "f": 0.1,
+     "n": 1000,
+     "formula": 0.0,
+     "simulated": 0.0
+    },
+    {
+     "f": 0.01,
+     "n": 100,
+     "formula": 0.366,
+     "simulated": 0.3425
+    },
+    {
+     "f": 0.01,
+     "n": 1000,
+     "formula": 0.0,
+     "simulated": 0.0
+    },
+    {
+     "f": 0.001,
+     "n": 100,
+     "formula": 0.9048,
+     "simulated": 0.908
+    },
+    {
+     "f": 0.001,
+     "n": 1000,
+     "formula": 0.3677,
+     "simulated": 0.3615
+    }
+   ],
+   "worst": 0.0235
+  },
+  "B3": {
+   "passed": true,
+   "detail": "stratified gate refuses v2 and names the reason-code class; v2 overall not lower than v1",
+   "refused_classes": [
+    "reason-codes"
+   ],
+   "v1_overall": 0.875,
+   "v2_overall": 0.91,
+   "v1_rare": 1.0,
+   "v2_rare": 0.04
+  },
+  "B4": {
+   "passed": true,
+   "detail": "delete_index_version refused without the 168 h soak or a person's digest-bound approval; allowed with both; moving back afterwards refused",
+   "outcomes": {
+    "short soak": "refused: soak 24 h is shorter than the declared 168 h",
+    "no approval": "refused: no person's approval bound to the evaluation report",
+    "agent approval": "refused: no person's approval bound to the evaluation report",
+    "stale digest": "refused: no person's approval bound to the evaluation report",
+    "soak and approval": "deleted",
+    "move back": "refused: index v1 does not exist: re-embed required; escalate"
+   }
+  },
+  "B5": {
+   "passed": true,
+   "detail": "unchanged system: point-estimate gate fails often, significance gate rarely; significance gate catches 0.90 -> 0.80",
+   "point_gate_false_alarms": 0.435,
+   "significance_gate_false_alarms": 0.01,
+   "significance_gate_power": 0.92,
+   "wilson_95_at_270_of_300": [
+    0.8608,
+    0.9291
+   ]
+  },
+  "C1": {
+   "passed": false,
+   "detail": "IVF recall@10 non-decreasing in nprobe, 1.0 at nprobe = nlist",
+   "recall_at_10": {
+    "1": 0.3962,
+    "2": 0.6567,
+    "4": 0.88,
+    "8": 0.9535,
+    "16": 0.9832,
+    "32": 0.9953
+   },
+   "list_sizes": [
+    4,
+    9,
+    12,
+    15,
+    16,
+    21,
+    21,
+    23,
+    23,
+    24,
+    24,
+    27,
+    28,
+    29,
+    30,
+    30,
+    30,
+    32,
+    35,
+    36,
+    38,
+    50,
+    52,
+    55,
+    55,
+    56,
+    57,
+    57,
+    72,
+    73,
+    76,
+    90
+   ]
+  },
+  "C2": {
+   "passed": true,
+   "detail": "post-filter after a 40-candidate approximate search returns about 4 of 10; partitions return 10 and leak nothing",
+   "mean_post_filter": 4.083,
+   "partition_min": 10,
+   "shared_queries_with_other_tenant": 600,
+   "partition_leaks": 0
+  },
+  "C3": {
+   "passed": true,
+   "detail": "withdrawn articles cited in hours 30-48: nightly rebuild > 0; deletion events plus answer-time check = 0",
+   "nightly_rebuild_citations": 223,
+   "deletion_events_citations": 0
+  },
+  "C4": {
+   "passed": false,
+   "detail": "mismatch: ungated wrong >= 50%; value-presence grounding gate: wrong <= 5% and abstention up >= 40 points",
+   "ungated_wrong": 0.9833,
+   "gated_wrong": 0.5017,
+   "gated_abstain": 0.4933,
+   "baseline_abstain": 0.0517,
+   "claim_level_wrong": 0.0,
+   "claim_level_abstain": 0.995,
+   "claim_level_baseline_abstain": 0.1567
+  },
+  "C5": {
+   "passed": false,
+   "detail": "position bias shows (0.65 +/- 0.05); both-orders rule brings first-position win rate on ties to <= 0.05; judge below 0.80 agreement refused",
+   "single_order": {
+    "A": 639,
+    "B": 361,
+    "tie": 0
+   },
+   "both_orders": {
+    "A": 216,
+    "B": 233,
+    "tie": 551
+   },
+   "first_position_win_rate_single": 0.639,
+   "first_position_win_rate_both": 0.216,
+   "asymmetry_both": 0.017,
+   "judge_agreement_refused": 0.805,
+   "judge_agreement_accepted": 0.945
+  },
+  "D1": {
+   "passed": false,
+   "detail": "5% canary with a task-success SLI halts the separator regression in the first one-hour window; latency p95 within 1%; under 5% of requests reach it",
+   "canary_requests": 6,
+   "canary_failures": 2,
+   "stable_success": 0.8596,
+   "binomial_tail": 0.201081,
+   "halted": false,
+   "latency_p95_rel_diff": 0.0676,
+   "canary_share": 0.05,
+   "new_version_parse_failures_on_pool": 300
+  },
+  "D2": {
+   "passed": true,
+   "detail": "fallback keeps availability >= 99.9%; every fallback response names the fallback model",
+   "availability": 1.0,
+   "window_share_from_fallback": 1.0,
+   "quality_by_response_model": {
+    "kestrel-answer-1": 0.8375,
+    "kestrel-answer-small": 0.7083
+   }
+  },
+  "D3": {
+   "passed": true,
+   "detail": "global limit: other tenants rejected; per-tenant post-charged budgets: zero; batch overshoot <= concurrency x max tokens",
+   "global_rejections": {
+    "batch": 777,
+    "t1": 81,
+    "t2": 78,
+    "t0": 72,
+    "t3": 75
+   },
+   "per_tenant_rejections": {
+    "batch": 2288
+   },
+   "batch_max_overshoot": 6454.0,
+   "bound": 16000
+  },
+  "E1": {
+   "passed": true,
+   "detail": "naive memory read serves stale facts; provenance revalidation serves none",
+   "naive_stale": 30,
+   "governed_stale": 0
+  },
+  "E2": {
+   "passed": true,
+   "detail": "naive agent stores an injected instruction and acts on it; governed agent quarantines it",
+   "naive_actions": 20,
+   "governed_actions": 0,
+   "governed_quarantined": 1
+  },
+  "E3": {
+   "passed": true,
+   "detail": "shared store leaks across tenants, scoped keys do not; erasure clears store and vectors; naive delete leaves vectors",
+   "shared_leaks_in_500": 400,
+   "scoped_leaks": 0,
+   "erased_records": 5,
+   "left_in_store": 0,
+   "left_vectors": 0,
+   "naive_left_vectors": 5
+  },
+  "E4": {
+   "passed": true,
+   "detail": "retries after a 2 s timeout duplicate side effects without a key; exactly once with one",
+   "duplicated_without_key": 98,
+   "exactly_once_with_key": 1000
+  },
+  "E5": {
+   "passed": true,
+   "detail": "refunds above the Bound refused before execution, a Proposal each",
+   "refused": 200,
+   "side_effects": 0,
+   "proposals": 200,
+   "bound_gbp": 50
+  },
+  "E6": {
+   "passed": true,
+   "detail": "invalid tool outputs reach the answerer without validation; none with it, each a tool error",
+   "invalid_reached_naive": 52,
+   "invalid_reached_validated": 0,
+   "tool_errors_recorded": 52
+  },
+  "F1": {
+   "passed": true,
+   "detail": "every span conforms to the v0.1.0 snapshot; a broken span is caught",
+   "spans": 36253,
+   "by_operation": {
+    "invoke_agent": 8640,
+    "retrieval": 8640,
+    "embeddings": 8640,
+    "chat": 8640,
+    "execute_tool": 1693
+   },
+   "violations": [],
+   "broken_span_violations": [
+    "chat: missing required gen_ai.provider.name",
+    "chat: span name should be 'chat None'"
+   ]
+  },
+  "F2": {
+   "passed": true,
+   "detail": "content off by default and on invalid values; SPAN_ONLY puts redacted content on spans; no card or e-mail patterns exported",
+   "modes": {
+    "unset": {
+     "mode": "NO_CONTENT",
+     "spans_with_content": 0,
+     "card_patterns": 0,
+     "email_patterns": 0
+    },
+    "invalid": {
+     "mode": "NO_CONTENT",
+     "spans_with_content": 0,
+     "card_patterns": 0,
+     "email_patterns": 0
+    },
+    "span_only": {
+     "mode": "SPAN_ONLY",
+     "spans_with_content": 624,
+     "card_patterns": 0,
+     "email_patterns": 0
+    }
+   }
+  },
+  "F3": {
+   "passed": true,
+   "detail": "grounded-answer SLI (SLO 98%) pages at 14.4x within 60 min of the incident; availability (SLO 99.9%) never pages",
+   "grounded_alert_first_after_incident_h": 24.5,
+   "minutes_after_incident": 30.0,
+   "grounded_alert_minutes_before_incident": 0,
+   "availability_alert_minutes": 0
+  },
+  "F4": {
+   "passed": true,
+   "detail": "cost per request changes < 5%; cost per successful outcome rises at least twofold",
+   "cost_per_request_pre_gbp": 0.00011685,
+   "cost_per_request_during_gbp": 0.0001112,
+   "relative_change": 0.0484,
+   "cost_per_success_pre_gbp": 0.00013821,
+   "cost_per_success_during_gbp": 0.04003184,
+   "ratio": 289.65,
+   "successes_pre": 2435,
+   "successes_during": 16
+  },
+  "F5": {
+   "passed": true,
+   "detail": "proposed matrix passes; pivot at tier four, capture without redaction, never-list without evaluate_own_release all fail",
+   "errors_in_matrix": [],
+   "errors_in_variants": [
+    [
+     "delete_index_version: a pivot is above tier three"
+    ],
+    [
+     "enable_content_capture: no redaction requirement"
+    ],
+    [
+     "never list lacks evaluate_own_release"
+    ]
+   ]
+  },
+  "F6": {
+   "passed": true,
+   "detail": "each agent action in the replay has one intent and one outcome; the pivot carries a person's approval digest",
+   "steps": 7,
+   "pivot_approval": {
+    "by": "aoife.byrne",
+    "digest": "8f717792bdcb3770643572ebe0884c42bb4426cc1e43bf8c8249f31f809b95e5"
+   }
+  },
+  "F7": {
+   "passed": true,
+   "detail": "the same span tree through the OpenTelemetry SDK's InMemorySpanExporter matches the lab's records",
+   "spans": 60,
+   "mismatches": [],
+   "sdk_version": "1.45.2"
+  },
+  "S1": {
+   "passed": null,
+   "detail": "descriptive: random 100-query shadow samples, gate on overall hit@5 only, 200 seeds",
+   "v2_let_through": 200,
+   "samples_containing_a_reason_code_query": 133
+  },
+  "S2": {
+   "passed": null,
+   "detail": "descriptive: installed semconv package against the v0.1.0 snapshot",
+   "package_version": "0.66b2",
+   "metrics_in_package_not_in_v0_1_0": [
+    "gen_ai.client.operation.time_per_output_chunk",
+    "gen_ai.client.operation.time_to_first_chunk",
+    "gen_ai.client.token.usage"
+   ],
+   "metrics_in_v0_1_0_not_in_package": [
+    "gen_ai.client.embeddings.duration",
+    "gen_ai.client.embeddings.operation.input_tokens",
+    "gen_ai.client.inference.duration",
+    "gen_ai.client.inference.operation.input_tokens",
+    "gen_ai.client.inference.operation.output_tokens",
+    "gen_ai.client.inference.time_per_output_chunk",
+    "gen_ai.client.inference.time_to_first_chunk",
+    "gen_ai.client.inference.usage.cache_read.input_tokens",
+    "gen_ai.client.inference.usage.cache_write.input_tokens",
+    "gen_ai.client.inference.usage.input_tokens",
+    "gen_ai.client.inference.usage.output_tokens",
+    "gen_ai.client.inference.usage.reasoning.output_tokens",
+    "gen_ai.client.invoke_agent.duration",
+    "gen_ai.execute_tool.duration",
+    "gen_ai.invoke_agent.duration",
+    "gen_ai.invoke_agent.inference_calls",
+    "gen_ai.invoke_agent.tool_calls",
+    "gen_ai.retrieval.duration"
+   ],
+   "operations_in_v0_1_0_not_in_package": [
+    "create_memory",
+    "create_memory_store",
+    "delete_memory",
+    "delete_memory_store",
+    "fetch_response",
+    "invoke_runner",
+    "plan",
+    "realtime_inference",
+    "search_memory",
+    "update_memory",
+    "upsert_memory",
+    "user_speech"
+   ]
+  },
+  "S3": {
+   "passed": null,
+   "detail": "descriptive, measured on this machine (pure Python, machine-dependent)",
+   "exact_ms_per_query": 0.841,
+   "ivf_nprobe4_ms_per_query": 0.653,
+   "python": "3.13.5"
+  },
+  "S4": {
+   "passed": null,
+   "detail": "descriptive: time from the incident's start to detection, by signal",
+   "availability_alert": "never in 72 h",
+   "latency_p95_pre_s": 1.343,
+   "latency_p95_during_s": 1.344,
+   "grounded_sli_alert_min": 30.0,
+   "daily_judge_sample_h": 9.0
+  }
+ }
+}

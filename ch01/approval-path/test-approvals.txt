@@ -1,0 +1,9 @@
+tests/test_approvals.py::test_approved_call_executes_once PASSED
+tests/test_approvals.py::test_approval_expires PASSED
+tests/test_approvals.py::test_approval_for_another_call_is_refused PASSED
+tests/test_approvals.py::test_upgrade_between_approval_and_execution_is_refused PASSED
+tests/test_approvals.py::test_without_the_pin_one_approved_pod_becomes_three PASSED
+tests/test_approvals.py::test_demotion_between_approval_and_execution_wins PASSED
+tests/test_approvals.py::test_quarantine_between_approval_and_execution_wins PASSED
+tests/test_approvals.py::test_gate_refuses_expired_approval_without_a_clock PASSED
+tests/test_approvals.py::test_scripted_end_to_end_modes PASSED

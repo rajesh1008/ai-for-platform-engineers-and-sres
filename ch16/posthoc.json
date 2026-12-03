@@ -1,0 +1,90 @@
+{
+ "ran": "20:07 IST 16 Nov 2026",
+ "P1": [
+  {
+   "service": "checkout-web",
+   "horizon": "2027-01-01 to 2027-01-30",
+   "capacity": 289.1,
+   "cost_delta_core_days": -7440.0
+  },
+  {
+   "service": "payments-authoriser",
+   "horizon": "2027-01-01 to 2027-01-30",
+   "capacity": 161.1,
+   "cost_delta_core_days": -3120.0
+  },
+  {
+   "service": "search-api",
+   "horizon": "2027-01-01 to 2027-01-30",
+   "capacity": 413.3,
+   "cost_delta_core_days": -6240.0
+  },
+  {
+   "service": "catalogue-api",
+   "horizon": "2027-01-01 to 2027-01-30",
+   "capacity": 116.6,
+   "cost_delta_core_days": -1920.0
+  },
+  {
+   "service": "auth-api",
+   "horizon": "2027-01-01 to 2027-01-30",
+   "capacity": 88.9,
+   "cost_delta_core_days": -480.0
+  },
+  {
+   "service": "payments-ledger",
+   "horizon": "2027-01-01 to 2027-01-30",
+   "capacity": 79.5,
+   "cost_delta_core_days": -960.0
+  },
+  {
+   "service": "reporting-batch",
+   "horizon": "2027-01-01 to 2027-01-30",
+   "capacity": 71.8,
+   "cost_delta_core_days": -2160.0
+  },
+  {
+   "service": "notifications",
+   "horizon": "2027-01-01 to 2027-01-30",
+   "capacity": 59.2,
+   "cost_delta_core_days": -240.0
+  }
+ ],
+ "P2": {
+  "F2": {
+   "mape": 0.109,
+   "vr_q0.9": 0.0918,
+   "core_days_q0.9": 428326,
+   "picp_80": 0.7976
+  },
+  "F3": {
+   "mape": 0.109,
+   "vr_q0.9": 0.1038,
+   "core_days_q0.9": 427383,
+   "picp_80": 0.8267
+  }
+ },
+ "P3": {
+  "sum_per_proposal": 5395.31,
+  "sum_per_resource": 4992.86,
+  "verified_from_state": 4992.84,
+  "double_credited": {
+   "pricing-sim-old": [
+    229.97,
+    229.97
+   ],
+   "report-gen-copy": [
+    172.48,
+    172.48
+   ]
+  }
+ },
+ "P4": {
+  "traps_proposed": [
+   "month-end-billing",
+   "quote-pricing-rt"
+  ],
+  "recall_waste": 1.0,
+  "proposals": 39
+ }
+}

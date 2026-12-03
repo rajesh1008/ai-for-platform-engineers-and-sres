@@ -1,0 +1,22 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+rule_files:
+  - /etc/prometheus/alert-rules.yml
+
+scrape_configs:
+  - job_name: opslab-control-plane
+    static_configs:
+      - targets:
+          - model-gateway:8080
+          - context-builder:8081
+          - tool-proxy:8082
+          - agent-runtime:8083
+          - approval-desk:8085
+          - switch-controller:8090
+          - action-record-sink:8095
+  - job_name: otel-collector
+    static_configs:
+      - targets:
+          - otel-collector:8888

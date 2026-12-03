@@ -1,0 +1,41 @@
+# Retired: kept so the Record of any past run that loaded it can still be read.
+id: rb-card-tokeniser-v1-errors
+version: 1
+owner: security-eng
+applies_to:
+  services:
+  - card-tokeniser-v1
+  alerts:
+  - TokeniserV1Errors
+parameters:
+  service:
+    source: alert.labels:service
+    type: service
+  namespace:
+    source: alert.labels:namespace
+    type: namespace
+preconditions:
+- read: alert_firing
+  op: ==
+  value: true
+flags: []
+steps:
+- tool: query_metrics
+  tier: 1
+  args:
+    service: '{service}'
+    metric: error_rate
+- tool: get_events
+  tier: 1
+  args:
+    namespace: '{namespace}'
+postconditions: []
+escalation:
+  rota: payments-core-primary
+  when: always
+tests: []
+notes: converted from the wiki
+retired:
+  'on': '2026-11-10'
+  reason: describes a service that no longer exists (card-tokeniser-v1)
+  by: make run-ch05 step A, confirmed by owner

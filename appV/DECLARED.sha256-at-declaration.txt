@@ -1,0 +1,1 @@
+bb8a277ecaed4484b3db9ad2daa8b47ae95e90da53a9c770c8b0f527f0f3a9dc  /workspace/platform-sre-book/code/repo/04-code/appV/DECLARED.md

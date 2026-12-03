@@ -1,0 +1,17 @@
+# Dated placeholders for the Chapter 10 cost delta. Of the order of public on-demand list prices
+# for one region; NOT quotations, NOT any provider's current price. One table is used for all three
+# Kestrel clouds in the lab, which a real cost check would not do. Recheck before release.
+as_of: "2026-11-10"
+currency: USD
+hours_per_month: 730
+hourly:
+  db.r6g.large: 0.25
+  db.r6g.xlarge: 0.50
+  db.r6g.2xlarge: 1.00
+  db.r6g.4xlarge: 2.00
+  cache.r6g.large: 0.206
+  cache.r6g.xlarge: 0.411
+  nat_gateway: 0.045
+monthly:
+  db_storage_per_gb: 0.115
+attention_threshold_per_month: 1000

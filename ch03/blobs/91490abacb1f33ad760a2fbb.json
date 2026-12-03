@@ -1,0 +1,1 @@
+{"content":[{"id":"x2","input":{"incident":"INC-0412","text":"Declined-card record for the scheme: card [REDACTED:pan:9bbef194]"},"name":"post_incident_note","type":"tool_use"}],"stop_reason":"tool_use","usage":{"input_tokens":1200,"output_tokens":80}}

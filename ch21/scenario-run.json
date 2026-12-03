@@ -1,0 +1,16 @@
+{
+ "within_outage": 1.0,
+ "within_up": 1.0,
+ "within_humans_practised": 0.775,
+ "within_humans_out_of_practice": 0.45,
+ "served_in_outage": {
+  "L0": 0,
+  "L1": 40,
+  "L2": 0,
+  "L3": 0
+ },
+ "acc_outage": 0.8,
+ "acc_up": 0.875,
+ "max_ttr_outage": 59,
+ "median_humans_out_of_practice": 63.2
+}

@@ -1,0 +1,62 @@
+{
+ "qwen3-4b-instruct-2507-q4_k_m-llamacpp-b12441": [
+  {
+   "step": "L1",
+   "answer": {
+    "major": true,
+    "thresholds_met": [
+     "clients affected more than 100,000"
+    ],
+    "deadline_local": "2026-03-15 05:30",
+    "summary": "A critical ICT service outage affecting card authorisation impacted 120,000 clients for 2.2 hours due to pool-exhaustion. The incident is major as it affects a critical service and exceeds the 100,000 clients threshold."
+   },
+   "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+   "label": "qwen3-4b-instruct-2507-q4_k_m-llamacpp-b12441",
+   "usage": {
+    "completion_tokens": 121,
+    "prompt_tokens": 596,
+    "total_tokens": 717,
+    "prompt_tokens_details": {
+     "cached_tokens": 4
+    }
+   },
+   "seconds": 10.9,
+   "major_ok": true,
+   "names_downtime": false,
+   "names_clients": true,
+   "deadline_ok": true,
+   "invented_numbers": [
+    "100,000"
+   ]
+  },
+  {
+   "step": "L2",
+   "answer": {
+    "providers": [
+     "model provider A",
+     "model provider B",
+     "observability vendor",
+     "AWS"
+    ],
+    "also_subcontractor_elsewhere": [
+     "AWS",
+     "Google Cloud"
+    ],
+    "explanation": "The investigation agent depends on four third parties: model provider A (for model service), model provider B (for model service), observability vendor (for telemetry and tools), and AWS (for hosting). AWS appears in two contracts: one for KST-C-003 (telemetry/tools) and one for KST-C-004 (hosting), indicating it is also used elsewhere. Google Cloud is used in KST-C-002 (model service) and KST-C-005 (as a primary provider), so it also appears under another provider."
+   },
+   "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+   "label": "qwen3-4b-instruct-2507-q4_k_m-llamacpp-b12441",
+   "usage": {
+    "completion_tokens": 175,
+    "prompt_tokens": 1439,
+    "total_tokens": 1614,
+    "prompt_tokens_details": {
+     "cached_tokens": 4
+    }
+   },
+   "seconds": 17.3,
+   "names_all": true,
+   "names_aws_concentration": true
+  }
+ ]
+}

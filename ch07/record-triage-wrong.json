@@ -1,0 +1,44 @@
+{
+  "alert": {
+    "id": "AL-00098",
+    "t": 4529.04,
+    "service": "velocity-checks",
+    "rule": "http_5xx_ratio_high",
+    "metric": "http_errors",
+    "episode": "EP-2026-0054",
+    "true_class": "error-rate",
+    "label": "error-rate",
+    "severity": "sev2",
+    "owner": "risk-engineering",
+    "actioned": true,
+    "runbook_used": "rb-error-spike",
+    "recent_change": true,
+    "sick_callees": [],
+    "impact": 0.005,
+    "label2": "error-rate",
+    "new_type": false
+  },
+  "triage": {
+    "alert": "AL-00098",
+    "class": "deploy-regression",
+    "confidence": 0.811,
+    "precedent_similarity": 1.0,
+    "precedents": [
+      "AL-100193",
+      "AL-100574",
+      "AL-101961"
+    ],
+    "severity": "sev2",
+    "route": "risk-engineering",
+    "route_reason": "owner of velocity-checks",
+    "suggestion": "rb-rollback-last-deploy",
+    "enrichment": {
+      "owner": "risk-engineering",
+      "on_call": "risk-engineering-primary",
+      "recent_change": true,
+      "sick_dependencies": [],
+      "blast_radius": 1
+    },
+    "latency_s": 5.42
+  }
+}

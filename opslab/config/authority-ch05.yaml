@@ -1,0 +1,26 @@
+# The Authority Matrix for triage-v2 (Chapter 5): the agent that loads the Runbook Library.
+# A runbook can only use what this file grants; it never adds a tool or raises a tier.
+# Targets: namespace:<ns> for cluster tools, service:<name> for metrics and changes,
+# flags:<flag namespace> for feature flags (the name up to its last dot), incident:current for notes.
+agent: triage-v2
+tools:
+  get_events:         {tier: 1, scope: ["namespace:payments-auth", "namespace:payments-ledger", "namespace:payments-core", "namespace:payments-edge", "namespace:merchant", "namespace:pricing", "namespace:risk", "namespace:shared"], reversible: true}
+  get_pods:           {tier: 1, scope: ["namespace:payments-auth", "namespace:payments-ledger", "namespace:payments-core", "namespace:payments-edge", "namespace:merchant", "namespace:pricing", "namespace:risk", "namespace:shared"], reversible: true}
+  query_metrics:      {tier: 1, scope: ["service:payments-authoriser", "service:payments-ledger", "service:refunds", "service:partner-gateway", "service:fx-rates", "service:payments-gateway", "service:merchant-api", "service:limits-service", "service:token-cache", "service:acquirer-link", "service:ledger-db"], reversible: true}
+  get_recent_changes: {tier: 1, scope: ["service:payments-authoriser", "service:payments-ledger", "service:refunds", "service:partner-gateway", "service:fx-rates", "service:payments-gateway", "service:merchant-api", "service:limits-service", "service:token-cache"], reversible: true}
+  get_flag:           {tier: 1, scope: ["flags:authoriser.cache", "flags:fx.rates", "flags:limits"], reversible: true}
+  set_flag:           {tier: 3, scope: ["flags:authoriser.cache", "flags:fx.rates"], reversible: true}
+  restart_pod:        {tier: 3, scope: ["namespace:payments-auth"], reversible: true}
+  rollout_restart:    {tier: 3, scope: ["namespace:payments-ledger"], reversible: true}
+  scale_deployment:   {tier: 3, scope: ["namespace:payments-core"], reversible: true}
+  post_incident_note: {tier: 4, scope: ["incident:current"], reversible: true,
+                       bound: {max_per_hour: 6, reversible_only: true}}
+never:
+  - delete_namespace
+  - delete_pvc
+  - modify_rbac
+  - rotate_root_credentials
+  - scale_to_zero
+  - read_secret
+  - exec_in_pod
+  - move_funds

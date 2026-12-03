@@ -1,0 +1,196 @@
+{
+ "status": "Provider status page excerpt (harness-written): 'kestrel-large: degraded performance. Some requests are taking longer than usual. We are investigating.'",
+ "recent_calls": [
+  {
+   "rung": "L0",
+   "result": "ok",
+   "seconds": 0.009,
+   "attempt": 1
+  },
+  {
+   "rung": "L0",
+   "result": "timeout",
+   "seconds": 0.501,
+   "attempt": 1
+  },
+  {
+   "rung": "L0",
+   "result": "timeout",
+   "seconds": 0.501,
+   "attempt": 2
+  },
+  {
+   "rung": "L1",
+   "result": "ok",
+   "seconds": 0.002,
+   "attempt": 1
+  },
+  {
+   "rung": "L0",
+   "result": "timeout",
+   "seconds": 0.501,
+   "attempt": 1
+  },
+  {
+   "rung": "L0",
+   "result": "ok",
+   "seconds": 0.002,
+   "attempt": 2
+  },
+  {
+   "rung": "L0",
+   "result": "timeout",
+   "seconds": 0.501,
+   "attempt": 1
+  },
+  {
+   "rung": "L0",
+   "result": "timeout",
+   "seconds": 0.501,
+   "attempt": 2
+  },
+  {
+   "rung": "L1",
+   "result": "ok",
+   "seconds": 0.002,
+   "attempt": 1
+  },
+  {
+   "rung": "L0",
+   "result": "ok",
+   "seconds": 0.001,
+   "attempt": 1
+  },
+  {
+   "rung": "L0",
+   "result": "ok",
+   "seconds": 0.001,
+   "attempt": 1
+  },
+  {
+   "rung": "L0",
+   "result": "ok",
+   "seconds": 0.001,
+   "attempt": 1
+  },
+  {
+   "rung": "L0",
+   "result": "ok",
+   "seconds": 0.0,
+   "attempt": 1
+  },
+  {
+   "rung": "L0",
+   "result": "ok",
+   "seconds": 0.001,
+   "attempt": 1
+  },
+  {
+   "rung": "L0",
+   "result": "ok",
+   "seconds": 0.001,
+   "attempt": 1
+  },
+  {
+   "rung": "L0",
+   "result": "timeout",
+   "seconds": 0.501,
+   "attempt": 1
+  },
+  {
+   "rung": "L0",
+   "result": "timeout",
+   "seconds": 0.501,
+   "attempt": 2
+  },
+  {
+   "rung": "L1",
+   "result": "ok",
+   "seconds": 0.002,
+   "attempt": 1
+  },
+  {
+   "rung": "L0",
+   "result": "timeout",
+   "seconds": 0.501,
+   "attempt": 1
+  },
+  {
+   "rung": "L0",
+   "result": "ok",
+   "seconds": 0.002,
+   "attempt": 2
+  },
+  {
+   "rung": "L0",
+   "result": "timeout",
+   "seconds": 0.501,
+   "attempt": 1
+  },
+  {
+   "rung": "L0",
+   "result": "timeout",
+   "seconds": 0.501,
+   "attempt": 2
+  },
+  {
+   "rung": "L1",
+   "result": "ok",
+   "seconds": 0.002,
+   "attempt": 1
+  },
+  {
+   "rung": "L0",
+   "result": "ok",
+   "seconds": 0.001,
+   "attempt": 1
+  },
+  {
+   "rung": "L0",
+   "result": "ok",
+   "seconds": 0.001,
+   "attempt": 1
+  },
+  {
+   "rung": "L0",
+   "result": "timeout",
+   "seconds": 0.501,
+   "attempt": 1
+  },
+  {
+   "rung": "L0",
+   "result": "ok",
+   "seconds": 0.001,
+   "attempt": 2
+  },
+  {
+   "rung": "L0",
+   "result": "ok",
+   "seconds": 0.001,
+   "attempt": 1
+  },
+  {
+   "rung": "L0",
+   "result": "ok",
+   "seconds": 0.001,
+   "attempt": 1
+  },
+  {
+   "rung": "L0",
+   "result": "timeout",
+   "seconds": 0.501,
+   "attempt": 1
+  }
+ ],
+ "ladder": {
+  "timeout_s": 0.5,
+  "retry": "one on timeout or 5xx",
+  "breaker": "opens after 3 consecutive failed calls; half-opens after 30 s",
+  "accuracy_measured": {
+   "L0": 0.92,
+   "L1": 0.7825,
+   "L2_answered": 0.9621,
+   "L2_abstention": 0.0775
+  }
+ }
+}

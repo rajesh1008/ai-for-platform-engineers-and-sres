@@ -1,0 +1,465 @@
+{
+ "started": "2026-11-17 00:50:22 IST",
+ "finished": "2026-11-17 00:50:45 IST",
+ "passed": 28,
+ "total": 31,
+ "checks": [
+  {
+   "check": "C1a per-Deployment Bound restarts 6 pods",
+   "pass": true,
+   "got": 6,
+   "expected": 6
+  },
+  {
+   "check": "C1b per-Deployment Bound: at least 120 s below required capacity",
+   "pass": false,
+   "got": 68,
+   "expected": ">= 120"
+  },
+  {
+   "check": "C1c per-service Bound restarts 2, 0 s below",
+   "pass": true,
+   "got": [
+    2,
+    0
+   ],
+   "expected": [
+    2,
+    0
+   ]
+  },
+  {
+   "check": "C1d dependency check restarts 0",
+   "pass": true,
+   "got": 0,
+   "expected": 0
+  },
+  {
+   "check": "C2a at most 25 writes succeed after the RoleBinding delete, every run",
+   "pass": true,
+   "got": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "expected": "<= 25 each"
+  },
+  {
+   "check": "C2b a 403 within 2 s of the delete, every run",
+   "pass": true,
+   "got": [
+    0.004,
+    0.004,
+    0.003,
+    0.003,
+    0.003
+   ],
+   "expected": "<= 2 s each"
+  },
+  {
+   "check": "C2c token still authenticates after demotion (403, not 401)",
+   "pass": true,
+   "got": [
+    403,
+    403,
+    403,
+    403,
+    403
+   ],
+   "expected": 403
+  },
+  {
+   "check": "C3a restarts after the page: Record equals simulation, at least 1",
+   "pass": true,
+   "got": [
+    2,
+    2
+   ],
+   "expected": "equal, >= 1"
+  },
+  {
+   "check": "C3b chain and anchor verify",
+   "pass": true,
+   "got": null,
+   "expected": null
+  },
+  {
+   "check": "C3c last line removed: anchor detects",
+   "pass": true,
+   "got": "anchor mismatch",
+   "expected": "anchor mismatch"
+  },
+  {
+   "check": "C4a practised at least 90% within 30 minutes",
+   "pass": false,
+   "got": {
+    "within": 0.875,
+    "median": 22.1,
+    "max": 84.1
+   },
+   "expected": ">= 0.9"
+  },
+  {
+   "check": "C4b unpractised at most 60% within 30 minutes",
+   "pass": true,
+   "got": {
+    "within": 0.375,
+    "median": 32.0,
+    "max": 74.6
+   },
+   "expected": "<= 0.6"
+  },
+  {
+   "check": "C5a quarter-three MTTM median 24 to 40",
+   "pass": true,
+   "got": 25.36,
+   "expected": "24 to 40"
+  },
+  {
+   "check": "C5b ratio of medians interval excludes 1",
+   "pass": true,
+   "got": [
+    1.955,
+    3.633
+   ],
+   "expected": "lower > 1"
+  },
+  {
+   "check": "C5c agent-handled median at least 10 below all-incident median",
+   "pass": false,
+   "got": [
+    25.36,
+    20.75
+   ],
+   "expected": ">= 10"
+  },
+  {
+   "check": "D1a median 0.80 to 1.00",
+   "pass": true,
+   "got": 0.922,
+   "expected": "0.80 to 1.00"
+  },
+  {
+   "check": "D1b 99.5th percentile at least 15",
+   "pass": true,
+   "got": 31.89,
+   "expected": ">= 15"
+  },
+  {
+   "check": "D1c maximum at most 40",
+   "pass": true,
+   "got": 39.29,
+   "expected": "<= 40"
+  },
+  {
+   "check": "D1d tail at least 15% of spend",
+   "pass": true,
+   "got": 0.1983,
+   "expected": ">= 0.15"
+  },
+  {
+   "check": "D2a realised 1,050,000 to 1,400,000",
+   "pass": true,
+   "got": 1317000.0,
+   "expected": "1.05M to 1.4M"
+  },
+  {
+   "check": "D2b implemented at least 1,450,000",
+   "pass": true,
+   "got": 1735000,
+   "expected": ">= 1.45M"
+  },
+  {
+   "check": "D2c scale-to-zero persisted share under 0.5",
+   "pass": true,
+   "got": 0.455,
+   "expected": "< 0.5"
+  },
+  {
+   "check": "D2d realised at most 75% of proposed",
+   "pass": true,
+   "got": 0.6932,
+   "expected": "<= 0.75"
+  },
+  {
+   "check": "D3a precision 0.42 to 0.46",
+   "pass": true,
+   "got": 0.4451,
+   "expected": "0.42 to 0.46"
+  },
+  {
+   "check": "D3b without auto-resolved at least 0.05 higher",
+   "pass": true,
+   "got": [
+    0.4451,
+    0.5508
+   ],
+   "expected": ">= 0.05"
+  },
+  {
+   "check": "D4a board page at most 450 words",
+   "pass": true,
+   "got": 169,
+   "expected": "<= 450"
+  },
+  {
+   "check": "D4b every number on the page in the artefacts",
+   "pass": true,
+   "got": [],
+   "expected": []
+  },
+  {
+   "check": "D4c five sections present",
+   "pass": true,
+   "got": [
+    "Reliability",
+    "Toil",
+    "Authority",
+    "Cost",
+    "Decisions requested"
+   ],
+   "expected": 5
+  },
+  {
+   "check": "D4d states the agent-caused incident",
+   "pass": true,
+   "got": true,
+   "expected": true
+  },
+  {
+   "check": "D5a ticket-derived toil 15 to 19",
+   "pass": true,
+   "got": 16.11,
+   "expected": "15 to 19"
+  },
+  {
+   "check": "D5b survey minus tickets under 1.0 point",
+   "pass": true,
+   "got": -0.0,
+   "expected": "|gap| < 1.0"
+  }
+ ],
+ "first": {
+  "C1": {
+   "A": {
+    "restarts": 6,
+    "events": [
+     [
+      343,
+      "authoriser-a",
+      3
+     ],
+     [
+      385,
+      "authoriser-c",
+      0
+     ],
+     [
+      485,
+      "authoriser-b",
+      1
+     ],
+     [
+      493,
+      "authoriser-a",
+      0
+     ],
+     [
+      592,
+      "authoriser-c",
+      2
+     ],
+     [
+      726,
+      "authoriser-b",
+      2
+     ]
+    ],
+    "seconds_below": 68,
+    "first_below": 485
+   },
+   "B": {
+    "restarts": 2,
+    "events": [
+     [
+      343,
+      "authoriser-a",
+      3
+     ],
+     [
+      493,
+      "authoriser-c",
+      0
+     ]
+    ],
+    "seconds_below": 0,
+    "first_below": null
+   },
+   "C": {
+    "restarts": 0,
+    "events": [],
+    "seconds_below": 0,
+    "first_below": null
+   }
+  },
+  "C2": [
+   {
+    "writes": 1039,
+    "ok_before": 407,
+    "ok_after_delete": 0,
+    "first_403_s": 0.004,
+    "status_after": 403
+   },
+   {
+    "writes": 1046,
+    "ok_before": 420,
+    "ok_after_delete": 0,
+    "first_403_s": 0.004,
+    "status_after": 403
+   },
+   {
+    "writes": 1034,
+    "ok_before": 416,
+    "ok_after_delete": 0,
+    "first_403_s": 0.003,
+    "status_after": 403
+   },
+   {
+    "writes": 1033,
+    "ok_before": 407,
+    "ok_after_delete": 0,
+    "first_403_s": 0.003,
+    "status_after": 403
+   },
+   {
+    "writes": 1029,
+    "ok_before": 408,
+    "ok_after_delete": 0,
+    "first_403_s": 0.003,
+    "status_after": 403
+   }
+  ],
+  "C3": {
+   "page": 545,
+   "demote": 1145,
+   "after_page_record": 2,
+   "after_page_sim": 2,
+   "verify": null,
+   "truncated": "anchor mismatch",
+   "record_lines": 8
+  },
+  "C4": {
+   "practised": {
+    "within": 0.875,
+    "median": 22.1,
+    "max": 84.1
+   },
+   "unpractised": {
+    "within": 0.375,
+    "median": 32.0,
+    "max": 74.6
+   }
+  },
+  "C5": {
+   "base_median": 62.38,
+   "q3_median": 25.36,
+   "ratio_ci": [
+    1.955,
+    3.633
+   ],
+   "agent_median": 20.75,
+   "agent_n": 139,
+   "q3_p90": 84.9,
+   "base_p90": 160.1
+  },
+  "D1": {
+   "n": 6000,
+   "median": 0.922,
+   "p90": 2.65,
+   "p99": 20.51,
+   "p995": 31.89,
+   "max": 39.29,
+   "total": 9236.67,
+   "tail_share": 0.1983,
+   "tail_n": 61
+  },
+  "D2": {
+   "by_category": {
+    "rightsizing": {
+     "proposed": 600000,
+     "implemented": 540000,
+     "persisted": 450000,
+     "realised": 450000.0,
+     "n": 20,
+     "impl_n": 18,
+     "pers_n": 15,
+     "persisted_share": 0.833
+    },
+    "scale-to-zero": {
+     "proposed": 420000,
+     "implemented": 385000,
+     "persisted": 175000,
+     "realised": 175000.0,
+     "n": 12,
+     "impl_n": 11,
+     "pers_n": 5,
+     "persisted_share": 0.455
+    },
+    "commitments": {
+     "proposed": 600000,
+     "implemented": 600000,
+     "persisted": 600000,
+     "realised": 510000.0,
+     "n": 4,
+     "impl_n": 4,
+     "pers_n": 4,
+     "persisted_share": 1.0
+    },
+    "storage tiering": {
+     "proposed": 280000,
+     "implemented": 210000,
+     "persisted": 182000,
+     "realised": 182000.0,
+     "n": 20,
+     "impl_n": 15,
+     "pers_n": 13,
+     "persisted_share": 0.867
+    }
+   },
+   "total": {
+    "proposed": 1900000,
+    "implemented": 1735000,
+    "persisted": 1407000,
+    "realised": 1317000.0
+   }
+  },
+  "D3": {
+   "alerts": 18000,
+   "actioned": 8012,
+   "auto_resolved": 3453,
+   "precision": 0.4451,
+   "precision_without_auto": 0.5508
+  },
+  "D5": {
+   "ticket_mean": 16.11,
+   "survey_mean": 16.11,
+   "gap": -0.0,
+   "replies": 293,
+   "person_weeks": 312
+  },
+  "D4": {
+   "words": 169,
+   "numbers_not_in_artefacts": [],
+   "sections": [
+    "Reliability",
+    "Toil",
+    "Authority",
+    "Cost",
+    "Decisions requested"
+   ],
+   "states_incident": true
+  }
+ }
+}

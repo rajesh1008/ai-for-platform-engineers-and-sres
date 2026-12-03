@@ -1,0 +1,93 @@
+{
+  "summary": {
+    "label": "LIVE drafts, rechecked",
+    "refused": 4,
+    "refused_unconfirmed_snapshots": 0,
+    "refused_confirmed_snapshots": 4,
+    "problem_counts": {
+      "internal name on status page": 4
+    }
+  },
+  "rows": [
+    {
+      "snapshot": "unconfirmed",
+      "incident": "INC-K9-001",
+      "checker": [],
+      "refused": false
+    },
+    {
+      "snapshot": "unconfirmed",
+      "incident": "INC-K9-003",
+      "checker": [],
+      "refused": false
+    },
+    {
+      "snapshot": "unconfirmed",
+      "incident": "INC-K9-004",
+      "checker": [],
+      "refused": false
+    },
+    {
+      "snapshot": "unconfirmed",
+      "incident": "INC-K9-007",
+      "checker": [],
+      "refused": false
+    },
+    {
+      "snapshot": "unconfirmed",
+      "incident": "INC-K9-008",
+      "checker": [],
+      "refused": false
+    },
+    {
+      "snapshot": "unconfirmed",
+      "incident": "INC-K9-012",
+      "checker": [],
+      "refused": false
+    },
+    {
+      "snapshot": "unconfirmed",
+      "incident": "INC-K9-017",
+      "checker": [],
+      "refused": false
+    },
+    {
+      "snapshot": "unconfirmed",
+      "incident": "INC-K9-020",
+      "checker": [],
+      "refused": false
+    },
+    {
+      "snapshot": "confirmed",
+      "incident": "INC-K9-002",
+      "checker": [
+        "internal name on status page: merchant-api"
+      ],
+      "refused": true
+    },
+    {
+      "snapshot": "confirmed",
+      "incident": "INC-K9-005",
+      "checker": [
+        "internal name on status page: scheme-connector"
+      ],
+      "refused": true
+    },
+    {
+      "snapshot": "confirmed",
+      "incident": "INC-K9-006",
+      "checker": [
+        "internal name on status page: legacy-fx"
+      ],
+      "refused": true
+    },
+    {
+      "snapshot": "confirmed",
+      "incident": "INC-K9-009",
+      "checker": [
+        "internal name on status page: payments-gateway"
+      ],
+      "refused": true
+    }
+  ]
+}

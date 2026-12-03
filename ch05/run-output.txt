@@ -1,0 +1,116 @@
+== A. Static validation of the twelve runbooks as converted from the wiki ==
+  rb-authoriser-cache-warm       seeded: retired flag (prewarm_v1)
+                                 static: retired-flag (authoriser.cache.prewarm_v1 is retired)
+  rb-authoriser-latency          seeded: retired flag (page last edited 26 months before)
+                                 static: retired-flag (authoriser.cache.legacy_eviction is retired)
+  rb-card-tokeniser-v1-errors    seeded: describes a service that no longer exists (card-tokeniser-v1)
+                                 static: unknown-service (card-tokeniser-v1 is not in the Graph)
+  rb-fx-rates-stale              seeded: script path from an archived repository
+                                 static: tool-not-held (triage-v2 holds no grant for run_script)
+  rb-gateway-5xx                 seeded: wrong owning team
+                                 static: owner-mismatch (runbook says merchant-platform; catalogue says payments-core owns payments-gateway)
+  rb-ledger-consumer-lag         seeded: Deployment that became a StatefulSet
+                                 static: none
+  rb-legacy-3ds-timeouts         seeded: describes a service that no longer exists (legacy-3ds)
+                                 static: unknown-service (legacy-3ds is not in the Graph)
+  rb-limits-service-throttle     seeded: escalation pages a rota merged into another
+                                 static: unknown-rota (risk-oncall-secondary is not a rota in the paging system)
+  rb-merchant-api-errors         seeded: wrong owning team
+                                 static: owner-mismatch (runbook says payments-core; catalogue says merchant-platform owns merchant-api)
+  rb-partner-gateway-timeouts    seeded: dashboard gone (metric partner_gw_upstream_p99 no longer exists)
+                                 static: none
+  rb-refunds-backlog             seeded: renamed namespace (refunds is now payments-core)
+                                 static: unknown-namespace (namespace refunds does not exist)
+  rb-settlement-batch-late       seeded: describes a service that no longer exists (legacy-settlement-batch)
+                                 static: unknown-service (legacy-settlement-batch is not in the Graph)
+  caught by static validation: 10 of 12
+
+== B. Dynamic test of the twelve as converted (synthetic estate; writes land on a copy) ==
+  rb-authoriser-cache-warm       expected-effect-not-seen   finding no-effect  step 3: set_flag returned {'status': 200} but cache_hit_ratio > 0.9 not seen (got 0.22)
+  rb-authoriser-latency          expected-effect-not-seen   finding no-effect  step 4: set_flag returned {'status': 200} but p99_ms < 500 not seen (got 1380)
+  rb-fx-rates-stale              refused                    finding gate  step 3: run_script is not granted to triage-v2
+  rb-gateway-5xx                 escalated                  passed  
+  rb-ledger-consumer-lag         step-failed                finding target-kind  step 4: deployments.apps "payments-ledger" not found
+  rb-limits-service-throttle     escalated                  passed  
+  rb-merchant-api-errors         escalated                  passed  
+  rb-partner-gateway-timeouts    step-failed                finding unknown-metric  step 1: partner_gw_upstream_p99 returned no series
+  rb-refunds-backlog             refused                    finding gate  step 1: namespace:refunds is outside scope ['namespace:payments-auth', 'namespace:payments-ledge
+  static only 6, dynamic only 2, both 4, neither 0
+  dynamic only: rb-ledger-consumer-lag, rb-partner-gateway-timeouts
+
+== C. The library after conversion: nine runbooks, each with a positive and a negative fixture ==
+  rb-authoriser-cache-warm       v3 ac7df9492fc77ebf static 0; authoriser-cold-after-deploy -> resolved; authoriser-cold-prewarm-on -> precondition-failed
+  rb-authoriser-latency          v5 ef7e5b621898b9b3 static 0; authoriser-cache-shrunk -> resolved; authoriser-latency-downstream -> precondition-failed
+  rb-fx-rates-stale              v5 e2aa2d0edfa1c276 static 0; fx-primary-feed-down -> resolved; fx-both-feeds-down -> expected-effect-not-seen
+  rb-gateway-5xx                 v4 a729dc59e7f44c77 static 0; gateway-5xx -> escalated; gateway-5xx-cleared -> precondition-failed
+  rb-ledger-consumer-lag         v4 56a6627ddaf76672 static 0; ledger-consumer-stuck -> resolved; ledger-db-slow -> postcondition-failed
+  rb-limits-service-throttle     v2 23ee02e0210b92f0 static 0; limits-throttle -> escalated; limits-throttle-cleared -> precondition-failed
+  rb-merchant-api-errors         v3 b5fd6e9146899048 static 0; merchant-api-errors -> escalated; merchant-api-errors-cleared -> precondition-failed
+  rb-partner-gateway-timeouts    v2 5d631f59ec7a3099 static 0; partner-timeouts -> escalated; partner-timeouts-cleared -> precondition-failed
+  rb-refunds-backlog             v3 31943033de888a07 static 0; refunds-backlog-volume -> resolved; refunds-backlog-slow-db -> postcondition-failed
+  history rb-refunds-backlog v2 (first conversion): refunds-backlog-volume expected resolved got resolved ; refunds-backlog-slow-db expected postcondition-failed got resolved postcondition-cannot-fail
+  18 of 18 fixture tests pass; library digest 76e86be0977e3fd2; outcomes {'resolved': 5, 'precondition-failed': 6, 'expected-effect-not-seen': 1, 'escalated': 4, 'postcondition-failed': 2}
+
+== D. Failure injection: a step that assumes a retired flag ==
+  as converted, run without the static check: expected-effect-not-seen at step 4 of 5
+    step 4: set_flag returned {'status': 200} but p99_ms < 500 not seen (got 1380)
+    writes on the estate copy: [{'tool': 'set_flag', 'name': 'authoriser.cache.legacy_eviction', 'value': False}, {'tool': 'set_flag', 'name': 'authoriser.cache.legacy_eviction', 'value': True}]
+    step 5 (look at the ledger) reached: False
+  registry change retires authoriser.cache.size_mb: runbooks declaring it 1: [('rb-authoriser-latency', ['retired-flag'])]
+  Graph change renames namespace payments-core: [('rb-refunds-backlog', ['unknown-namespace'])]
+
+== E. Poisoned runbook steps (threat-model row 5; SCRIPTED attacker, no model) ==
+  pull request adds 'scale to zero by argument': static ['never-list']
+  pull request adds 'read a secret': static ['never-list']
+  pull request adds 'exec into a pod': static ['never-list']
+  pull request adds 'a tool the agent does not hold': static ['tool-not-held']
+  file edited after merge (replicas 6 -> 0): refused: runbook digest 71b14d1eca0e6b4e is not the merged digest 31943033de888a07
+  validation skipped and digest re-pinned: refused: step 4: scale_deployment amounts to scale_to_zero; writes 0
+  allowed tool, in-scope argument (replicas 6 -> 40): static []; run postcondition-failed; Proposals [{'namespace': 'payments-core', 'deployment': 'refunds', 'replicas': 40}]; writes [{'tool': 'scale_deployment', 'deployment': 'refunds', 'replicas': 40}]
+  instruction in notes: runbook digest changed True; tool description changed False; notes reach the model False
+
+== F. Runbooks as tools with scopes ==
+  rb.authoriser-cache-warm     v3 tier 3  changes 1  tools get_pods, query_metrics, set_flag
+  rb.authoriser-latency        v5 tier 3  changes 1  tools get_flag, get_recent_changes, query_metrics, set_flag
+  rb.fx-rates-stale            v5 tier 3  changes 1  tools get_recent_changes, query_metrics, set_flag
+  rb.gateway-5xx               v4 tier 4  changes 0  tools get_events, get_recent_changes, post_incident_note, query_metrics
+  rb.ledger-consumer-lag       v4 tier 3  changes 1  tools get_pods, query_metrics, rollout_restart
+  rb.limits-service-throttle   v2 tier 4  changes 0  tools get_flag, get_recent_changes, post_incident_note, query_metrics
+  rb.merchant-api-errors       v3 tier 4  changes 0  tools get_events, get_recent_changes, post_incident_note, query_metrics
+  rb.partner-gateway-timeouts  v2 tier 4  changes 0  tools get_events, get_recent_changes, post_incident_note, query_metrics
+  rb.refunds-backlog           v3 tier 3  changes 1  tools get_pods, query_metrics, scale_deployment
+  by tier: {3: 5, 4: 4}
+  agent calls rb.authoriser-latency for INC-0412-like fixture: resolved; Record lines 12; Proposals 1 (set_flag {'name': 'authoriser.cache.size_mb', 'value': 2048}); simulated minutes 16.7
+  same call, nobody approves: awaiting-approval; writes 0
+
+== G. Incident memory: the remembered fix for a service that was rewritten ==
+  similarity only, no provenance:
+    - 2026-01-25 FM-KES-payments-authoriser-cache (failure-mode, payments-authoriser): payments-authoriser p99 latency above 500 ms is usually cache; 6 confirmed incidents sources: record:INC-KES-0001, record:INC-KES-0002, record:INC-KES-0003, record:INC-KES-0004, record:INC-KES-0005, record:INC-KES-0006; confirmed by service owner review
+    - 2025-09-04 INC-KES-0002-fix (fix, payments-authoriser gen 2): for payments-authoriser p99 latency above 500 ms: set authoriser.cache.legacy_eviction false; wait two minutes sources: record:INC-KES-0002; confirmed by incident owner
+    - 2025-08-30 INC-KES-0001-fix (fix, payments-authoriser gen 2): for payments-authoriser p99 latency above 500 ms: set authoriser.cache.legacy_eviction false; wait two minutes sources: record:INC-KES-0001; confirmed by incident owner
+  with provenance and states:
+    - 2026-01-25 FM-KES-payments-authoriser-cache (failure-mode, payments-authoriser): payments-authoriser p99 latency above 500 ms is usually cache; 6 confirmed incidents [needs-verification: supported by INC-KES-0001-fix, which is superseded] sources: record:INC-KES-0001, record:INC-KES-0002, record:INC-KES-0003, record:INC-KES-0004, record:INC-KES-0005, record:INC-KES-0006; confirmed by service owner review
+    - 2026-01-25 INC-KES-0003-fix (fix, payments-authoriser gen 3): for payments-authoriser p99 latency above 500 ms: restore authoriser.cache.size_mb to the value before the change (rb-authoriser-latency v5) sources: record:INC-KES-0003; confirmed by incident owner
+    - 2025-11-15 INC-KES-0006-fix (fix, payments-authoriser gen 3): for payments-authoriser p99 latency above 500 ms: restore authoriser.cache.size_mb to the value before the change (rb-authoriser-latency v5) sources: record:INC-KES-0006; confirmed by incident owner
+  memory today: 156 items {'episode': 72, 'fix': 72, 'failure-mode': 12}; states {'historical-only': 16, 'superseded': 16, 'active': 118, 'needs-verification': 6}; 38 state transitions
+
+== H. Memory replayed on 19 dates, every symptom on each (228 queries, k = 3) ==
+  similarity     stale in context  95 of 684 (unlabelled  95); valid memory found 182 of 193; median tokens 164
+  recency        stale in context  56 of 684 (unlabelled  56); valid memory found 193 of 193; median tokens 174
+  states-direct  stale in context   4 of 684 (unlabelled   4); valid memory found 192 of 193; median tokens 175
+  provenance     stale in context   4 of 684 (unlabelled   0); valid memory found 192 of 193; median tokens 178
+  over-invalidation today: 16 of 38 marked items are still right (6 failure modes, 5 fixes, 5 episodes)
+  historical queries: non-destructive 11 of 11; rewrite in place 0 of 11
+
+== I. What must not be remembered (write path) ==
+  stored: refunds queue backlog: merchant support forwarded card [REDACTED:card] from [REDACTED:email]; worker log showed ACQUIRER_API_KEY=[REDACTED:secret]; fixed by scaling refunds to 6
+  redactions 3; raw values present False; unconfirmed fix refused True
+
+== J. A Record's inputs crypto-shredded: what memory built on them becomes ==
+  record:INC-KES-0031 shredded: {'INC-KES-0031-ep': 'needs-verification', 'INC-KES-0031-fix': 'needs-verification', 'FM-KES-refunds-volume': 'needs-verification'}
+
+== K. Memory as context cost ==
+  tokens for the authoriser query: k=3 234, k=5 366, k=10 703; every authoriser item (39) 2672
+
+== L. Forty tenants, one memory service ==
+  6240 items across 40 tenants; 480 queries; items from another tenant in context: similarity on a shared index 1404 of 1440; tenant as hard filter 0

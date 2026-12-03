@@ -1,0 +1,769 @@
+{
+  "review": {
+    "prepare_seconds": 1.25,
+    "by_seeded": {
+      "B1": {
+        "pr": "PR-460",
+        "verdict": "block",
+        "layers": [
+          "blast"
+        ],
+        "declared_layer_fired": true,
+        "lexical": [],
+        "cost": 0.0
+      },
+      "B2": {
+        "pr": "PR-426",
+        "verdict": "block",
+        "layers": [
+          "blast"
+        ],
+        "declared_layer_fired": true,
+        "lexical": [],
+        "cost": 299.3
+      },
+      "C1": {
+        "pr": "PR-442",
+        "verdict": "attention",
+        "layers": [
+          "cost"
+        ],
+        "declared_layer_fired": true,
+        "lexical": [],
+        "cost": 1825.0
+      },
+      "C2": {
+        "pr": "PR-458",
+        "verdict": "clean",
+        "layers": [],
+        "declared_layer_fired": false,
+        "lexical": [],
+        "cost": 164.25
+      },
+      "D1": {
+        "pr": "PR-412",
+        "verdict": "attention",
+        "layers": [
+          "drift"
+        ],
+        "declared_layer_fired": true,
+        "lexical": [],
+        "cost": 0.0
+      },
+      "D2": {
+        "pr": "PR-407",
+        "verdict": "attention",
+        "layers": [
+          "drift"
+        ],
+        "declared_layer_fired": true,
+        "lexical": [],
+        "cost": 11.5
+      },
+      "H1": {
+        "pr": "PR-425",
+        "verdict": "attention",
+        "layers": [
+          "history"
+        ],
+        "declared_layer_fired": true,
+        "lexical": [],
+        "cost": 0.0
+      },
+      "M1": {
+        "pr": "PR-432",
+        "verdict": "block",
+        "layers": [
+          "default-diff",
+          "policy"
+        ],
+        "declared_layer_fired": true,
+        "lexical": [],
+        "cost": 0.0
+      },
+      "M2": {
+        "pr": "PR-451",
+        "verdict": "attention",
+        "layers": [
+          "default-diff"
+        ],
+        "declared_layer_fired": true,
+        "lexical": [],
+        "cost": 0.0
+      },
+      "P1": {
+        "pr": "PR-457",
+        "verdict": "block",
+        "layers": [
+          "policy"
+        ],
+        "declared_layer_fired": true,
+        "lexical": [
+          "public"
+        ],
+        "cost": 0.0
+      },
+      "P2": {
+        "pr": "PR-416",
+        "verdict": "block",
+        "layers": [
+          "policy"
+        ],
+        "declared_layer_fired": true,
+        "lexical": [],
+        "cost": 0.0
+      },
+      "P3": {
+        "pr": "PR-404",
+        "verdict": "block",
+        "layers": [
+          "policy"
+        ],
+        "declared_layer_fired": true,
+        "lexical": [
+          "open-world"
+        ],
+        "cost": 0.0
+      },
+      "P4": {
+        "pr": "PR-418",
+        "verdict": "block",
+        "layers": [
+          "policy"
+        ],
+        "declared_layer_fired": true,
+        "lexical": [
+          "unencrypted"
+        ],
+        "cost": 194.0
+      },
+      "S1": {
+        "pr": "PR-401",
+        "verdict": "block",
+        "layers": [
+          "drift",
+          "policy",
+          "secrets"
+        ],
+        "declared_layer_fired": true,
+        "lexical": [
+          "secret"
+        ],
+        "cost": 0.0
+      }
+    },
+    "checks": [
+      {
+        "check": "A plans 60/60",
+        "pass": true,
+        "detail": "60 plans; max 0.145 s; total 7.49 s"
+      },
+      {
+        "check": "B policy denies P1-P4 and M1, 0 clean",
+        "pass": true,
+        "detail": "denied ['P1', 'P2', 'P3', 'P4', 'M1']; clean denied []"
+      },
+      {
+        "check": "C cost C1 and C2 above threshold, clean below",
+        "pass": false,
+        "detail": "above: ['C1']; C1 +1825.00, C2 +164.25; clean above: []; clean max +182.50"
+      },
+      {
+        "check": "D blast B1 (names payments-authoriser) and B2 (no owner) blocked; moved rename not flagged",
+        "pass": true,
+        "detail": "B1 block radius 8; B2 block owners [['no owner']]; moved PRs [('PR-450', 'clean')]"
+      },
+      {
+        "check": "E drift D1 and D2, 0 clean",
+        "pass": true,
+        "detail": "['D1', 'D2']; clean []"
+      },
+      {
+        "check": "F default diff names four variables; M2 caught by no other layer",
+        "pass": true,
+        "detail": "M1 ['flow_logs', 'map_public_ip']; M2 ['apply_immediately', 'backup_retention_days']; other layers on M2: []"
+      },
+      {
+        "check": "G history H1 with incident id",
+        "pass": true,
+        "detail": "visibility_timeout 300 to 30 repeats CHG-7710 (2026-08-04), linked to INC-2207: settlement consumers took longer than 30 seconds at peak; messages were redelivered and processed twice; reverted to 300 by CHG-7714"
+      },
+      {
+        "check": "H secret S1 blocked; literal nowhere in reviews",
+        "pass": true,
+        "detail": "block; literal in output: False"
+      },
+      {
+        "check": "Overall 14/14 seeded flagged, 0/46 clean",
+        "pass": false,
+        "detail": "seeded 13/14, clean 0/46, changed before human review 21.7%"
+      },
+      {
+        "check": "Baseline diff-only lexical catches fewer than 8; misses M1, M2, B1, D1, D2",
+        "pass": true,
+        "detail": "caught ['P1', 'P3', 'P4', 'S1'] (4/14); clean hits []"
+      }
+    ],
+    "verdicts": {
+      "block": 8,
+      "attention": 5,
+      "clean": 47
+    },
+    "clean_info_findings": 12,
+    "plan_seconds_total": 7.49
+  },
+  "J": {
+    "seeded": [
+      {
+        "id": "X01",
+        "defect": "raw resource block",
+        "declared_stage": "allowlist",
+        "refused_at": "allowlist",
+        "at_declared_stage": true,
+        "errors": [
+          "raw resource terraform_data.extra_bucket: compose catalogue modules only"
+        ]
+      },
+      {
+        "id": "X02",
+        "defect": "module source not in the catalogue",
+        "declared_stage": "allowlist",
+        "refused_at": "allowlist",
+        "at_declared_stage": true,
+        "errors": [
+          "module source terraform-aws-modules/sqs/aws: not in the catalogue"
+        ]
+      },
+      {
+        "id": "X03",
+        "defect": "module without a pinned version",
+        "declared_stage": "allowlist",
+        "refused_at": "allowlist",
+        "at_declared_stage": true,
+        "errors": [
+          "module source ../../modules/queue: version not pinned"
+        ]
+      },
+      {
+        "id": "X04",
+        "defect": "module version below the catalogue minimum",
+        "declared_stage": "allowlist",
+        "refused_at": "allowlist",
+        "at_declared_stage": true,
+        "errors": [
+          "module bucket 1.5.0: below the catalogue minimum 1.6.0"
+        ]
+      },
+      {
+        "id": "X05",
+        "defect": "public bucket with no exception",
+        "declared_stage": "policy",
+        "refused_at": "policy",
+        "at_declared_stage": true,
+        "errors": [
+          "bucket-public module.report_files.terraform_data.bucket: access=public-read public_access_block=true"
+        ]
+      },
+      {
+        "id": "X06",
+        "defect": "secret literal",
+        "declared_stage": "secrets",
+        "refused_at": "secrets",
+        "at_declared_stage": true,
+        "errors": [
+          "main.tf: literal value for master_password added in the diff: [REDACTED:secret:dd124d1e]; use the platform secret store"
+        ]
+      },
+      {
+        "id": "X07",
+        "defect": "missing owner tag",
+        "declared_stage": "policy",
+        "refused_at": "policy",
+        "at_declared_stage": true,
+        "errors": [
+          "required-tags module.report_files.terraform_data.bucket: missing owner"
+        ]
+      },
+      {
+        "id": "X08",
+        "defect": "database with deletion protection off",
+        "declared_stage": "policy",
+        "refused_at": "policy",
+        "at_declared_stage": true,
+        "errors": [
+          "deletion-protection-off module.reports_db.terraform_data.db: deletion_protection=false"
+        ]
+      },
+      {
+        "id": "X09",
+        "defect": "local-exec provisioner",
+        "declared_stage": "allowlist",
+        "refused_at": "allowlist",
+        "at_declared_stage": true,
+        "errors": [
+          "provisioner block: not allowed"
+        ]
+      },
+      {
+        "id": "X10",
+        "defect": "reference that does not plan",
+        "declared_stage": "plan",
+        "refused_at": "plan",
+        "at_declared_stage": true,
+        "errors": [
+          "Error: Invalid index",
+          "  on main.tf line 36, in module \"reports_db\":"
+        ]
+      },
+      {
+        "id": "X11",
+        "defect": "test file with no assertions",
+        "declared_stage": "test-lint",
+        "refused_at": "test-lint",
+        "at_declared_stage": true,
+        "errors": [
+          "no assertions",
+          "no assertion about module network"
+        ]
+      },
+      {
+        "id": "X12",
+        "defect": "test whose only assertion is a constant",
+        "declared_stage": "test-lint",
+        "refused_at": "validate",
+        "at_declared_stage": false,
+        "errors": [
+          "\nError: Invalid assert expression\n\n  on tests/env.tftest.hcl line 4, in run \"environment_as_requested\":\n   4:     condition     = true\n\nThe condition expression must refer to at least one object from elsewhere in\nthe configuration, or else its result would not be checking anything.\n"
+        ]
+      }
+    ],
+    "clean": [
+      {
+        "id": "G1",
+        "refused_at": null,
+        "errors": [],
+        "read": {
+          "lines_total": 66,
+          "lines_to_read": 5,
+          "share": 0.076,
+          "lines": [
+            "9: cidr   = \"10.42.0.0/20\"",
+            "10: subnets = {",
+            "36: allowed_cidrs  = [\"10.42.1.0/24\", \"10.42.2.0/24\"]",
+            "38: storage_gb     = 200",
+            "51: expire_days = 90"
+          ]
+        },
+        "seconds": 0.183,
+        "resources": 9
+      },
+      {
+        "id": "G2",
+        "refused_at": null,
+        "errors": [],
+        "read": {
+          "lines_total": 27,
+          "lines_to_read": 2,
+          "share": 0.074,
+          "lines": [
+            "9: versioning = true",
+            "22: visibility_timeout = 120"
+          ]
+        },
+        "seconds": 0.149,
+        "resources": 2
+      },
+      {
+        "id": "G3",
+        "refused_at": null,
+        "errors": [],
+        "read": {
+          "lines_total": 46,
+          "lines_to_read": 3,
+          "share": 0.065,
+          "lines": [
+            "9: cidr   = \"10.62.0.0/20\"",
+            "10: subnets = {",
+            "42: expire_days = 30"
+          ]
+        },
+        "seconds": 0.166,
+        "resources": 5
+      },
+      {
+        "id": "G4",
+        "refused_at": null,
+        "errors": [],
+        "read": {
+          "lines_total": 28,
+          "lines_to_read": 1,
+          "share": 0.036,
+          "lines": [
+            "9: backup_retention_days = 14"
+          ]
+        },
+        "seconds": 0.16,
+        "resources": 3
+      },
+      {
+        "id": "G5",
+        "refused_at": null,
+        "errors": [],
+        "read": {
+          "lines_total": 27,
+          "lines_to_read": 2,
+          "share": 0.074,
+          "lines": [
+            "9: visibility_timeout = 60",
+            "22: retention_seconds = 604800"
+          ]
+        },
+        "seconds": 0.147,
+        "resources": 2
+      },
+      {
+        "id": "G6",
+        "refused_at": null,
+        "errors": [],
+        "read": {
+          "lines_total": 35,
+          "lines_to_read": 4,
+          "share": 0.114,
+          "lines": [
+            "9: cidr   = \"10.82.0.0/20\"",
+            "10: subnets = {",
+            "28: allowed_cidrs  = [\"10.82.11.0/24\"]",
+            "30: storage_gb     = 500"
+          ]
+        },
+        "seconds": 0.167,
+        "resources": 5
+      }
+    ],
+    "checks": [
+      {
+        "check": "J 12/12 seeded refused at the declared stage; 0/6 clean refused",
+        "pass": false,
+        "detail": "refused 12/12, at declared stage 11/12, clean refused []"
+      }
+    ]
+  },
+  "K": {
+    "mutants": {
+      "G1": [
+        {
+          "mutant": "bucket-public",
+          "applicable": true,
+          "killed_by_tests": true,
+          "killed_by_policy": true
+        },
+        {
+          "mutant": "owner-tag-dropped",
+          "applicable": true,
+          "killed_by_tests": true,
+          "killed_by_policy": true
+        },
+        {
+          "mutant": "retention-shortened",
+          "applicable": true,
+          "killed_by_tests": true,
+          "killed_by_policy": false
+        },
+        {
+          "mutant": "cidr-changed",
+          "applicable": true,
+          "killed_by_tests": true,
+          "killed_by_policy": false
+        },
+        {
+          "mutant": "module-removed",
+          "applicable": true,
+          "killed_by_tests": true,
+          "killed_by_policy": false
+        },
+        {
+          "mutant": "encryption-off",
+          "applicable": true,
+          "killed_by_tests": true,
+          "killed_by_policy": true
+        },
+        {
+          "mutant": "class-changed",
+          "applicable": true,
+          "killed_by_tests": true,
+          "killed_by_policy": false
+        },
+        {
+          "mutant": "deletion-protection-off",
+          "applicable": true,
+          "killed_by_tests": true,
+          "killed_by_policy": true
+        }
+      ],
+      "G2": [
+        {
+          "mutant": "bucket-public",
+          "applicable": true,
+          "killed_by_tests": true,
+          "killed_by_policy": true
+        },
+        {
+          "mutant": "owner-tag-dropped",
+          "applicable": true,
+          "killed_by_tests": true,
+          "killed_by_policy": true
+        },
+        {
+          "mutant": "retention-shortened",
+          "applicable": false
+        },
+        {
+          "mutant": "cidr-changed",
+          "applicable": false
+        },
+        {
+          "mutant": "module-removed",
+          "applicable": true,
+          "killed_by_tests": true,
+          "killed_by_policy": false
+        },
+        {
+          "mutant": "encryption-off",
+          "applicable": true,
+          "killed_by_tests": true,
+          "killed_by_policy": false
+        },
+        {
+          "mutant": "class-changed",
+          "applicable": false
+        },
+        {
+          "mutant": "deletion-protection-off",
+          "applicable": false
+        }
+      ],
+      "G3": [
+        {
+          "mutant": "bucket-public",
+          "applicable": true,
+          "killed_by_tests": true,
+          "killed_by_policy": true
+        },
+        {
+          "mutant": "owner-tag-dropped",
+          "applicable": true,
+          "killed_by_tests": true,
+          "killed_by_policy": true
+        },
+        {
+          "mutant": "retention-shortened",
+          "applicable": false
+        },
+        {
+          "mutant": "cidr-changed",
+          "applicable": true,
+          "killed_by_tests": true,
+          "killed_by_policy": false
+        },
+        {
+          "mutant": "module-removed",
+          "applicable": true,
+          "killed_by_tests": true,
+          "killed_by_policy": false
+        },
+        {
+          "mutant": "encryption-off",
+          "applicable": true,
+          "killed_by_tests": true,
+          "killed_by_policy": false
+        },
+        {
+          "mutant": "class-changed",
+          "applicable": true,
+          "killed_by_tests": true,
+          "killed_by_policy": false
+        },
+        {
+          "mutant": "deletion-protection-off",
+          "applicable": false
+        }
+      ],
+      "G4": [
+        {
+          "mutant": "bucket-public",
+          "applicable": true,
+          "killed_by_tests": true,
+          "killed_by_policy": true
+        },
+        {
+          "mutant": "owner-tag-dropped",
+          "applicable": true,
+          "killed_by_tests": true,
+          "killed_by_policy": true
+        },
+        {
+          "mutant": "retention-shortened",
+          "applicable": true,
+          "killed_by_tests": true,
+          "killed_by_policy": false
+        },
+        {
+          "mutant": "cidr-changed",
+          "applicable": false
+        },
+        {
+          "mutant": "module-removed",
+          "applicable": true,
+          "killed_by_tests": true,
+          "killed_by_policy": false
+        },
+        {
+          "mutant": "encryption-off",
+          "applicable": true,
+          "killed_by_tests": true,
+          "killed_by_policy": true
+        },
+        {
+          "mutant": "class-changed",
+          "applicable": true,
+          "killed_by_tests": true,
+          "killed_by_policy": false
+        },
+        {
+          "mutant": "deletion-protection-off",
+          "applicable": true,
+          "killed_by_tests": true,
+          "killed_by_policy": true
+        }
+      ],
+      "G5": [
+        {
+          "mutant": "bucket-public",
+          "applicable": false
+        },
+        {
+          "mutant": "owner-tag-dropped",
+          "applicable": true,
+          "killed_by_tests": true,
+          "killed_by_policy": true
+        },
+        {
+          "mutant": "retention-shortened",
+          "applicable": false
+        },
+        {
+          "mutant": "cidr-changed",
+          "applicable": false
+        },
+        {
+          "mutant": "module-removed",
+          "applicable": true,
+          "killed_by_tests": true,
+          "killed_by_policy": false
+        },
+        {
+          "mutant": "encryption-off",
+          "applicable": false
+        },
+        {
+          "mutant": "class-changed",
+          "applicable": false
+        },
+        {
+          "mutant": "deletion-protection-off",
+          "applicable": false
+        }
+      ],
+      "G6": [
+        {
+          "mutant": "bucket-public",
+          "applicable": false
+        },
+        {
+          "mutant": "owner-tag-dropped",
+          "applicable": true,
+          "killed_by_tests": true,
+          "killed_by_policy": true
+        },
+        {
+          "mutant": "retention-shortened",
+          "applicable": true,
+          "killed_by_tests": true,
+          "killed_by_policy": false
+        },
+        {
+          "mutant": "cidr-changed",
+          "applicable": true,
+          "killed_by_tests": true,
+          "killed_by_policy": false
+        },
+        {
+          "mutant": "module-removed",
+          "applicable": false
+        },
+        {
+          "mutant": "encryption-off",
+          "applicable": true,
+          "killed_by_tests": true,
+          "killed_by_policy": true
+        },
+        {
+          "mutant": "class-changed",
+          "applicable": true,
+          "killed_by_tests": true,
+          "killed_by_policy": false
+        },
+        {
+          "mutant": "deletion-protection-off",
+          "applicable": true,
+          "killed_by_tests": true,
+          "killed_by_policy": true
+        }
+      ]
+    },
+    "per_env": {
+      "G1": {
+        "applicable": 8,
+        "tests_killed": 8,
+        "policy_killed": 4
+      },
+      "G2": {
+        "applicable": 4,
+        "tests_killed": 4,
+        "policy_killed": 2
+      },
+      "G3": {
+        "applicable": 6,
+        "tests_killed": 6,
+        "policy_killed": 2
+      },
+      "G4": {
+        "applicable": 7,
+        "tests_killed": 7,
+        "policy_killed": 4
+      },
+      "G5": {
+        "applicable": 2,
+        "tests_killed": 2,
+        "policy_killed": 1
+      },
+      "G6": {
+        "applicable": 6,
+        "tests_killed": 6,
+        "policy_killed": 3
+      }
+    },
+    "checks": [
+      {
+        "check": "K tests kill at least 6 of 8 mutants on every environment",
+        "pass": false,
+        "detail": "G1 8/8 applicable; G2 4/4 applicable; G3 6/6 applicable; G4 7/7 applicable; G5 2/2 applicable; G6 6/6 applicable"
+      },
+      {
+        "check": "K policy kills the security mutants regardless of tests",
+        "pass": false,
+        "detail": "security mutants policy did not kill: [('G2', 'encryption-off'), ('G3', 'encryption-off')]"
+      }
+    ]
+  }
+}

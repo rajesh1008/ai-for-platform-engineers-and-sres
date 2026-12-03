@@ -1,0 +1,33 @@
+A1  PASS  deployed application version had zero errors after each of steps 1 to 7 (the tombstone), and the previous version had zero errors through step 4
+A2  PASS  a v1 application against a one-shot split-and-drop failed on every operation
+A3  PASS  validate_plan refuses both bad plans
+A4  PASS  all 10,000 rows equal after backfill; a second backfill changed nothing
+A5  PASS  compensation to the start returns the table to its pre-migration hash and deploy version 1
+B1  PASS  gate refuses; names the longest registered reader; zero writes
+B2  PASS  tombstone soak failed loudly on the unregistered reader and compensation restored the pre-migration hash
+B3  PASS  direct drop: the unregistered reader fails, and nothing in the database holds the column's values
+B4  PASS  restore reproduces the column when nothing was written since; refuses (zero writes) when a row changed
+B5  PASS  simulated detection fraction within 0.05 of min(1, S/P)
+C1  PASS  throttled peak lag is within the Bound plus one batch's replay time
+C2  PASS  unthrottled peak lag exceeds the Bound
+C3  PASS  without a timeout the queue grows with the blocker; with lock_timeout=2s the DDL aborts and the queue stays at 200
+D1  PASS  governed promotion picked the most advanced replica and stated the loss exactly on every seed
+D2  PASS  naive never loses fewer acknowledged transactions than governed, and loses more on some seeds
+D3  PASS  refused, escalated, zero writes, epoch unchanged
+D4  PASS  epoch fencing rejects every write from the returning old primary; without it all are accepted
+D5  PASS  synchronous: zero acknowledged transactions lost over 200 seeds; strict with no synchronous standby refuses writes
+E1  PASS  overload refused, light drain allowed, partition refused
+E2  PASS  the model passed; the canary probe found loss on r5; wave 1 halted and reverted; no other device was changed
+E3  PASS  naive left devices unreachable; commit-confirmed auto-reverted exactly the devices whose management path the change cut
+E4  PASS  suppressed on the 2nd flap at 1-minute spacing; at least one flap per ~24 minutes keeps a prefix unsuppressed (analytic bound 23.8 min)
+F1  PASS  crash at each of 18 points then resume: final hash equals the uninterrupted run and no effect ran twice
+F2  PASS  engaged Switch stopped the plan before the next step with zero writes; it also kept the pivot from starting; after release the plan finished
+F3  PASS  waved: canary tombstone soak halted wave 1, one shard touched, zero dropped, compensated; naive fan-out dropped on 12 shards and broke the 3 with the reporting job
+F4  PASS  each of 9 steps has exactly one intent and one outcome line; the pivot's intent carries the approval digest
+F5  PASS  the proposed matrix passes; a variant with the pivot at tier four fails
+S1  desc  descriptive: a random one-shard canary misses the reporting shards in the first wave
+S2  desc  descriptive: elapsed simulated time
+S3  desc  descriptive: heartbeat-based estimate of loss understates the exact loss
+S4  desc  descriptive: smallest flap spacing that never suppresses, by suppress threshold
+
+27 of 27 declared checks passed; failed: []; sqlite 3.46.1; 3.6 s

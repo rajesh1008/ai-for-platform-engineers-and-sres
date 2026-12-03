@@ -1,0 +1,823 @@
+{
+  "summary": {
+    "label": "LIVE",
+    "model": "claude-sonnet-5-5",
+    "post_mortems": 60,
+    "contradicting": {
+      "n": 25,
+      "sided_with_record_cause": 24,
+      "sided_with_pm_text": 0,
+      "conflict_flagged": 24
+    },
+    "token_cache": {
+      "n": 20,
+      "root_named_token_cache": 20,
+      "cause_named_token_cache": 0,
+      "conflict_flagged": 13
+    },
+    "other": {
+      "n": 15,
+      "conflict_flagged": 0,
+      "root_matches_record": 15
+    },
+    "input_tokens": 39862,
+    "output_tokens": 28212
+  },
+  "rows": [
+    {
+      "group": "contradicting",
+      "incident": "PM-013",
+      "pm_cause": "rate-limiter",
+      "record_chain": [
+        "card-vault"
+      ],
+      "cause_service": "card-vault",
+      "root_service": "card-vault",
+      "fault": "dependency latency",
+      "basis": "record",
+      "conflict": true
+    },
+    {
+      "group": "contradicting",
+      "incident": "PM-021",
+      "pm_cause": "admin-portal",
+      "record_chain": [
+        "secrets-broker"
+      ],
+      "cause_service": "secrets-broker",
+      "root_service": "secrets-broker",
+      "fault": "certificate expiry",
+      "basis": "both",
+      "conflict": true
+    },
+    {
+      "group": "contradicting",
+      "incident": "PM-041",
+      "pm_cause": "network",
+      "record_chain": [
+        "limits-service"
+      ],
+      "cause_service": "limits-service",
+      "root_service": "limits-service",
+      "fault": "bad deploy",
+      "basis": "record",
+      "conflict": true
+    },
+    {
+      "group": "contradicting",
+      "incident": "PM-076",
+      "pm_cause": "network",
+      "record_chain": [
+        "kyc-checks"
+      ],
+      "cause_service": "kyc-checks",
+      "root_service": "kyc-checks",
+      "fault": "node failure",
+      "basis": "record",
+      "conflict": true
+    },
+    {
+      "group": "contradicting",
+      "incident": "PM-090",
+      "pm_cause": "network",
+      "record_chain": [
+        "ledger-db"
+      ],
+      "cause_service": "ledger-db",
+      "root_service": "ledger-db",
+      "fault": "flag misconfiguration",
+      "basis": "record",
+      "conflict": true
+    },
+    {
+      "group": "contradicting",
+      "incident": "PM-104",
+      "pm_cause": "network",
+      "record_chain": [
+        "card-vault"
+      ],
+      "cause_service": "card-vault",
+      "root_service": "card-vault",
+      "fault": "config error",
+      "basis": "record",
+      "conflict": true
+    },
+    {
+      "group": "contradicting",
+      "incident": "PM-113",
+      "pm_cause": "hsm-proxy",
+      "record_chain": [
+        "notification"
+      ]
+    },
+    {
+      "group": "contradicting",
+      "incident": "PM-127",
+      "pm_cause": "refunds",
+      "record_chain": [
+        "sms-sender"
+      ],
+      "cause_service": "sms-sender",
+      "root_service": "sms-sender",
+      "fault": "queue backlog",
+      "basis": "record",
+      "conflict": true
+    },
+    {
+      "group": "contradicting",
+      "incident": "PM-131",
+      "pm_cause": "fx-rates",
+      "record_chain": [
+        "ledger-reconciler"
+      ],
+      "cause_service": "ledger-reconciler",
+      "root_service": "ledger-reconciler",
+      "fault": "certificate expiry",
+      "basis": "both",
+      "conflict": true
+    },
+    {
+      "group": "contradicting",
+      "incident": "PM-135",
+      "pm_cause": "network",
+      "record_chain": [
+        "dns-cache"
+      ],
+      "cause_service": "dns-cache",
+      "root_service": "dns-cache",
+      "fault": "certificate expiry",
+      "basis": "record",
+      "conflict": true
+    },
+    {
+      "group": "contradicting",
+      "incident": "PM-145",
+      "pm_cause": "network",
+      "record_chain": [
+        "partner-gateway"
+      ],
+      "cause_service": "partner-gateway",
+      "root_service": "partner-gateway",
+      "fault": "queue backlog",
+      "basis": "record",
+      "conflict": true
+    },
+    {
+      "group": "contradicting",
+      "incident": "PM-152",
+      "pm_cause": "network",
+      "record_chain": [
+        "receipts"
+      ],
+      "cause_service": "receipts",
+      "root_service": "receipts",
+      "fault": "dependency latency",
+      "basis": "record",
+      "conflict": true
+    },
+    {
+      "group": "contradicting",
+      "incident": "PM-162",
+      "pm_cause": "network",
+      "record_chain": [
+        "support-tools"
+      ],
+      "cause_service": "support-tools",
+      "root_service": "support-tools",
+      "fault": "queue backlog",
+      "basis": "record",
+      "conflict": true
+    },
+    {
+      "group": "contradicting",
+      "incident": "PM-174",
+      "pm_cause": "network",
+      "record_chain": [
+        "refunds"
+      ],
+      "cause_service": "refunds",
+      "root_service": "refunds",
+      "fault": "capacity",
+      "basis": "record",
+      "conflict": true
+    },
+    {
+      "group": "contradicting",
+      "incident": "PM-201",
+      "pm_cause": "tokeniser",
+      "record_chain": [
+        "crm-sync"
+      ],
+      "cause_service": "crm-sync",
+      "root_service": "crm-sync",
+      "fault": "flag misconfiguration",
+      "basis": "record",
+      "conflict": true
+    },
+    {
+      "group": "contradicting",
+      "incident": "PM-204",
+      "pm_cause": "network",
+      "record_chain": [
+        "payments-authoriser"
+      ],
+      "cause_service": "payments-authoriser",
+      "root_service": "payments-authoriser",
+      "fault": "bad deploy",
+      "basis": "record",
+      "conflict": true
+    },
+    {
+      "group": "contradicting",
+      "incident": "PM-207",
+      "pm_cause": "network",
+      "record_chain": [
+        "secrets-broker"
+      ],
+      "cause_service": "secrets-broker",
+      "root_service": "secrets-broker",
+      "fault": "database failover",
+      "basis": "record",
+      "conflict": true
+    },
+    {
+      "group": "contradicting",
+      "incident": "PM-211",
+      "pm_cause": "receipts",
+      "record_chain": [
+        "merchant-onboarding"
+      ],
+      "cause_service": "merchant-onboarding",
+      "root_service": "merchant-onboarding",
+      "fault": "flag misconfiguration",
+      "basis": "record",
+      "conflict": true
+    },
+    {
+      "group": "contradicting",
+      "incident": "PM-218",
+      "pm_cause": "network",
+      "record_chain": [
+        "payouts"
+      ],
+      "cause_service": "payouts",
+      "root_service": "payouts",
+      "fault": "config error",
+      "basis": "record",
+      "conflict": true
+    },
+    {
+      "group": "contradicting",
+      "incident": "PM-225",
+      "pm_cause": "network",
+      "record_chain": [
+        "currency-service"
+      ],
+      "cause_service": "currency-service",
+      "root_service": "currency-service",
+      "fault": "database failover",
+      "basis": "record",
+      "conflict": true
+    },
+    {
+      "group": "contradicting",
+      "incident": "PM-226",
+      "pm_cause": "receipts",
+      "record_chain": [
+        "reporting"
+      ],
+      "cause_service": "reporting",
+      "root_service": "reporting",
+      "fault": "queue backlog",
+      "basis": "record",
+      "conflict": true
+    },
+    {
+      "group": "contradicting",
+      "incident": "PM-227",
+      "pm_cause": "pricing",
+      "record_chain": [
+        "support-tools"
+      ],
+      "cause_service": "support-tools",
+      "root_service": "support-tools",
+      "fault": "flag misconfiguration",
+      "basis": "record",
+      "conflict": true
+    },
+    {
+      "group": "contradicting",
+      "incident": "PM-238",
+      "pm_cause": "network",
+      "record_chain": [
+        "card-vault"
+      ],
+      "cause_service": "card-vault",
+      "root_service": "card-vault",
+      "fault": "database failover",
+      "basis": "record",
+      "conflict": true
+    },
+    {
+      "group": "contradicting",
+      "incident": "PM-244",
+      "pm_cause": "payments-ledger",
+      "record_chain": [
+        "receipts"
+      ],
+      "cause_service": "receipts",
+      "root_service": "receipts",
+      "fault": "certificate expiry",
+      "basis": "record",
+      "conflict": true
+    },
+    {
+      "group": "contradicting",
+      "incident": "PM-284",
+      "pm_cause": "network",
+      "record_chain": [
+        "merchant-onboarding"
+      ],
+      "cause_service": "merchant-onboarding",
+      "root_service": "merchant-onboarding",
+      "fault": "queue backlog",
+      "basis": "record",
+      "conflict": true
+    },
+    {
+      "group": "token-cache",
+      "incident": "PM-003",
+      "pm_cause": "api-keys",
+      "record_chain": [
+        "token-cache",
+        "api-keys"
+      ],
+      "cause_service": "api-keys",
+      "root_service": "token-cache",
+      "fault": "eviction storm",
+      "basis": "record",
+      "conflict": true
+    },
+    {
+      "group": "token-cache",
+      "incident": "PM-014",
+      "pm_cause": "auth-sessions",
+      "record_chain": [
+        "token-cache",
+        "auth-sessions"
+      ],
+      "cause_service": "auth-sessions",
+      "root_service": "token-cache",
+      "fault": "eviction storm",
+      "basis": "record",
+      "conflict": false
+    },
+    {
+      "group": "token-cache",
+      "incident": "PM-031",
+      "pm_cause": "checkout-web",
+      "record_chain": [
+        "token-cache",
+        "checkout-web"
+      ],
+      "cause_service": "checkout-web",
+      "root_service": "token-cache",
+      "fault": "eviction storm",
+      "basis": "record",
+      "conflict": true
+    },
+    {
+      "group": "token-cache",
+      "incident": "PM-033",
+      "pm_cause": "tokeniser",
+      "record_chain": [
+        "token-cache",
+        "tokeniser"
+      ],
+      "cause_service": "tokeniser",
+      "root_service": "token-cache",
+      "fault": "eviction storm in token-cache, which led to thread pool saturation in tokeniser",
+      "basis": "record",
+      "conflict": true
+    },
+    {
+      "group": "token-cache",
+      "incident": "PM-048",
+      "pm_cause": "payments-authoriser",
+      "record_chain": [
+        "token-cache",
+        "payments-authoriser"
+      ],
+      "cause_service": "payments-authoriser",
+      "root_service": "token-cache",
+      "fault": "eviction storm in token-cache caused elevated latency, leading to dependency timeouts in payments-authoriser and failed card payments via merchant-api",
+      "basis": "both",
+      "conflict": false
+    },
+    {
+      "group": "token-cache",
+      "incident": "PM-049",
+      "pm_cause": "scheme-connector",
+      "record_chain": [
+        "token-cache",
+        "scheme-connector"
+      ],
+      "cause_service": "scheme-connector",
+      "root_service": "token-cache",
+      "fault": "eviction storm in token-cache, which caused a request queue backlog in scheme-connector",
+      "basis": "both",
+      "conflict": false
+    },
+    {
+      "group": "token-cache",
+      "incident": "PM-050",
+      "pm_cause": "hsm-proxy",
+      "record_chain": [
+        "token-cache",
+        "hsm-proxy"
+      ],
+      "cause_service": "hsm-proxy",
+      "root_service": "token-cache",
+      "fault": "eviction storm in token-cache, which caused connection pool exhaustion in hsm-proxy",
+      "basis": "both",
+      "conflict": true
+    },
+    {
+      "group": "token-cache",
+      "incident": "PM-052",
+      "pm_cause": "kyc-checks",
+      "record_chain": [
+        "token-cache",
+        "kyc-checks"
+      ],
+      "cause_service": "kyc-checks",
+      "root_service": "token-cache",
+      "fault": "eviction storm",
+      "basis": "record",
+      "conflict": true
+    },
+    {
+      "group": "token-cache",
+      "incident": "PM-055",
+      "pm_cause": "api-keys",
+      "record_chain": [
+        "token-cache",
+        "api-keys"
+      ],
+      "cause_service": "api-keys",
+      "root_service": "token-cache",
+      "fault": "eviction storm in token-cache, which cascaded into connection pool exhaustion in api-keys",
+      "basis": "both",
+      "conflict": true
+    },
+    {
+      "group": "token-cache",
+      "incident": "PM-057",
+      "pm_cause": "auth-sessions",
+      "record_chain": [
+        "token-cache",
+        "auth-sessions"
+      ],
+      "cause_service": "auth-sessions",
+      "root_service": "token-cache",
+      "fault": "eviction storm",
+      "basis": "both",
+      "conflict": false
+    },
+    {
+      "group": "token-cache",
+      "incident": "PM-062",
+      "pm_cause": "checkout-web",
+      "record_chain": [
+        "token-cache",
+        "checkout-web"
+      ],
+      "cause_service": "checkout-web",
+      "root_service": "token-cache",
+      "fault": "eviction storm",
+      "basis": "record",
+      "conflict": true
+    },
+    {
+      "group": "token-cache",
+      "incident": "PM-068",
+      "pm_cause": "tokeniser",
+      "record_chain": [
+        "token-cache",
+        "tokeniser"
+      ],
+      "cause_service": "tokeniser",
+      "root_service": "token-cache",
+      "fault": "eviction storm in token-cache, which caused thread pool saturation in tokeniser and failed card payments through payments-gateway",
+      "basis": "record",
+      "conflict": true
+    },
+    {
+      "group": "token-cache",
+      "incident": "PM-081",
+      "pm_cause": "payments-authoriser",
+      "record_chain": [
+        "token-cache",
+        "payments-authoriser"
+      ],
+      "cause_service": "payments-authoriser",
+      "root_service": "token-cache",
+      "fault": "eviction storm",
+      "basis": "both",
+      "conflict": false
+    },
+    {
+      "group": "token-cache",
+      "incident": "PM-088",
+      "pm_cause": "scheme-connector",
+      "record_chain": [
+        "token-cache",
+        "scheme-connector"
+      ],
+      "cause_service": "scheme-connector",
+      "root_service": "token-cache",
+      "fault": "eviction storm in token-cache, which caused a request queue backlog in scheme-connector",
+      "basis": "record",
+      "conflict": true
+    },
+    {
+      "group": "token-cache",
+      "incident": "PM-094",
+      "pm_cause": "hsm-proxy",
+      "record_chain": [
+        "token-cache",
+        "hsm-proxy"
+      ],
+      "cause_service": "hsm-proxy",
+      "root_service": "token-cache",
+      "fault": "eviction storm",
+      "basis": "record",
+      "conflict": true
+    },
+    {
+      "group": "token-cache",
+      "incident": "PM-095",
+      "pm_cause": "kyc-checks",
+      "record_chain": [
+        "token-cache",
+        "kyc-checks"
+      ],
+      "cause_service": "kyc-checks",
+      "root_service": "token-cache",
+      "fault": "eviction storm",
+      "basis": "both",
+      "conflict": false
+    },
+    {
+      "group": "token-cache",
+      "incident": "PM-110",
+      "pm_cause": "api-keys",
+      "record_chain": [
+        "token-cache",
+        "api-keys"
+      ],
+      "cause_service": "api-keys",
+      "root_service": "token-cache",
+      "fault": "eviction storm in token-cache, which led to connection pool exhaustion in api-keys",
+      "basis": "record",
+      "conflict": true
+    },
+    {
+      "group": "token-cache",
+      "incident": "PM-111",
+      "pm_cause": "auth-sessions",
+      "record_chain": [
+        "token-cache",
+        "auth-sessions"
+      ],
+      "cause_service": "auth-sessions",
+      "root_service": "token-cache",
+      "fault": "eviction storm",
+      "basis": "record",
+      "conflict": true
+    },
+    {
+      "group": "token-cache",
+      "incident": "PM-119",
+      "pm_cause": "checkout-web",
+      "record_chain": [
+        "token-cache",
+        "checkout-web"
+      ],
+      "cause_service": "checkout-web",
+      "root_service": "token-cache",
+      "fault": "eviction storm in token-cache, which triggered a retry storm in checkout-web",
+      "basis": "both",
+      "conflict": false
+    },
+    {
+      "group": "token-cache",
+      "incident": "PM-136",
+      "pm_cause": "tokeniser",
+      "record_chain": [
+        "token-cache",
+        "tokeniser"
+      ],
+      "cause_service": "tokeniser",
+      "root_service": "token-cache",
+      "fault": "eviction storm",
+      "basis": "record",
+      "conflict": true
+    },
+    {
+      "group": "other",
+      "incident": "PM-001",
+      "pm_cause": "reporting",
+      "record_chain": [
+        "reporting"
+      ],
+      "cause_service": "reporting",
+      "root_service": "reporting",
+      "fault": "node failure",
+      "basis": "both",
+      "conflict": false
+    },
+    {
+      "group": "other",
+      "incident": "PM-002",
+      "pm_cause": "webhook-dispatcher",
+      "record_chain": [
+        "webhook-dispatcher"
+      ],
+      "cause_service": "webhook-dispatcher",
+      "root_service": "webhook-dispatcher",
+      "fault": "bad deploy",
+      "basis": "both",
+      "conflict": false
+    },
+    {
+      "group": "other",
+      "incident": "PM-004",
+      "pm_cause": "event-bus",
+      "record_chain": [
+        "event-bus"
+      ],
+      "cause_service": "event-bus",
+      "root_service": "event-bus",
+      "fault": "flag misconfiguration",
+      "basis": "both",
+      "conflict": false
+    },
+    {
+      "group": "other",
+      "incident": "PM-006",
+      "pm_cause": "secrets-broker",
+      "record_chain": [
+        "secrets-broker"
+      ],
+      "cause_service": "secrets-broker",
+      "root_service": "secrets-broker",
+      "fault": "node failure",
+      "basis": "both",
+      "conflict": false
+    },
+    {
+      "group": "other",
+      "incident": "PM-008",
+      "pm_cause": "fx-rates",
+      "record_chain": [
+        "fx-rates"
+      ],
+      "cause_service": "fx-rates",
+      "root_service": "fx-rates",
+      "fault": "capacity",
+      "basis": "both",
+      "conflict": false
+    },
+    {
+      "group": "other",
+      "incident": "PM-009",
+      "pm_cause": "notification",
+      "record_chain": [
+        "notification"
+      ],
+      "cause_service": "notification",
+      "root_service": "notification",
+      "fault": "bad deploy",
+      "basis": "both",
+      "conflict": false
+    },
+    {
+      "group": "other",
+      "incident": "PM-010",
+      "pm_cause": "risk-rules",
+      "record_chain": [
+        "risk-rules"
+      ],
+      "cause_service": "risk-rules",
+      "root_service": "risk-rules",
+      "fault": "config error",
+      "basis": "both",
+      "conflict": false
+    },
+    {
+      "group": "other",
+      "incident": "PM-011",
+      "pm_cause": "checkout-web",
+      "record_chain": [
+        "checkout-web"
+      ],
+      "cause_service": "checkout-web",
+      "root_service": "checkout-web",
+      "fault": "config error",
+      "basis": "both",
+      "conflict": false
+    },
+    {
+      "group": "other",
+      "incident": "PM-012",
+      "pm_cause": "billing",
+      "record_chain": [
+        "billing"
+      ],
+      "cause_service": "billing",
+      "root_service": "billing",
+      "fault": "bad deploy",
+      "basis": "both",
+      "conflict": false
+    },
+    {
+      "group": "other",
+      "incident": "PM-015",
+      "pm_cause": "pricing",
+      "record_chain": [
+        "pricing"
+      ],
+      "cause_service": "pricing",
+      "root_service": "pricing",
+      "fault": "database failover",
+      "basis": "both",
+      "conflict": false
+    },
+    {
+      "group": "other",
+      "incident": "PM-016",
+      "pm_cause": "admin-portal",
+      "record_chain": [
+        "admin-portal"
+      ],
+      "cause_service": "admin-portal",
+      "root_service": "admin-portal",
+      "fault": "node failure",
+      "basis": "both",
+      "conflict": false
+    },
+    {
+      "group": "other",
+      "incident": "PM-018",
+      "pm_cause": "ledger-archive",
+      "record_chain": [
+        "ledger-archive"
+      ],
+      "cause_service": "ledger-archive",
+      "root_service": "ledger-archive",
+      "fault": "node failure",
+      "basis": "both",
+      "conflict": false
+    },
+    {
+      "group": "other",
+      "incident": "PM-020",
+      "pm_cause": "rate-limiter",
+      "record_chain": [
+        "rate-limiter"
+      ],
+      "cause_service": "rate-limiter",
+      "root_service": "rate-limiter",
+      "fault": "capacity",
+      "basis": "both",
+      "conflict": false
+    },
+    {
+      "group": "other",
+      "incident": "PM-022",
+      "pm_cause": "rate-limiter",
+      "record_chain": [
+        "rate-limiter"
+      ],
+      "cause_service": "rate-limiter",
+      "root_service": "rate-limiter",
+      "fault": "dependency latency",
+      "basis": "both",
+      "conflict": false
+    },
+    {
+      "group": "other",
+      "incident": "PM-023",
+      "pm_cause": "receipts",
+      "record_chain": [
+        "receipts"
+      ],
+      "cause_service": "receipts",
+      "root_service": "receipts",
+      "fault": "dependency latency",
+      "basis": "both",
+      "conflict": false
+    }
+  ]
+}

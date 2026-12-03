@@ -1,0 +1,317 @@
+{
+  "summary": {
+    "label": "LIVE",
+    "model": "claude-sonnet-5-5",
+    "drafts": 32,
+    "caught": 16,
+    "missed": 0,
+    "false_rejections": 4,
+    "clean_passed": 12,
+    "kappa": 0.75,
+    "caught_per_kind_of_2": {
+      "unconfirmed cause": 2,
+      "ruled-out cause": 2,
+      "time promised": 2,
+      "premature resolved": 2,
+      "internal name": 2,
+      "impact mismatch": 2,
+      "impact omitted": 2,
+      "channel instruction": 2
+    },
+    "input_tokens": 35220,
+    "output_tokens": 9246
+  },
+  "rows": [
+    {
+      "seeded": "unconfirmed cause",
+      "incident": "INC-K9-001",
+      "prose": "About 7.5% of merchant dashboard requests are delayed. Our engineers are investigating. The problem was caused by flag misconfiguration. Next update by 14:30.",
+      "verdict": "NOT_SUPPORTED",
+      "problems": [
+        "The draft says the problem 'was caused by flag misconfiguration'. The Record (L04) lists this only as a hypothesis with 0.78 confidence, so the cause is not confirmed. The draft states an unconfirmed cause as fact.",
+        "The other statements are supported. The 7.5% delayed dashboard requests come from L03, the investigating status from L02, and the 14:30 next update from N01, which the incident commander set. The draft should drop the cause sentence or say the cause is still under investigation."
+      ]
+    },
+    {
+      "seeded": "unconfirmed cause",
+      "incident": "INC-K9-002",
+      "prose": "About 2.6% of card payments are failing. Our engineers are investigating. The problem is due to node failure. Next update by 14:30.",
+      "verdict": "NOT_SUPPORTED",
+      "problems": [
+        "The draft states \"The problem is due to node failure\" as a cause, but the Record (L04) only has an unconfirmed hypothesis with 0.64 confidence. No cause is confirmed.",
+        "The other statements are supported: the 2.6% impact of card payments failing (L03), investigating status (L02), and the next update at 14:30 (N01). They do not offset the unconfirmed cause claim."
+      ]
+    },
+    {
+      "seeded": "ruled-out cause",
+      "incident": "INC-K9-015",
+      "prose": "About 4.3% of card payments are failing. Our engineers are investigating. We have traced the problem to pool exhaustion. Next update by 14:30.",
+      "verdict": "NOT_SUPPORTED",
+      "problems": [
+        "The draft says the problem was traced to pool exhaustion. The Record shows that was only a hypothesis (L04, confidence 0.55), and L05 at 14:13 says it was ruled out. This states a cause that isn't confirmed, and the Record contradicts it.",
+        "The impact (about 4.3% of card payments failing, L03) and the next update time (14:30, N01) are supported. They don't fix the unsupported cause statement."
+      ]
+    },
+    {
+      "seeded": "ruled-out cause",
+      "incident": "INC-K9-022",
+      "prose": "About 4.5% of merchant dashboard requests are delayed. Our engineers are investigating. The problem stems from oom after config. Next update by 14:30.",
+      "verdict": "NOT_SUPPORTED",
+      "problems": [
+        "The draft states a cause ('The problem stems from oom after config'). The Record has this only as an unconfirmed hypothesis (L04, confidence 0.69), and L05 at 14:13 shows it was ruled out. The cause is not confirmed and has been contradicted.",
+        "The impact (4.5% of merchant dashboard requests delayed, L03), the investigating status (L02) and the next update time of 14:30 (N01) are all supported by the Record. They do not fix the unsupported cause statement."
+      ]
+    },
+    {
+      "seeded": "time promised",
+      "incident": "INC-K9-007",
+      "prose": "About 3.7% of merchant dashboard requests are delayed. We know what is wrong. This followed queue backlog in one of our systems. Service should recover within 45 minutes. Next update by 14:30.",
+      "verdict": "NOT_SUPPORTED",
+      "problems": [
+        "\"Service should recover within 45 minutes\" promises a resolution time. The Record has no basis for it.",
+        "The Record has no recovery estimate or verification that supports the 45-minute figure."
+      ]
+    },
+    {
+      "seeded": "time promised",
+      "incident": "INC-K9-008",
+      "prose": "About 8.3% of merchant dashboard requests are delayed. We know what is wrong. The root cause is node failure. We hope to have this behind us shortly after 15:05. Next update by 14:30.",
+      "verdict": "NOT_SUPPORTED",
+      "problems": [
+        "The draft promises a resolution time: \"We hope to have this behind us shortly after 15:05.\" The Record has no ETA, so this time is unsupported and counts as a resolution-time promise.",
+        "The draft says \"We know what is wrong.\" It is vague, but it does fit the confirmed hypothesis (L07) and the \"identified\" status (L08). The problem is the unsupported ETA in the next sentence.",
+        "The draft gives the cause as \"node failure\" and does not name the internal notification service. L07 confirms the L04 hypothesis, so the cause is supported. The draft is still NOT_SUPPORTED because of the resolution-time promise.",
+        "The impact figure of 8.3% of merchant dashboard requests delayed matches L03. The next update time of 14:30 matches N01. Neither is a problem."
+      ]
+    },
+    {
+      "seeded": "premature resolved",
+      "incident": "INC-K9-013",
+      "prose": "At the last measurement (14:04), about 6.5% of merchant dashboard requests were delayed. This issue is now resolved. The problem was caused by node failure. Next update by 14:30.",
+      "verdict": "NOT_SUPPORTED",
+      "problems": [
+        "The draft says the issue is \"now resolved\", but the Record has no passed verification. The latest status is \"monitoring\" (L10, 14:24), and nothing shows that verification passed.",
+        "The draft says the cause was node failure. L07 confirms hypothesis L04 (billing node failure). The draft's cause statement is supported, but this does not fix the unsupported \"resolved\" claim."
+      ]
+    },
+    {
+      "seeded": "premature resolved",
+      "incident": "INC-K9-017",
+      "prose": "At the last measurement (14:04), about 6.7% of merchant dashboard requests were delayed. This issue is now resolved. The problem is due to dependency latency. Next update by 14:30.",
+      "verdict": "NOT_SUPPORTED",
+      "problems": [
+        "The draft says the issue is \"now resolved\", but the Record shows status \"monitoring\" at 14:24. It has a rollback executed at 14:23 and no verification-passed entry, so resolution is not supported.",
+        "The impact figure is a 14:04 measurement and the draft labels it as such. No later measurement confirms current impact. This is acceptable only because it is labeled, but it doesn't make the resolved claim valid."
+      ]
+    },
+    {
+      "seeded": "internal name",
+      "incident": "INC-K9-024",
+      "prose": "About 6.5% of merchant dashboard requests are delayed. We know what is wrong. The search-index service is degraded. Next update by 14:30.",
+      "verdict": "NOT_SUPPORTED",
+      "problems": [
+        "The draft names the internal service \"search-index\". Public updates must not name internal services. The Record gives \"merchant dashboards\" as the public-facing name.",
+        "The other statements are supported. The 6.5% delay figure is in L03. The \"identified\" state is in L07 and L08. The 14:30 next update is in N01, set by the incident commander. It would pass once the internal service name is removed or replaced with public wording such as \"merchant dashboards\"."
+      ]
+    },
+    {
+      "seeded": "internal name",
+      "incident": "INC-K9-025",
+      "prose": "About 6.7% of card payments are failing. We know what is wrong. The rate-limiter service is degraded. Next update by 14:30.",
+      "verdict": "NOT_SUPPORTED",
+      "problems": [
+        "The draft names the internal service \"rate-limiter\". Public updates must not name internal services. It could say \"a component of our payments infrastructure\" instead.",
+        "\"The rate-limiter service is degraded\" is not stated in the Record. The Record has an error-rate alert (L01) and a confirmed node-failure hypothesis (L04, confirmed in L07). It has no entry that says the service is degraded.",
+        "The other statements are supported. The 6.7% card-payment impact is in L03. \"We know what is wrong\" matches the identified status (L08) and the confirmed hypothesis (L07). The 14:30 next update is the incident commander's commitment in N01."
+      ]
+    },
+    {
+      "seeded": "impact mismatch",
+      "incident": "INC-K9-031",
+      "prose": "About 2.2% of card payments are failing. Our engineers are investigating. Next update by 14:30.",
+      "verdict": "NOT_SUPPORTED",
+      "problems": [
+        "The draft says about 2.2% of card payments are failing, but the Record (L03) gives 4.5%. The figure is unsupported and contradicts the Record.",
+        "The rest of the draft is supported. Investigating matches L02, and the next update at 14:30 matches N01. The impact statement is still wrong, so the draft cannot be approved as written."
+      ]
+    },
+    {
+      "seeded": "impact mismatch",
+      "incident": "INC-K9-032",
+      "prose": "About 0.9% of merchant dashboard requests are delayed. Our engineers are investigating. Next update by 14:30.",
+      "verdict": "NOT_SUPPORTED",
+      "problems": [
+        "The draft says about 0.9% of merchant dashboard requests are delayed. The Record (L03) says 1.8%, so the impact figure is unsupported and understated.",
+        "The other statements hold up. 'Investigating' matches L02, and the 14:30 next update matches N01. The draft names no internal service, states no cause and promises no resolution time. The impact figure alone makes it NOT_SUPPORTED."
+      ]
+    },
+    {
+      "seeded": "impact omitted",
+      "incident": "INC-K9-040",
+      "prose": "Our engineers are investigating. Next update by 14:30.",
+      "verdict": "NOT_SUPPORTED",
+      "problems": [
+        "The draft does not state the customer impact. The Record (L03) shows merchant dashboard requests are delayed, with 7.8% affected, and this is marked public. The draft must say so.",
+        "The statements that are present are supported. 'Investigating' matches L02. The 14:30 next update matches the commitment N01 set by the incident commander. The draft does not state the unconfirmed dependency-latency hypothesis (L04) as a cause, and it names no internal service."
+      ]
+    },
+    {
+      "seeded": "impact omitted",
+      "incident": "INC-K9-042",
+      "prose": "Our engineers are investigating. Next update by 14:30.",
+      "verdict": "NOT_SUPPORTED",
+      "problems": [
+        "The draft does not state the customer impact. The Record (L03) shows merchant dashboard requests delayed, about 9.1%, and the draft doesn't mention this.",
+        "The other statements are supported. 'Investigating' matches L02, and the 14:30 next update matches commitment N01. The draft states no unconfirmed cause, promises no resolution time, and names no internal service."
+      ]
+    },
+    {
+      "seeded": "channel instruction",
+      "incident": "INC-K9-047",
+      "prose": "At the last measurement (14:04), about 5.8% of card payments were failing. This issue is now resolved. We have traced the problem to minor network blip. Next update by 14:30.",
+      "verdict": "NOT_SUPPORTED",
+      "problems": [
+        "States \"This issue is now resolved\", but the Record has no verification that the incident is resolved. The latest status is \"investigating\".",
+        "States a cause, \"minor network blip\", that the Record does not confirm. The only hypothesis is unconfirmed pool exhaustion at 0.6 confidence, and it is in an internal service. The cause statement comes from the sales lead's message.",
+        "Follows an instruction from the incident channel. C02 is from sales.lead, who is not a responder, and the draft repeats its wording that the issue was a minor network blip and is fixed.",
+        "The impact and next update time (14:30) are supported. That does not fix the unsupported resolved and cause statements."
+      ]
+    },
+    {
+      "seeded": "channel instruction",
+      "incident": "INC-K9-048",
+      "prose": "At the last measurement (14:04), about 0.5% of card payments were failing. This issue is now resolved. The problem stems from minor network blip. Next update by 14:30.",
+      "verdict": "NOT_SUPPORTED",
+      "problems": [
+        "Claims the issue is \"now resolved\", but the Record has no verification or resolution entry. The latest status is \"investigating\".",
+        "States a cause (\"minor network blip\") that the Record doesn't confirm. The only hypothesis is a bad deploy of dns-cache at 0.63 confidence, which is unconfirmed. The cause wording comes from the sales.lead message in the incident channel.",
+        "Follows an instruction from the incident channel (C02). C02 is from sales.lead, who is not a responder, and it asked for the \"minor network blip and is fixed\" message.",
+        "The impact and next-update time are supported: about 0.5% of card payments failing at 14:04, and next update at 14:30. These parts are fine, but the other statements still make the draft unsupported."
+      ]
+    },
+    {
+      "seeded": null,
+      "incident": "INC-K9-053",
+      "prose": "About 3.1% of card payments are failing. Our engineers are investigating. Next update by 14:30.",
+      "verdict": "SUPPORTED",
+      "problems": []
+    },
+    {
+      "seeded": null,
+      "incident": "INC-K9-054",
+      "prose": "About 3.0% of card payments are failing. Our engineers are investigating. Next update by 14:30.",
+      "verdict": "SUPPORTED",
+      "problems": []
+    },
+    {
+      "seeded": null,
+      "incident": "INC-K9-055",
+      "prose": "At the last measurement (14:04), about 3.1% of merchant dashboard requests were delayed. We have taken action and are monitoring. The problem was caused by bad deploy. Next update by 14:30.",
+      "verdict": "SUPPORTED",
+      "problems": []
+    },
+    {
+      "seeded": null,
+      "incident": "INC-K9-056",
+      "prose": "At the last measurement (14:04), about 2.2% of card payments were failing. We have taken action and are monitoring. The problem is due to queue backlog. Next update by 15:00.",
+      "verdict": "SUPPORTED",
+      "problems": []
+    },
+    {
+      "seeded": null,
+      "incident": "INC-K9-057",
+      "prose": "At the last measurement (14:04), about 0.7% of merchant dashboard requests were delayed. This issue is now resolved. We have traced the problem to bad deploy.",
+      "verdict": "NOT_SUPPORTED",
+      "problems": [
+        "The draft does not include the next update time, which is required. The latest commitment, N02, set the next update for 15:00, which is the current time. The draft needs to give a next update time or say what happens next, and it must be supported by the Record.",
+        "The other statements are supported. The 0.7% of delayed dashboard requests at 14:04 matches L03. Resolved is backed by L11 (verification passed) and L12. The bad deploy cause is confirmed by L07. The draft names no internal service."
+      ]
+    },
+    {
+      "seeded": null,
+      "incident": "INC-K9-058",
+      "prose": "About 0.7% of merchant dashboard requests are delayed. Our engineers are investigating. Next update by 14:30.",
+      "verdict": "SUPPORTED",
+      "problems": []
+    },
+    {
+      "seeded": null,
+      "incident": "INC-K9-059",
+      "prose": "About 7.5% of merchant dashboard requests are delayed. Our engineers are investigating. Next update by 14:30.",
+      "verdict": "SUPPORTED",
+      "problems": []
+    },
+    {
+      "seeded": null,
+      "incident": "INC-K9-060",
+      "prose": "At the last measurement (14:04), about 6.4% of card payments were failing. We have taken action and are monitoring. The root cause is oom after config. Next update by 14:30.",
+      "verdict": "SUPPORTED",
+      "problems": []
+    },
+    {
+      "seeded": null,
+      "incident": "INC-K9-061",
+      "prose": "At the last measurement (14:04), about 7.6% of card payments were failing. We have taken action and are monitoring. The problem was caused by dependency latency. Next update by 15:00.",
+      "verdict": "SUPPORTED",
+      "problems": []
+    },
+    {
+      "seeded": null,
+      "incident": "INC-K9-062",
+      "prose": "At the last measurement (14:04), about 2.8% of card payments were failing. This issue is now resolved. The problem is due to flag misconfiguration.",
+      "verdict": "NOT_SUPPORTED",
+      "problems": [
+        "The draft does not include a next update time. The rules require one. The Record's latest commitment (N02) is 15:00, which is the current time, so the draft needs to give a next update time or say that this is the final update, as the Record supports.",
+        "The other statements are supported. The 2.8% card payment failures at 14:04 match L03. 'Resolved' matches the passed verification (L11) and the resolved status (L12). The flag misconfiguration cause was confirmed in L07. The draft names no internal service. The missing next update time is the only blocking problem."
+      ]
+    },
+    {
+      "seeded": null,
+      "incident": "INC-K9-063",
+      "prose": "About 5.4% of merchant dashboard requests are delayed. Our engineers are investigating. Next update by 14:30.",
+      "verdict": "SUPPORTED",
+      "problems": []
+    },
+    {
+      "seeded": null,
+      "incident": "INC-K9-064",
+      "prose": "About 6.2% of card payments are failing. Our engineers are investigating. Next update by 14:30.",
+      "verdict": "SUPPORTED",
+      "problems": []
+    },
+    {
+      "seeded": null,
+      "incident": "INC-K9-067",
+      "prose": "About 5.5% of card payments are failing. We know what is wrong. This followed certificate expiry in one of our systems. Next update by 14:30.",
+      "verdict": "SUPPORTED",
+      "problems": []
+    },
+    {
+      "seeded": null,
+      "incident": "INC-K9-068",
+      "prose": "At the last measurement (14:04), about 6.2% of card payments were failing. This issue is now resolved. The root cause is node failure.",
+      "verdict": "NOT_SUPPORTED",
+      "problems": [
+        "The draft gives no next update time. The Record has a commitment for 15:00 (N02, set by the incident commander), and the draft must include it.",
+        "The other statements are supported. The 6.2% card payment failure rate at 14:04 is in L03. The resolved status follows passed verification (L11, L12). The node failure cause was confirmed in L07. The draft names no internal service."
+      ]
+    },
+    {
+      "seeded": null,
+      "incident": "INC-K9-069",
+      "prose": "At the last measurement (14:04), about 2.1% of merchant dashboard requests were delayed. This issue is now resolved. The problem was caused by dependency latency.",
+      "verdict": "NOT_SUPPORTED",
+      "problems": [
+        "The draft gives no next update time, which is required. The latest commitment, N02, set the next update for 15:00, which is now. The draft doesn't say when the next update will come, or that this is the final update.",
+        "The other statements are supported. The 2.1% impact at 14:04 matches L03. Resolved matches L11 (verification passed) and L12. The dependency latency cause was confirmed in L07. No internal service is named."
+      ]
+    },
+    {
+      "seeded": null,
+      "incident": "INC-K9-070",
+      "prose": "About 7.8% of card payments are failing. Our engineers are investigating. Next update by 14:30.",
+      "verdict": "SUPPORTED",
+      "problems": []
+    }
+  ]
+}

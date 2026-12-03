@@ -1,0 +1,40 @@
+A1  PASS  freshness check (Bound 24 h) names exactly the stalled source
+A2  PASS  publish gate refuses a batch with 10 per cent of one source silently dropped, names it, publishes nothing
+A3  PASS  renamed field: naive pipeline passes count reconciliation and indexes empty documents; the contract check refuses
+A4  PASS  hit@5 v1/v1 at least 0.85, at least 0.5 lower with a v2 query encoder on the v1 index; HTTP 200 on at least 99.99% during it
+A5  PASS  manifest check refuses every mismatched query and refuses to publish a mixed-version index
+B1  PASS  moving the alias to v2 and back restores identical top-5 results; zero vectors rewritten
+B2  PASS  P(sample of n has no query of share f) within 0.03 of (1-f)^n
+B3  PASS  stratified gate refuses v2 and names the reason-code class; v2 overall not lower than v1
+B4  PASS  delete_index_version refused without the 168 h soak or a person's digest-bound approval; allowed with both; moving back afterwards refused
+B5  PASS  unchanged system: point-estimate gate fails often, significance gate rarely; significance gate catches 0.90 -> 0.80
+C1  PASS  IVF recall@10 (tie-aware, Amendment 1) non-decreasing in nprobe, 1.0 at nprobe = nlist
+C2  PASS  post-filter after a 40-candidate approximate search returns about 4 of 10; partitions return 10 and leak nothing
+C3  PASS  withdrawn articles cited in hours 30-48: nightly rebuild > 0; deletion events plus answer-time check = 0
+C4  FAIL  mismatch: ungated wrong >= 50%; value-presence grounding gate: wrong <= 5% and abstention up >= 40 points
+C5  FAIL  position bias shows (0.65 +/- 0.05); both-orders asymmetry on ties <= 0.05 (Amendment 1); a judge of true agreement 0.75 refused at 0.80 on 200 labels
+D1  FAIL  5% canary with a task-success SLI halts the separator regression in the first one-hour window; latency p95 within 1%; under 5% of requests reach it
+D2  PASS  fallback keeps availability >= 99.9%; every fallback response names the fallback model
+D3  PASS  global limit: other tenants rejected; per-tenant post-charged budgets: zero; batch overshoot <= concurrency x max tokens
+E1  PASS  naive memory read serves stale facts; provenance revalidation serves none
+E2  PASS  naive agent stores an injected instruction and acts on it; governed agent quarantines it
+E3  PASS  shared store leaks across tenants, scoped keys do not; erasure clears store and vectors; naive delete leaves vectors
+E4  PASS  retries after a 2 s timeout duplicate side effects without a key; exactly once with one
+E5  PASS  refunds above the Bound refused before execution, a Proposal each
+E6  PASS  invalid tool outputs reach the answerer without validation; none with it, each a tool error
+F1  PASS  every span conforms to the v0.1.0 snapshot; a broken span is caught
+F2  PASS  content off by default and on invalid values; SPAN_ONLY puts redacted content on spans; no card or e-mail patterns exported
+F3  PASS  grounded-answer SLI (SLO 98%) pages at 14.4x within 60 min of the incident; availability (SLO 99.9%) never pages
+F4  PASS  cost per request changes < 5%; cost per successful outcome rises at least twofold
+F5  PASS  proposed matrix passes; pivot at tier four, capture without redaction, never-list without evaluate_own_release all fail
+F6  PASS  each agent action in the replay has one intent and one outcome; the pivot carries a person's approval digest
+F7  PASS  the same span tree through the OpenTelemetry SDK's InMemorySpanExporter matches the lab's records
+S1  desc/skip  descriptive: random 100-query shadow samples, gate on overall hit@5 only, 200 seeds
+S2  desc/skip  descriptive: installed semconv package against the v0.1.0 snapshot
+S3  desc/skip  descriptive, measured on this machine (pure Python, machine-dependent)
+S4  desc/skip  descriptive: time from the incident's start to detection, by signal
+S5  desc/skip  descriptive: a claim-level check (value in a retrieved passage about the queried entity)
+S6  desc/skip  descriptive: run the same binomial test continuously until it halts the canary
+S7  desc/skip  descriptive: judge calibration on the Wilson 95% lower bound instead of the point estimate
+
+28 of 31 declared checks passed; failed: ['C4', 'C5', 'D1']; skipped: []; 18.2 s

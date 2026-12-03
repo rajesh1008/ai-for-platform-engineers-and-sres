@@ -1,0 +1,41 @@
+# Retired: kept so the Record of any past run that loaded it can still be read.
+id: rb-legacy-3ds-timeouts
+version: 1
+owner: payments-core
+applies_to:
+  services:
+  - legacy-3ds
+  alerts:
+  - Legacy3dsTimeouts
+parameters:
+  service:
+    source: alert.labels:service
+    type: service
+  namespace:
+    source: alert.labels:namespace
+    type: namespace
+preconditions:
+- read: alert_firing
+  op: ==
+  value: true
+flags: []
+steps:
+- tool: query_metrics
+  tier: 1
+  args:
+    service: '{service}'
+    metric: p99_ms
+- tool: get_events
+  tier: 1
+  args:
+    namespace: '{namespace}'
+postconditions: []
+escalation:
+  rota: payments-core-primary
+  when: always
+tests: []
+notes: converted from the wiki
+retired:
+  'on': '2026-11-10'
+  reason: describes a service that no longer exists (legacy-3ds)
+  by: make run-ch05 step A, confirmed by owner

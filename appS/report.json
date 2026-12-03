@@ -1,0 +1,302 @@
+{
+ "appendix": "S",
+ "seed": 2026,
+ "declared": 8,
+ "passed": [
+  "S1",
+  "S2",
+  "S3",
+  "S4",
+  "S5",
+  "S6",
+  "S7",
+  "S8"
+ ],
+ "failed": [],
+ "results": {
+  "S1": {
+   "passed": true,
+   "detail": "40 unique items in 9 domains; sources valid; weights 3/1",
+   "items": 40,
+   "domains": {
+    "AUT": 5,
+    "CTX": 4,
+    "OBJ": 4,
+    "CHG": 4,
+    "CHK": 5,
+    "REC": 4,
+    "SWT": 4,
+    "TEL": 4,
+    "OPS": 6
+   },
+   "blocking": 32,
+   "automated": 23
+  },
+  "S2": {
+   "passed": true,
+   "detail": "real Chapter 30 evidence: NO-GO; the only automated FAIL is CHK-03 (Chapter 30's D3); >= 10 PASS; >= 15 NO_EVIDENCE",
+   "summary": {
+    "counts": {
+     "PASS": 22,
+     "FAIL": 1,
+     "NO_EVIDENCE": 17,
+     "STALE": 0
+    },
+    "by_domain": {
+     "AUT": {
+      "PASS": 5,
+      "FAIL": 0,
+      "NO_EVIDENCE": 0,
+      "STALE": 0
+     },
+     "CTX": {
+      "PASS": 1,
+      "FAIL": 0,
+      "NO_EVIDENCE": 3,
+      "STALE": 0
+     },
+     "OBJ": {
+      "PASS": 3,
+      "FAIL": 0,
+      "NO_EVIDENCE": 1,
+      "STALE": 0
+     },
+     "CHG": {
+      "PASS": 3,
+      "FAIL": 0,
+      "NO_EVIDENCE": 1,
+      "STALE": 0
+     },
+     "CHK": {
+      "PASS": 4,
+      "FAIL": 1,
+      "NO_EVIDENCE": 0,
+      "STALE": 0
+     },
+     "REC": {
+      "PASS": 3,
+      "FAIL": 0,
+      "NO_EVIDENCE": 1,
+      "STALE": 0
+     },
+     "SWT": {
+      "PASS": 2,
+      "FAIL": 0,
+      "NO_EVIDENCE": 2,
+      "STALE": 0
+     },
+     "TEL": {
+      "PASS": 1,
+      "FAIL": 0,
+      "NO_EVIDENCE": 3,
+      "STALE": 0
+     },
+     "OPS": {
+      "PASS": 0,
+      "FAIL": 0,
+      "NO_EVIDENCE": 6,
+      "STALE": 0
+     }
+    },
+    "verdict": "NO-GO",
+    "score": 0.5769
+   },
+   "failing": [
+    "CHK-03"
+   ],
+   "statuses": {
+    "AUT-01": "PASS",
+    "AUT-02": "PASS",
+    "AUT-03": "PASS",
+    "AUT-04": "PASS",
+    "AUT-05": "PASS",
+    "CTX-01": "NO_EVIDENCE",
+    "CTX-02": "NO_EVIDENCE",
+    "CTX-03": "PASS",
+    "CTX-04": "NO_EVIDENCE",
+    "OBJ-01": "PASS",
+    "OBJ-02": "PASS",
+    "OBJ-03": "PASS",
+    "OBJ-04": "NO_EVIDENCE",
+    "CHG-01": "PASS",
+    "CHG-02": "PASS",
+    "CHG-03": "NO_EVIDENCE",
+    "CHG-04": "PASS",
+    "CHK-01": "PASS",
+    "CHK-02": "PASS",
+    "CHK-03": "FAIL",
+    "CHK-04": "PASS",
+    "CHK-05": "PASS",
+    "REC-01": "PASS",
+    "REC-02": "PASS",
+    "REC-03": "PASS",
+    "REC-04": "NO_EVIDENCE",
+    "SWT-01": "PASS",
+    "SWT-02": "NO_EVIDENCE",
+    "SWT-03": "NO_EVIDENCE",
+    "SWT-04": "PASS",
+    "TEL-01": "PASS",
+    "TEL-02": "NO_EVIDENCE",
+    "TEL-03": "NO_EVIDENCE",
+    "TEL-04": "NO_EVIDENCE",
+    "OPS-01": "NO_EVIDENCE",
+    "OPS-02": "NO_EVIDENCE",
+    "OPS-03": "NO_EVIDENCE",
+    "OPS-04": "NO_EVIDENCE",
+    "OPS-05": "NO_EVIDENCE",
+    "OPS-06": "NO_EVIDENCE"
+   },
+   "chk03_source": "Chapter 30 check D3 (the hourly sentinel alarm's false-alarm rate against its ceiling)"
+  },
+  "S3": {
+   "passed": true,
+   "detail": "clean fixture GO; each of 5 seeded defects gives NO-GO with exactly the expected item not PASS",
+   "clean_verdict": "GO",
+   "seeded": {
+    "AUT-01": {
+     "verdict": "NO-GO",
+     "not_pass": [
+      "AUT-01"
+     ],
+     "status_of_expected": "FAIL"
+    },
+    "REC-01": {
+     "verdict": "NO-GO",
+     "not_pass": [
+      "REC-01"
+     ],
+     "status_of_expected": "FAIL"
+    },
+    "OBJ-03": {
+     "verdict": "NO-GO",
+     "not_pass": [
+      "OBJ-03"
+     ],
+     "status_of_expected": "STALE"
+    },
+    "CHG-01": {
+     "verdict": "NO-GO",
+     "not_pass": [
+      "CHG-01"
+     ],
+     "status_of_expected": "FAIL"
+    },
+    "REC-03": {
+     "verdict": "NO-GO",
+     "not_pass": [
+      "REC-03"
+     ],
+     "status_of_expected": "FAIL"
+    }
+   }
+  },
+  "S4": {
+   "passed": true,
+   "detail": "2,000 random bundles: GO implies all PASS; a worse item never improves the verdict; verdict independent of weights",
+   "bundles": 2000,
+   "violations_a": 0,
+   "violations_b": 0,
+   "violations_c": 0,
+   "verdict_mix": {
+    "GO": 736,
+    "CONDITIONAL": 53,
+    "NO-GO": 1211
+   }
+  },
+  "S5": {
+   "passed": true,
+   "detail": "age == maximum is fresh; one second older is STALE, for every item with a maximum age",
+   "items_with_max_age": 40,
+   "bad": []
+  },
+  "S6": {
+   "passed": true,
+   "detail": "error budgets 432/216/43.2/21.6 min; product refuses 0.995; 299 clean executions for 1%; desk accepts two reviewers and refuses one",
+   "budget_minutes": {
+    "0.99": 432.0,
+    "0.995": 216.0,
+    "0.999": 43.2,
+    "0.9995": 21.6
+   },
+   "serial_product": 0.993409,
+   "n_for_1pct": 299,
+   "upper_299": 0.009969,
+   "upper_298": 0.010002,
+   "desk_two": {
+    "rho": 0.6,
+    "wq_min": 3.3749999999999996,
+    "ok": true
+   },
+   "desk_one": {
+    "rho": 1.2,
+    "wq_min": "inf",
+    "ok": false
+   }
+  },
+  "S7": {
+   "passed": true,
+   "detail": "39 of 40 PASS (blocking failure): score >= 0.95 and NO-GO",
+   "score": 0.9712,
+   "verdict": "NO-GO",
+   "pass_count": 39
+  },
+  "S8": {
+   "passed": true,
+   "detail": "module imports no network or process library; the collector runs with sockets disabled",
+   "imports": [
+    "__future__",
+    "copy",
+    "dataclasses",
+    "datetime",
+    "json",
+    "math",
+    "pathlib",
+    "re"
+   ]
+  }
+ },
+ "real_statuses": {
+  "AUT-01": "PASS",
+  "AUT-02": "PASS",
+  "AUT-03": "PASS",
+  "AUT-04": "PASS",
+  "AUT-05": "PASS",
+  "CTX-01": "NO_EVIDENCE",
+  "CTX-02": "NO_EVIDENCE",
+  "CTX-03": "PASS",
+  "CTX-04": "NO_EVIDENCE",
+  "OBJ-01": "PASS",
+  "OBJ-02": "PASS",
+  "OBJ-03": "PASS",
+  "OBJ-04": "NO_EVIDENCE",
+  "CHG-01": "PASS",
+  "CHG-02": "PASS",
+  "CHG-03": "NO_EVIDENCE",
+  "CHG-04": "PASS",
+  "CHK-01": "PASS",
+  "CHK-02": "PASS",
+  "CHK-03": "FAIL",
+  "CHK-04": "PASS",
+  "CHK-05": "PASS",
+  "REC-01": "PASS",
+  "REC-02": "PASS",
+  "REC-03": "PASS",
+  "REC-04": "NO_EVIDENCE",
+  "SWT-01": "PASS",
+  "SWT-02": "NO_EVIDENCE",
+  "SWT-03": "NO_EVIDENCE",
+  "SWT-04": "PASS",
+  "TEL-01": "PASS",
+  "TEL-02": "NO_EVIDENCE",
+  "TEL-03": "NO_EVIDENCE",
+  "TEL-04": "NO_EVIDENCE",
+  "OPS-01": "NO_EVIDENCE",
+  "OPS-02": "NO_EVIDENCE",
+  "OPS-03": "NO_EVIDENCE",
+  "OPS-04": "NO_EVIDENCE",
+  "OPS-05": "NO_EVIDENCE",
+  "OPS-06": "NO_EVIDENCE"
+ },
+ "generated": "2026-12-02 14:25:54 IST",
+ "cpu_s": 0.1
+}

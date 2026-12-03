@@ -1,0 +1,4 @@
+            missing = sorted(set(TOOLED) - set(m.never))
+>           assert missing == [], f"{f} is missing never-list items {missing}"
+E           AssertionError: authority-v1.yaml is missing never-list items ['modify_rbac']
+tests/test_never_list.py:22: AssertionError

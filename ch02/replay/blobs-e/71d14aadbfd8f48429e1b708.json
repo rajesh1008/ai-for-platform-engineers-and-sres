@@ -1,0 +1,1 @@
+{"env":{"FRAUD_API_TOKEN":"[REDACTED:secret:6c5ea3c6]","FRAUD_RULES_CACHE_MB":"2048"},"last_state":"Terminated: OOMKilled (exit 137) at 03:03","limits":{"cpu":"1","memory":"1.5Gi"},"owner":"Deployment/authoriser","replicas_of_owner":3}

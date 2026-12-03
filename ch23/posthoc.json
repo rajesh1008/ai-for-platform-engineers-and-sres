@@ -1,0 +1,38 @@
+{
+ "PH1": {
+  "draws": 500,
+  "restarts_always_6": true,
+  "median_below": 0.0,
+  "p10": 0,
+  "p90": 58,
+  "share_ge_120": 0.006,
+  "share_zero": 0.518,
+  "max": 120
+ },
+ "PH2": {
+  "exercises": 2000,
+  "true_within": 0.855,
+  "share_pass_0_9": 0.289,
+  "p10": 0.775,
+  "p90": 0.925
+ },
+ "PH3": {
+  "signatures": 12,
+  "restarts": 6,
+  "per_deployment": {
+   "authoriser-a": 2,
+   "authoriser-b": 2,
+   "authoriser-c": 2
+  },
+  "last_restart": 726,
+  "page": 545,
+  "demotion": 1145,
+  "last_signature": 1189.0,
+  "refused_by_bound_before_demotion": 5,
+  "stopped_by": "Bound exhausted (two per Deployment) before the demotion"
+ },
+ "PH4": {
+  "gap_unrounded": -0.00023892280520598774,
+  "over_40_weeks": 6
+ }
+}

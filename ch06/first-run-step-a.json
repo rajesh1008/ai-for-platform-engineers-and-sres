@@ -1,0 +1,28 @@
+{
+ "scoped_floor_0.2": {
+  "change_caused": 77,
+  "non_change": 43,
+  "first": 63,
+  "top3": 75,
+  "abstained_on_change": 2,
+  "accused_non_change": 31,
+  "by_kind": {
+   "config": {
+    "n": 12,
+    "first": 9
+   },
+   "infra": {
+    "n": 17,
+    "first": 14
+   },
+   "flag": {
+    "n": 14,
+    "first": 11
+   },
+   "deploy": {
+    "n": 34,
+    "first": 29
+   }
+  }
+ }
+}

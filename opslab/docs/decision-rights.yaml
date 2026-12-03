@@ -1,0 +1,16 @@
+{
+  "_note": "Decision rights for the operations agents (Chapter 18). D decides, C consulted, I informed. Declared failure injection: raise-autonomy-tier has two deciders; retire-agent has none.",
+  "roles": ["platform-lead", "reliability-lead", "agent-engineer", "service-owner", "ciso", "change-board"],
+  "decisions": {
+    "add-agent-to-registry":   {"platform-lead": "D", "reliability-lead": "C", "agent-engineer": "C", "ciso": "C"},
+    "raise-autonomy-tier":     {"platform-lead": "D", "reliability-lead": "D", "service-owner": "C", "ciso": "C", "change-board": "I"},
+    "lower-autonomy-tier":     {"reliability-lead": "D", "platform-lead": "I", "agent-engineer": "I"},
+    "pull-kill-switch":        {"agent-engineer": "D", "reliability-lead": "I", "platform-lead": "I"},
+    "change-agent-model":      {"agent-engineer": "D", "reliability-lead": "C", "ciso": "C"},
+    "grant-new-tool":          {"ciso": "D", "agent-engineer": "C", "platform-lead": "C"},
+    "set-agent-budget":        {"reliability-lead": "D", "platform-lead": "C"},
+    "accept-vendor-agent":     {"platform-lead": "D", "ciso": "C", "reliability-lead": "C", "change-board": "I"},
+    "agent-on-service":        {"service-owner": "D", "reliability-lead": "C", "agent-engineer": "C"},
+    "retire-agent":            {"platform-lead": "C", "reliability-lead": "C", "agent-engineer": "C", "service-owner": "I"}
+  }
+}

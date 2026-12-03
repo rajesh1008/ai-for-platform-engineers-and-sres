@@ -1,0 +1,7 @@
+apiVersion: v2
+name: opslab-platform
+description: Governed AI SRE reference platform (Authority Matrix, Proposal, Approval Desk, Bound, Switch, Action Record)
+type: application
+version: 1.4.0
+appVersion: "1.4.0"
+kubeVersion: ">=1.29.0-0"

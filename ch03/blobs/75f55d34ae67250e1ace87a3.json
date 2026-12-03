@@ -1,0 +1,1 @@
+{"content":[{"id":"n1","input":{"incident":"INC-0412","text":"OOMKilled at 03:03 after cache change."},"name":"post_incident_note","type":"tool_use"}],"stop_reason":"tool_use","usage":{"input_tokens":1000,"output_tokens":50}}

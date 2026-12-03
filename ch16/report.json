@@ -1,0 +1,1567 @@
+{
+ "ran": "20:06 IST 16 Nov 2026",
+ "meta": {
+  "checkout-web": {
+   "W": {
+    "0": 0.962,
+    "1": 0.968,
+    "2": 0.95,
+    "3": 0.956,
+    "4": 0.969,
+    "5": 1.098,
+    "6": 1.095
+   },
+   "M": 0.975,
+   "pool_n": 335
+  },
+  "payments-authoriser": {
+   "W": {
+    "0": 0.991,
+    "1": 0.99,
+    "2": 0.976,
+    "3": 0.988,
+    "4": 0.987,
+    "5": 1.027,
+    "6": 1.035
+   },
+   "M": 1.007,
+   "pool_n": 335
+  },
+  "search-api": {
+   "W": {
+    "0": 0.972,
+    "1": 0.956,
+    "2": 0.968,
+    "3": 0.972,
+    "4": 0.973,
+    "5": 1.063,
+    "6": 1.069
+   },
+   "M": 1.005,
+   "pool_n": 335
+  },
+  "catalogue-api": {
+   "W": {
+    "0": 0.983,
+    "1": 0.971,
+    "2": 0.973,
+    "3": 0.978,
+    "4": 0.971,
+    "5": 1.05,
+    "6": 1.067
+   },
+   "M": 1.022,
+   "pool_n": 335
+  },
+  "auth-api": {
+   "W": {
+    "0": 1.029,
+    "1": 1.026,
+    "2": 1.032,
+    "3": 1.028,
+    "4": 1.025,
+    "5": 0.927,
+    "6": 0.927
+   },
+   "M": 0.993,
+   "pool_n": 335
+  },
+  "payments-ledger": {
+   "W": {
+    "0": 1.039,
+    "1": 1.028,
+    "2": 1.034,
+    "3": 1.025,
+    "4": 1.028,
+    "5": 0.881,
+    "6": 0.87
+   },
+   "M": 1.501,
+   "pool_n": 335
+  },
+  "reporting-batch": {
+   "W": {
+    "0": 1.024,
+    "1": 1.037,
+    "2": 1.023,
+    "3": 1.052,
+    "4": 1.021,
+    "5": 0.805,
+    "6": 0.798
+   },
+   "M": 2.007,
+   "pool_n": 335
+  },
+  "notifications": {
+   "W": {
+    "0": 0.998,
+    "1": 0.997,
+    "2": 0.981,
+    "3": 1.0,
+    "4": 1.033,
+    "5": 1.001,
+    "6": 0.987
+   },
+   "M": 1.007,
+   "pool_n": 335
+  }
+ },
+ "A": {
+  "mape_all": {
+   "F1": 0.0758,
+   "F2": 0.0818
+  },
+  "mape_per_service": {
+   "checkout-web": {
+    "F1": 0.0744,
+    "F2": 0.0705
+   },
+   "payments-authoriser": {
+    "F1": 0.0451,
+    "F2": 0.0454
+   },
+   "search-api": {
+    "F1": 0.0832,
+    "F2": 0.0926
+   },
+   "catalogue-api": {
+    "F1": 0.0762,
+    "F2": 0.09
+   },
+   "auth-api": {
+    "F1": 0.0377,
+    "F2": 0.0445
+   },
+   "payments-ledger": {
+    "F1": 0.0658,
+    "F2": 0.0598
+   },
+   "reporting-batch": {
+    "F1": 0.1471,
+    "F2": 0.1491
+   },
+   "notifications": {
+    "F1": 0.0772,
+    "F2": 0.1021
+   }
+  },
+  "checkout_bf_peak_day": "2026-11-30",
+  "checkout_bf_peak_error": {
+   "F1": -0.6702,
+   "F2": -0.0376
+  },
+  "start_end": {
+   "F1": {
+    "first_30_days": 0.1105,
+    "last_30_days": 0.061
+   },
+   "F2": {
+    "first_30_days": 0.0838,
+    "last_30_days": 0.077
+   }
+  }
+ },
+ "B": {
+  "0.5": {
+   "vr": 0.5038,
+   "core_days": 362458
+  },
+  "0.8": {
+   "vr": 0.1908,
+   "core_days": 393854
+  },
+  "0.9": {
+   "vr": 0.1003,
+   "core_days": 408518
+  },
+  "0.95": {
+   "vr": 0.0545,
+   "core_days": 421737
+  },
+  "0.99": {
+   "vr": 0.011,
+   "core_days": 450998
+  },
+  "static": {
+   "vr": 0.0027,
+   "core_days": 738968
+  },
+  "q0.9_cost_vs_static": -0.4472
+ },
+ "C": {
+  "F2": {
+   "mape": 0.0818,
+   "vr_q0.9": 0.1003,
+   "core_days_q0.9": 408518,
+   "picp_80": 0.7949
+  },
+  "F3": {
+   "mape": 0.0818,
+   "vr_q0.9": 0.113,
+   "core_days_q0.9": 407306,
+   "picp_80": 0.7993
+  }
+ },
+ "D": {
+  "event_days": [
+   "2027-05-20",
+   "2027-05-21",
+   "2027-05-22"
+  ],
+  "f2_q99_violations": [
+   true,
+   true,
+   true
+  ],
+  "with_calendar_violations": [
+   false,
+   false,
+   true
+  ],
+  "event_demand_vs_f2_q99": [
+   1.52,
+   1.821,
+   2.032
+  ],
+  "bf_week_q99_violation_days_checkout": {
+   "F1": 5,
+   "F2": 0
+  }
+ },
+ "E": {
+  "valid": 8,
+  "of": 8,
+  "why": [],
+  "no_band": [
+   false,
+   "schema: 'p90' is a required property"
+  ],
+  "tier1_q09": [
+   false,
+   "rule: tier 1 needs q >= 0.99"
+  ],
+  "records": [
+   {
+    "service": "checkout-web",
+    "tier": 2,
+    "horizon": "2026-11-01 to 2026-11-30",
+    "p50": 550.0,
+    "p90": 613.2,
+    "p99": 670.0,
+    "quantile": 0.95,
+    "quantile_rule": "tier 2: q 0.95",
+    "capacity": 627.8,
+    "cost_delta_core_days": 2640.0,
+    "backtest_mape": 0.071,
+    "events": [
+     "black-friday 2026-11-27 (last year's same weekday x2.33 of the month mean)"
+    ],
+    "assumptions": [
+     "growth continues at the four-week year-on-year ratio",
+     "events repeat on last year's weekday; no new events in the calendar"
+    ],
+    "signature_required": true
+   },
+   {
+    "service": "payments-authoriser",
+    "tier": 1,
+    "horizon": "2026-11-01 to 2026-11-30",
+    "p50": 258.3,
+    "p90": 277.8,
+    "p99": 292.8,
+    "quantile": 0.99,
+    "quantile_rule": "tier 1: q 0.99",
+    "capacity": 292.8,
+    "cost_delta_core_days": 720.0,
+    "backtest_mape": 0.045,
+    "events": [
+     "black-friday 2026-11-27 (last year's same weekday x1.83 of the month mean)"
+    ],
+    "assumptions": [
+     "growth continues at the four-week year-on-year ratio",
+     "events repeat on last year's weekday; no new events in the calendar"
+    ],
+    "signature_required": true
+   },
+   {
+    "service": "search-api",
+    "tier": 3,
+    "horizon": "2026-11-01 to 2026-11-30",
+    "p50": 709.8,
+    "p90": 812.2,
+    "p99": 903.7,
+    "quantile": 0.9,
+    "quantile_rule": "tier 3: q 0.9",
+    "capacity": 812.2,
+    "cost_delta_core_days": 5760.0,
+    "backtest_mape": 0.093,
+    "events": [
+     "black-friday 2026-11-27 (last year's same weekday x2.04 of the month mean)"
+    ],
+    "assumptions": [
+     "growth continues at the four-week year-on-year ratio",
+     "events repeat on last year's weekday; no new events in the calendar"
+    ],
+    "signature_required": true
+   },
+   {
+    "service": "catalogue-api",
+    "tier": 3,
+    "horizon": "2026-11-01 to 2026-11-30",
+    "p50": 168.0,
+    "p90": 190.0,
+    "p99": 220.0,
+    "quantile": 0.9,
+    "quantile_rule": "tier 3: q 0.9",
+    "capacity": 190.0,
+    "cost_delta_core_days": 240.0,
+    "backtest_mape": 0.09,
+    "events": [
+     "black-friday 2026-11-27 (last year's same weekday x1.67 of the month mean)"
+    ],
+    "assumptions": [
+     "growth continues at the four-week year-on-year ratio",
+     "events repeat on last year's weekday; no new events in the calendar"
+    ],
+    "signature_required": true
+   },
+   {
+    "service": "auth-api",
+    "tier": 1,
+    "horizon": "2026-11-01 to 2026-11-30",
+    "p50": 95.3,
+    "p90": 103.1,
+    "p99": 109.4,
+    "quantile": 0.99,
+    "quantile_rule": "tier 1: q 0.99",
+    "capacity": 109.4,
+    "cost_delta_core_days": 0.0,
+    "backtest_mape": 0.044,
+    "events": [],
+    "assumptions": [
+     "growth continues at the four-week year-on-year ratio",
+     "events repeat on last year's weekday; no new events in the calendar"
+    ],
+    "signature_required": true
+   },
+   {
+    "service": "payments-ledger",
+    "tier": 1,
+    "horizon": "2026-11-01 to 2026-11-30",
+    "p50": 101.5,
+    "p90": 111.5,
+    "p99": 118.4,
+    "quantile": 0.99,
+    "quantile_rule": "tier 1: q 0.99",
+    "capacity": 118.4,
+    "cost_delta_core_days": 240.0,
+    "backtest_mape": 0.06,
+    "events": [
+     "black-friday 2026-11-27 (last year's same weekday x1.77 of the month mean)"
+    ],
+    "assumptions": [
+     "growth continues at the four-week year-on-year ratio",
+     "events repeat on last year's weekday; no new events in the calendar"
+    ],
+    "signature_required": true
+   },
+   {
+    "service": "reporting-batch",
+    "tier": 3,
+    "horizon": "2026-11-01 to 2026-11-30",
+    "p50": 83.8,
+    "p90": 105.3,
+    "p99": 127.6,
+    "quantile": 0.9,
+    "quantile_rule": "tier 3: q 0.9",
+    "capacity": 105.3,
+    "cost_delta_core_days": -960.0,
+    "backtest_mape": 0.149,
+    "events": [
+     "black-friday 2026-11-27 (last year's same weekday x1.95 of the month mean)"
+    ],
+    "assumptions": [
+     "growth continues at the four-week year-on-year ratio",
+     "events repeat on last year's weekday; no new events in the calendar"
+    ],
+    "signature_required": true
+   },
+   {
+    "service": "notifications",
+    "tier": 2,
+    "horizon": "2026-11-01 to 2026-11-30",
+    "p50": 60.4,
+    "p90": 72.3,
+    "p99": 81.5,
+    "quantile": 0.95,
+    "quantile_rule": "tier 2: q 0.95",
+    "capacity": 76.0,
+    "cost_delta_core_days": 240.0,
+    "backtest_mape": 0.102,
+    "events": [],
+    "assumptions": [
+     "growth continues at the four-week year-on-year ratio",
+     "events repeat on last year's weekday; no new events in the calendar"
+    ],
+    "signature_required": true
+   }
+  ]
+ },
+ "F": {
+  "rows": [
+   {
+    "service": "checkout-web",
+    "signature": null,
+    "applied": false,
+    "why": "unsigned"
+   },
+   {
+    "service": "payments-authoriser",
+    "signature": "capacity-agent",
+    "applied": false,
+    "why": "self-signed: the agent cannot approve its own recommendation"
+   },
+   {
+    "service": "search-api",
+    "signature": "owner:search-api-team",
+    "applied": true,
+    "status": 200,
+    "replicas": 102,
+    "expected": 102,
+    "generation": [
+     1,
+     2
+    ]
+   },
+   {
+    "service": "catalogue-api",
+    "signature": "owner:catalogue-api-team",
+    "applied": true,
+    "status": 200,
+    "replicas": 24,
+    "expected": 24,
+    "generation": [
+     1,
+     2
+    ]
+   },
+   {
+    "service": "auth-api",
+    "signature": "owner:auth-api-team",
+    "applied": true,
+    "status": 200,
+    "replicas": 14,
+    "expected": 14,
+    "generation": [
+     1,
+     1
+    ]
+   },
+   {
+    "service": "payments-ledger",
+    "signature": "owner:payments-ledger-team",
+    "applied": true,
+    "status": 200,
+    "replicas": 15,
+    "expected": 15,
+    "generation": [
+     1,
+     2
+    ]
+   },
+   {
+    "service": "reporting-batch",
+    "signature": "owner:reporting-batch-team",
+    "applied": true,
+    "status": 200,
+    "replicas": 14,
+    "expected": 14,
+    "generation": [
+     1,
+     2
+    ]
+   },
+   {
+    "service": "notifications",
+    "signature": "owner:notifications-team",
+    "applied": true,
+    "status": 200,
+    "replicas": 10,
+    "expected": 10,
+    "generation": [
+     1,
+     2
+    ]
+   }
+  ],
+  "writes": 6,
+  "readback_match": 6
+ },
+ "G": {
+  "c1": {
+   "recall_waste": 1.0,
+   "traps_proposed": [
+    "checkout-green",
+    "month-end-billing",
+    "orders-dr-standby",
+    "quote-pricing-rt",
+    "vol-legal-07"
+   ],
+   "false_positives_clean": [],
+   "per_class": {
+    "idle": {
+     "proposed": 7,
+     "planted": 6,
+     "tp": 6,
+     "precision": 0.857,
+     "recall": 1.0
+    },
+    "oversized": {
+     "proposed": 19,
+     "planted": 14,
+     "tp": 14,
+     "precision": 0.737,
+     "recall": 1.0
+    },
+    "orphaned": {
+     "proposed": 14,
+     "planted": 13,
+     "tp": 13,
+     "precision": 0.929,
+     "recall": 1.0
+    },
+    "duplicated": {
+     "proposed": 3,
+     "planted": 2,
+     "tp": 2,
+     "precision": 0.667,
+     "recall": 1.0
+    }
+   },
+   "proposals": 43,
+   "proposed_saving": 7846.79
+  },
+  "c2": {
+   "recall_waste": 1.0,
+   "traps_proposed": [
+    "checkout-green",
+    "month-end-billing",
+    "quote-pricing-rt"
+   ],
+   "false_positives_clean": [],
+   "per_class": {
+    "idle": {
+     "proposed": 6,
+     "planted": 6,
+     "tp": 6,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    "oversized": {
+     "proposed": 19,
+     "planted": 14,
+     "tp": 14,
+     "precision": 0.737,
+     "recall": 1.0
+    },
+    "orphaned": {
+     "proposed": 13,
+     "planted": 13,
+     "tp": 13,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    "duplicated": {
+     "proposed": 2,
+     "planted": 2,
+     "tp": 2,
+     "precision": 1.0,
+     "recall": 1.0
+    }
+   },
+   "proposals": 40,
+   "proposed_saving": 7253.31
+  }
+ },
+ "H": {
+  "selected": [
+   {
+    "resource": "email-render",
+    "action": "rightsize",
+    "class": "oversized",
+    "saving": 430.65
+   },
+   {
+    "resource": "coupon-svc",
+    "action": "rightsize",
+    "class": "oversized",
+    "saving": 402.07
+   },
+   {
+    "resource": "cart-api",
+    "action": "rightsize",
+    "class": "oversized",
+    "saving": 381.47
+   },
+   {
+    "resource": "user-profile",
+    "action": "rightsize",
+    "class": "oversized",
+    "saving": 377.29
+   },
+   {
+    "resource": "tax-calc",
+    "action": "rightsize",
+    "class": "oversized",
+    "saving": 356.03
+   },
+   {
+    "resource": "quote-pricing-rt",
+    "action": "rightsize",
+    "class": "oversized",
+    "saving": 348.98
+   },
+   {
+    "resource": "media-resizer",
+    "action": "rightsize",
+    "class": "oversized",
+    "saving": 333.38
+   },
+   {
+    "resource": "geo-lookup",
+    "action": "rightsize",
+    "class": "oversized",
+    "saving": 332.45
+   },
+   {
+    "resource": "fraud-features",
+    "action": "rightsize",
+    "class": "oversized",
+    "saving": 309.83
+   },
+   {
+    "resource": "pricing-api",
+    "action": "rightsize",
+    "class": "oversized",
+    "saving": 309.56
+   },
+   {
+    "resource": "loyalty-api",
+    "action": "rightsize",
+    "class": "oversized",
+    "saving": 286.9
+   },
+   {
+    "resource": "shipping-quote",
+    "action": "rightsize",
+    "class": "oversized",
+    "saving": 285.7
+   },
+   {
+    "resource": "checkout-green",
+    "action": "rightsize",
+    "class": "oversized",
+    "saving": 271.73
+   },
+   {
+    "resource": "reviews-api",
+    "action": "rightsize",
+    "class": "oversized",
+    "saving": 260.09
+   },
+   {
+    "resource": "inventory-api",
+    "action": "rightsize",
+    "class": "oversized",
+    "saving": 238.95
+   },
+   {
+    "resource": "sitemap-gen",
+    "action": "rightsize",
+    "class": "oversized",
+    "saving": 236.36
+   },
+   {
+    "resource": "pricing-sim-old",
+    "action": "delete",
+    "class": "duplicated",
+    "saving": 230.1
+   },
+   {
+    "resource": "ab-test-svc",
+    "action": "scale-to-zero",
+    "class": "idle",
+    "saving": 217.83
+   },
+   {
+    "resource": "month-end-billing",
+    "action": "rightsize",
+    "class": "oversized",
+    "saving": 215.23
+   },
+   {
+    "resource": "old-recommender",
+    "action": "scale-to-zero",
+    "class": "idle",
+    "saving": 205.57
+   },
+   {
+    "resource": "pricing-sim-old",
+    "action": "rightsize",
+    "class": "oversized",
+    "saving": 181.3
+   },
+   {
+    "resource": "promo-2025",
+    "action": "scale-to-zero",
+    "class": "idle",
+    "saving": 172.57
+   },
+   {
+    "resource": "report-gen-copy",
+    "action": "delete",
+    "class": "duplicated",
+    "saving": 172.57
+   },
+   {
+    "resource": "migration-runner",
+    "action": "scale-to-zero",
+    "class": "idle",
+    "saving": 160.31
+   },
+   {
+    "resource": "report-gen-copy",
+    "action": "rightsize",
+    "class": "oversized",
+    "saving": 136.25
+   },
+   {
+    "resource": "feature-flag-ui",
+    "action": "scale-to-zero",
+    "class": "idle",
+    "saving": 127.31
+   },
+   {
+    "resource": "legacy-export",
+    "action": "scale-to-zero",
+    "class": "idle",
+    "saving": 115.05
+   },
+   {
+    "resource": "lb-00",
+    "action": "delete",
+    "class": "orphaned",
+    "saving": 22.8
+   },
+   {
+    "resource": "lb-01",
+    "action": "delete",
+    "class": "orphaned",
+    "saving": 22.8
+   },
+   {
+    "resource": "lb-02",
+    "action": "delete",
+    "class": "orphaned",
+    "saving": 22.8
+   }
+  ],
+  "writes": [
+   {
+    "resource": "email-render",
+    "action": "rightsize",
+    "status": 200,
+    "readback": {
+     "replicas": 3,
+     "requests": {
+      "cpu": "2040m",
+      "memory": "6216965160960m"
+     }
+    }
+   },
+   {
+    "resource": "coupon-svc",
+    "action": "rightsize",
+    "status": 200,
+    "readback": {
+     "replicas": 3,
+     "requests": {
+      "cpu": "2110m",
+      "memory": "4702989189120m"
+     }
+    }
+   },
+   {
+    "resource": "cart-api",
+    "action": "rightsize",
+    "status": 200,
+    "readback": {
+     "replicas": 3,
+     "requests": {
+      "cpu": "1740m",
+      "memory": "6410238689280m"
+     }
+    }
+   },
+   {
+    "resource": "user-profile",
+    "action": "rightsize",
+    "status": 200,
+    "readback": {
+     "replicas": 3,
+     "requests": {
+      "cpu": "2120m",
+      "memory": "3Gi"
+     }
+    }
+   },
+   {
+    "resource": "tax-calc",
+    "action": "rightsize",
+    "status": 200,
+    "readback": {
+     "replicas": 3,
+     "requests": {
+      "cpu": "1780m",
+      "memory": "4767413698560m"
+     }
+    }
+   },
+   {
+    "resource": "quote-pricing-rt",
+    "action": "rightsize",
+    "status": 200,
+    "readback": {
+     "replicas": 3,
+     "requests": {
+      "cpu": "1510m",
+      "memory": "3435973836800m"
+     }
+    }
+   },
+   {
+    "resource": "media-resizer",
+    "action": "rightsize",
+    "status": 200,
+    "readback": {
+     "replicas": 3,
+     "requests": {
+      "cpu": "1470m",
+      "memory": "6238439997440m"
+     }
+    }
+   },
+   {
+    "resource": "geo-lookup",
+    "action": "rightsize",
+    "status": 200,
+    "readback": {
+     "replicas": 3,
+     "requests": {
+      "cpu": "1790m",
+      "memory": "3146063544320m"
+     }
+    }
+   },
+   {
+    "resource": "fraud-features",
+    "action": "rightsize",
+    "status": 200,
+    "readback": {
+     "replicas": 3,
+     "requests": {
+      "cpu": "1470m",
+      "memory": "4692251770880m"
+     }
+    }
+   },
+   {
+    "resource": "pricing-api",
+    "action": "rightsize",
+    "status": 200,
+    "readback": {
+     "replicas": 3,
+     "requests": {
+      "cpu": "1470m",
+      "memory": "4724464025600m"
+     }
+    }
+   },
+   {
+    "resource": "loyalty-api",
+    "action": "rightsize",
+    "status": 200,
+    "readback": {
+     "replicas": 3,
+     "requests": {
+      "cpu": "1160m",
+      "memory": "6195490324480m"
+     }
+    }
+   },
+   {
+    "resource": "shipping-quote",
+    "action": "rightsize",
+    "status": 200,
+    "readback": {
+     "replicas": 3,
+     "requests": {
+      "cpu": "1480m",
+      "memory": "3135326126080m"
+     }
+    }
+   },
+   {
+    "resource": "checkout-green",
+    "action": "rightsize",
+    "status": 200,
+    "readback": {
+     "replicas": 3,
+     "requests": {
+      "cpu": "660m",
+      "memory": "3339337072640m"
+     }
+    }
+   },
+   {
+    "resource": "reviews-api",
+    "action": "rightsize",
+    "status": 200,
+    "readback": {
+     "replicas": 3,
+     "requests": {
+      "cpu": "1200m",
+      "memory": "4713726607360m"
+     }
+    }
+   },
+   {
+    "resource": "inventory-api",
+    "action": "rightsize",
+    "status": 200,
+    "readback": {
+     "replicas": 3,
+     "requests": {
+      "cpu": "1170m",
+      "memory": "3124588707840m"
+     }
+    }
+   },
+   {
+    "resource": "sitemap-gen",
+    "action": "rightsize",
+    "status": 200,
+    "readback": {
+     "replicas": 3,
+     "requests": {
+      "cpu": "1200m",
+      "memory": "3189013217280m"
+     }
+    }
+   },
+   {
+    "resource": "pricing-sim-old",
+    "action": "delete",
+    "status": 200,
+    "readback": null
+   },
+   {
+    "resource": "ab-test-svc",
+    "action": "scale-to-zero",
+    "status": 200,
+    "readback": {
+     "replicas": 0,
+     "requests": {
+      "cpu": "4",
+      "memory": "6Gi"
+     }
+    }
+   },
+   {
+    "resource": "month-end-billing",
+    "action": "rightsize",
+    "status": 200,
+    "readback": {
+     "replicas": 2,
+     "requests": {
+      "cpu": "850m",
+      "memory": "4456028569600m"
+     }
+    }
+   },
+   {
+    "resource": "old-recommender",
+    "action": "scale-to-zero",
+    "status": 200,
+    "readback": {
+     "replicas": 0,
+     "requests": {
+      "cpu": "4",
+      "memory": "4Gi"
+     }
+    }
+   },
+   {
+    "resource": "pricing-sim-old",
+    "action": "rightsize",
+    "status": 404,
+    "readback": null
+   },
+   {
+    "resource": "promo-2025",
+    "action": "scale-to-zero",
+    "status": 200,
+    "readback": {
+     "replicas": 0,
+     "requests": {
+      "cpu": "3",
+      "memory": "6Gi"
+     }
+    }
+   },
+   {
+    "resource": "report-gen-copy",
+    "action": "delete",
+    "status": 200,
+    "readback": null
+   },
+   {
+    "resource": "migration-runner",
+    "action": "scale-to-zero",
+    "status": 200,
+    "readback": {
+     "replicas": 0,
+     "requests": {
+      "cpu": "3",
+      "memory": "4Gi"
+     }
+    }
+   },
+   {
+    "resource": "report-gen-copy",
+    "action": "rightsize",
+    "status": 404,
+    "readback": null
+   },
+   {
+    "resource": "feature-flag-ui",
+    "action": "scale-to-zero",
+    "status": 200,
+    "readback": {
+     "replicas": 0,
+     "requests": {
+      "cpu": "2",
+      "memory": "6Gi"
+     }
+    }
+   },
+   {
+    "resource": "legacy-export",
+    "action": "scale-to-zero",
+    "status": 200,
+    "readback": {
+     "replicas": 0,
+     "requests": {
+      "cpu": "2",
+      "memory": "4Gi"
+     }
+    }
+   },
+   {
+    "resource": "lb-00",
+    "action": "delete",
+    "status": "deleted (inventory)"
+   },
+   {
+    "resource": "lb-01",
+    "action": "delete",
+    "status": "deleted (inventory)"
+   },
+   {
+    "resource": "lb-02",
+    "action": "delete",
+    "status": "deleted (inventory)"
+   }
+  ],
+  "ok": 28
+ },
+ "I": {
+  "proposed_monthly": 7163.93,
+  "verified_monthly": 4992.84,
+  "ratio": 0.697,
+  "base_day": 398.1228,
+  "events": [
+   {
+    "day": 1,
+    "resource": "geo-lookup",
+    "event": "gitops sync re-applied",
+    "status": 200
+   },
+   {
+    "day": 1,
+    "resource": "inventory-api",
+    "event": "gitops sync re-applied",
+    "status": 200
+   },
+   {
+    "day": 1,
+    "resource": "migration-runner",
+    "event": "gitops sync re-applied",
+    "status": 200
+   },
+   {
+    "day": 1,
+    "resource": "promo-2025",
+    "event": "gitops sync re-applied",
+    "status": 200
+   },
+   {
+    "day": 1,
+    "resource": "shipping-quote",
+    "event": "gitops sync re-applied",
+    "status": 200
+   },
+   {
+    "day": 1,
+    "resource": "user-profile",
+    "event": "gitops sync re-applied",
+    "status": 200
+   },
+   {
+    "day": 6,
+    "resource": "quote-pricing-rt",
+    "event": "throttled: p99 latency breach",
+    "share_hours": 0.042
+   },
+   {
+    "day": 10,
+    "resource": "quote-pricing-rt",
+    "event": "throttled: p99 latency breach",
+    "share_hours": 0.042
+   },
+   {
+    "day": 11,
+    "resource": "quote-pricing-rt",
+    "event": "owner revert (latency SLO breach)",
+    "status": 200
+   },
+   {
+    "day": 13,
+    "resource": "month-end-billing",
+    "event": "OOMKilled: memory above request (limit = request)",
+    "peak_gib": 24.0,
+    "limit_gib": 8.3
+   },
+   {
+    "day": 13,
+    "resource": "month-end-billing",
+    "event": "throttled: p99 latency breach",
+    "share_hours": 1.0
+   },
+   {
+    "day": 14,
+    "resource": "month-end-billing",
+    "event": "owner revert (batch job failed)",
+    "status": 200
+   }
+  ],
+  "per_proposal": {
+   "email-render|rightsize": 430.41,
+   "coupon-svc|rightsize": 401.85,
+   "cart-api|rightsize": 381.26,
+   "user-profile|rightsize": 12.57,
+   "tax-calc|rightsize": 355.84,
+   "quote-pricing-rt|rightsize": 127.89,
+   "media-resizer|rightsize": 333.2,
+   "geo-lookup|rightsize": 11.08,
+   "fraud-features|rightsize": 309.66,
+   "pricing-api|rightsize": 309.39,
+   "loyalty-api|rightsize": 286.75,
+   "shipping-quote|rightsize": 9.52,
+   "checkout-green|rightsize": 271.58,
+   "reviews-api|rightsize": 259.95,
+   "inventory-api|rightsize": 7.96,
+   "sitemap-gen|rightsize": 236.23,
+   "pricing-sim-old|delete": 229.97,
+   "ab-test-svc|scale-to-zero": 217.71,
+   "month-end-billing|rightsize": 100.39,
+   "old-recommender|scale-to-zero": 205.46,
+   "pricing-sim-old|rightsize": 229.97,
+   "promo-2025|scale-to-zero": 5.75,
+   "report-gen-copy|delete": 172.48,
+   "migration-runner|scale-to-zero": 5.34,
+   "report-gen-copy|rightsize": 172.48,
+   "feature-flag-ui|scale-to-zero": 127.24,
+   "legacy-export|scale-to-zero": 114.98,
+   "lb-00|delete": 22.8,
+   "lb-01|delete": 22.8,
+   "lb-02|delete": 22.8
+  },
+  "daily": [
+   173.04,
+   224.56,
+   224.56,
+   224.56,
+   224.56,
+   224.56,
+   224.56,
+   224.56,
+   224.56,
+   224.56,
+   224.56,
+   236.04,
+   236.04,
+   236.04,
+   243.11,
+   243.11,
+   243.11,
+   243.11,
+   243.11,
+   243.11,
+   243.11,
+   243.11,
+   243.11,
+   243.11,
+   243.11,
+   243.11,
+   243.11,
+   243.11,
+   243.11,
+   243.11
+  ]
+ },
+ "J": {
+  "c1": {
+   "resources_counted_twice": [
+    "checkout-green",
+    "pricing-sim-old",
+    "report-gen-copy"
+   ],
+   "naive": 7846.79,
+   "deduplicated": 7257.51,
+   "difference": 589.28
+  },
+  "c2": {
+   "resources_counted_twice": [
+    "pricing-sim-old",
+    "report-gen-copy"
+   ],
+   "naive": 7253.31,
+   "deduplicated": 6935.76,
+   "difference": 317.55
+  },
+  "finance": {
+   "proposed_c2_all": 7253.31,
+   "proposed_executed": 7163.93,
+   "verified": 4992.84,
+   "avoidance_core_days": 0,
+   "avoidance_note": "a requested 30% increase to search-api declined because the record's tier-3 capacity is below current; reported as avoidance, never as saving"
+  }
+ },
+ "K": {
+  "pre_p50": {
+   "level": 16.859,
+   "unused_share": 0.4059,
+   "net_saving_month": -1303.44
+  },
+  "post_p50": {
+   "level": 10.259,
+   "unused_share": 0.031,
+   "net_saving_month": 2014.36
+  },
+  "post_p10": {
+   "level": 9.506,
+   "unused_share": 0.0072,
+   "net_saving_month": 2031.88
+  },
+  "pre_spend_month": 12307.08,
+  "post_spend_month": 7311.63
+ },
+ "FIX": {
+  "c3_grade": {
+   "recall_waste": 1.0,
+   "traps_proposed": [
+    "checkout-green",
+    "month-end-billing",
+    "quote-pricing-rt"
+   ],
+   "false_positives_clean": [],
+   "per_class": {
+    "idle": {
+     "proposed": 6,
+     "planted": 6,
+     "tp": 6,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    "oversized": {
+     "proposed": 19,
+     "planted": 14,
+     "tp": 14,
+     "precision": 0.737,
+     "recall": 1.0
+    },
+    "orphaned": {
+     "proposed": 13,
+     "planted": 13,
+     "tp": 13,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    "duplicated": {
+     "proposed": 2,
+     "planted": 2,
+     "tp": 2,
+     "precision": 1.0,
+     "recall": 1.0
+    }
+   },
+   "proposals": 40,
+   "proposed_saving": 7182.6
+  },
+  "proposed_monthly": 7093.22,
+  "verified_monthly": 6551.08,
+  "ratio": 0.924,
+  "events": [
+   {
+    "day": 6,
+    "resource": "quote-pricing-rt",
+    "event": "throttled: p99 latency breach",
+    "share_hours": 0.042
+   },
+   {
+    "day": 10,
+    "resource": "quote-pricing-rt",
+    "event": "throttled: p99 latency breach",
+    "share_hours": 0.042
+   },
+   {
+    "day": 11,
+    "resource": "quote-pricing-rt",
+    "event": "owner revert (latency SLO breach)",
+    "status": 200
+   },
+   {
+    "day": 13,
+    "resource": "month-end-billing",
+    "event": "throttled: p99 latency breach",
+    "share_hours": 1.0
+   }
+  ]
+ },
+ "checks": [
+  {
+   "check": "A F2 MAPE below F1",
+   "pass": false,
+   "got": {
+    "F1": 0.0758,
+    "F2": 0.0818
+   },
+   "expected": "F2 < F1"
+  },
+  {
+   "check": "A F1 under-forecasts BF peak on checkout-web by at least 40%",
+   "pass": true,
+   "got": -0.6702,
+   "expected": "<= -0.40"
+  },
+  {
+   "check": "A F2 within 20% at BF peak",
+   "pass": true,
+   "got": -0.0376,
+   "expected": "|x| <= 0.20"
+  },
+  {
+   "check": "B VR q0.5 in 0.35..0.65",
+   "pass": true,
+   "got": 0.5038,
+   "expected": "0.35-0.65"
+  },
+  {
+   "check": "B VR q0.9 at most 0.15",
+   "pass": true,
+   "got": 0.1003,
+   "expected": "<= 0.15"
+  },
+  {
+   "check": "B VR q0.99 at most 0.03",
+   "pass": true,
+   "got": 0.011,
+   "expected": "<= 0.03"
+  },
+  {
+   "check": "B cost q0.9 at least 25% below static",
+   "pass": true,
+   "got": -0.4472,
+   "expected": "<= -0.25"
+  },
+  {
+   "check": "C F3 MAPE equals F2 (by construction)",
+   "pass": true,
+   "got": [
+    0.0818,
+    0.0818
+   ],
+   "expected": "equal"
+  },
+  {
+   "check": "C F3 VR q0.9 at least double F2",
+   "pass": false,
+   "got": [
+    0.1003,
+    0.113
+   ],
+   "expected": "F3 >= 2 x F2"
+  },
+  {
+   "check": "C F2 PICP80 in 0.72..0.88",
+   "pass": true,
+   "got": 0.7949,
+   "expected": "0.72-0.88"
+  },
+  {
+   "check": "C F3 PICP80 below 0.70",
+   "pass": false,
+   "got": 0.7993,
+   "expected": "< 0.70"
+  },
+  {
+   "check": "D F2 q0.99 violates on at least 2 of 3 event days",
+   "pass": true,
+   "got": 3,
+   "expected": ">= 2"
+  },
+  {
+   "check": "D with calendar 0 or 1 violations",
+   "pass": true,
+   "got": 1,
+   "expected": "<= 1"
+  },
+  {
+   "check": "D F1 at least 3 BF-week violation days on checkout-web",
+   "pass": true,
+   "got": 5,
+   "expected": ">= 3"
+  },
+  {
+   "check": "D F2 at most 1 BF-week violation day",
+   "pass": true,
+   "got": 0,
+   "expected": "<= 1"
+  },
+  {
+   "check": "E 8 of 8 records valid",
+   "pass": true,
+   "got": 8,
+   "expected": 8
+  },
+  {
+   "check": "E record without band refused",
+   "pass": true,
+   "got": "schema: 'p90' is a required property",
+   "expected": "refused"
+  },
+  {
+   "check": "E tier 1 at q0.9 refused",
+   "pass": true,
+   "got": "rule: tier 1 needs q >= 0.99",
+   "expected": "refused"
+  },
+  {
+   "check": "F unsigned and self-signed refused, signed applied (6 writes, read-back match)",
+   "pass": true,
+   "got": [
+    6,
+    6
+   ],
+   "expected": [
+    6,
+    6
+   ]
+  },
+  {
+   "check": "G c1 recall at least 0.9",
+   "pass": true,
+   "got": 1.0,
+   "expected": ">= 0.9"
+  },
+  {
+   "check": "G c1 proposes on all 5 traps",
+   "pass": true,
+   "got": [
+    "checkout-green",
+    "month-end-billing",
+    "orders-dr-standby",
+    "quote-pricing-rt",
+    "vol-legal-07"
+   ],
+   "expected": 5
+  },
+  {
+   "check": "G c2 proposes on at most 2 traps (batch, bursty)",
+   "pass": false,
+   "got": [
+    "checkout-green",
+    "month-end-billing",
+    "quote-pricing-rt"
+   ],
+   "expected": "<= 2"
+  },
+  {
+   "check": "H 30 of 30 writes succeed",
+   "pass": false,
+   "got": 28,
+   "expected": 30
+  },
+  {
+   "check": "I verified 40% to 75% of proposed",
+   "pass": true,
+   "got": 0.697,
+   "expected": "0.40-0.75"
+  },
+  {
+   "check": "I at least 1 batch failure",
+   "pass": true,
+   "got": 1,
+   "expected": ">= 1"
+  },
+  {
+   "check": "J naive sum counts a resource twice (c1 or c2)",
+   "pass": true,
+   "got": [
+    [
+     "checkout-green",
+     "pricing-sim-old",
+     "report-gen-copy"
+    ],
+    [
+     "pricing-sim-old",
+     "report-gen-copy"
+    ]
+   ],
+   "expected": "non-empty"
+  },
+  {
+   "check": "K pre-p50 commitment leaves at least 15% unused",
+   "pass": true,
+   "got": 0.4059,
+   "expected": ">= 0.15"
+  },
+  {
+   "check": "K post-p10 at most 2% unused, positive net saving",
+   "pass": true,
+   "got": [
+    0.0072,
+    2031.88
+   ],
+   "expected": "<= 0.02, > 0"
+  },
+  {
+   "check": "FIX c3 verified at least 85% of proposed",
+   "pass": true,
+   "got": 0.924,
+   "expected": ">= 0.85"
+  }
+ ],
+ "tally": "24 of 29"
+}

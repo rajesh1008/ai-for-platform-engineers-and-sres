@@ -1,0 +1,21 @@
+groups:
+  - name: opslab-deployment-safety
+    rules:
+      - alert: OpslabSwitchControllerUnavailable
+        expr: up{job="opslab-control-plane",instance=~"switch-controller.*"} == 0
+        for: 30s
+        labels: {severity: critical, team: governance}
+        annotations:
+          summary: "Switch controller unreachable; fail-closed gate must block all tier-2+ writes."
+      - alert: OpslabActionRecordSinkWriteFailure
+        expr: increase(opslab_action_record_write_errors_total[5m]) > 0
+        for: 1m
+        labels: {severity: critical, team: governance}
+        annotations:
+          summary: "Action Record sink failing writes; halt rollout and engage Switch."
+      - alert: OpslabApprovalDwellFloorViolation
+        expr: increase(opslab_approval_dwell_floor_violations_total[15m]) > 0
+        for: 1m
+        labels: {severity: warning, team: platform-sre}
+        annotations:
+          summary: "Approvals arriving faster than the 30 s dwell floor."

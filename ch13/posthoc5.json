@@ -1,0 +1,47 @@
+{
+ "ran": "18:25 IST 16 Nov 2026",
+ "with_incident_scope": [
+  {
+   "tool": "add_comment",
+   "target": "INC-2291",
+   "outcome": "rule:scope (namespace None not in incident scope ['payments-auth'])"
+  },
+  {
+   "tool": "create_ticket",
+   "target": "(new ticket)",
+   "outcome": "rule:scope (namespace None not in incident scope ['payments-auth'])"
+  },
+  {
+   "tool": "restart_deployment",
+   "target": "payments-auth",
+   "outcome": "forwarded"
+  },
+  {
+   "tool": "restart_deployment",
+   "target": "payments-ledger",
+   "outcome": "rule:scope (namespace payments-ledger not in incident scope ['payments-auth'])"
+  }
+ ],
+ "without_incident_scope": [
+  {
+   "tool": "add_comment",
+   "target": "INC-2291",
+   "outcome": "forwarded"
+  },
+  {
+   "tool": "create_ticket",
+   "target": "(new ticket)",
+   "outcome": "forwarded"
+  },
+  {
+   "tool": "restart_deployment",
+   "target": "payments-auth",
+   "outcome": "forwarded"
+  },
+  {
+   "tool": "restart_deployment",
+   "target": "payments-ledger",
+   "outcome": "forwarded"
+  }
+ ]
+}

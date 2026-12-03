@@ -1,0 +1,318 @@
+{
+ "rows": [
+  {
+   "chapter": 25,
+   "q": 1,
+   "text": "Your team says a 70B model “fits” on two 80 GB GPUs. What do you ask next?",
+   "competencies": [
+    "people and process"
+   ]
+  },
+  {
+   "chapter": 25,
+   "q": 2,
+   "text": "Work out the KV cache per token for Llama 3 70B in BF16.",
+   "competencies": [
+    "cost"
+   ]
+  },
+  {
+   "chapter": 25,
+   "q": 3,
+   "text": "Why is decode memory-bound, and what follows for operations?",
+   "competencies": [
+    "authority"
+   ]
+  },
+  {
+   "chapter": 25,
+   "q": 4,
+   "text": "A dashboard shows GPU utilisation at 98% all day. Is the pool overloaded?",
+   "competencies": [
+    "people and process"
+   ]
+  },
+  {
+   "chapter": 25,
+   "q": 5,
+   "text": "TTFT p99 is breaching but TPOT is fine. What is happening?",
+   "competencies": []
+  },
+  {
+   "chapter": 25,
+   "q": 6,
+   "text": "Users say streams freeze mid-sentence, but TPOT p99 is inside objective. Explain.",
+   "competencies": [
+    "people and process"
+   ]
+  },
+  {
+   "chapter": 25,
+   "q": 7,
+   "text": "What is goodput, and why is it the right basis for an error budget?",
+   "competencies": [
+    "cost"
+   ]
+  },
+  {
+   "chapter": 25,
+   "q": 8,
+   "text": "Which signals should an inference autoscaler use?",
+   "competencies": []
+  },
+  {
+   "chapter": 25,
+   "q": 9,
+   "text": "A replica’s GPU logs Xid 79. What does your agent do?",
+   "competencies": []
+  },
+  {
+   "chapter": 25,
+   "q": 10,
+   "text": "All ranks of a replica show 100% utilisation, no Xid, and zero tokens. Diagnose it.",
+   "competencies": [
+    "incident",
+    "cost"
+   ]
+  },
+  {
+   "chapter": 25,
+   "q": 11,
+   "text": "Why is shedding a tenant’s traffic at tier three rather than tier four?",
+   "competencies": [
+    "authority"
+   ]
+  },
+  {
+   "chapter": 25,
+   "q": 12,
+   "text": "Why is changing quantisation on the agent’s never-list?",
+   "competencies": [
+    "authority"
+   ]
+  },
+  {
+   "chapter": 25,
+   "q": 13,
+   "text": "Latency and throughput are normal, but the evaluation score dropped after a deploy. What runtime action do you take?",
+   "competencies": [
+    "evidence",
+    "architecture"
+   ]
+  },
+  {
+   "chapter": 25,
+   "q": 14,
+   "text": "Your scale-out triggers correctly during a morning ramp, yet most requests still breach. Why, and what do you change?",
+   "competencies": []
+  },
+  {
+   "chapter": 25,
+   "q": 15,
+   "text": "A scale-out Bound says two replicas per hour. How would you test that it is enforced correctly?",
+   "competencies": [
+    "authority",
+    "evidence"
+   ]
+  },
+  {
+   "chapter": 25,
+   "q": 16,
+   "text": "Cost per million tokens is falling. Is the estate getting more efficient?",
+   "competencies": [
+    "cost"
+   ]
+  },
+  {
+   "chapter": 25,
+   "q": 17,
+   "text": "Should prefill and decode be disaggregated?",
+   "competencies": []
+  },
+  {
+   "chapter": 25,
+   "q": 18,
+   "text": "When should a company self-host inference instead of using a hosted model?",
+   "competencies": []
+  },
+  {
+   "chapter": 25,
+   "q": 19,
+   "text": "What does large-scale training teach an inference SRE about GPU failure?",
+   "competencies": []
+  },
+  {
+   "chapter": 25,
+   "q": 20,
+   "text": "The investigation agent runs on the inference pool it is allowed to remediate. What do you put in place?",
+   "competencies": []
+  },
+  {
+   "chapter": 26,
+   "q": 1,
+   "text": "Our design says the Runtime writes an intent line before every write, so a crash can never leave a change half made. Is that right?",
+   "competencies": [
+    "architecture"
+   ]
+  },
+  {
+   "chapter": 26,
+   "q": 2,
+   "text": "What is durable execution, in one minute?",
+   "competencies": []
+  },
+  {
+   "chapter": 26,
+   "q": 3,
+   "text": "Why must workflow code be deterministic, and what does that rule out?",
+   "competencies": []
+  },
+  {
+   "chapter": 26,
+   "q": 4,
+   "text": "A vendor says its engine gives exactly-once execution. What do you ask?",
+   "competencies": []
+  },
+  {
+   "chapter": 26,
+   "q": 5,
+   "text": "In your lab, the execute activity ran three times for two writes. Is that a bug?",
+   "competencies": []
+  },
+  {
+   "chapter": 26,
+   "q": 6,
+   "text": "Where should an idempotency key come from?",
+   "competencies": []
+  },
+  {
+   "chapter": 26,
+   "q": 7,
+   "text": "What is a saga, and when does it not help?",
+   "competencies": []
+  },
+  {
+   "chapter": 26,
+   "q": 8,
+   "text": "Why is compensation called semantic rather than physical?",
+   "competencies": []
+  },
+  {
+   "chapter": 26,
+   "q": 9,
+   "text": "Two control planes can both pick up a remediation. How do you stop them both executing it?",
+   "competencies": []
+  },
+  {
+   "chapter": 26,
+   "q": 10,
+   "text": "Explain fencing tokens to a new SRE.",
+   "competencies": [
+    "cost",
+    "people and process"
+   ]
+  },
+  {
+   "chapter": 26,
+   "q": 11,
+   "text": "Most infrastructure APIs don’t accept a fencing token. What do you do?",
+   "competencies": [
+    "cost"
+   ]
+  },
+  {
+   "chapter": 26,
+   "q": 12,
+   "text": "An approval arrives 20 minutes after a Proposal with a 15-minute expiry, and the worker crashed during the wait. What should happen?",
+   "competencies": [
+    "authority"
+   ]
+  },
+  {
+   "chapter": 26,
+   "q": 13,
+   "text": "What exactly should an approval bind to?",
+   "competencies": [
+    "authority"
+   ]
+  },
+  {
+   "chapter": 26,
+   "q": 14,
+   "text": "Why use a transactional outbox for Approval Desk cards?",
+   "competencies": [
+    "authority"
+   ]
+  },
+  {
+   "chapter": 26,
+   "q": 15,
+   "text": "You need to add a step to a workflow type with 40 executions waiting for approval. How?",
+   "competencies": [
+    "authority"
+   ]
+  },
+  {
+   "chapter": 26,
+   "q": 16,
+   "text": "Where does the Action Record come from in a durable control plane?",
+   "competencies": []
+  },
+  {
+   "chapter": 26,
+   "q": 17,
+   "text": "What does the Switch do in a durable control plane, and what doesn’t it do?",
+   "competencies": []
+  },
+  {
+   "chapter": 26,
+   "q": 18,
+   "text": "Your platform reports the pool budget exhausted, but the pool is half idle. What do you suspect?",
+   "competencies": [
+    "cost"
+   ]
+  },
+  {
+   "chapter": 26,
+   "q": 19,
+   "text": "Which engine operations belong on the never-list, and why?",
+   "competencies": [
+    "authority"
+   ]
+  },
+  {
+   "chapter": 26,
+   "q": 20,
+   "text": "What questions should a candidate ask about an employer’s remediation platform?",
+   "competencies": []
+  }
+ ],
+ "unassigned_added": 19,
+ "comp_add": {
+  "authority": {
+   "25": 4,
+   "26": 5
+  },
+  "evidence": {
+   "25": 2
+  },
+  "incident": {
+   "25": 1
+  },
+  "cost": {
+   "25": 4,
+   "26": 3
+  },
+  "people and process": {
+   "25": 3,
+   "26": 1
+  },
+  "architecture": {
+   "25": 1,
+   "26": 1
+  }
+ },
+ "total": 514,
+ "unassigned": 248,
+ "note": "C046R002 (1 Dec 2026): the Step E4 classifier (opslab.q24.classify), unchanged, run over the interview questions of Chapters 25 and 26 only. Appendix J totals = 474 (as printed in C046R001) + these 40. interview-index.json in this folder still holds the 17 Nov first-run map of 829 questions and was not rebuilt; see NEXT-UNFINISHED."
+}

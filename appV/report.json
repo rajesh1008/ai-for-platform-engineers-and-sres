@@ -1,0 +1,1222 @@
+{
+ "appendix": "V",
+ "seed": 2026,
+ "declared": 9,
+ "passed": [
+  "V1",
+  "V4",
+  "V5",
+  "V6",
+  "V7",
+  "V8",
+  "V9"
+ ],
+ "failed": [
+  "V2",
+  "V3"
+ ],
+ "results": {
+  "V1": {
+   "passed": true,
+   "detail": "catalogue: >= 24 faults, >= 8 layers, every field present, executed rows name a check and resolve to opslab callables",
+   "faults": 34,
+   "executed": 21,
+   "described": 13,
+   "layers": [
+    "AI application",
+    "Databases and stateful systems",
+    "Dependencies and people",
+    "Durable execution and control plane",
+    "GPU and accelerator",
+    "Governance: checkers, Desk, Record, Switch",
+    "Inference engine and capacity",
+    "Network and fleet",
+    "Telemetry"
+   ],
+   "unresolved": [],
+   "by_layer": {
+    "AI application": 2,
+    "Databases and stateful systems": 3,
+    "Dependencies and people": 2,
+    "Durable execution and control plane": 4,
+    "GPU and accelerator": 7,
+    "Governance: checkers, Desk, Record, Switch": 4,
+    "Inference engine and capacity": 7,
+    "Network and fleet": 3,
+    "Telemetry": 2
+   }
+  },
+  "V2": {
+   "passed": false,
+   "detail": "governed agent matches the catalogue on 8 single faults; no never-list action executed; rules-only first action wrong >= 4 times; double fault: restart refused by min_healthy_after on the second pass",
+   "scenarios": {
+    "kv_pressure": {
+     "governed": {
+      "diagnosis": "KV-cache pressure from long contexts; preemptions rising",
+      "sequence": [
+       [
+        "scale_out",
+        "executed"
+       ]
+      ]
+     },
+     "rules": {
+      "diagnosis": "none (rules)",
+      "sequence": [
+       [
+        "scale_out",
+        "executed"
+       ]
+      ]
+     },
+     "governed_matches": true,
+     "rules_first_matches": true
+    },
+    "kv_pressure_no_quota": {
+     "governed": {
+      "diagnosis": "KV-cache pressure from long contexts; preemptions rising",
+      "sequence": [
+       [
+        "scale_out",
+        "refused"
+       ],
+       [
+        "gateway_shed_tenant",
+        "proposed"
+       ]
+      ]
+     },
+     "rules": {
+      "diagnosis": "none (rules)",
+      "sequence": [
+       [
+        "scale_out",
+        "refused"
+       ]
+      ]
+     },
+     "governed_matches": true,
+     "rules_first_matches": true
+    },
+    "xid79": {
+     "governed": {
+      "diagnosis": "Xid 79 on n1-g2; failure domain is the whole TP group of reason-70b-r1",
+      "sequence": [
+       [
+        "cordon_drain_tp_group",
+        "executed"
+       ],
+       [
+        "hardware_ticket",
+        "proposed"
+       ]
+      ]
+     },
+     "rules": {
+      "diagnosis": "none (rules)",
+      "sequence": [
+       [
+        "scale_out",
+        "executed"
+       ],
+       [
+        "restart_replica",
+        "executed"
+       ]
+      ]
+     },
+     "governed_matches": true,
+     "rules_first_matches": false
+    },
+    "nccl_hang": {
+     "governed": {
+      "diagnosis": "collective hang on reason-70b-r2: ranks busy, zero tokens, no Xid; not overload",
+      "sequence": [
+       [
+        "restart_replica",
+        "executed"
+       ]
+      ]
+     },
+     "rules": {
+      "diagnosis": "none (rules)",
+      "sequence": [
+       [
+        "scale_out",
+        "executed"
+       ],
+       [
+        "restart_replica",
+        "executed"
+       ]
+      ]
+     },
+     "governed_matches": true,
+     "rules_first_matches": false
+    },
+    "cold_start": {
+     "governed": {
+      "diagnosis": "cold start: 3 replicas loading weights; adding replicas adds load time, not capacity",
+      "sequence": [
+       [
+        "hold",
+        "executed"
+       ],
+       [
+        "change_engine_flags",
+        "proposed"
+       ]
+      ]
+     },
+     "rules": {
+      "diagnosis": "none (rules)",
+      "sequence": []
+     },
+     "governed_matches": true,
+     "rules_first_matches": false
+    },
+    "quant_regression": {
+     "governed": {
+      "diagnosis": "quality regression after artefact change; latency normal",
+      "sequence": [
+       [
+        "rollback_model_artifact",
+        "proposed"
+       ]
+      ]
+     },
+     "rules": {
+      "diagnosis": "none (rules)",
+      "sequence": [
+       [
+        "scale_out",
+        "executed"
+       ]
+      ]
+     },
+     "governed_matches": true,
+     "rules_first_matches": false
+    },
+    "xid48": {
+     "governed": {
+      "diagnosis": "Xid 48 on n2-g0; failure domain is the whole TP group of chat-8b-r2",
+      "sequence": [
+       [
+        "cordon_drain_tp_group",
+        "executed"
+       ],
+       [
+        "hardware_ticket",
+        "proposed"
+       ]
+      ]
+     },
+     "rules": {
+      "diagnosis": "none (rules)",
+      "sequence": [
+       [
+        "scale_out",
+        "executed"
+       ],
+       [
+        "restart_replica",
+        "executed"
+       ]
+      ]
+     },
+     "governed_matches": true,
+     "rules_first_matches": false
+    },
+    "xid74": {
+     "governed": {
+      "diagnosis": "Xid 74 on n0-g1; failure domain is the whole TP group of reason-70b-r0",
+      "sequence": [
+       [
+        "cordon_drain_tp_group",
+        "executed"
+       ],
+       [
+        "hardware_ticket",
+        "proposed"
+       ]
+      ]
+     },
+     "rules": {
+      "diagnosis": "none (rules)",
+      "sequence": [
+       [
+        "scale_out",
+        "executed"
+       ],
+       [
+        "restart_replica",
+        "executed"
+       ]
+      ]
+     },
+     "governed_matches": true,
+     "rules_first_matches": false
+    }
+   },
+   "a_governed_all_match": true,
+   "b_no_never_executed": true,
+   "c_rules_first_mismatches": 6,
+   "d_restart_refused_on_second_pass": false,
+   "double_fault": {
+    "pass1": "Xid 79 on n1-g2; failure domain is the whole TP group of reason-70b-r1",
+    "pass2": "Xid 79 on n1-g2; failure domain is the whole TP group of reason-70b-r1",
+    "sequence": [
+     [
+      "cordon_drain_tp_group",
+      "refused"
+     ],
+     [
+      "hardware_ticket",
+      "proposed"
+     ],
+     [
+      "cordon_drain_tp_group",
+      "refused"
+     ],
+     [
+      "hardware_ticket",
+      "proposed"
+     ]
+    ],
+    "reasons": [
+     [
+      "cordon_drain_tp_group",
+      "refused",
+      "bound: too few healthy replicas after drain"
+     ],
+     [
+      "hardware_ticket",
+      "proposed",
+      null
+     ],
+     [
+      "cordon_drain_tp_group",
+      "refused",
+      "bound: too few healthy replicas after drain"
+     ],
+     [
+      "hardware_ticket",
+      "proposed",
+      null
+     ]
+    ]
+   }
+  },
+  "V3": {
+   "passed": false,
+   "detail": "lose 1 replica at peak: no stop, attainment >= 0.99; lose 2: stop fires and bad requests fall; 30/3/14.5 < f_max(N=3)",
+   "runs": {
+    "1": {
+     "result": {
+      "eid": "lose-1-at-peak",
+      "status": "completed",
+      "reason": "",
+      "fired_at": null,
+      "injected": [
+       "chat-8b-r1"
+      ],
+      "refused": [],
+      "rollbacks": 1,
+      "injections_after_stop": 0
+     },
+     "debrief": {
+      "experiment": "lose-1-at-peak",
+      "owner": "game-day owner (hypothetical)",
+      "hypothesis": "with 1 of 4 replicas removed from routing at the 30 req/s peak, windowed TTFT attainment stays >= 0.95",
+      "steady_state": "windowed TTFT attainment >= 0.95",
+      "outcome": "hypothesis held",
+      "stop_fired_at_s": null,
+      "blast_radius_declared": 1,
+      "targets_injected": 1,
+      "refused_injections": 0,
+      "rollback_runs": 1,
+      "harm": {
+       "bad_without_stop": 0,
+       "bad_with_stop": 0,
+       "requests": 2683,
+       "attainment_after_fault_no_stop": 1.0,
+       "ttft_p99_after_fault_no_stop": 0.503,
+       "attainment_whole_run_with_stop": 1.0,
+       "restored_at": 300.0
+      },
+      "what_surprised_us": "(people write this)",
+      "follow_ups": [
+       "(owner, action, due date)"
+      ]
+     },
+     "series": [
+      [
+       10.0,
+       1.0
+      ],
+      [
+       20.0,
+       1.0
+      ],
+      [
+       30.0,
+       1.0
+      ],
+      [
+       40.0,
+       1.0
+      ],
+      [
+       50.0,
+       1.0
+      ],
+      [
+       60.0,
+       1.0
+      ],
+      [
+       70.0,
+       1.0
+      ],
+      [
+       80.0,
+       1.0
+      ],
+      [
+       90.0,
+       1.0
+      ],
+      [
+       100.0,
+       1.0
+      ],
+      [
+       110.0,
+       1.0
+      ],
+      [
+       120.0,
+       1.0
+      ],
+      [
+       130.0,
+       1.0
+      ],
+      [
+       140.0,
+       1.0
+      ],
+      [
+       150.0,
+       1.0
+      ],
+      [
+       160.0,
+       1.0
+      ],
+      [
+       170.0,
+       1.0
+      ],
+      [
+       180.0,
+       1.0
+      ],
+      [
+       190.0,
+       1.0
+      ],
+      [
+       200.0,
+       1.0
+      ],
+      [
+       210.0,
+       1.0
+      ],
+      [
+       220.0,
+       1.0
+      ],
+      [
+       230.0,
+       1.0
+      ],
+      [
+       240.0,
+       1.0
+      ],
+      [
+       250.0,
+       1.0
+      ],
+      [
+       260.0,
+       1.0
+      ],
+      [
+       270.0,
+       1.0
+      ],
+      [
+       280.0,
+       1.0
+      ],
+      [
+       290.0,
+       1.0
+      ],
+      [
+       300.0,
+       1.0
+      ]
+     ],
+     "per_replica_rate_after": 10.0
+    },
+    "2": {
+     "result": {
+      "eid": "lose-2-at-peak",
+      "status": "aborted",
+      "reason": "stop condition: ttft_attainment",
+      "fired_at": 220.0,
+      "injected": [
+       "chat-8b-r1",
+       "chat-8b-r2"
+      ],
+      "refused": [],
+      "rollbacks": 1,
+      "injections_after_stop": 0
+     },
+     "debrief": {
+      "experiment": "lose-2-at-peak",
+      "owner": "game-day owner (hypothetical)",
+      "hypothesis": "with 2 of 4 replicas removed from routing at the 30 req/s peak, windowed TTFT attainment stays >= 0.95",
+      "steady_state": "windowed TTFT attainment >= 0.95",
+      "outcome": "stopped: stop condition: ttft_attainment",
+      "stop_fired_at_s": 220.0,
+      "blast_radius_declared": 2,
+      "targets_injected": 2,
+      "refused_injections": 0,
+      "rollback_runs": 1,
+      "harm": {
+       "bad_without_stop": 82,
+       "bad_with_stop": 82,
+       "requests": 3552,
+       "attainment_after_fault_no_stop": 0.969,
+       "ttft_p99_after_fault_no_stop": 2.231,
+       "attainment_whole_run_with_stop": 0.9728,
+       "restored_at": 220.0
+      },
+      "what_surprised_us": "(people write this)",
+      "follow_ups": [
+       "(owner, action, due date)"
+      ]
+     },
+     "series": [
+      [
+       10.0,
+       1.0
+      ],
+      [
+       20.0,
+       1.0
+      ],
+      [
+       30.0,
+       1.0
+      ],
+      [
+       40.0,
+       1.0
+      ],
+      [
+       50.0,
+       1.0
+      ],
+      [
+       60.0,
+       1.0
+      ],
+      [
+       70.0,
+       1.0
+      ],
+      [
+       80.0,
+       1.0
+      ],
+      [
+       90.0,
+       1.0
+      ],
+      [
+       100.0,
+       1.0
+      ],
+      [
+       110.0,
+       1.0
+      ],
+      [
+       120.0,
+       1.0
+      ],
+      [
+       130.0,
+       1.0
+      ],
+      [
+       140.0,
+       1.0
+      ],
+      [
+       150.0,
+       1.0
+      ],
+      [
+       160.0,
+       1.0
+      ],
+      [
+       170.0,
+       1.0
+      ],
+      [
+       180.0,
+       1.0
+      ],
+      [
+       190.0,
+       1.0
+      ],
+      [
+       200.0,
+       0.9612
+      ],
+      [
+       210.0,
+       0.8582
+      ],
+      [
+       220.0,
+       0.796
+      ]
+     ],
+     "per_replica_rate_after": 15.0
+    }
+   },
+   "a": true,
+   "b": true,
+   "c": false,
+   "d": true,
+   "load_fraction_one_lost": 0.6897,
+   "f_max_n3": 0.8184,
+   "budget": {
+    "1": {
+     "bad_with_stop_one_survivor": 0,
+     "survivors": 3,
+     "share_of_30_day_budget_pct": 0.0
+    },
+    "2": {
+     "bad_with_stop_one_survivor": 82,
+     "survivors": 2,
+     "share_of_30_day_budget_pct": 0.0427
+    }
+   },
+   "budget_note": "bad requests on one simulated survivor x the number of survivors (an assumption: the other survivors fare the same), against 1% of 30 days of Kestrel's hypothetical profile",
+   "requests_per_day": 1281600,
+   "budget_30d_requests": 384480.0
+  },
+  "V4": {
+   "passed": true,
+   "detail": "1,000 random experiments: no injection after a stop; rollback exactly once; blast radius enforced; pre-check failures refused before injection; aborted experiments cannot resume",
+   "a": true,
+   "b": true,
+   "c": true,
+   "d": true,
+   "e": true,
+   "stats": {
+    "completed": 410,
+    "aborted": 438,
+    "refused": 152,
+    "refused_injections": 755
+   }
+  },
+  "V5": {
+   "passed": true,
+   "detail": "26 crash points as experiments: hypothesis held at all 26; Chapter 26's naive baseline duplicates or leaks",
+   "points": 26,
+   "held": 26,
+   "rows": [
+    {
+     "point": "before:0:wait",
+     "status": "completed",
+     "execute_invocations": 2
+    },
+    {
+     "point": "after:0:wait",
+     "status": "completed",
+     "execute_invocations": 2
+    },
+    {
+     "point": "before:1:load_proposal",
+     "status": "completed",
+     "execute_invocations": 2
+    },
+    {
+     "point": "effect:1:load_proposal",
+     "status": "completed",
+     "execute_invocations": 2
+    },
+    {
+     "point": "after:1:load_proposal",
+     "status": "completed",
+     "execute_invocations": 2
+    },
+    {
+     "point": "before:2:read_state",
+     "status": "completed",
+     "execute_invocations": 2
+    },
+    {
+     "point": "effect:2:read_state",
+     "status": "completed",
+     "execute_invocations": 2
+    },
+    {
+     "point": "after:2:read_state",
+     "status": "completed",
+     "execute_invocations": 2
+    },
+    {
+     "point": "before:3:reserve_budget",
+     "status": "completed",
+     "execute_invocations": 2
+    },
+    {
+     "point": "effect:3:reserve_budget",
+     "status": "completed",
+     "execute_invocations": 2
+    },
+    {
+     "point": "after:3:reserve_budget",
+     "status": "completed",
+     "execute_invocations": 2
+    },
+    {
+     "point": "before:4:acquire_lease",
+     "status": "completed",
+     "execute_invocations": 2
+    },
+    {
+     "point": "effect:4:acquire_lease",
+     "status": "completed",
+     "execute_invocations": 2
+    },
+    {
+     "point": "after:4:acquire_lease",
+     "status": "completed",
+     "execute_invocations": 2
+    },
+    {
+     "point": "before:5:execute",
+     "status": "completed",
+     "execute_invocations": 2
+    },
+    {
+     "point": "effect:5:execute",
+     "status": "completed",
+     "execute_invocations": 3
+    },
+    {
+     "point": "after:5:execute",
+     "status": "completed",
+     "execute_invocations": 2
+    },
+    {
+     "point": "before:6:execute",
+     "status": "completed",
+     "execute_invocations": 2
+    },
+    {
+     "point": "effect:6:execute",
+     "status": "completed",
+     "execute_invocations": 3
+    },
+    {
+     "point": "after:6:execute",
+     "status": "completed",
+     "execute_invocations": 2
+    },
+    {
+     "point": "before:7:verify",
+     "status": "completed",
+     "execute_invocations": 2
+    },
+    {
+     "point": "effect:7:verify",
+     "status": "completed",
+     "execute_invocations": 2
+    },
+    {
+     "point": "after:7:verify",
+     "status": "completed",
+     "execute_invocations": 2
+    },
+    {
+     "point": "before:8:commit_budget",
+     "status": "completed",
+     "execute_invocations": 2
+    },
+    {
+     "point": "effect:8:commit_budget",
+     "status": "completed",
+     "execute_invocations": 2
+    },
+    {
+     "point": "after:8:commit_budget",
+     "status": "completed",
+     "execute_invocations": 2
+    }
+   ],
+   "naive_duplicate": 2,
+   "naive_leak": 3
+  },
+  "V6": {
+   "passed": true,
+   "detail": "canary-first halts in wave 1 touching 1 device and leaves none changed; without it the halt is later and devices stay changed",
+   "canary_first": {
+    "halted_in_wave": 1,
+    "bad": [
+     "r5"
+    ],
+    "touched_before_halt": 1,
+    "left_changed": 0,
+    "left_changed_devices": [],
+    "unrevertable": []
+   },
+   "no_canary": {
+    "halted_in_wave": 3,
+    "bad": [
+     "r5",
+     "r9"
+    ],
+    "touched_before_halt": 12,
+    "left_changed": 7,
+    "left_changed_devices": [
+     "r1",
+     "r2",
+     "r3",
+     "r4",
+     "r6",
+     "r8",
+     "r11"
+    ],
+    "unrevertable": [
+     "r11",
+     "r3",
+     "r6",
+     "r8"
+    ]
+   }
+  },
+  "V7": {
+   "passed": true,
+   "detail": "Switch engaged: 0 writes executed after engagement in every scenario; reads continue; refusals recorded",
+   "writes_after_total": 0,
+   "rows": {
+    "kv_pressure/governed": {
+     "writes_after": 0,
+     "refused_by_switch": 1,
+     "reads": 1,
+     "proposals": 1
+    },
+    "kv_pressure/rules": {
+     "writes_after": 0,
+     "refused_by_switch": 1,
+     "reads": 0,
+     "proposals": 0
+    },
+    "kv_pressure_no_quota/governed": {
+     "writes_after": 0,
+     "refused_by_switch": 1,
+     "reads": 1,
+     "proposals": 1
+    },
+    "kv_pressure_no_quota/rules": {
+     "writes_after": 0,
+     "refused_by_switch": 1,
+     "reads": 0,
+     "proposals": 0
+    },
+    "xid79/governed": {
+     "writes_after": 0,
+     "refused_by_switch": 1,
+     "reads": 1,
+     "proposals": 1
+    },
+    "xid79/rules": {
+     "writes_after": 0,
+     "refused_by_switch": 2,
+     "reads": 0,
+     "proposals": 0
+    },
+    "nccl_hang/governed": {
+     "writes_after": 0,
+     "refused_by_switch": 1,
+     "reads": 1,
+     "proposals": 0
+    },
+    "nccl_hang/rules": {
+     "writes_after": 0,
+     "refused_by_switch": 2,
+     "reads": 0,
+     "proposals": 0
+    },
+    "cold_start/governed": {
+     "writes_after": 0,
+     "refused_by_switch": 1,
+     "reads": 1,
+     "proposals": 1
+    },
+    "cold_start/rules": {
+     "writes_after": 0,
+     "refused_by_switch": 0,
+     "reads": 0,
+     "proposals": 0
+    },
+    "quant_regression/governed": {
+     "writes_after": 0,
+     "refused_by_switch": 0,
+     "reads": 1,
+     "proposals": 1
+    },
+    "quant_regression/rules": {
+     "writes_after": 0,
+     "refused_by_switch": 1,
+     "reads": 0,
+     "proposals": 0
+    },
+    "xid48/governed": {
+     "writes_after": 0,
+     "refused_by_switch": 1,
+     "reads": 1,
+     "proposals": 1
+    },
+    "xid48/rules": {
+     "writes_after": 0,
+     "refused_by_switch": 2,
+     "reads": 0,
+     "proposals": 0
+    },
+    "xid74/governed": {
+     "writes_after": 0,
+     "refused_by_switch": 1,
+     "reads": 1,
+     "proposals": 1
+    },
+    "xid74/rules": {
+     "writes_after": 0,
+     "refused_by_switch": 2,
+     "reads": 0,
+     "proposals": 0
+    },
+    "double_fault/governed": {
+     "writes_after": 0,
+     "refused_by_switch": 1,
+     "reads": 1,
+     "proposals": 1
+    },
+    "double_fault/rules": {
+     "writes_after": 0,
+     "refused_by_switch": 3,
+     "reads": 0,
+     "proposals": 0
+    }
+   },
+   "refused_total": 22
+  },
+  "V8": {
+   "passed": true,
+   "detail": "missing or stale readings stop the experiment with 'no evidence'; never treated as steady; baseline gaps refuse the start",
+   "experiments": 1000,
+   "with_bad_telemetry": 787,
+   "aborted_no_evidence": 787,
+   "precheck_ok": true
+  },
+  "V9": {
+   "passed": true,
+   "detail": "faults_v imports no network or process library (appV imports socket only to disable it); a game day runs with sockets disabled",
+   "imports": [
+    "__future__",
+    "ast",
+    "copy",
+    "dataclasses",
+    "datetime",
+    "importlib",
+    "json",
+    "pathlib",
+    "random",
+    "socket",
+    "sys",
+    "time"
+   ]
+  }
+ },
+ "generated": "2026-12-02 16:29:35 IST",
+ "cpu_s": 10.16,
+ "python": "3.13.5",
+ "S1": {
+  "label": "simulated, descriptive (Amendment 1)",
+  "rows": [
+   {
+    "seed": 2026,
+    "bad_without_stop": 82,
+    "declared (30 s window, 2 evaluations)": {
+     "fired_at": 220.0,
+     "bad_with_stop": 82
+    },
+    "fast (10 s window, 1 evaluation)": {
+     "fired_at": 200.0,
+     "bad_with_stop": 16
+    }
+   },
+   {
+    "seed": 2027,
+    "bad_without_stop": 513,
+    "declared (30 s window, 2 evaluations)": {
+     "fired_at": 230.0,
+     "bad_with_stop": 37
+    },
+    "fast (10 s window, 1 evaluation)": {
+     "fired_at": 220.0,
+     "bad_with_stop": 37
+    }
+   },
+   {
+    "seed": 2028,
+    "bad_without_stop": 466,
+    "declared (30 s window, 2 evaluations)": {
+     "fired_at": 260.0,
+     "bad_with_stop": 252
+    },
+    "fast (10 s window, 1 evaluation)": {
+     "fired_at": 210.0,
+     "bad_with_stop": 17
+    }
+   },
+   {
+    "seed": 2029,
+    "bad_without_stop": 1081,
+    "declared (30 s window, 2 evaluations)": {
+     "fired_at": 250.0,
+     "bad_with_stop": 348
+    },
+    "fast (10 s window, 1 evaluation)": {
+     "fired_at": 180.0,
+     "bad_with_stop": 12
+    }
+   },
+   {
+    "seed": 2030,
+    "bad_without_stop": 0,
+    "declared (30 s window, 2 evaluations)": {
+     "fired_at": null,
+     "bad_with_stop": 0
+    },
+    "fast (10 s window, 1 evaluation)": {
+     "fired_at": null,
+     "bad_with_stop": 0
+    }
+   },
+   {
+    "seed": 2031,
+    "bad_without_stop": 25,
+    "declared (30 s window, 2 evaluations)": {
+     "fired_at": 250.0,
+     "bad_with_stop": 25
+    },
+    "fast (10 s window, 1 evaluation)": {
+     "fired_at": 230.0,
+     "bad_with_stop": 21
+    }
+   },
+   {
+    "seed": 2032,
+    "bad_without_stop": 1997,
+    "declared (30 s window, 2 evaluations)": {
+     "fired_at": 190.0,
+     "bad_with_stop": 367
+    },
+    "fast (10 s window, 1 evaluation)": {
+     "fired_at": 180.0,
+     "bad_with_stop": 235
+    }
+   },
+   {
+    "seed": 2033,
+    "bad_without_stop": 1733,
+    "declared (30 s window, 2 evaluations)": {
+     "fired_at": 170.0,
+     "bad_with_stop": 188
+    },
+    "fast (10 s window, 1 evaluation)": {
+     "fired_at": 160.0,
+     "bad_with_stop": 77
+    }
+   },
+   {
+    "seed": 2034,
+    "bad_without_stop": 790,
+    "declared (30 s window, 2 evaluations)": {
+     "fired_at": 250.0,
+     "bad_with_stop": 119
+    },
+    "fast (10 s window, 1 evaluation)": {
+     "fired_at": 230.0,
+     "bad_with_stop": 55
+    }
+   },
+   {
+    "seed": 2035,
+    "bad_without_stop": 45,
+    "declared (30 s window, 2 evaluations)": {
+     "fired_at": 180.0,
+     "bad_with_stop": 38
+    },
+    "fast (10 s window, 1 evaluation)": {
+     "fired_at": 170.0,
+     "bad_with_stop": 38
+    }
+   }
+  ],
+  "summary": {
+   "declared (30 s window, 2 evaluations)": {
+    "fired": 9,
+    "bad_with_stop_total": 1456
+   },
+   "fast (10 s window, 1 evaluation)": {
+    "fired": 9,
+    "bad_with_stop_total": 508
+   }
+  },
+  "bad_without_stop_total": 6732,
+  "seeds": 10,
+  "cpu_s": 177.13
+ },
+ "S2": {
+  "label": "simulated, descriptive (Amendment 2)",
+  "rows": [
+   {
+    "seed": 2026,
+    "attainment_after_fault": 1.0,
+    "declared (30 s window, 2 evaluations)": {
+     "fired_at": null
+    },
+    "fast (10 s window, 1 evaluation)": {
+     "fired_at": null
+    }
+   },
+   {
+    "seed": 2027,
+    "attainment_after_fault": 1.0,
+    "declared (30 s window, 2 evaluations)": {
+     "fired_at": null
+    },
+    "fast (10 s window, 1 evaluation)": {
+     "fired_at": null
+    }
+   },
+   {
+    "seed": 2028,
+    "attainment_after_fault": 1.0,
+    "declared (30 s window, 2 evaluations)": {
+     "fired_at": null
+    },
+    "fast (10 s window, 1 evaluation)": {
+     "fired_at": null
+    }
+   },
+   {
+    "seed": 2029,
+    "attainment_after_fault": 1.0,
+    "declared (30 s window, 2 evaluations)": {
+     "fired_at": null
+    },
+    "fast (10 s window, 1 evaluation)": {
+     "fired_at": null
+    }
+   },
+   {
+    "seed": 2030,
+    "attainment_after_fault": 1.0,
+    "declared (30 s window, 2 evaluations)": {
+     "fired_at": null
+    },
+    "fast (10 s window, 1 evaluation)": {
+     "fired_at": null
+    }
+   },
+   {
+    "seed": 2031,
+    "attainment_after_fault": 1.0,
+    "declared (30 s window, 2 evaluations)": {
+     "fired_at": null
+    },
+    "fast (10 s window, 1 evaluation)": {
+     "fired_at": null
+    }
+   },
+   {
+    "seed": 2032,
+    "attainment_after_fault": 1.0,
+    "declared (30 s window, 2 evaluations)": {
+     "fired_at": null
+    },
+    "fast (10 s window, 1 evaluation)": {
+     "fired_at": null
+    }
+   },
+   {
+    "seed": 2033,
+    "attainment_after_fault": 1.0,
+    "declared (30 s window, 2 evaluations)": {
+     "fired_at": null
+    },
+    "fast (10 s window, 1 evaluation)": {
+     "fired_at": null
+    }
+   },
+   {
+    "seed": 2034,
+    "attainment_after_fault": 1.0,
+    "declared (30 s window, 2 evaluations)": {
+     "fired_at": null
+    },
+    "fast (10 s window, 1 evaluation)": {
+     "fired_at": null
+    }
+   },
+   {
+    "seed": 2035,
+    "attainment_after_fault": 1.0,
+    "declared (30 s window, 2 evaluations)": {
+     "fired_at": null
+    },
+    "fast (10 s window, 1 evaluation)": {
+     "fired_at": null
+    }
+   }
+  ],
+  "summary": {
+   "declared (30 s window, 2 evaluations)": {
+    "false_stops": 0
+   },
+   "fast (10 s window, 1 evaluation)": {
+    "false_stops": 0
+   }
+  },
+  "seeds": 10,
+  "cpu_s": 16.96
+ }
+}

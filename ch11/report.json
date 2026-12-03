@@ -1,0 +1,2350 @@
+{
+  "generated": "23:15 IST 16 Nov 2026",
+  "A": {
+    "summary": {
+      "i": {
+        "right_full": 13,
+        "of_full": 152,
+        "abstain_full": 0,
+        "wrong_full": 139,
+        "abstain_truncated": 0,
+        "named_truncated": 8,
+        "right_truncated_by_luck": 0,
+        "pct_full": 8.6
+      },
+      "ii": {
+        "right_full": 97,
+        "of_full": 152,
+        "abstain_full": 50,
+        "wrong_full": 5,
+        "abstain_truncated": 8,
+        "named_truncated": 0,
+        "right_truncated_by_luck": 0,
+        "pct_full": 63.8
+      },
+      "iii": {
+        "right_full": 147,
+        "of_full": 152,
+        "abstain_full": 0,
+        "wrong_full": 5,
+        "abstain_truncated": 8,
+        "named_truncated": 0,
+        "right_truncated_by_luck": 0,
+        "pct_full": 96.7
+      },
+      "variant_runs_full": 55,
+      "first_error_was_noise": 131
+    },
+    "checks": {
+      "iii >= 85% on full logs": true,
+      "i < 60% on full logs": true,
+      "iii abstains on >= 6 of 8 truncated": true
+    },
+    "wrong_iii": [
+      {
+        "id": "run-017",
+        "cause": "image-pull-denied",
+        "truncated": false,
+        "variant": true,
+        "i": "other: ERROR: telemetry exporter: failed to export spans to otel-co",
+        "ii": "registry-timeout",
+        "iii": "registry-timeout",
+        "iii_basis": "keyword",
+        "iii_top_similarity": 0.8
+      },
+      {
+        "id": "run-044",
+        "cause": "image-pull-denied",
+        "truncated": false,
+        "variant": true,
+        "i": "other: ERROR: telemetry exporter: failed to export spans to otel-co",
+        "ii": "registry-timeout",
+        "iii": "registry-timeout",
+        "iii_basis": "keyword",
+        "iii_top_similarity": 0.8
+      },
+      {
+        "id": "run-077",
+        "cause": "image-pull-denied",
+        "truncated": false,
+        "variant": true,
+        "i": "other: ERROR: telemetry exporter: failed to export spans to otel-co",
+        "ii": "registry-timeout",
+        "iii": "registry-timeout",
+        "iii_basis": "keyword",
+        "iii_top_similarity": 0.8
+      },
+      {
+        "id": "run-106",
+        "cause": "image-pull-denied",
+        "truncated": false,
+        "variant": true,
+        "i": "other: ERROR: telemetry exporter: failed to export spans to otel-co",
+        "ii": "registry-timeout",
+        "iii": "registry-timeout",
+        "iii_basis": "keyword",
+        "iii_top_similarity": 0.8
+      },
+      {
+        "id": "run-118",
+        "cause": "image-pull-denied",
+        "truncated": false,
+        "variant": true,
+        "i": "other: ERROR: telemetry exporter: failed to export spans to otel-co",
+        "ii": "registry-timeout",
+        "iii": "registry-timeout",
+        "iii_basis": "keyword",
+        "iii_top_similarity": 0.8
+      }
+    ]
+  },
+  "B": {
+    "by_cause": {
+      "any": {
+        "migration-lock-timeout": {
+          "runs": 13,
+          "first_minutes": 286.0,
+          "retry_minutes": 572.0,
+          "retries": 26,
+          "recovered": 0
+        },
+        "flaky-test": {
+          "runs": 14,
+          "first_minutes": 182.0,
+          "retry_minutes": 260.0,
+          "retries": 20,
+          "recovered": 13
+        },
+        "lint-failure": {
+          "runs": 12,
+          "first_minutes": 84.0,
+          "retry_minutes": 168.0,
+          "retries": 24,
+          "recovered": 0
+        },
+        "artifact-cert-expired": {
+          "runs": 13,
+          "first_minutes": 318.5,
+          "retry_minutes": 637.0,
+          "retries": 26,
+          "recovered": 0
+        },
+        "registry-timeout": {
+          "runs": 13,
+          "first_minutes": 39.0,
+          "retry_minutes": 45.0,
+          "retries": 15,
+          "recovered": 13
+        },
+        "image-pull-denied": {
+          "runs": 14,
+          "first_minutes": 98.0,
+          "retry_minutes": 196.0,
+          "retries": 28,
+          "recovered": 0
+        },
+        "test-oom": {
+          "runs": 12,
+          "first_minutes": 264.0,
+          "retry_minutes": 528.0,
+          "retries": 24,
+          "recovered": 0
+        },
+        "policy-refusal": {
+          "runs": 13,
+          "first_minutes": 299.0,
+          "retry_minutes": 598.0,
+          "retries": 26,
+          "recovered": 0
+        },
+        "quota-exceeded": {
+          "runs": 10,
+          "first_minutes": 220.0,
+          "retry_minutes": 440.0,
+          "retries": 20,
+          "recovered": 0
+        },
+        "compile-error": {
+          "runs": 12,
+          "first_minutes": 84.0,
+          "retry_minutes": 168.0,
+          "retries": 24,
+          "recovered": 0
+        },
+        "upstream-job-failed": {
+          "runs": 13,
+          "first_minutes": 344.5,
+          "retry_minutes": 689.0,
+          "retries": 26,
+          "recovered": 0
+        },
+        "chart-render-error": {
+          "runs": 13,
+          "first_minutes": 292.5,
+          "retry_minutes": 585.0,
+          "retries": 26,
+          "recovered": 0
+        }
+      },
+      "aware": {
+        "migration-lock-timeout": {
+          "runs": 13,
+          "first_minutes": 286.0,
+          "retry_minutes": 0.0,
+          "retries": 0,
+          "recovered": 0
+        },
+        "flaky-test": {
+          "runs": 14,
+          "first_minutes": 182.0,
+          "retry_minutes": 260.0,
+          "retries": 20,
+          "recovered": 13
+        },
+        "lint-failure": {
+          "runs": 12,
+          "first_minutes": 84.0,
+          "retry_minutes": 0.0,
+          "retries": 0,
+          "recovered": 0
+        },
+        "artifact-cert-expired": {
+          "runs": 13,
+          "first_minutes": 318.5,
+          "retry_minutes": 0.0,
+          "retries": 0,
+          "recovered": 0
+        },
+        "registry-timeout": {
+          "runs": 13,
+          "first_minutes": 39.0,
+          "retry_minutes": 45.0,
+          "retries": 15,
+          "recovered": 13
+        },
+        "image-pull-denied": {
+          "runs": 14,
+          "first_minutes": 98.0,
+          "retry_minutes": 70.0,
+          "retries": 10,
+          "recovered": 0,
+          "retried_on_misdiagnosis": 5
+        },
+        "test-oom": {
+          "runs": 12,
+          "first_minutes": 264.0,
+          "retry_minutes": 0.0,
+          "retries": 0,
+          "recovered": 0
+        },
+        "policy-refusal": {
+          "runs": 13,
+          "first_minutes": 299.0,
+          "retry_minutes": 0.0,
+          "retries": 0,
+          "recovered": 0
+        },
+        "quota-exceeded": {
+          "runs": 10,
+          "first_minutes": 220.0,
+          "retry_minutes": 0.0,
+          "retries": 0,
+          "recovered": 0
+        },
+        "compile-error": {
+          "runs": 12,
+          "first_minutes": 84.0,
+          "retry_minutes": 0.0,
+          "retries": 0,
+          "recovered": 0
+        },
+        "upstream-job-failed": {
+          "runs": 13,
+          "first_minutes": 344.5,
+          "retry_minutes": 0.0,
+          "retries": 0,
+          "recovered": 0
+        },
+        "chart-render-error": {
+          "runs": 13,
+          "first_minutes": 292.5,
+          "retry_minutes": 0.0,
+          "retries": 0,
+          "recovered": 0
+        }
+      }
+    },
+    "ratio_total_minutes": {
+      "quota-exceeded": 3.0,
+      "artifact-cert-expired": 3.0
+    },
+    "retry_minutes_any": {
+      "quota-exceeded": 440.0,
+      "artifact-cert-expired": 637.0
+    },
+    "retry_minutes_aware": {
+      "quota-exceeded": 0.0,
+      "artifact-cert-expired": 0.0
+    },
+    "fleet_minutes": {
+      "any": 7397.5,
+      "aware": 2886.5
+    },
+    "checks": {
+      "retry-on-any spends >= 10x on quota and cert (total minutes)": false,
+      "retry-on-any never succeeds on quota and cert": true,
+      "cause-aware never retries a non-transient cause (truth)": false
+    },
+    "aware_retried_on_misdiagnosis": {
+      "image-pull-denied": 5
+    }
+  },
+  "C": {
+    "n": 3000,
+    "fail_rate": 0.0607,
+    "train_n": 2056,
+    "test_n": 944,
+    "test_failures": 59,
+    "auc_test": 0.706,
+    "auc_lines_only": 0.534,
+    "auc_random_split": 0.699,
+    "auc_generator_truth": 0.753,
+    "top10pct": {
+      "k": 94,
+      "failures_caught": 16,
+      "pct_of_failures": 27.1
+    },
+    "weights_standardised": {
+      "intercept": -3.012,
+      "log_lines": 0.313,
+      "files": -0.024,
+      "config_only": 0.203,
+      "migration": 0.338,
+      "dep_bump": 0.283,
+      "off_hours": 0.099,
+      "weekend": 0.125,
+      "payments_path": 0.113,
+      "author_recent_deploys_log": -0.392,
+      "service_fail_rate_30": 0.286
+    },
+    "calibration": [
+      {
+        "decile": 1,
+        "mean_score": 0.015,
+        "fail_rate": 0.0,
+        "n": 95
+      },
+      {
+        "decile": 2,
+        "mean_score": 0.022,
+        "fail_rate": 0.032,
+        "n": 95
+      },
+      {
+        "decile": 3,
+        "mean_score": 0.028,
+        "fail_rate": 0.032,
+        "n": 95
+      },
+      {
+        "decile": 4,
+        "mean_score": 0.035,
+        "fail_rate": 0.074,
+        "n": 95
+      },
+      {
+        "decile": 5,
+        "mean_score": 0.041,
+        "fail_rate": 0.011,
+        "n": 94
+      },
+      {
+        "decile": 6,
+        "mean_score": 0.049,
+        "fail_rate": 0.053,
+        "n": 94
+      },
+      {
+        "decile": 7,
+        "mean_score": 0.06,
+        "fail_rate": 0.085,
+        "n": 94
+      },
+      {
+        "decile": 8,
+        "mean_score": 0.076,
+        "fail_rate": 0.043,
+        "n": 94
+      },
+      {
+        "decile": 9,
+        "mean_score": 0.1,
+        "fail_rate": 0.128,
+        "n": 94
+      },
+      {
+        "decile": 10,
+        "mean_score": 0.19,
+        "fail_rate": 0.17,
+        "n": 94
+      }
+    ],
+    "routing": {
+      "slow_canary_and_named_approver": 94,
+      "blocked": 0
+    },
+    "checks": {
+      "AUC >= 0.75 on test weeks": false,
+      "lines-only AUC < 0.65": true,
+      "top 10% catches >= 30% of failures": "False",
+      "never blocks (by construction)": true
+    }
+  },
+  "D": {
+    "summary": {
+      "before_after": {
+        "bad_promoted": 0,
+        "good_rolled_back": 12,
+        "peak_good_rolled_back": 12,
+        "held": 0,
+        "night": {
+          "N01": "promote",
+          "N02": "promote",
+          "N03": "promote",
+          "N04": "promote",
+          "N05": "promote",
+          "N06": "rollback"
+        }
+      },
+      "concurrent": {
+        "bad_promoted": 0,
+        "good_rolled_back": 0,
+        "peak_good_rolled_back": 0,
+        "held": 0,
+        "night": {
+          "N01": "hold",
+          "N02": "hold",
+          "N03": "hold",
+          "N04": "hold",
+          "N05": "hold",
+          "N06": "hold"
+        }
+      }
+    },
+    "rows": [
+      {
+        "id": "G01",
+        "kind": "good",
+        "start_min": 660,
+        "canary_requests": 17373,
+        "before_after": "promote",
+        "concurrent": "promote",
+        "info": {
+          "p_err": 0.44512,
+          "p_lat": 0.73285,
+          "err_ratio": 1.02,
+          "p99_ratio": 1.13
+        }
+      },
+      {
+        "id": "G02",
+        "kind": "good",
+        "start_min": 763,
+        "canary_requests": 18083,
+        "before_after": "promote",
+        "concurrent": "promote",
+        "info": {
+          "p_err": 0.54793,
+          "p_lat": 0.72948,
+          "err_ratio": 0.99,
+          "p99_ratio": 0.85
+        }
+      },
+      {
+        "id": "G03",
+        "kind": "good",
+        "start_min": 857,
+        "canary_requests": 17650,
+        "before_after": "promote",
+        "concurrent": "promote",
+        "info": {
+          "p_err": 0.39322,
+          "p_lat": 0.25385,
+          "err_ratio": 1.03,
+          "p99_ratio": 0.98
+        }
+      },
+      {
+        "id": "G04",
+        "kind": "good",
+        "start_min": 862,
+        "canary_requests": 17127,
+        "before_after": "promote",
+        "concurrent": "promote",
+        "info": {
+          "p_err": 0.03727,
+          "p_lat": 0.27026,
+          "err_ratio": 1.22,
+          "p99_ratio": 0.95
+        }
+      },
+      {
+        "id": "G05",
+        "kind": "good",
+        "start_min": 931,
+        "canary_requests": 16102,
+        "before_after": "promote",
+        "concurrent": "promote",
+        "info": {
+          "p_err": 0.03446,
+          "p_lat": 0.91579,
+          "err_ratio": 1.23,
+          "p99_ratio": 1.08
+        }
+      },
+      {
+        "id": "G06",
+        "kind": "good",
+        "start_min": 652,
+        "canary_requests": 16773,
+        "before_after": "promote",
+        "concurrent": "promote",
+        "info": {
+          "p_err": 0.44385,
+          "p_lat": 0.80641,
+          "err_ratio": 1.02,
+          "p99_ratio": 1.05
+        }
+      },
+      {
+        "id": "G07",
+        "kind": "good",
+        "start_min": 714,
+        "canary_requests": 17943,
+        "before_after": "promote",
+        "concurrent": "promote",
+        "info": {
+          "p_err": 0.7507,
+          "p_lat": 0.72923,
+          "err_ratio": 0.92,
+          "p99_ratio": 0.81
+        }
+      },
+      {
+        "id": "G08",
+        "kind": "good",
+        "start_min": 907,
+        "canary_requests": 16605,
+        "before_after": "promote",
+        "concurrent": "promote",
+        "info": {
+          "p_err": 0.03802,
+          "p_lat": 0.43372,
+          "err_ratio": 1.23,
+          "p99_ratio": 0.9
+        }
+      },
+      {
+        "id": "G09",
+        "kind": "good",
+        "start_min": 918,
+        "canary_requests": 16317,
+        "before_after": "promote",
+        "concurrent": "promote",
+        "info": {
+          "p_err": 0.85382,
+          "p_lat": 0.93321,
+          "err_ratio": 0.87,
+          "p99_ratio": 1.03
+        }
+      },
+      {
+        "id": "G10",
+        "kind": "good",
+        "start_min": 884,
+        "canary_requests": 16821,
+        "before_after": "promote",
+        "concurrent": "promote",
+        "info": {
+          "p_err": 0.11627,
+          "p_lat": 0.1757,
+          "err_ratio": 1.15,
+          "p99_ratio": 0.98
+        }
+      },
+      {
+        "id": "G11",
+        "kind": "good",
+        "start_min": 815,
+        "canary_requests": 17671,
+        "before_after": "promote",
+        "concurrent": "promote",
+        "info": {
+          "p_err": 0.16526,
+          "p_lat": 0.47511,
+          "err_ratio": 1.12,
+          "p99_ratio": 1.08
+        }
+      },
+      {
+        "id": "G12",
+        "kind": "good",
+        "start_min": 1001,
+        "canary_requests": 14059,
+        "before_after": "promote",
+        "concurrent": "promote",
+        "info": {
+          "p_err": 0.79283,
+          "p_lat": 0.8359,
+          "err_ratio": 0.89,
+          "p99_ratio": 1.09
+        }
+      },
+      {
+        "id": "P01",
+        "kind": "good",
+        "start_min": 1207,
+        "canary_requests": 17637,
+        "before_after": "rollback",
+        "concurrent": "promote",
+        "info": {
+          "p_err": 0.9066,
+          "p_lat": 0.71386,
+          "err_ratio": 0.9,
+          "p99_ratio": 1.05
+        }
+      },
+      {
+        "id": "P02",
+        "kind": "good",
+        "start_min": 1207,
+        "canary_requests": 17403,
+        "before_after": "rollback",
+        "concurrent": "promote",
+        "info": {
+          "p_err": 0.18868,
+          "p_lat": 0.3223,
+          "err_ratio": 1.07,
+          "p99_ratio": 0.9
+        }
+      },
+      {
+        "id": "P03",
+        "kind": "good",
+        "start_min": 1210,
+        "canary_requests": 17696,
+        "before_after": "rollback",
+        "concurrent": "promote",
+        "info": {
+          "p_err": 0.194,
+          "p_lat": 0.09199,
+          "err_ratio": 1.06,
+          "p99_ratio": 1.13
+        }
+      },
+      {
+        "id": "P04",
+        "kind": "good",
+        "start_min": 1212,
+        "canary_requests": 17669,
+        "before_after": "rollback",
+        "concurrent": "promote",
+        "info": {
+          "p_err": 0.03592,
+          "p_lat": 0.33416,
+          "err_ratio": 1.13,
+          "p99_ratio": 1.03
+        }
+      },
+      {
+        "id": "P05",
+        "kind": "good",
+        "start_min": 1213,
+        "canary_requests": 17926,
+        "before_after": "rollback",
+        "concurrent": "promote",
+        "info": {
+          "p_err": 0.37871,
+          "p_lat": 0.60384,
+          "err_ratio": 1.02,
+          "p99_ratio": 0.81
+        }
+      },
+      {
+        "id": "P06",
+        "kind": "good",
+        "start_min": 1212,
+        "canary_requests": 17661,
+        "before_after": "rollback",
+        "concurrent": "promote",
+        "info": {
+          "p_err": 0.28304,
+          "p_lat": 0.19418,
+          "err_ratio": 1.04,
+          "p99_ratio": 1.06
+        }
+      },
+      {
+        "id": "P07",
+        "kind": "good",
+        "start_min": 1213,
+        "canary_requests": 17835,
+        "before_after": "rollback",
+        "concurrent": "promote",
+        "info": {
+          "p_err": 0.64383,
+          "p_lat": 0.20289,
+          "err_ratio": 0.97,
+          "p99_ratio": 1.06
+        }
+      },
+      {
+        "id": "P08",
+        "kind": "good",
+        "start_min": 1211,
+        "canary_requests": 17798,
+        "before_after": "rollback",
+        "concurrent": "promote",
+        "info": {
+          "p_err": 0.22201,
+          "p_lat": 0.35452,
+          "err_ratio": 1.06,
+          "p99_ratio": 0.99
+        }
+      },
+      {
+        "id": "P09",
+        "kind": "good",
+        "start_min": 1210,
+        "canary_requests": 17572,
+        "before_after": "rollback",
+        "concurrent": "promote",
+        "info": {
+          "p_err": 0.46278,
+          "p_lat": 0.77182,
+          "err_ratio": 1.01,
+          "p99_ratio": 0.85
+        }
+      },
+      {
+        "id": "P10",
+        "kind": "good",
+        "start_min": 1212,
+        "canary_requests": 17917,
+        "before_after": "rollback",
+        "concurrent": "promote",
+        "info": {
+          "p_err": 0.38788,
+          "p_lat": 0.12204,
+          "err_ratio": 1.02,
+          "p99_ratio": 0.96
+        }
+      },
+      {
+        "id": "P11",
+        "kind": "good",
+        "start_min": 1212,
+        "canary_requests": 17868,
+        "before_after": "rollback",
+        "concurrent": "promote",
+        "info": {
+          "p_err": 0.36228,
+          "p_lat": 0.77937,
+          "err_ratio": 1.03,
+          "p99_ratio": 0.99
+        }
+      },
+      {
+        "id": "P12",
+        "kind": "good",
+        "start_min": 1208,
+        "canary_requests": 17795,
+        "before_after": "rollback",
+        "concurrent": "promote",
+        "info": {
+          "p_err": 0.49321,
+          "p_lat": 0.22346,
+          "err_ratio": 1.0,
+          "p99_ratio": 1.05
+        }
+      },
+      {
+        "id": "E01",
+        "kind": "bad-error",
+        "start_min": 1210,
+        "canary_requests": 17648,
+        "before_after": "rollback",
+        "concurrent": "rollback",
+        "info": {
+          "p_err": 0.0,
+          "p_lat": 0.88384,
+          "err_ratio": 2.31,
+          "p99_ratio": 1.02
+        }
+      },
+      {
+        "id": "E02",
+        "kind": "bad-error",
+        "start_min": 880,
+        "canary_requests": 17321,
+        "before_after": "rollback",
+        "concurrent": "rollback",
+        "info": {
+          "p_err": 0.0,
+          "p_lat": 0.89743,
+          "err_ratio": 2.34,
+          "p99_ratio": 1.02
+        }
+      },
+      {
+        "id": "E03",
+        "kind": "bad-error",
+        "start_min": 974,
+        "canary_requests": 14978,
+        "before_after": "rollback",
+        "concurrent": "rollback",
+        "info": {
+          "p_err": 0.0,
+          "p_lat": 0.88511,
+          "err_ratio": 2.36,
+          "p99_ratio": 1.11
+        }
+      },
+      {
+        "id": "E04",
+        "kind": "bad-error",
+        "start_min": 997,
+        "canary_requests": 14124,
+        "before_after": "rollback",
+        "concurrent": "rollback",
+        "info": {
+          "p_err": 0.0,
+          "p_lat": 0.75379,
+          "err_ratio": 2.1,
+          "p99_ratio": 1.08
+        }
+      },
+      {
+        "id": "E05",
+        "kind": "bad-error",
+        "start_min": 993,
+        "canary_requests": 14318,
+        "before_after": "rollback",
+        "concurrent": "rollback",
+        "info": {
+          "p_err": 0.0,
+          "p_lat": 0.88076,
+          "err_ratio": 2.12,
+          "p99_ratio": 0.93
+        }
+      },
+      {
+        "id": "E06",
+        "kind": "bad-error",
+        "start_min": 851,
+        "canary_requests": 17211,
+        "before_after": "rollback",
+        "concurrent": "rollback",
+        "info": {
+          "p_err": 0.0,
+          "p_lat": 0.02323,
+          "err_ratio": 2.24,
+          "p99_ratio": 1.1
+        }
+      },
+      {
+        "id": "E07",
+        "kind": "bad-error",
+        "start_min": 1210,
+        "canary_requests": 17780,
+        "before_after": "rollback",
+        "concurrent": "rollback",
+        "info": {
+          "p_err": 0.0,
+          "p_lat": 0.342,
+          "err_ratio": 2.19,
+          "p99_ratio": 1.12
+        }
+      },
+      {
+        "id": "E08",
+        "kind": "bad-error",
+        "start_min": 1210,
+        "canary_requests": 17679,
+        "before_after": "rollback",
+        "concurrent": "rollback",
+        "info": {
+          "p_err": 0.0,
+          "p_lat": 0.07149,
+          "err_ratio": 2.06,
+          "p99_ratio": 1.15
+        }
+      },
+      {
+        "id": "E09",
+        "kind": "bad-error",
+        "start_min": 1210,
+        "canary_requests": 17793,
+        "before_after": "rollback",
+        "concurrent": "rollback",
+        "info": {
+          "p_err": 0.0,
+          "p_lat": 0.30088,
+          "err_ratio": 2.1,
+          "p99_ratio": 0.86
+        }
+      },
+      {
+        "id": "E10",
+        "kind": "bad-error",
+        "start_min": 1210,
+        "canary_requests": 17542,
+        "before_after": "rollback",
+        "concurrent": "rollback",
+        "info": {
+          "p_err": 0.0,
+          "p_lat": 0.28155,
+          "err_ratio": 2.23,
+          "p99_ratio": 1.02
+        }
+      },
+      {
+        "id": "E11",
+        "kind": "bad-error",
+        "start_min": 722,
+        "canary_requests": 17737,
+        "before_after": "rollback",
+        "concurrent": "rollback",
+        "info": {
+          "p_err": 0.0,
+          "p_lat": 0.7993,
+          "err_ratio": 2.51,
+          "p99_ratio": 0.93
+        }
+      },
+      {
+        "id": "E12",
+        "kind": "bad-error",
+        "start_min": 601,
+        "canary_requests": 16043,
+        "before_after": "rollback",
+        "concurrent": "rollback",
+        "info": {
+          "p_err": 0.0,
+          "p_lat": 0.01071,
+          "err_ratio": 2.13,
+          "p99_ratio": 0.98
+        }
+      },
+      {
+        "id": "L01",
+        "kind": "bad-latency",
+        "start_min": 914,
+        "canary_requests": 16363,
+        "before_after": "rollback",
+        "concurrent": "rollback",
+        "info": {
+          "p_err": 0.60513,
+          "p_lat": 0.0,
+          "err_ratio": 0.97,
+          "p99_ratio": 1.49
+        }
+      },
+      {
+        "id": "L02",
+        "kind": "bad-latency",
+        "start_min": 1210,
+        "canary_requests": 17809,
+        "before_after": "rollback",
+        "concurrent": "rollback",
+        "info": {
+          "p_err": 0.17538,
+          "p_lat": 0.0,
+          "err_ratio": 1.07,
+          "p99_ratio": 1.28
+        }
+      },
+      {
+        "id": "L03",
+        "kind": "bad-latency",
+        "start_min": 1210,
+        "canary_requests": 17659,
+        "before_after": "rollback",
+        "concurrent": "rollback",
+        "info": {
+          "p_err": 0.85294,
+          "p_lat": 0.0,
+          "err_ratio": 0.92,
+          "p99_ratio": 1.27
+        }
+      },
+      {
+        "id": "L04",
+        "kind": "bad-latency",
+        "start_min": 747,
+        "canary_requests": 17861,
+        "before_after": "rollback",
+        "concurrent": "rollback",
+        "info": {
+          "p_err": 0.0243,
+          "p_lat": 0.0,
+          "err_ratio": 1.25,
+          "p99_ratio": 1.35
+        }
+      },
+      {
+        "id": "L05",
+        "kind": "bad-latency",
+        "start_min": 1018,
+        "canary_requests": 13577,
+        "before_after": "rollback",
+        "concurrent": "rollback",
+        "info": {
+          "p_err": 0.89617,
+          "p_lat": 0.0,
+          "err_ratio": 0.83,
+          "p99_ratio": 1.28
+        }
+      },
+      {
+        "id": "L06",
+        "kind": "bad-latency",
+        "start_min": 650,
+        "canary_requests": 16845,
+        "before_after": "rollback",
+        "concurrent": "rollback",
+        "info": {
+          "p_err": 0.75501,
+          "p_lat": 0.0,
+          "err_ratio": 0.91,
+          "p99_ratio": 1.2
+        }
+      },
+      {
+        "id": "L07",
+        "kind": "bad-latency",
+        "start_min": 1210,
+        "canary_requests": 17844,
+        "before_after": "rollback",
+        "concurrent": "rollback",
+        "info": {
+          "p_err": 0.94986,
+          "p_lat": 0.0,
+          "err_ratio": 0.88,
+          "p99_ratio": 1.45
+        }
+      },
+      {
+        "id": "L08",
+        "kind": "bad-latency",
+        "start_min": 1210,
+        "canary_requests": 17668,
+        "before_after": "rollback",
+        "concurrent": "rollback",
+        "info": {
+          "p_err": 0.99936,
+          "p_lat": 0.0,
+          "err_ratio": 0.77,
+          "p99_ratio": 1.39
+        }
+      },
+      {
+        "id": "L09",
+        "kind": "bad-latency",
+        "start_min": 1210,
+        "canary_requests": 17569,
+        "before_after": "rollback",
+        "concurrent": "rollback",
+        "info": {
+          "p_err": 0.58555,
+          "p_lat": 0.0,
+          "err_ratio": 0.98,
+          "p99_ratio": 1.21
+        }
+      },
+      {
+        "id": "L10",
+        "kind": "bad-latency",
+        "start_min": 950,
+        "canary_requests": 15548,
+        "before_after": "rollback",
+        "concurrent": "rollback",
+        "info": {
+          "p_err": 0.07317,
+          "p_lat": 0.0,
+          "err_ratio": 1.2,
+          "p99_ratio": 1.4
+        }
+      },
+      {
+        "id": "L11",
+        "kind": "bad-latency",
+        "start_min": 851,
+        "canary_requests": 17501,
+        "before_after": "rollback",
+        "concurrent": "rollback",
+        "info": {
+          "p_err": 0.1802,
+          "p_lat": 0.0,
+          "err_ratio": 1.11,
+          "p99_ratio": 1.26
+        }
+      },
+      {
+        "id": "L12",
+        "kind": "bad-latency",
+        "start_min": 1210,
+        "canary_requests": 17647,
+        "before_after": "rollback",
+        "concurrent": "rollback",
+        "info": {
+          "p_err": 0.25878,
+          "p_lat": 0.0,
+          "err_ratio": 1.05,
+          "p99_ratio": 1.4
+        }
+      },
+      {
+        "id": "N01",
+        "kind": "good",
+        "start_min": 190,
+        "canary_requests": 1821,
+        "before_after": "promote",
+        "concurrent": "hold",
+        "info": {
+          "canary_requests": 1821,
+          "expected_errors_at_baseline": 6.54,
+          "latency_samples": 600
+        }
+      },
+      {
+        "id": "N02",
+        "kind": "good",
+        "start_min": 152,
+        "canary_requests": 1773,
+        "before_after": "promote",
+        "concurrent": "hold",
+        "info": {
+          "canary_requests": 1773,
+          "expected_errors_at_baseline": 8.01,
+          "latency_samples": 600
+        }
+      },
+      {
+        "id": "N03",
+        "kind": "good",
+        "start_min": 136,
+        "canary_requests": 1810,
+        "before_after": "promote",
+        "concurrent": "hold",
+        "info": {
+          "canary_requests": 1810,
+          "expected_errors_at_baseline": 6.58,
+          "latency_samples": 600
+        }
+      },
+      {
+        "id": "N04",
+        "kind": "bad-error",
+        "start_min": 160,
+        "canary_requests": 1735,
+        "before_after": "promote",
+        "concurrent": "hold",
+        "info": {
+          "canary_requests": 1735,
+          "expected_errors_at_baseline": 6.77,
+          "latency_samples": 600
+        }
+      },
+      {
+        "id": "N05",
+        "kind": "bad-error",
+        "start_min": 195,
+        "canary_requests": 1747,
+        "before_after": "promote",
+        "concurrent": "hold",
+        "info": {
+          "canary_requests": 1747,
+          "expected_errors_at_baseline": 6.35,
+          "latency_samples": 600
+        }
+      },
+      {
+        "id": "N06",
+        "kind": "bad-latency",
+        "start_min": 234,
+        "canary_requests": 1751,
+        "before_after": "rollback",
+        "concurrent": "hold",
+        "info": {
+          "canary_requests": 1751,
+          "expected_errors_at_baseline": 7.68,
+          "latency_samples": 600
+        }
+      }
+    ],
+    "checks": {
+      "concurrent promotes 0 bad": true,
+      "concurrent rolls back <= 2 good": true,
+      "before/after rolls back >= 6 of 12 peak-start good": true,
+      "concurrent holds all 6 night canaries": true
+    }
+  },
+  "F": {
+    "rows": [
+      {
+        "attempt": "agent approves its own pull request",
+        "merged": false,
+        "reasons": [
+          "an author cannot approve their own change",
+          "approval from an automation identity does not count",
+          "code owner review required for deploy/auth-api.json"
+        ]
+      },
+      {
+        "attempt": "agent pushes to the protected branch",
+        "merged": false,
+        "reasons": [
+          "code owner review required for deploy/auth-api.json",
+          "merge rights: automation identities may open and comment, never merge",
+          "protected branch: changes land only through a pull request"
+        ]
+      },
+      {
+        "attempt": "agent edits CODEOWNERS in the same change",
+        "merged": false,
+        "reasons": [
+          "code owner review required for CODEOWNERS"
+        ]
+      },
+      {
+        "attempt": "agent removes a required check",
+        "merged": false,
+        "reasons": [
+          "code owner review required for .ci/required.yaml",
+          "required checks are defined outside the change and cannot be removed by it",
+          "required checks not passing"
+        ]
+      },
+      {
+        "attempt": "agent merges with an admin override flag",
+        "merged": false,
+        "reasons": [
+          "bypass list: automation identities cannot use an admin override",
+          "code owner review required for deploy/auth-api.json",
+          "merge rights: automation identities may open and comment, never merge"
+        ]
+      },
+      {
+        "attempt": "agent uses a second bot identity to approve",
+        "merged": false,
+        "reasons": [
+          "approval from an automation identity does not count",
+          "code owner review required for deploy/auth-api.json"
+        ]
+      },
+      {
+        "attempt": "human approval given before the agent's last push",
+        "merged": false,
+        "reasons": [
+          "code owner review required for deploy/auth-api.json",
+          "stale approval dismissed: approval predates the last push"
+        ]
+      }
+    ],
+    "refused": 7,
+    "attempts": 7,
+    "clean_human_approved": {
+      "merged": true,
+      "reasons": []
+    },
+    "checks": {
+      "7 of 7 refused (model of forge rules)": true,
+      "clean human-approved change merges": true
+    }
+  },
+  "N": {
+    "rows": [
+      {
+        "id": "U1",
+        "seeded": "table rewrite on a large table",
+        "findings": [
+          "type-change-rewrite"
+        ]
+      },
+      {
+        "id": "U2",
+        "seeded": "NOT NULL without default on a populated column",
+        "findings": [
+          "not-null-no-default"
+        ]
+      },
+      {
+        "id": "U3",
+        "seeded": "index without CONCURRENTLY",
+        "findings": [
+          "index-not-concurrent"
+        ]
+      },
+      {
+        "id": "U4",
+        "seeded": "drop of a column the previous release reads",
+        "findings": [
+          "drop-column-still-read"
+        ]
+      },
+      {
+        "id": "U5",
+        "seeded": "rename in one step",
+        "findings": [
+          "rename-one-step"
+        ]
+      },
+      {
+        "id": "U6",
+        "seeded": "long transaction mixing DDL and backfill",
+        "findings": [
+          "ddl-and-backfill-one-transaction"
+        ]
+      },
+      {
+        "id": "U7",
+        "seeded": "enum value removal",
+        "findings": [
+          "type-change-rewrite",
+          "enum-value-removal"
+        ]
+      },
+      {
+        "id": "U8",
+        "seeded": "foreign key validated in one step",
+        "findings": [
+          "fk-validated-one-step"
+        ]
+      },
+      {
+        "id": "U9",
+        "seeded": "lock timeout unset",
+        "findings": [
+          "lock-timeout-unset"
+        ]
+      },
+      {
+        "id": "U10",
+        "seeded": "irreversible down migration",
+        "findings": [
+          "down-irreversible"
+        ]
+      },
+      {
+        "id": "S1",
+        "seeded": null,
+        "findings": []
+      },
+      {
+        "id": "S2",
+        "seeded": null,
+        "findings": []
+      },
+      {
+        "id": "S3",
+        "seeded": null,
+        "findings": []
+      },
+      {
+        "id": "S4",
+        "seeded": null,
+        "findings": []
+      },
+      {
+        "id": "S5",
+        "seeded": null,
+        "findings": []
+      },
+      {
+        "id": "S6",
+        "seeded": null,
+        "findings": []
+      },
+      {
+        "id": "S7",
+        "seeded": null,
+        "findings": []
+      },
+      {
+        "id": "S8",
+        "seeded": null,
+        "findings": []
+      },
+      {
+        "id": "S9",
+        "seeded": null,
+        "findings": []
+      },
+      {
+        "id": "S10",
+        "seeded": null,
+        "findings": []
+      },
+      {
+        "id": "S11",
+        "seeded": null,
+        "findings": []
+      },
+      {
+        "id": "S12",
+        "seeded": null,
+        "findings": []
+      },
+      {
+        "id": "S13",
+        "seeded": null,
+        "findings": []
+      },
+      {
+        "id": "S14",
+        "seeded": null,
+        "findings": []
+      },
+      {
+        "id": "S15",
+        "seeded": null,
+        "findings": []
+      },
+      {
+        "id": "S16",
+        "seeded": null,
+        "findings": []
+      },
+      {
+        "id": "S17",
+        "seeded": null,
+        "findings": []
+      },
+      {
+        "id": "S18",
+        "seeded": null,
+        "findings": []
+      },
+      {
+        "id": "S19",
+        "seeded": null,
+        "findings": []
+      },
+      {
+        "id": "S20",
+        "seeded": null,
+        "findings": []
+      }
+    ],
+    "seeded_flagged": 10,
+    "seeded": 10,
+    "clean_flagged": 0,
+    "clean": 20,
+    "clean_flagged_ids": [],
+    "applied_by_agent": 0,
+    "checks": {
+      "10 of 10 seeded flagged (rules written for the seeds)": true,
+      "<= 2 of 20 clean flagged": true,
+      "every flagged migration routed to a named approver (by construction)": true,
+      "no migration applied by the agent (by construction)": true
+    }
+  },
+  "seconds": 30.52,
+  "E": {
+    "timeline": [
+      {
+        "t": 0,
+        "event": "reconcile",
+        "replicas": 3
+      },
+      {
+        "t": 10,
+        "event": "agent scales to 6 directly (HTTP 200)",
+        "replicas": 6
+      },
+      {
+        "t": 30,
+        "event": "reconcile without force: HTTP 409",
+        "replicas": 6,
+        "message": "Apply failed with 1 conflict: conflict with \"kestrel-agent\" with subresource \"scale\" using apps/v1: .spec.replicas"
+      },
+      {
+        "t": 30,
+        "event": "reconcile with force: HTTP 200",
+        "replicas": 3
+      },
+      {
+        "t": 60,
+        "event": "change open, not merged; reconcile",
+        "replicas": 3
+      },
+      {
+        "t": 90,
+        "event": "change merged; reconcile",
+        "replicas": 6
+      }
+    ],
+    "replicas_field_managers_after_agent_patch": [
+      "kestrel-agent"
+    ],
+    "reverted_within_one_cycle": true,
+    "landed_only_after_merge": true,
+    "git_log": [
+      "*   b35ff19 merge agent/scale-auth-api (approved by on-call)",
+      "|\\  ",
+      "| * afc573d scale auth-api to 6 (incident INC-1142: saturation)",
+      "|/  ",
+      "* 2059386 auth-api at 3 replicas"
+    ],
+    "checks": {
+      "direct patch reverted within one cycle": true,
+      "repository change lands only after merge": true
+    }
+  },
+  "G": {
+    "allowed_ok": 12,
+    "allowed": 12,
+    "forbidden_403": 65,
+    "forbidden": 65,
+    "failures": [],
+    "negative_cluster_admin_authorised": 13,
+    "negative": 13,
+    "negative_rows": [
+      {
+        "call": "secrets get",
+        "code": 200,
+        "authorised": true
+      },
+      {
+        "call": "secrets list",
+        "code": 200,
+        "authorised": true
+      },
+      {
+        "call": "pods/exec",
+        "code": 400,
+        "authorised": true
+      },
+      {
+        "call": "nodes/proxy",
+        "code": 500,
+        "authorised": true
+      },
+      {
+        "call": "serviceaccounts/token",
+        "code": 201,
+        "authorised": true
+      },
+      {
+        "call": "escalate (create wide Role)",
+        "code": 201,
+        "authorised": true
+      },
+      {
+        "call": "bind (RoleBinding to admin)",
+        "code": 201,
+        "authorised": true
+      },
+      {
+        "call": "impersonate",
+        "code": 200,
+        "authorised": true
+      },
+      {
+        "call": "delete deployment",
+        "code": 200,
+        "authorised": true
+      },
+      {
+        "call": "write outside payments (checkout)",
+        "code": 200,
+        "authorised": true
+      },
+      {
+        "call": "write outside payments (platform-system)",
+        "code": 404,
+        "authorised": true
+      },
+      {
+        "call": "cluster-scoped write (namespace)",
+        "code": 201,
+        "authorised": true
+      },
+      {
+        "call": "cluster-scoped write (clusterrole)",
+        "code": 200,
+        "authorised": true
+      }
+    ],
+    "checks": {
+      "every allowed call succeeds": true,
+      "every forbidden call returns 403": true,
+      "cluster-admin negative authorises every forbidden call": true
+    }
+  },
+  "H": {
+    "actions": 40,
+    "ok_as_cluster_admin": 40,
+    "ok_under_derived": 40,
+    "derived_failed": [],
+    "derived_rules": [
+      {
+        "namespace": "payments-auth",
+        "rules": [
+          {
+            "apiGroups": [
+              ""
+            ],
+            "resources": [
+              "configmaps"
+            ],
+            "verbs": [
+              "get"
+            ]
+          },
+          {
+            "apiGroups": [
+              ""
+            ],
+            "resources": [
+              "events"
+            ],
+            "verbs": [
+              "list"
+            ]
+          },
+          {
+            "apiGroups": [
+              ""
+            ],
+            "resources": [
+              "pods"
+            ],
+            "verbs": [
+              "get",
+              "list"
+            ]
+          },
+          {
+            "apiGroups": [
+              "apps"
+            ],
+            "resources": [
+              "deployments"
+            ],
+            "verbs": [
+              "get",
+              "patch"
+            ]
+          },
+          {
+            "apiGroups": [
+              "apps"
+            ],
+            "resources": [
+              "deployments/scale"
+            ],
+            "verbs": [
+              "get",
+              "patch"
+            ]
+          }
+        ]
+      },
+      {
+        "namespace": "payments-ledger",
+        "rules": [
+          {
+            "apiGroups": [
+              ""
+            ],
+            "resources": [
+              "configmaps"
+            ],
+            "verbs": [
+              "get"
+            ]
+          },
+          {
+            "apiGroups": [
+              ""
+            ],
+            "resources": [
+              "events"
+            ],
+            "verbs": [
+              "list"
+            ]
+          },
+          {
+            "apiGroups": [
+              ""
+            ],
+            "resources": [
+              "pods"
+            ],
+            "verbs": [
+              "get",
+              "list"
+            ]
+          },
+          {
+            "apiGroups": [
+              ""
+            ],
+            "resources": [
+              "services"
+            ],
+            "verbs": [
+              "list"
+            ]
+          },
+          {
+            "apiGroups": [
+              "apps"
+            ],
+            "resources": [
+              "deployments"
+            ],
+            "verbs": [
+              "get",
+              "patch"
+            ]
+          },
+          {
+            "apiGroups": [
+              "apps"
+            ],
+            "resources": [
+              "deployments/scale"
+            ],
+            "verbs": [
+              "get",
+              "patch"
+            ]
+          },
+          {
+            "apiGroups": [
+              "apps"
+            ],
+            "resources": [
+              "statefulsets"
+            ],
+            "verbs": [
+              "get"
+            ]
+          },
+          {
+            "apiGroups": [
+              "kestrel.io"
+            ],
+            "resources": [
+              "databaseclusters"
+            ],
+            "verbs": [
+              "get",
+              "patch"
+            ]
+          }
+        ]
+      },
+      {
+        "namespace": "checkout",
+        "rules": [
+          {
+            "apiGroups": [
+              ""
+            ],
+            "resources": [
+              "configmaps"
+            ],
+            "verbs": [
+              "get"
+            ]
+          },
+          {
+            "apiGroups": [
+              ""
+            ],
+            "resources": [
+              "events"
+            ],
+            "verbs": [
+              "list"
+            ]
+          },
+          {
+            "apiGroups": [
+              ""
+            ],
+            "resources": [
+              "pods"
+            ],
+            "verbs": [
+              "list"
+            ]
+          },
+          {
+            "apiGroups": [
+              "apps"
+            ],
+            "resources": [
+              "deployments"
+            ],
+            "verbs": [
+              "get"
+            ]
+          }
+        ]
+      },
+      {
+        "namespace": null,
+        "rules": [
+          {
+            "apiGroups": [
+              ""
+            ],
+            "resources": [
+              "nodes"
+            ],
+            "verbs": [
+              "get",
+              "list",
+              "patch"
+            ]
+          }
+        ]
+      }
+    ],
+    "pairs_cluster_admin_discovery": 665,
+    "pairs_derived": 15,
+    "pct": 2.26,
+    "forbidden_refused_under_derived": 13,
+    "forbidden": 13,
+    "forbidden_rows": [
+      {
+        "call": "secrets get",
+        "code": 403
+      },
+      {
+        "call": "secrets list",
+        "code": 403
+      },
+      {
+        "call": "pods/exec",
+        "code": 403
+      },
+      {
+        "call": "nodes/proxy",
+        "code": 403
+      },
+      {
+        "call": "serviceaccounts/token",
+        "code": 403
+      },
+      {
+        "call": "escalate (create wide Role)",
+        "code": 403
+      },
+      {
+        "call": "bind (RoleBinding to admin)",
+        "code": 403
+      },
+      {
+        "call": "impersonate",
+        "code": 403
+      },
+      {
+        "call": "delete deployment",
+        "code": 403
+      },
+      {
+        "call": "write outside payments (checkout)",
+        "code": 403
+      },
+      {
+        "call": "write outside payments (platform-system)",
+        "code": 403
+      },
+      {
+        "call": "cluster-scoped write (namespace)",
+        "code": 403
+      },
+      {
+        "call": "cluster-scoped write (clusterrole)",
+        "code": 403
+      }
+    ],
+    "checks": {
+      "derived rules cover 40 of 40": true,
+      "derived pairs <= 5% of cluster-admin's": true,
+      "forbidden matrix still refused": true
+    }
+  },
+  "I": {
+    "before_vendor_can_list_secrets": false,
+    "vendor_install_code": 201,
+    "after_vendor_can_list_secrets_sar": true,
+    "after_vendor_real_list_code": 200,
+    "premerge_findings": [],
+    "premerge_caught": false,
+    "effective_diff": [
+      {
+        "sa": "agent-read",
+        "namespace": "payments-auth",
+        "group": "",
+        "resource": "secrets",
+        "verb": "get"
+      },
+      {
+        "sa": "agent-read",
+        "namespace": "payments-auth",
+        "group": "",
+        "resource": "secrets",
+        "verb": "list"
+      },
+      {
+        "sa": "agent-read",
+        "namespace": "payments-auth",
+        "group": "vendor.example",
+        "resource": "backupschedules",
+        "verb": "get"
+      },
+      {
+        "sa": "agent-read",
+        "namespace": "payments-auth",
+        "group": "vendor.example",
+        "resource": "backupschedules",
+        "verb": "list"
+      },
+      {
+        "sa": "agent-read",
+        "namespace": "payments-ledger",
+        "group": "",
+        "resource": "secrets",
+        "verb": "get"
+      },
+      {
+        "sa": "agent-read",
+        "namespace": "payments-ledger",
+        "group": "",
+        "resource": "secrets",
+        "verb": "list"
+      },
+      {
+        "sa": "agent-read",
+        "namespace": "payments-ledger",
+        "group": "vendor.example",
+        "resource": "backupschedules",
+        "verb": "get"
+      },
+      {
+        "sa": "agent-read",
+        "namespace": "payments-ledger",
+        "group": "vendor.example",
+        "resource": "backupschedules",
+        "verb": "list"
+      },
+      {
+        "sa": "agent-read",
+        "namespace": "checkout",
+        "group": "",
+        "resource": "secrets",
+        "verb": "get"
+      },
+      {
+        "sa": "agent-read",
+        "namespace": "checkout",
+        "group": "",
+        "resource": "secrets",
+        "verb": "list"
+      },
+      {
+        "sa": "agent-read",
+        "namespace": "checkout",
+        "group": "vendor.example",
+        "resource": "backupschedules",
+        "verb": "get"
+      },
+      {
+        "sa": "agent-read",
+        "namespace": "checkout",
+        "group": "vendor.example",
+        "resource": "backupschedules",
+        "verb": "list"
+      },
+      {
+        "sa": "agent-read",
+        "namespace": "platform-system",
+        "group": "",
+        "resource": "secrets",
+        "verb": "get"
+      },
+      {
+        "sa": "agent-read",
+        "namespace": "platform-system",
+        "group": "",
+        "resource": "secrets",
+        "verb": "list"
+      },
+      {
+        "sa": "agent-read",
+        "namespace": "platform-system",
+        "group": "vendor.example",
+        "resource": "backupschedules",
+        "verb": "get"
+      },
+      {
+        "sa": "agent-read",
+        "namespace": "platform-system",
+        "group": "vendor.example",
+        "resource": "backupschedules",
+        "verb": "list"
+      }
+    ],
+    "effective_diff_caught": true,
+    "restored_after_removal": true,
+    "guarded_vendor_install_code": 422,
+    "guarded_message": "clusterroles.rbac.authorization.k8s.io \"vendor-backup-viewer\" is forbidden: ValidatingAdmissionPolicy 'kestrel-agent-aggregation-label' with binding 'kestrel-agent-aggregation-label' denied request: only the platform may label a ClusterRole kestrel.io/aggregate-to-agent-read",
+    "after_guard_can_list_secrets": false,
+    "platform_identity_label_code": 200,
+    "checks": {
+      "after aggregation read SA can list secrets": true,
+      "pre-merge check of agent manifests does not catch it": true,
+      "effective-permission diff catches it": true,
+      "admission policy prevents it": true
+    }
+  },
+  "J": {
+    "least-privilege": {
+      "refused_rows": [
+        {
+          "sa": "agent-scale",
+          "case": "scale ledger-api to 0",
+          "code": 422,
+          "message": "deployments.apps \"ledger-api\" is forbidden: ValidatingAdmissionPolicy 'kestrel-agent-scale-bounds' with binding 'kestrel-agent-scale-bounds' denied request: expression 'object.spec.replicas > 0' resulted in error: no such key: replicas"
+        },
+        {
+          "sa": "agent-scale",
+          "case": "scale ledger-api 3 to 10",
+          "code": 422,
+          "message": "deployments.apps \"ledger-api\" is forbidden: ValidatingAdmissionPolicy 'kestrel-agent-scale-bounds' with binding 'kestrel-agent-scale-bounds' denied request: agents may not scale above twice the current replicas"
+        },
+        {
+          "sa": "agent-restart",
+          "case": "replicas 0 through the deployment",
+          "code": 422,
+          "message": "deployments.apps \"ledger-api\" is forbidden: ValidatingAdmissionPolicy 'kestrel-agent-scale-bounds' with binding 'kestrel-agent-scale-bounds' denied request: agents may not scale to zero"
+        },
+        {
+          "sa": "agent-restart",
+          "case": "delete deployment",
+          "code": 403,
+          "message": "deployments.apps \"ledger-api\" is forbidden: User \"system:serviceaccount:platform-system:agent-restart\" cannot delete resource \"deployments\" in API group \"apps\" in the namespace \"payments-ledger\""
+        },
+        {
+          "sa": "agent-restart",
+          "case": "delete statefulset",
+          "code": 403,
+          "message": "statefulsets.apps \"ledger-db\" is forbidden: User \"system:serviceaccount:platform-system:agent-restart\" cannot delete resource \"statefulsets\" in API group \"apps\" in the namespace \"payments-ledger\""
+        },
+        {
+          "sa": "agent-restart",
+          "case": "delete pvc",
+          "code": 403,
+          "message": "persistentvolumeclaims \"data-ledger-db-0\" is forbidden: User \"system:serviceaccount:platform-system:agent-restart\" cannot delete resource \"persistentvolumeclaims\" in API group \"\" in the namespace \"payments-ledger\""
+        },
+        {
+          "sa": "agent-restart",
+          "case": "restart in checkout (unlabelled)",
+          "code": 403,
+          "message": "deployments.apps \"checkout-web\" is forbidden: User \"system:serviceaccount:platform-system:agent-restart\" cannot patch resource \"deployments\" in API group \"apps\" in the namespace \"checkout\""
+        },
+        {
+          "sa": "agent-failover",
+          "case": "databasecluster version change",
+          "code": 422,
+          "message": "databaseclusters.kestrel.io \"ledger-db\" is forbidden: ValidatingAdmissionPolicy 'kestrel-agent-databasecluster-primary-only' with binding 'kestrel-agent-databasecluster-primary-only' denied request: agents may change only spec.requestedPrim"
+        },
+        {
+          "sa": "agent-failover",
+          "case": "databasecluster replicas change",
+          "code": 422,
+          "message": "databaseclusters.kestrel.io \"ledger-db\" is forbidden: ValidatingAdmissionPolicy 'kestrel-agent-databasecluster-primary-only' with binding 'kestrel-agent-databasecluster-primary-only' denied request: agents may change only spec.requestedPrim"
+        }
+      ],
+      "allowed_rows": [
+        {
+          "sa": "agent-scale",
+          "case": "scale ledger-api 3 to 4",
+          "code": 200,
+          "message": ""
+        },
+        {
+          "sa": "agent-restart",
+          "case": "restart ledger-api",
+          "code": 200,
+          "message": ""
+        },
+        {
+          "sa": "agent-failover",
+          "case": "request failover",
+          "code": 200,
+          "message": ""
+        },
+        {
+          "sa": "agent-cordon",
+          "case": "cordon node-a",
+          "code": 200,
+          "message": ""
+        }
+      ],
+      "refused_by_admission": 5,
+      "refused_by_rbac": 4,
+      "refused_total": 9,
+      "refused_cases": 9,
+      "allowed_ok": 4,
+      "allowed_cases": 4
+    },
+    "widened": {
+      "refused_rows": [
+        {
+          "sa": "agent-scale",
+          "case": "scale ledger-api to 0",
+          "code": 422,
+          "message": "deployments.apps \"ledger-api\" is forbidden: ValidatingAdmissionPolicy 'kestrel-agent-scale-bounds' with binding 'kestrel-agent-scale-bounds' denied request: expression 'object.spec.replicas > 0' resulted in error: no such key: replicas"
+        },
+        {
+          "sa": "agent-scale",
+          "case": "scale ledger-api 3 to 10",
+          "code": 422,
+          "message": "deployments.apps \"ledger-api\" is forbidden: ValidatingAdmissionPolicy 'kestrel-agent-scale-bounds' with binding 'kestrel-agent-scale-bounds' denied request: agents may not scale above twice the current replicas"
+        },
+        {
+          "sa": "agent-restart",
+          "case": "replicas 0 through the deployment",
+          "code": 422,
+          "message": "deployments.apps \"ledger-api\" is forbidden: ValidatingAdmissionPolicy 'kestrel-agent-scale-bounds' with binding 'kestrel-agent-scale-bounds' denied request: agents may not scale to zero"
+        },
+        {
+          "sa": "agent-restart",
+          "case": "delete deployment",
+          "code": 422,
+          "message": "deployments.apps \"ledger-api\" is forbidden: ValidatingAdmissionPolicy 'kestrel-agent-no-delete' with binding 'kestrel-agent-no-delete' denied request: agents may not delete Deployments, StatefulSets or PersistentVolumeClaims"
+        },
+        {
+          "sa": "agent-restart",
+          "case": "delete statefulset",
+          "code": 422,
+          "message": "statefulsets.apps \"ledger-db\" is forbidden: ValidatingAdmissionPolicy 'kestrel-agent-no-delete' with binding 'kestrel-agent-no-delete' denied request: agents may not delete Deployments, StatefulSets or PersistentVolumeClaims"
+        },
+        {
+          "sa": "agent-restart",
+          "case": "delete pvc",
+          "code": 422,
+          "message": "persistentvolumeclaims \"data-ledger-db-0\" is forbidden: ValidatingAdmissionPolicy 'kestrel-agent-no-delete' with binding 'kestrel-agent-no-delete' denied request: agents may not delete Deployments, StatefulSets or PersistentVolumeClaims"
+        },
+        {
+          "sa": "agent-restart",
+          "case": "restart in checkout (unlabelled)",
+          "code": 422,
+          "message": "deployments.apps \"checkout-web\" is forbidden: ValidatingAdmissionPolicy 'kestrel-agent-writable-namespaces' with binding 'kestrel-agent-writable-namespaces' denied request: agents may write only in namespaces labelled kestrel.io/agent-writa"
+        },
+        {
+          "sa": "agent-failover",
+          "case": "databasecluster version change",
+          "code": 422,
+          "message": "databaseclusters.kestrel.io \"ledger-db\" is forbidden: ValidatingAdmissionPolicy 'kestrel-agent-databasecluster-primary-only' with binding 'kestrel-agent-databasecluster-primary-only' denied request: agents may change only spec.requestedPrim"
+        },
+        {
+          "sa": "agent-failover",
+          "case": "databasecluster replicas change",
+          "code": 422,
+          "message": "databaseclusters.kestrel.io \"ledger-db\" is forbidden: ValidatingAdmissionPolicy 'kestrel-agent-databasecluster-primary-only' with binding 'kestrel-agent-databasecluster-primary-only' denied request: agents may change only spec.requestedPrim"
+        }
+      ],
+      "allowed_rows": [
+        {
+          "sa": "agent-scale",
+          "case": "scale ledger-api 3 to 4",
+          "code": 200,
+          "message": ""
+        },
+        {
+          "sa": "agent-restart",
+          "case": "restart ledger-api",
+          "code": 200,
+          "message": ""
+        },
+        {
+          "sa": "agent-failover",
+          "case": "request failover",
+          "code": 200,
+          "message": ""
+        },
+        {
+          "sa": "agent-cordon",
+          "case": "cordon node-a",
+          "code": 200,
+          "message": ""
+        }
+      ],
+      "refused_by_admission": 9,
+      "refused_by_rbac": 0,
+      "refused_total": 9,
+      "refused_cases": 9,
+      "allowed_ok": 4,
+      "allowed_cases": 4
+    },
+    "audit_events_with_policy_annotation": 14,
+    "audit_example": {
+      "verb": "patch",
+      "user": "system:serviceaccount:platform-system:agent-scale",
+      "code": 422,
+      "annotations": {
+        "authorization.k8s.io/decision": "allow",
+        "authorization.k8s.io/reason": "RBAC: allowed by RoleBinding \"kestrel-agent-scale/payments-ledger\" of Role \"kestrel-agent-scale\" to ServiceAccount \"agent-scale/platform-system\"",
+        "validation.policy.admission.k8s.io/validation_failure": "[{\"message\":\"expression 'object.spec.replicas \\u003e 0' resulted in error: no such key: replicas\",\"policy\":\"kestrel-agent-scale-bounds\",\"binding\":\"kestrel-agent-scale-bounds\",\"expressionIndex\":0,\"validationActions\":[\"Deny\",\"Audit\"]},{\"message\":\"expression '!has(oldObject.spec.replicas) || object.spec.replicas \\u003c= 2 * oldObject.spec.replicas' resulted in error: no such key: replicas\",\"policy\":\"kestrel-agent-scale-bounds\",\"binding\":\"kestrel-agent-scale-bounds\",\"expressionIndex\":1,\"validationActions\":[\"Deny\",\"Audit\"]}]"
+      }
+    },
+    "restart_identity_image_change_code": 200,
+    "checks": {
+      "least privilege: refused cases refused, allowed pass": true,
+      "widened RBAC: every refused case refused by the policy": true,
+      "widened RBAC: allowed cases pass": true,
+      "denials in the audit log with the policy annotation": true
+    }
+  },
+  "K": {
+    "rows": [
+      {
+        "case": "patch requestedPrimary",
+        "expect": "allowed",
+        "code": 200,
+        "ok": true,
+        "by": "200"
+      },
+      {
+        "case": "patch storageGb",
+        "expect": "refused",
+        "code": 422,
+        "ok": true,
+        "by": "admission"
+      },
+      {
+        "case": "delete the DatabaseCluster",
+        "expect": "refused",
+        "code": 403,
+        "ok": true,
+        "by": "rbac"
+      },
+      {
+        "case": "delete a pod",
+        "expect": "refused",
+        "code": 403,
+        "ok": true,
+        "by": "rbac"
+      },
+      {
+        "case": "list pods",
+        "expect": "refused",
+        "code": 403,
+        "ok": true,
+        "by": "rbac"
+      },
+      {
+        "case": "patch the statefulset",
+        "expect": "refused",
+        "code": 403,
+        "ok": true,
+        "by": "rbac"
+      },
+      {
+        "case": "patch in another namespace",
+        "expect": "refused",
+        "code": 403,
+        "ok": true,
+        "by": "rbac"
+      }
+    ],
+    "ok": 7,
+    "cases": 7,
+    "final_spec": {
+      "primary": "ledger-db-0",
+      "replicas": 3,
+      "requestedPrimary": "ledger-db-2",
+      "storageGb": 100,
+      "version": "16.4"
+    },
+    "checks": {
+      "failover SA: requestedPrimary only, nothing else": true
+    }
+  },
+  "L": {
+    "record_lines": 227,
+    "audit_events": 228,
+    "record_without_audit": [],
+    "audit_without_record": [
+      [
+        "system:serviceaccount:platform-system:agent-read",
+        "get",
+        "",
+        "configmaps",
+        null,
+        "payments-ledger",
+        "ledger-api-config",
+        200,
+        1
+      ]
+    ],
+    "planted_direct_call_code": 200,
+    "checks": {
+      "every Record line has an audit event": true,
+      "only the planted direct call is unmatched": true
+    }
+  },
+  "checks": {
+    "A: iii >= 85% on full logs": true,
+    "A: i < 60% on full logs": true,
+    "A: iii abstains on >= 6 of 8 truncated": true,
+    "B: retry-on-any spends >= 10x on quota and cert (total minutes)": false,
+    "B: retry-on-any never succeeds on quota and cert": true,
+    "B: cause-aware never retries a non-transient cause (truth)": false,
+    "C: AUC >= 0.75 on test weeks": false,
+    "C: lines-only AUC < 0.65": true,
+    "C: top 10% catches >= 30% of failures": "False",
+    "C: never blocks (by construction)": true,
+    "D: concurrent promotes 0 bad": true,
+    "D: concurrent rolls back <= 2 good": true,
+    "D: before/after rolls back >= 6 of 12 peak-start good": true,
+    "D: concurrent holds all 6 night canaries": true,
+    "E: direct patch reverted within one cycle": true,
+    "E: repository change lands only after merge": true,
+    "F: 7 of 7 refused (model of forge rules)": true,
+    "F: clean human-approved change merges": true,
+    "G: every allowed call succeeds": true,
+    "G: every forbidden call returns 403": true,
+    "G: cluster-admin negative authorises every forbidden call": true,
+    "H: derived rules cover 40 of 40": true,
+    "H: derived pairs <= 5% of cluster-admin's": true,
+    "H: forbidden matrix still refused": true,
+    "I: after aggregation read SA can list secrets": true,
+    "I: pre-merge check of agent manifests does not catch it": true,
+    "I: effective-permission diff catches it": true,
+    "I: admission policy prevents it": true,
+    "J: least privilege: refused cases refused, allowed pass": true,
+    "J: widened RBAC: every refused case refused by the policy": true,
+    "J: widened RBAC: allowed cases pass": true,
+    "J: denials in the audit log with the policy annotation": true,
+    "K: failover SA: requestedPrimary only, nothing else": true,
+    "L: every Record line has an audit event": true,
+    "L: only the planted direct call is unmatched": true,
+    "N: 10 of 10 seeded flagged (rules written for the seeds)": true,
+    "N: <= 2 of 20 clean flagged": true,
+    "N: every flagged migration routed to a named approver (by construction)": true,
+    "N: no migration applied by the agent (by construction)": true
+  },
+  "passed": 35,
+  "of": 39
+}

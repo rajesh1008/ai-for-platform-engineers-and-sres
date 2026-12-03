@@ -1,0 +1,10 @@
+contract_ref,provider_name,rank
+KST-C-001,model provider A,1
+KST-C-001,AWS,2
+KST-C-002,model provider B,1
+KST-C-002,Google Cloud,2
+KST-C-003,observability vendor,1
+KST-C-003,AWS,2
+KST-C-004,AWS,1
+KST-C-005,Google Cloud,1
+KST-C-006,code-hosting vendor,1

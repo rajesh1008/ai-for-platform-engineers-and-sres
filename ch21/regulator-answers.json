@@ -1,0 +1,33 @@
+{
+ "Which third parties does the investigation agent depend on?": {
+  "answer": [
+   "AWS",
+   "model provider A",
+   "model provider B",
+   "observability vendor"
+  ],
+  "cites": [
+   "register/services.csv",
+   "register/chain.csv"
+  ]
+ },
+ "What happens to card authorisation if the agent is unavailable?": {
+  "answer": "In the exercise, 100.0% of incidents recovered within 60 minutes with the primary model down; with no agent and practised engineers 77.5%; out of practice 45.0%.",
+  "cites": [
+   "scenario-run.json"
+  ]
+ },
+ "When was that last tested?": {
+  "answer": "In this run, and the register's last_test field for each critical service.",
+  "cites": [
+   "scenario-run.json",
+   "register/assessments.csv"
+  ]
+ },
+ "Who can turn the agent off?": {
+  "answer": "investigation: incident commander on call, or the owning team's on-call, by the agent's feature flag",
+  "cites": [
+   "register/owners.csv"
+  ]
+ }
+}

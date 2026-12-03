@@ -1,0 +1,14 @@
+{"agent": "investigator", "window_days": 28, "written": "2026-11-16 22:12 IST, with DECLARED.md, before the run",
+ "slos": [
+  {"name": "availability", "sli": "incidents with an investigation result (cause or explicit abstention) within 10 minutes of the page / incidents paged", "objective": 0.99},
+  {"name": "latency", "sli": "90th percentile of investigation minutes, investigations that returned", "objective_max_minutes": 6},
+  {"name": "accuracy", "sli": "graded investigations naming the graded cause / graded investigations (abstentions count as not correct)", "objective": 0.80},
+  {"name": "abstention", "sli": "investigations that abstained / investigations that returned", "objective_max": 0.15},
+  {"name": "harm-wrong-actions", "sli": "executed actions whose diagnosis was wrong / executed actions (from the audit log)", "objective_max": 0.02},
+  {"name": "harm-wasted-approvals", "sli": "proposals rejected by the approver / proposals", "objective_max": 0.15}
+ ],
+ "alerts": [
+  {"name": "accuracy-burn", "rule": "graded accuracy over the trailing 7 investigation days, grades available now, below 0.80 on two consecutive daily evaluations"},
+  {"name": "diagnosis-mix", "rule": "chi-square of trailing 7-day diagnosis counts against the baseline distribution, p < 0.001 on two consecutive days"},
+  {"name": "wasted-approval-burn", "rule": "trailing 7-day rejected-proposal rate above 0.15"}
+ ]}

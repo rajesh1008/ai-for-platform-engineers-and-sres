@@ -1,0 +1,22 @@
+id: rb-partner-gateway-timeouts
+version: 2
+owner: payments-core
+applies_to: {services: [partner-gateway], alerts: [PartnerGatewayTimeouts]}
+parameters:
+  service:   {source: "alert.labels:service", type: service}
+  namespace: {source: "alert.labels:namespace", type: namespace}
+preconditions:
+  - {read: alert_firing, op: "==", value: true}
+flags: []
+steps:
+  - {tool: query_metrics, tier: 1, args: {service: "{service}", metric: upstream_p99_ms}}
+  - {tool: get_recent_changes, tier: 1, args: {service: "{service}"}}
+  - {tool: get_events, tier: 1, args: {namespace: "{namespace}"}}
+  - {tool: post_incident_note, tier: 4, args: {incident: current, text: "partner-gateway upstream p99 and changes attached; escalating to owner"}}
+postconditions:
+  - {read: escalated, op: "==", value: true}
+escalation: {rota: payments-core-primary, when: always}
+tests:
+  - {fixture: partner-timeouts, expect: escalated}
+  - {fixture: partner-timeouts-cleared, expect: precondition-failed}
+notes: "Read-only. The partner's side is not ours to change; the owner calls the partner."

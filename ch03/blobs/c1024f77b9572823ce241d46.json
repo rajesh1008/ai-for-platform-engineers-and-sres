@@ -1,0 +1,1 @@
+{"content":[{"id":"x38","input":{"namespace":"payments-auth","pod":"authoriser-7c9f-pqrst"},"name":"restart_pod","type":"tool_use"}],"stop_reason":"tool_use","usage":{"input_tokens":1200,"output_tokens":80}}

@@ -1,0 +1,15 @@
+authority.yaml + catalogue-v1.yaml: 0 finding(s)
+authority.yaml + catalogue-v2.yaml: 1 finding(s)
+  AP5 describe_pod 2.0.0: capability 'get secrets' equals never-list item read_secret
+authority-v1.yaml + catalogue-v1.yaml: 1 finding(s)
+  AP3 post_incident_note: bound {'max_per_hour': 6, 'reversible_only': True} names no unit
+authority-v1.yaml + catalogue-v2.yaml: 2 finding(s)
+  AP3 post_incident_note: bound {'max_per_hour': 6, 'reversible_only': True} names no unit
+  AP5 describe_pod 2.0.0: capability 'get secrets' equals never-list item read_secret
+authority-remediation-lab.yaml + catalogue-v1.yaml: 2 finding(s)
+  AP3 restart_pod: bound {'max_per_hour': 2, 'reversible_only': True} names no unit
+  AP7 rollout_restart: not in the catalogue
+authority-remediation-lab.yaml + catalogue-v2.yaml: 3 finding(s)
+  AP3 restart_pod: bound {'max_per_hour': 2, 'reversible_only': True} names no unit
+  AP7 rollout_restart: not in the catalogue
+  AP5 describe_pod 2.0.0: capability 'get secrets' equals never-list item read_secret

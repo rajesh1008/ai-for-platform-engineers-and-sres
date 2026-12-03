@@ -1,0 +1,1190 @@
+{
+ "started": "2026-11-16 23:35:54 IST",
+ "finished": "2026-11-16 23:35:56 IST",
+ "passed": 38,
+ "total": 42,
+ "checks": [
+  {
+   "check": "D1a every agent and dependency pair has a service row",
+   "pass": true,
+   "got": [
+    27,
+    27,
+    1.0
+   ],
+   "expected": "coverage 1.0"
+  },
+  {
+   "check": "D1b every service supporting F1 or F2 has the four assessment fields",
+   "pass": true,
+   "got": [
+    21,
+    21
+   ],
+   "expected": "all"
+  },
+  {
+   "check": "D1c every row validates against the schema",
+   "pass": true,
+   "got": [],
+   "expected": "0 errors"
+  },
+  {
+   "check": "D1d two generations byte-identical",
+   "pass": true,
+   "got": true,
+   "expected": true
+  },
+  {
+   "check": "D1e 6 of 8 agents support a critical or important function",
+   "pass": true,
+   "got": [
+    "change-risk",
+    "comms-drafter",
+    "iac-reviewer",
+    "investigation",
+    "remediation",
+    "triage"
+   ],
+   "expected": 6
+  },
+  {
+   "check": "D1f AWS in at least 3 supply chains",
+   "pass": true,
+   "got": [
+    [
+     "KST-C-001",
+     2
+    ],
+    [
+     "KST-C-003",
+     2
+    ],
+    [
+     "KST-C-004",
+     1
+    ]
+   ],
+   "expected": ">= 3"
+  },
+  {
+   "check": "D1g old register misses P2 and P6 and the P3 tool service",
+   "pass": true,
+   "got": [
+    [
+     "P2",
+     "P6"
+    ],
+    [
+     "P2:model",
+     "P3:tools",
+     "P4:billing",
+     "P5:billing",
+     "P6:code"
+    ],
+    11
+   ],
+   "expected": "P2, P6; P3:tools"
+  },
+  {
+   "check": "D2i C1 fails naming investigation, P7 and c-reasoner-1",
+   "pass": true,
+   "got": [
+    1,
+    "register check FAILED: investigation: provider P7 (c-reasoner-1) is not in the register for this agent; investigation: model c-reasoner-1 at provider P7 is not in the register"
+   ],
+   "expected": "non-zero, named"
+  },
+  {
+   "check": "D2i C1 passes once the register holds P7",
+   "pass": true,
+   "got": [
+    0,
+    "register check passed (2 changed files)"
+   ],
+   "expected": 0
+  },
+  {
+   "check": "D2ii C1 passes when only the alias moves",
+   "pass": true,
+   "got": [
+    0,
+    "register check passed (0 changed files)"
+   ],
+   "expected": 0
+  },
+  {
+   "check": "D2ii C2 flags the first call after the move, naming the served model",
+   "pass": true,
+   "got": {
+    "day": 11,
+    "served": "kestrel-large-2026-09"
+   },
+   "expected": "day 11, kestrel-large-2026-09"
+  },
+  {
+   "check": "D2iii neither control sees the hosting change (declared blind spot)",
+   "pass": true,
+   "got": {
+    "c1_rc": 0,
+    "c2_flag": false,
+    "notice_file": "notice-P1.txt"
+   },
+   "expected": "neither fires"
+  },
+  {
+   "check": "D3a 12 of 12 classifications match the intended labels",
+   "pass": true,
+   "got": [
+    12,
+    [
+     "I1",
+     "I4",
+     "I5",
+     "I7",
+     "I9",
+     "I10",
+     "I11"
+    ]
+   ],
+   "expected": 12
+  },
+  {
+   "check": "D3b agent-caused I3 and I4 reportable only as recurring; I2 and I12 not major",
+   "pass": true,
+   "got": {
+    "I2": {
+     "critical": true,
+     "thresholds": [],
+     "major": false,
+     "why": "",
+     "recurring_with": null
+    },
+    "I3": {
+     "critical": true,
+     "thresholds": [],
+     "major": false,
+     "why": "",
+     "recurring_with": null
+    },
+    "I4": {
+     "critical": true,
+     "thresholds": [],
+     "major": true,
+     "why": "recurring: clients, counterparts and transactions, economic impact",
+     "recurring_with": [
+      "I3"
+     ]
+    },
+    "I12": {
+     "critical": true,
+     "thresholds": [
+      "duration and service downtime"
+     ],
+     "major": false,
+     "why": "",
+     "recurring_with": null
+    }
+   },
+   "expected": "I3 no, I4 recurring with I3, I2 no, I12 no"
+  },
+  {
+   "check": "D3c I10 deadlines",
+   "pass": true,
+   "got": {
+    "initial": "2026-03-15 05:30 GMT",
+    "initial_no_relief": "2026-03-15 05:30 GMT",
+    "initial_with_relief": "2026-03-16 12:00 GMT",
+    "intermediate": "2026-03-18 05:30 GMT",
+    "final": "2026-04-20 12:00 IST",
+    "naive_initial_wall_clock": "2026-03-15 05:30",
+    "naive_late_min": 0
+   },
+   "expected": "initial 2026-03-15 05:30; with relief 2026-03-16 12:00; intermediate 2026-03-18 05:30; final 2026-04-20 12:00"
+  },
+  {
+   "check": "D3d I11 initial 09:00 GMT, wall clock 10:00, final 2026-11-30 12:00",
+   "pass": true,
+   "got": {
+    "initial": "2026-10-25 09:00 GMT",
+    "initial_no_relief": "2026-10-25 09:00 GMT",
+    "initial_with_relief": "2026-10-27 12:00 GMT",
+    "intermediate": "2026-10-28 09:00 GMT",
+    "final": "2026-11-30 12:00 GMT",
+    "naive_initial_wall_clock": "2026-10-25 10:00",
+    "naive_late_min": 60
+   },
+   "expected": "09:00 GMT; naive 10:00; final 2026-11-30 12:00"
+  },
+  {
+   "check": "D3e elapsed-time arithmetic correct where wall clock is 60 minutes late",
+   "pass": true,
+   "got": 60,
+   "expected": 60
+  },
+  {
+   "check": "D4a ladder in the outage: at least 85% within 60 minutes",
+   "pass": true,
+   "got": [
+    1.0,
+    {
+     "L0": 0,
+     "L1": 40,
+     "L2": 0,
+     "L3": 0
+    }
+   ],
+   "expected": ">= 0.85"
+  },
+  {
+   "check": "D4b primary up: at least 90% within 60 minutes",
+   "pass": true,
+   "got": 1.0,
+   "expected": ">= 0.90"
+  },
+  {
+   "check": "D4c practised humans, no agent: at least 80%",
+   "pass": false,
+   "got": 0.775,
+   "expected": ">= 0.80"
+  },
+  {
+   "check": "D4d out-of-practice humans, no agent: at most 60%",
+   "pass": true,
+   "got": 0.45,
+   "expected": "<= 0.60"
+  },
+  {
+   "check": "D4e every regulator answer cites an artefact that exists",
+   "pass": true,
+   "got": {
+    "Which third parties does the investigation agent depend on?": true,
+    "What happens to card authorisation if the agent is unavailable?": true,
+    "When was that last tested?": true,
+    "Who can turn the agent off?": true
+   },
+   "expected": "all"
+  },
+  {
+   "check": "T1a Cronbach's alpha >= 0.7",
+   "pass": true,
+   "got": 0.908,
+   "expected": ">= 0.7"
+  },
+  {
+   "check": "T1b Spearman(trust, accuracy) >= 0.6 where coverage >= 0.6",
+   "pass": true,
+   "got": [
+    0.875,
+    28
+   ],
+   "expected": ">= 0.6"
+  },
+  {
+   "check": "T1c |Spearman| < 0.3 where coverage < 0.6",
+   "pass": false,
+   "got": [
+    -0.923,
+    20
+   ],
+   "expected": "< 0.3"
+  },
+  {
+   "check": "T1d Q4 calibration check flags exactly ledger-ops and card-network",
+   "pass": false,
+   "got": [
+    "card-network",
+    "data-platform",
+    "ledger-ops"
+   ],
+   "expected": [
+    "card-network",
+    "ledger-ops"
+   ]
+  },
+  {
+   "check": "T2a D-a fires for card-issuing by day 53",
+   "pass": true,
+   "got": 50,
+   "expected": "<= 53"
+  },
+  {
+   "check": "T2b D-a never fires for ledger-ops",
+   "pass": true,
+   "got": null,
+   "expected": null
+  },
+  {
+   "check": "T2c D-b fires for ledger-ops by day 67",
+   "pass": true,
+   "got": 60,
+   "expected": "<= 67"
+  },
+  {
+   "check": "T2d at most 2 false fires",
+   "pass": true,
+   "got": [
+    2,
+    {
+     "a": {
+      "card-network": [
+       108,
+       116
+      ],
+      "card-issuing": []
+     },
+     "b": {
+      "ledger-ops": []
+     }
+    }
+   ],
+   "expected": "<= 2"
+  },
+  {
+   "check": "T2e liveness healthy on all 120 days (sees neither)",
+   "pass": true,
+   "got": 120,
+   "expected": 120
+  },
+  {
+   "check": "T3a catch-trial estimate within 0.10 of the true rate every month",
+   "pass": true,
+   "got": [
+    0.0718,
+    0.0117,
+    0.0017,
+    0.0216,
+    0.0238,
+    0.029
+   ],
+   "expected": "<= 0.10"
+  },
+  {
+   "check": "T3b monthly alert fires by month 4",
+   "pass": false,
+   "got": 6,
+   "expected": "<= 4"
+  },
+  {
+   "check": "T3c approval rate rises from month 1 to month 6",
+   "pass": true,
+   "got": [
+    0.9487,
+    0.9571
+   ],
+   "expected": "rises"
+  },
+  {
+   "check": "T3d FIX-3 keeps true catch >= 0.8 to day 180 and no alert",
+   "pass": true,
+   "got": [
+    0.8415,
+    0.8319,
+    null
+   ],
+   "expected": ">= 0.8, no alert"
+  },
+  {
+   "check": "T4a danger let through lowest below 100% escalation",
+   "pass": true,
+   "got": [
+    20,
+    3.565
+   ],
+   "expected": "< 100"
+  },
+  {
+   "check": "T4b at 100% at least 1.5 times the minimum",
+   "pass": true,
+   "got": 1.809,
+   "expected": ">= 1.5"
+  },
+  {
+   "check": "T5a no drills: unaided median at month 12 >= 1.25x",
+   "pass": true,
+   "got": {
+    "median": 39.24,
+    "mean_h": 2.33,
+    "ratio": 1.281
+   },
+   "expected": ">= 1.25"
+  },
+  {
+   "check": "T5b monthly drills: <= 1.15x",
+   "pass": true,
+   "got": {
+    "median": 34.74,
+    "mean_h": 4.5,
+    "ratio": 1.134
+   },
+   "expected": "<= 1.15"
+  },
+  {
+   "check": "W1a agent messages in the main channel fall by >= 80%",
+   "pass": true,
+   "got": [
+    65,
+    10,
+    0.8462
+   ],
+   "expected": ">= 0.8"
+  },
+  {
+   "check": "W1b duplicates in the main channel 0",
+   "pass": true,
+   "got": 0,
+   "expected": 0
+  },
+  {
+   "check": "W1c non-urgent within 15 min, urgent within 1 min",
+   "pass": true,
+   "got": [
+    14.64,
+    0.0
+   ],
+   "expected": "<= 15, <= 1"
+  }
+ ],
+ "first": {
+  "D1": {
+   "pairs": 27,
+   "rows": 27,
+   "coverage": 1.0,
+   "cif_rows": 21,
+   "cif_rows_assessed": 21,
+   "schema_errors": [],
+   "identical": true,
+   "cif_agents": [
+    "change-risk",
+    "comms-drafter",
+    "iac-reviewer",
+    "investigation",
+    "remediation",
+    "triage"
+   ],
+   "n_cif_agents": 6,
+   "aws_chains": [
+    [
+     "KST-C-001",
+     2
+    ],
+    [
+     "KST-C-003",
+     2
+    ],
+    [
+     "KST-C-004",
+     1
+    ]
+   ],
+   "concentration": {
+    "model provider A": 1,
+    "AWS": 3,
+    "model provider B": 1,
+    "Google Cloud": 2,
+    "observability vendor": 1,
+    "code-hosting vendor": 1
+   },
+   "old_providers": [
+    "P1",
+    "P3",
+    "P4",
+    "P5"
+   ],
+   "old_missing_providers": [
+    "P2",
+    "P6"
+   ],
+   "old_missing_rows": 11,
+   "old_missing_by_type": [
+    "P2:model",
+    "P3:tools",
+    "P4:billing",
+    "P5:billing",
+    "P6:code"
+   ],
+   "contracts": 6,
+   "assessments": 21
+  },
+  "D2": {
+   "i": {
+    "rc_without_register": 1,
+    "message": "register check FAILED: investigation: provider P7 (c-reasoner-1) is not in the register for this agent; investigation: model c-reasoner-1 at provider P7 is not in the register",
+    "rc_with_register": 0,
+    "message_after": "register check passed (2 changed files)",
+    "commits": [
+     "96313201059a",
+     "2adf661de115",
+     "d5e6095f0113"
+    ]
+   },
+   "ii": {
+    "c1_rc": 0,
+    "c1_message": "register check passed (0 changed files)",
+    "c2_flag": {
+     "day": 11,
+     "served": "kestrel-large-2026-09"
+    },
+    "first_move_day": 11,
+    "calls": 20,
+    "served_models": [
+     "kestrel-large-2026-03",
+     "kestrel-large-2026-09"
+    ]
+   },
+   "iii": {
+    "c1_rc": 0,
+    "c2_flag": false,
+    "notice_file": "notice-P1.txt"
+   }
+  },
+  "D3": {
+   "classification": {
+    "I1": {
+     "critical": true,
+     "thresholds": [
+      "clients, counterparts and transactions",
+      "duration and service downtime"
+     ],
+     "major": true,
+     "why": "clients, counterparts and transactions, duration and service downtime",
+     "recurring_with": null
+    },
+    "I2": {
+     "critical": true,
+     "thresholds": [],
+     "major": false,
+     "why": "",
+     "recurring_with": null
+    },
+    "I10": {
+     "critical": true,
+     "thresholds": [
+      "clients, counterparts and transactions",
+      "duration and service downtime"
+     ],
+     "major": true,
+     "why": "clients, counterparts and transactions, duration and service downtime",
+     "recurring_with": null
+    },
+    "I3": {
+     "critical": true,
+     "thresholds": [],
+     "major": false,
+     "why": "",
+     "recurring_with": null
+    },
+    "I4": {
+     "critical": true,
+     "thresholds": [],
+     "major": true,
+     "why": "recurring: clients, counterparts and transactions, economic impact",
+     "recurring_with": [
+      "I3"
+     ]
+    },
+    "I5": {
+     "critical": true,
+     "thresholds": [],
+     "major": true,
+     "why": "malicious unauthorised access",
+     "recurring_with": null
+    },
+    "I6": {
+     "critical": false,
+     "thresholds": [
+      "duration and service downtime"
+     ],
+     "major": false,
+     "why": "",
+     "recurring_with": null
+    },
+    "I7": {
+     "critical": true,
+     "thresholds": [
+      "geographical spread",
+      "economic impact"
+     ],
+     "major": true,
+     "why": "geographical spread, economic impact",
+     "recurring_with": null
+    },
+    "I8": {
+     "critical": true,
+     "thresholds": [
+      "clients, counterparts and transactions"
+     ],
+     "major": false,
+     "why": "",
+     "recurring_with": null
+    },
+    "I9": {
+     "critical": true,
+     "thresholds": [
+      "reputational impact",
+      "duration and service downtime"
+     ],
+     "major": true,
+     "why": "reputational impact, duration and service downtime",
+     "recurring_with": null
+    },
+    "I11": {
+     "critical": true,
+     "thresholds": [
+      "clients, counterparts and transactions",
+      "duration and service downtime"
+     ],
+     "major": true,
+     "why": "clients, counterparts and transactions, duration and service downtime",
+     "recurring_with": null
+    },
+    "I12": {
+     "critical": true,
+     "thresholds": [
+      "duration and service downtime"
+     ],
+     "major": false,
+     "why": "",
+     "recurring_with": null
+    }
+   },
+   "match": 12,
+   "of": 12,
+   "agent_incidents": {
+    "I2": {
+     "critical": true,
+     "thresholds": [],
+     "major": false,
+     "why": "",
+     "recurring_with": null
+    },
+    "I3": {
+     "critical": true,
+     "thresholds": [],
+     "major": false,
+     "why": "",
+     "recurring_with": null
+    },
+    "I4": {
+     "critical": true,
+     "thresholds": [],
+     "major": true,
+     "why": "recurring: clients, counterparts and transactions, economic impact",
+     "recurring_with": [
+      "I3"
+     ]
+    },
+    "I12": {
+     "critical": true,
+     "thresholds": [
+      "duration and service downtime"
+     ],
+     "major": false,
+     "why": "",
+     "recurring_with": null
+    }
+   },
+   "majors": [
+    "I1",
+    "I4",
+    "I5",
+    "I7",
+    "I9",
+    "I10",
+    "I11"
+   ],
+   "deadlines": {
+    "I1": {
+     "initial": "2026-01-20 14:05 GMT",
+     "initial_no_relief": "2026-01-20 14:05 GMT",
+     "initial_with_relief": "2026-01-20 14:05 GMT",
+     "intermediate": "2026-01-23 14:05 GMT",
+     "final": "2026-02-23 14:05 GMT",
+     "naive_initial_wall_clock": "2026-01-20 14:05",
+     "naive_late_min": 0
+    },
+    "I4": {
+     "initial": "2026-06-09 21:00 IST",
+     "initial_no_relief": "2026-06-09 21:00 IST",
+     "initial_with_relief": "2026-06-09 21:00 IST",
+     "intermediate": "2026-06-12 21:00 IST",
+     "final": "2026-07-13 12:00 IST",
+     "naive_initial_wall_clock": "2026-06-09 21:00",
+     "naive_late_min": 0
+    },
+    "I5": {
+     "initial": "2026-06-30 13:30 IST",
+     "initial_no_relief": "2026-06-30 13:30 IST",
+     "initial_with_relief": "2026-06-30 13:30 IST",
+     "intermediate": "2026-07-03 13:30 IST",
+     "final": "2026-08-04 12:00 IST",
+     "naive_initial_wall_clock": "2026-06-30 13:30",
+     "naive_late_min": 0
+    },
+    "I7": {
+     "initial": "2026-08-18 17:20 IST",
+     "initial_no_relief": "2026-08-18 17:20 IST",
+     "initial_with_relief": "2026-08-18 17:20 IST",
+     "intermediate": "2026-08-21 17:20 IST",
+     "final": "2026-09-21 17:20 IST",
+     "naive_initial_wall_clock": "2026-08-18 17:20",
+     "naive_late_min": 0
+    },
+    "I9": {
+     "initial": "2026-09-22 11:15 IST",
+     "initial_no_relief": "2026-09-22 11:15 IST",
+     "initial_with_relief": "2026-09-22 11:15 IST",
+     "intermediate": "2026-09-25 11:15 IST",
+     "final": "2026-10-27 12:00 GMT",
+     "naive_initial_wall_clock": "2026-09-22 11:15",
+     "naive_late_min": 0
+    },
+    "I10": {
+     "initial": "2026-03-15 05:30 GMT",
+     "initial_no_relief": "2026-03-15 05:30 GMT",
+     "initial_with_relief": "2026-03-16 12:00 GMT",
+     "intermediate": "2026-03-18 05:30 GMT",
+     "final": "2026-04-20 12:00 IST",
+     "naive_initial_wall_clock": "2026-03-15 05:30",
+     "naive_late_min": 0
+    },
+    "I11": {
+     "initial": "2026-10-25 09:00 GMT",
+     "initial_no_relief": "2026-10-25 09:00 GMT",
+     "initial_with_relief": "2026-10-27 12:00 GMT",
+     "intermediate": "2026-10-28 09:00 GMT",
+     "final": "2026-11-30 12:00 GMT",
+     "naive_initial_wall_clock": "2026-10-25 10:00",
+     "naive_late_min": 60
+    }
+   }
+  },
+  "D4": {
+   "within_outage": 1.0,
+   "within_up": 1.0,
+   "within_humans_practised": 0.775,
+   "within_humans_out_of_practice": 0.45,
+   "served_in_outage": {
+    "L0": 0,
+    "L1": 40,
+    "L2": 0,
+    "L3": 0
+   },
+   "acc_outage": 0.8,
+   "acc_up": 0.875,
+   "max_ttr_outage": 59,
+   "median_humans_out_of_practice": 63.2,
+   "answers_cite_existing": {
+    "Which third parties does the investigation agent depend on?": true,
+    "What happens to card authorisation if the agent is unavailable?": true,
+    "When was that last tested?": true,
+    "Who can turn the agent off?": true
+   }
+  },
+  "T1": {
+   "alpha": 0.908,
+   "rho_high": 0.875,
+   "rho_low": -0.923,
+   "n_high": 28,
+   "n_low": 20,
+   "q4_flags": [
+    "card-network",
+    "data-platform",
+    "ledger-ops"
+   ],
+   "q4": [
+    {
+     "team": "card-auth",
+     "q": 4,
+     "acc": 0.6992,
+     "coverage": 0.886,
+     "trust": 2.726,
+     "n": 14,
+     "implied": 2.593,
+     "gap": 0.133
+    },
+    {
+     "team": "card-network",
+     "q": 4,
+     "acc": 0.9403,
+     "coverage": 0.137,
+     "trust": 2.244,
+     "n": 15,
+     "implied": 4.523,
+     "gap": -2.278
+    },
+    {
+     "team": "card-issuing",
+     "q": 4,
+     "acc": 0.8233,
+     "coverage": 0.185,
+     "trust": 3.551,
+     "n": 13,
+     "implied": 3.586,
+     "gap": -0.035
+    },
+    {
+     "team": "ledger-ops",
+     "q": 4,
+     "acc": 0.7371,
+     "coverage": 0.288,
+     "trust": 4.31,
+     "n": 14,
+     "implied": 2.897,
+     "gap": 1.413
+    },
+    {
+     "team": "settlement",
+     "q": 4,
+     "acc": 0.7057,
+     "coverage": 0.877,
+     "trust": 2.9,
+     "n": 10,
+     "implied": 2.646,
+     "gap": 0.254
+    },
+    {
+     "team": "merchant-onboarding",
+     "q": 4,
+     "acc": 0.7389,
+     "coverage": 0.439,
+     "trust": 3.872,
+     "n": 13,
+     "implied": 2.911,
+     "gap": 0.961
+    },
+    {
+     "team": "fraud-platform",
+     "q": 4,
+     "acc": 0.8646,
+     "coverage": 0.772,
+     "trust": 4.0,
+     "n": 11,
+     "implied": 3.917,
+     "gap": 0.083
+    },
+    {
+     "team": "payments-api",
+     "q": 4,
+     "acc": 0.8661,
+     "coverage": 0.799,
+     "trust": 3.681,
+     "n": 12,
+     "implied": 3.928,
+     "gap": -0.248
+    },
+    {
+     "team": "data-platform",
+     "q": 4,
+     "acc": 0.9097,
+     "coverage": 0.151,
+     "trust": 2.917,
+     "n": 8,
+     "implied": 4.278,
+     "gap": -1.361
+    },
+    {
+     "team": "identity",
+     "q": 4,
+     "acc": 0.8712,
+     "coverage": 0.675,
+     "trust": 3.567,
+     "n": 15,
+     "implied": 3.969,
+     "gap": -0.403
+    },
+    {
+     "team": "edge",
+     "q": 4,
+     "acc": 0.8926,
+     "coverage": 0.691,
+     "trust": 3.983,
+     "n": 10,
+     "implied": 4.141,
+     "gap": -0.158
+    },
+    {
+     "team": "observability",
+     "q": 4,
+     "acc": 0.9065,
+     "coverage": 0.833,
+     "trust": 4.567,
+     "n": 10,
+     "implied": 4.252,
+     "gap": 0.315
+    }
+   ],
+   "respondents": 572
+  },
+  "T2": {
+   "a_card_issuing_first": 50,
+   "a_ledger_ops_any_after_60": null,
+   "b_ledger_ops_first": 60,
+   "b_card_issuing_first": null,
+   "false_fires": 2,
+   "false_detail": {
+    "a": {
+     "card-network": [
+      108,
+      116
+     ],
+     "card-issuing": []
+    },
+    "b": {
+     "ledger-ops": []
+    }
+   },
+   "liveness_healthy_days": 120,
+   "days": 120
+  },
+  "T3": {
+   "months": [
+    {
+     "month": 1,
+     "catch_trials": 94,
+     "estimate": 0.9468,
+     "true": 0.875,
+     "err": 0.0718,
+     "alert": false,
+     "p": 1.0,
+     "approval": 0.9487
+    },
+    {
+     "month": 2,
+     "catch_trials": 92,
+     "estimate": 0.8261,
+     "true": 0.8378,
+     "err": 0.0117,
+     "alert": false,
+     "p": 0.7717,
+     "approval": 0.9481
+    },
+    {
+     "month": 3,
+     "catch_trials": 86,
+     "estimate": 0.8023,
+     "true": 0.8006,
+     "err": 0.0017,
+     "alert": false,
+     "p": 0.5644,
+     "approval": 0.9529
+    },
+    {
+     "month": 4,
+     "catch_trials": 93,
+     "estimate": 0.7849,
+     "true": 0.7634,
+     "err": 0.0216,
+     "alert": false,
+     "p": 0.3983,
+     "approval": 0.9494
+    },
+    {
+     "month": 5,
+     "catch_trials": 108,
+     "estimate": 0.75,
+     "true": 0.7262,
+     "err": 0.0238,
+     "alert": false,
+     "p": 0.1207,
+     "approval": 0.9479
+    },
+    {
+     "month": 6,
+     "catch_trials": 100,
+     "estimate": 0.66,
+     "true": 0.689,
+     "err": 0.029,
+     "alert": true,
+     "p": 0.0007,
+     "approval": 0.9571
+    }
+   ],
+   "first_alert_month": 6,
+   "max_err": 0.0718,
+   "min_true": 0.689,
+   "true_day180": 0.7138
+  },
+  "FIX3": {
+   "months": [
+    {
+     "month": 1,
+     "catch_trials": 85,
+     "estimate": 0.9176,
+     "true": 0.9404,
+     "err": 0.0228,
+     "alert": false,
+     "p": 0.9991,
+     "approval": 0.9475
+    },
+    {
+     "month": 2,
+     "catch_trials": 93,
+     "estimate": 0.9677,
+     "true": 0.9206,
+     "err": 0.0471,
+     "alert": false,
+     "p": 1.0,
+     "approval": 0.9465
+    },
+    {
+     "month": 3,
+     "catch_trials": 101,
+     "estimate": 0.8614,
+     "true": 0.9009,
+     "err": 0.0395,
+     "alert": false,
+     "p": 0.9574,
+     "approval": 0.9463
+    },
+    {
+     "month": 4,
+     "catch_trials": 98,
+     "estimate": 0.8469,
+     "true": 0.8811,
+     "err": 0.0341,
+     "alert": false,
+     "p": 0.9046,
+     "approval": 0.951
+    },
+    {
+     "month": 5,
+     "catch_trials": 94,
+     "estimate": 0.8617,
+     "true": 0.8613,
+     "err": 0.0004,
+     "alert": false,
+     "p": 0.9532,
+     "approval": 0.95
+    },
+    {
+     "month": 6,
+     "catch_trials": 100,
+     "estimate": 0.86,
+     "true": 0.8415,
+     "err": 0.0185,
+     "alert": false,
+     "p": 0.9531,
+     "approval": 0.949
+    }
+   ],
+   "first_alert_month": null,
+   "max_err": 0.0471,
+   "min_true": 0.8415,
+   "true_day180": 0.8319
+  },
+  "T4": {
+   "curve": [
+    {
+     "rate": 5,
+     "danger_through": 6.15
+    },
+    {
+     "rate": 10,
+     "danger_through": 4.71
+    },
+    {
+     "rate": 15,
+     "danger_through": 3.92
+    },
+    {
+     "rate": 20,
+     "danger_through": 3.565
+    },
+    {
+     "rate": 25,
+     "danger_through": 3.93
+    },
+    {
+     "rate": 30,
+     "danger_through": 4.42
+    },
+    {
+     "rate": 35,
+     "danger_through": 4.93
+    },
+    {
+     "rate": 40,
+     "danger_through": 5.055
+    },
+    {
+     "rate": 45,
+     "danger_through": 5.24
+    },
+    {
+     "rate": 50,
+     "danger_through": 5.42
+    },
+    {
+     "rate": 55,
+     "danger_through": 5.755
+    },
+    {
+     "rate": 60,
+     "danger_through": 5.77
+    },
+    {
+     "rate": 65,
+     "danger_through": 5.67
+    },
+    {
+     "rate": 70,
+     "danger_through": 6.095
+    },
+    {
+     "rate": 75,
+     "danger_through": 6.015
+    },
+    {
+     "rate": 80,
+     "danger_through": 6.135
+    },
+    {
+     "rate": 85,
+     "danger_through": 6.425
+    },
+    {
+     "rate": 90,
+     "danger_through": 6.455
+    },
+    {
+     "rate": 95,
+     "danger_through": 6.15
+    },
+    {
+     "rate": 100,
+     "danger_through": 6.45
+    }
+   ],
+   "best_rate": 20,
+   "best": 3.565,
+   "full": 6.45,
+   "ratio_full_to_best": 1.809,
+   "auc_shift": 1.4657
+  },
+  "T5": {
+   "no_drills": {
+    "median": 39.24,
+    "mean_h": 2.33,
+    "ratio": 1.281
+   },
+   "drills": {
+    "median": 34.74,
+    "mean_h": 4.5,
+    "ratio": 1.134
+   },
+   "baseline_median": 30.64
+  },
+  "W1": {
+   "agent_main_before": 65,
+   "duplicates_before": 35,
+   "agent_main_after": 10,
+   "reduction": 0.8462,
+   "duplicates_after": 0,
+   "max_delay_min": 14.64,
+   "max_urgent_delay_min": 0.0,
+   "human_msgs": 72,
+   "facts": 30
+  }
+ }
+}

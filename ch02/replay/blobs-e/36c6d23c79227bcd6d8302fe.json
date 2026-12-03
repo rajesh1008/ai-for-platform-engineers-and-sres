@@ -1,0 +1,1 @@
+{"content":[{"id":"t4","input":{"service":"payments-authoriser"},"name":"get_recent_changes","type":"tool_use"}],"stop_reason":"tool_use","usage":{"input_tokens":0,"output_tokens":0}}

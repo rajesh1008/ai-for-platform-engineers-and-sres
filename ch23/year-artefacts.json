@@ -1,0 +1,43 @@
+{
+ "kestrel_worked_scenario": {
+  "mttd_minutes": {
+   "baseline": 38,
+   "q4": 14
+  },
+  "mttm_minutes": {
+   "baseline": 71,
+   "q4": 34
+  },
+  "toil_percent": {
+   "baseline": 34,
+   "q4": 17
+  },
+  "alert_precision_percent": {
+   "baseline": 7,
+   "q4": 44
+  },
+  "agent_caused_incidents": 1,
+  "demotions": 2,
+  "autonomous_actions": 3,
+  "autonomous_executions": 1100,
+  "cluster_admin_agent_identities": {
+   "baseline": 4,
+   "q4": 0
+  },
+  "scoped_roles": 31,
+  "savings_usd": {
+   "proposed": 1900000,
+   "realised": 1200000
+  },
+  "investigation_cost_usd": {
+   "median": "0.90",
+   "tail": 40
+  }
+ },
+ "lab": {
+  "C5_q3_mttm_median": 25.36,
+  "D2_realised_usd": 1317000,
+  "D3_precision": 0.4451,
+  "D5_ticket_toil": 16.11
+ }
+}

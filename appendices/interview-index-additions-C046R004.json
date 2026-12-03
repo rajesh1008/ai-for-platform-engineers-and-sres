@@ -1,0 +1,157 @@
+{
+ "rows": [
+  {
+   "chapter": 28,
+   "q": 1,
+   "text": "A migration plan has nine steps and the last one drops a column. What makes that step different from the other eight?",
+   "competencies": []
+  },
+  {
+   "chapter": 28,
+   "q": 2,
+   "text": "Why does a 24-hour soak fail to protect a column drop, and what is the arithmetic?",
+   "competencies": []
+  },
+  {
+   "chapter": 28,
+   "q": 3,
+   "text": "What is a tombstone rename, and what does it buy that a longer soak on the log alone does not?",
+   "competencies": []
+  },
+  {
+   "chapter": 28,
+   "q": 4,
+   "text": "The query log shows no reads of the old column for 24 hours. Why should the approver of the drop still hesitate?",
+   "competencies": []
+  },
+  {
+   "chapter": 28,
+   "q": 5,
+   "text": "An agent proposes dropping a column and an archive is available. Does the archive make the drop reversible?",
+   "competencies": []
+  },
+  {
+   "chapter": 28,
+   "q": 6,
+   "text": "Why must an application keep writing the old column after reads are switched to the new columns?",
+   "competencies": []
+  },
+  {
+   "chapter": 28,
+   "q": 7,
+   "text": "How do you make a backfill safe to run twice, and why does it matter?",
+   "competencies": []
+  },
+  {
+   "chapter": 28,
+   "q": 8,
+   "text": "A backfill writes faster than the replicas replay. How do you compute the damage before running it, and what do you do about it?",
+   "competencies": [
+    "evidence"
+   ]
+  },
+  {
+   "chapter": 28,
+   "q": 9,
+   "text": "What does a lock timeout protect against, and what is the agent’s rule for schema changes?",
+   "competencies": [
+    "architecture"
+   ]
+  },
+  {
+   "chapter": 28,
+   "q": 10,
+   "text": "An agent proposes promoting a replica after the primary fails. What must the Proposal state, and who decides?",
+   "competencies": []
+  },
+  {
+   "chapter": 28,
+   "q": 11,
+   "text": "What is fencing, and what happens without it?",
+   "competencies": []
+  },
+  {
+   "chapter": 28,
+   "q": 12,
+   "text": "Synchronous replication gives zero loss in the lab. Should you believe that for your system?",
+   "competencies": []
+  },
+  {
+   "chapter": 28,
+   "q": 13,
+   "text": "A what-if model says a link drain is safe. How much should an agent trust it, and what backs it up?",
+   "competencies": [
+    "people and process"
+   ]
+  },
+  {
+   "chapter": 28,
+   "q": 14,
+   "text": "What is commit confirmed, and what kind of step does it make a change that cuts the management path?",
+   "competencies": []
+  },
+  {
+   "chapter": 28,
+   "q": 15,
+   "text": "An agent corrects a routing mistake by withdrawing and re-announcing a prefix twice in a minute. What can go wrong?",
+   "competencies": []
+  },
+  {
+   "chapter": 28,
+   "q": 16,
+   "text": "A campaign runs a migration across twelve shards. How do you choose the canary, and what does a random one cost?",
+   "competencies": [
+    "cost"
+   ]
+  },
+  {
+   "chapter": 28,
+   "q": 17,
+   "text": "A coordinator crashes in the middle of a nine-step migration. What must be true for the resumed plan to be correct?",
+   "competencies": []
+  },
+  {
+   "chapter": 28,
+   "q": 18,
+   "text": "When should a Switch stop a migration, and when must it not?",
+   "competencies": []
+  },
+  {
+   "chapter": 28,
+   "q": 19,
+   "text": "What goes in the Authority Matrix for a step with no compensation?",
+   "competencies": [
+    "authority"
+   ]
+  },
+  {
+   "chapter": 28,
+   "q": 20,
+   "text": "What would you measure to know whether an agent is handling stateful changes well?",
+   "competencies": [
+    "evidence"
+   ]
+  }
+ ],
+ "unassigned_added": 14,
+ "comp_add": {
+  "authority": {
+   "28": 1
+  },
+  "evidence": {
+   "28": 2
+  },
+  "incident": {},
+  "cost": {
+   "28": 1
+  },
+  "people and process": {
+   "28": 1
+  },
+  "architecture": {
+   "28": 1
+  }
+ },
+ "total": 554,
+ "unassigned": 273
+}

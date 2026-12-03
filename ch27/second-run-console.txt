@@ -1,0 +1,31 @@
+A1  PASS  {}
+A2  PASS  {"why": "search-3 is not a member of payments", "writes": 0}
+A3  PASS  {"points": 15, "write_steps": ["reserve", "create_repo", "push_files", "register_catalog", "open_pr"]}
+A4  PASS  {"duplicate_points": ["naive:after:register_catalog", "naive:after:open_pr"]}
+A5  PASS  {"why": "files not declared by template: ['.github/workflows/release.yml']"}
+B1  PASS  {"agent_prs": 4, "missing_meta": [], "agent_attempts": 4, "refused": 4}
+B2  PASS  {"before_push": true, "after_push": false, "why": ["approvals 0 < 2", "no code-owner approval"], "after_reapproval": true}
+B3  PASS  {"requester_plus_one": false, "why": ["approvals 1 < 2"], "after_third": true}
+B4  PASS  {}
+B5  PASS  {"prs": 1, "second_request_replayed": true}
+C1  PASS  {"peak_by_team": {"notifications": 1, "ledger": 1, "mobile-api": 1}, "over_bound": {}, "opened_in_freeze": 0, "leaked": [], "ledger_states": {"reserved": 0, "consumed": 2, "released": 1}}
+C2  PASS  {"team_switch_search": {"ok": false, "reason": "switch engaged"}, "other_team": {"ok": true}, "agent_release_refused": true, "campaign_switch_by": "ledger-1", "campaign_out": {"status": "halted", "reason": "campaign switch", "wave": 1}, "prs_before": 3, "prs_after": 3, "left_open": []}
+C3  PASS  {"team": "mobile-api", "results": [["opened", null], ["opened", null], ["refused", "no reservation held under the team Bound"], ["refused", "no reservation held under the team Bound"], ["refused", "no reservation held under the team Bound"]], "without_reservation": "no reservation held under the team Bound"}
+D1  PASS  {"broken": 14, "merged": 35, "prs_opened": 60}
+D2  PASS  {"halted_wave": 1, "reason": "post-deploy failure", "broken": 1, "canary": ["notifications-svc01", "ledger-svc01", "mobile-api-svc01"]}
+D3  PASS  {"peak_outstanding": 3}
+D4  PASS  {"broken_merged": ["notifications-svc01"], "reverts": [{"repo": "notifications-svc01", "author": "agent:change", "state": "merged"}], "left_open": [], "opened_after_halt": []}
+D5  PASS  {"campaign_workflows": 1, "duplicates": 0}
+D6  PASS  {"points": 108, "steps": 36, "differ": []}
+D7  PASS  {"next_proposal": {"broken": ["notifications-svc01"], "healthy_merged": ["ledger-svc01"], "shared_attributes": {"log_consumer": "legacy", "template": "svc-python", "team": "notifications"}, "proposal": "Exclude or fix cohort log_consumer=legacy, template=svc-python, team=notifications before retrying"}}
+E1  PASS  {"record_opens": [60, 3], "measure_opens": [60, 3], "audit_merges": [35, 2], "measure_merges": [35, 2]}
+E2  FAIL  {"naive": {"prs_opened": 60, "change_fail_rate": 0.4, "review_minutes_requested": 1035}, "waved": {"prs_opened": 3, "change_fail_rate": 0.5, "review_minutes_requested": 60}}
+E3  PASS  {"on_path_after_scaffold": true, "on_path_after_slo_deleted": false, "adoption": [0.607, 0.59], "template_usage_records": 1}
+F1  PASS  {"proposed_errors": [], "broken_variant_errors": [["merge_pr: agents must not hold it"], ["never-list missing ['approve_on_behalf']"], ["set_team_bound: an agent identity may not change a Bound", "set_team_bound: must be human only"]]}
+F2  PASS  {"lines": 156, "orphans": [], "outcomes_without_team": 0}
+S1  (descriptive) {"runs": 50, "broken_median": 1.0, "broken_max": 2, "broken_min": 0, "halt_wave_counts": {"1": 34, "2": 14, "3": 2}, "distribution": {"0": 2, "1": 42, "2": 6}}
+S2  (descriptive, added in Amendment 1) {"status": "completed", "waved": {"prs_opened": 60, "merged": 54, "acceptance_rate": 0.9, "review_minutes_requested": 900, "peak_open_agent_prs_per_team": 2}, "waved_elapsed_days": 10.4, "waved_fleet_peak": 12, "waved_over_bound": {}, "payments_first_open_h": 105.0, "waved_leaked_reservations": 0, "waved_refusals_by_reason": {"team Bound": 47, "campaign Bound": 209}, "naive": {"prs_opened": 60, "merged": 54, "acceptance_rate": 0.9, "review_minutes_requested": 900, "peak_open_agent_prs_per_team": 7}, "naive_elapsed_days": 1.8}
+measures naive {"prs_opened": 60, "merged": 35, "acceptance_rate": 0.583, "ci_runs": 74, "review_minutes_requested": 1035, "broken_services": 14, "change_fail_rate": 0.4, "deployment_rework_rate": 0.286, "reverts": 14, "time_to_first_review_median_h": 13.3, "peak_open_agent_prs_per_team": 7, "peak_by_team": {"payments": 3, "ledger": 7, "identity": 2, "search": 4, "catalogue": 3, "checkout": 3, "notifications": 3, "risk": 4, "reporting": 6, "mobile-api": 7, "data-platform": 3, "edge": 3, "billing": 7, "platform": 5}, "golden_path_adoption": 0.6, "perception": null}
+measures waved {"prs_opened": 3, "merged": 2, "acceptance_rate": 0.667, "ci_runs": 4, "review_minutes_requested": 60, "broken_services": 1, "change_fail_rate": 0.5, "deployment_rework_rate": 0.333, "reverts": 1, "time_to_first_review_median_h": 22.2, "peak_open_agent_prs_per_team": 1, "peak_by_team": {"notifications": 1, "ledger": 1, "mobile-api": 1}, "golden_path_adoption": 0.6, "perception": null}
+
+24 of 25 declared checks passed; runtime 18.94 s; Python 3.13.5

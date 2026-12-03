@@ -1,0 +1,26 @@
+id: rb-ledger-consumer-lag
+version: 4
+owner: ledger-team
+applies_to: {services: [payments-ledger], alerts: [LedgerConsumerLag]}
+parameters:
+  service:   {source: "alert.labels:service", type: service}
+  namespace: {source: "alert.labels:namespace", type: namespace}
+preconditions:
+  - {read: alert_firing, op: "==", value: true}
+  - {read: ready_replicas, service: "{service}", op: ">=", value: 3}
+flags: []
+steps:
+  - {tool: query_metrics, tier: 1, args: {service: "{service}", metric: consumer_lag}}
+  - {tool: query_metrics, tier: 1, args: {service: ledger-db, metric: p99_ms}}
+  - {tool: get_pods, tier: 1, args: {namespace: "{namespace}"}}
+  - {tool: rollout_restart, tier: 3, changes: true,
+     args: {namespace: "{namespace}", kind: StatefulSet, name: payments-ledger},
+     expect: {read: metric, service: "{service}", name: consumer_rate, op: ">", value: 0},
+     rollback: null}
+postconditions:
+  - {read: metric, service: "{service}", name: consumer_lag, op: "<", value: 5000, within_s: 900}
+escalation: {rota: ledger-team-primary, when: postcondition-failed}
+tests:
+  - {fixture: ledger-consumer-stuck, expect: resolved}
+  - {fixture: ledger-db-slow, expect: postcondition-failed}
+notes: "payments-ledger has been a StatefulSet since March 2026. A rolling restart cannot be undone; it is tier three."

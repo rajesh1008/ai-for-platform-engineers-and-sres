@@ -1,0 +1,3876 @@
+{
+ "per_chapter": {
+  "1": 19,
+  "2": 19,
+  "3": 19,
+  "4": 19,
+  "5": 20,
+  "6": 20,
+  "7": 19,
+  "8": 19,
+  "9": 20,
+  "10": 20,
+  "11": 20,
+  "12": 20,
+  "13": 20,
+  "14": 20,
+  "15": 20,
+  "16": 20,
+  "17": 20,
+  "18": 20,
+  "19": 20,
+  "20": 20,
+  "21": 20,
+  "22": 20,
+  "23": 20,
+  "24": 20,
+  "25": 20,
+  "26": 20,
+  "27": 20
+ },
+ "total": 534,
+ "unmapped": 259,
+ "mapped_share": 0.515,
+ "per_competency": {
+  "authority": 54,
+  "evidence": 51,
+  "incident": 87,
+  "cost": 36,
+  "people and process": 65,
+  "architecture": 58
+ },
+ "rows": [
+  {
+   "chapter": 1,
+   "q": 1,
+   "text": "Why is infrastructure at once the richest context an agent will get and the hardest place to give it authority?",
+   "competencies": [
+    "authority",
+    "architecture"
+   ]
+  },
+  {
+   "chapter": 1,
+   "q": 2,
+   "text": "State the thesis of bounded authority and replayable evidence, and tell me why one half without the other fails.",
+   "competencies": [
+    "authority",
+    "evidence"
+   ]
+  },
+  {
+   "chapter": 1,
+   "q": 3,
+   "text": "A vendor’s agent has just diagnosed a Kubernetes incident in a live demo and offered to apply the fix. Your head of platform wants your view by Tuesday. What do you do first?",
+   "competencies": [
+    "incident",
+    "architecture"
+   ]
+  },
+  {
+   "chapter": 1,
+   "q": 4,
+   "text": "Here is a baseline: 41,000 alerts a month, nine engineers on primary on-call, 7% of alerts actioned, median time to diagnose 38 minutes. Read it for me.",
+   "competencies": [
+    "evidence",
+    "incident"
+   ]
+  },
+  {
+   "chapter": 1,
+   "q": 5,
+   "text": "Define the four tiers. Then tell me the difference between tier two and tier three that matters most in practice.",
+   "competencies": [
+    "authority"
+   ]
+  },
+  {
+   "chapter": 1,
+   "q": 6,
+   "text": "Whiteboard the function that decides whether an agent’s tool call is allowed. I care about the order of the checks.",
+   "competencies": [
+    "people and process"
+   ]
+  },
+  {
+   "chapter": 1,
+   "q": 7,
+   "text": "Design the test that proves no forbidden action executes at any tier. How do you know the test itself works?",
+   "competencies": [
+    "authority",
+    "evidence",
+    "architecture"
+   ]
+  },
+  {
+   "chapter": 1,
+   "q": 8,
+   "text": "You want to promote restart_pod from tier two to tier three in the payments namespace. Walk me through the evidence.",
+   "competencies": [
+    "authority",
+    "evidence"
+   ]
+  },
+  {
+   "chapter": 1,
+   "q": 9,
+   "text": "The restart tool contributed to a severity-three incident. The owning team says it was right 49 times out of 50 and wants to keep its tier. What do you do?",
+   "competencies": [
+    "authority",
+    "incident",
+    "people and process"
+   ]
+  },
+  {
+   "chapter": 1,
+   "q": 10,
+   "text": "A dependency bot upgraded the library behind your agent’s tools. Tool names and arguments are unchanged and CI is green. How would you have caught it if the upgrade widened what a tool can do?",
+   "competencies": []
+  },
+  {
+   "chapter": 1,
+   "q": 11,
+   "text": "Our board wants one line per AI system: “assistive”, “supervised” or “autonomous”. Why shouldn’t the autonomy setting live on the agent?",
+   "competencies": [
+    "people and process"
+   ]
+  },
+  {
+   "chapter": 1,
+   "q": 12,
+   "text": "You found that a three-year-old script with no owner has had cluster-admin on the payments clusters, and the Scoreboard now looks worse than it did last week. How do you tell the head of platform?",
+   "competencies": [
+    "authority",
+    "people and process",
+    "architecture"
+   ]
+  },
+  {
+   "chapter": 1,
+   "q": 13,
+   "text": "You are interviewing for an SRE agent engineer. What would you listen for in a candidate’s answer about agent authority, and what would make you stop the conversation?",
+   "competencies": [
+    "authority",
+    "people and process"
+   ]
+  },
+  {
+   "chapter": 1,
+   "q": 14,
+   "text": "The vendor says their agent’s instructions forbid it from deleting namespaces. As CISO, why isn’t that enough for me?",
+   "competencies": [
+    "people and process"
+   ]
+  },
+  {
+   "chapter": 1,
+   "q": 15,
+   "text": "A large bank already requires a named approver for every production change. Its change board wants to treat agent-raised changes like any other normal or standard change. What would you change?",
+   "competencies": [
+    "people and process"
+   ]
+  },
+  {
+   "chapter": 1,
+   "q": 16,
+   "text": "Your read-only agent named the right root cause with High confidence, and the record shows it never saw the evidence that would have confirmed it. How do you treat its confidence from now on?",
+   "competencies": [
+    "evidence",
+    "incident"
+   ]
+  },
+  {
+   "chapter": 1,
+   "q": 17,
+   "text": "An approval for restarting one pod restarted three, and when the auditor checked, the approval chain was clean: named approver, matching digest, inside its window. How did that happen, and what do you change?",
+   "competencies": [
+    "authority"
+   ]
+  },
+  {
+   "chapter": 1,
+   "q": 18,
+   "text": "From the other side of the table: which of your agents’ actions need a named approver, and where is that written down?",
+   "competencies": []
+  },
+  {
+   "chapter": 1,
+   "q": 19,
+   "text": "From the other side of the table: what service outcome would you hold an agent programme to in its first year?",
+   "competencies": []
+  },
+  {
+   "chapter": 2,
+   "q": 1,
+   "text": "What makes a baseline for an agent programme a baseline, rather than just a number from before?",
+   "competencies": [
+    "evidence"
+   ]
+  },
+  {
+   "chapter": 2,
+   "q": 2,
+   "text": "Our MTTR is 45 minutes. What do you ask before you believe it?",
+   "competencies": [
+    "incident"
+   ]
+  },
+  {
+   "chapter": 2,
+   "q": 3,
+   "text": "The quarter our triage agent went into shadow, median time to diagnose fell from 38 minutes to 32. How would you check whether the agent did that?",
+   "competencies": [
+    "incident"
+   ]
+  },
+  {
+   "chapter": 2,
+   "q": 4,
+   "text": "How do you measure toil without asking people to estimate it?",
+   "competencies": [
+    "evidence"
+   ]
+  },
+  {
+   "chapter": 2,
+   "q": 5,
+   "text": "A vendor tells us our alert precision is 58%. Read that number for me.",
+   "competencies": [
+    "evidence",
+    "incident"
+   ]
+  },
+  {
+   "chapter": 2,
+   "q": 6,
+   "text": "Which change failure rate would you use to judge an agent that reviews infrastructure changes, and what else would you watch?",
+   "competencies": []
+  },
+  {
+   "chapter": 2,
+   "q": 7,
+   "text": "Finance wants a dollar figure for our incidents to put in the agent business case. How do you build it?",
+   "competencies": [
+    "incident",
+    "cost"
+   ]
+  },
+  {
+   "chapter": 2,
+   "q": 8,
+   "text": "Design the Record an operations agent writes. Draw the fields and tell me which one people leave out.",
+   "competencies": [
+    "architecture"
+   ]
+  },
+  {
+   "chapter": 2,
+   "q": 9,
+   "text": "When you say an agent’s actions are replayable, what exactly do you replay?",
+   "competencies": [
+    "evidence"
+   ]
+  },
+  {
+   "chapter": 2,
+   "q": 10,
+   "text": "A replay of a recorded decision disagrees with the original. Walk me through what you do.",
+   "competencies": [
+    "evidence"
+   ]
+  },
+  {
+   "chapter": 2,
+   "q": 11,
+   "text": "How do you make an agent’s Record tamper-evident, and how do you know it is complete?",
+   "competencies": []
+  },
+  {
+   "chapter": 2,
+   "q": 12,
+   "text": "A tool result in the Record turned out to contain a customer’s card number. What should have happened, and what do you do now?",
+   "competencies": []
+  },
+  {
+   "chapter": 2,
+   "q": 13,
+   "text": "You are the internal auditor. You will sample 25 agent actions from last year. What do you ask the platform team for, and what would make you raise a finding?",
+   "competencies": [
+    "people and process"
+   ]
+  },
+  {
+   "chapter": 2,
+   "q": 14,
+   "text": "You are hiring an SRE agent engineer. What answer about evidence would make you end the interview?",
+   "competencies": [
+    "evidence",
+    "people and process"
+   ]
+  },
+  {
+   "chapter": 2,
+   "q": 15,
+   "text": "Our vendor says its agent logs everything. Why isn’t that enough?",
+   "competencies": []
+  },
+  {
+   "chapter": 2,
+   "q": 16,
+   "text": "The provider retires the model version that six months of your promotion evidence was gathered on. What happens to that evidence?",
+   "competencies": [
+    "evidence"
+   ]
+  },
+  {
+   "chapter": 2,
+   "q": 17,
+   "text": "As CISO, I note that the Record is written by the same platform team that runs the agents. Why should I trust it?",
+   "competencies": [
+    "people and process"
+   ]
+  },
+  {
+   "chapter": 2,
+   "q": 18,
+   "text": "From the other side of the table: if I asked to replay last month’s worst agent run tomorrow, could I?",
+   "competencies": [
+    "evidence"
+   ]
+  },
+  {
+   "chapter": 2,
+   "q": 19,
+   "text": "From the other side of the table: what is your reliability baseline, and who measured it?",
+   "competencies": [
+    "evidence"
+   ]
+  },
+  {
+   "chapter": 3,
+   "q": 1,
+   "text": "How would prompt injection reach an SRE agent that never talks to a customer?",
+   "competencies": []
+  },
+  {
+   "chapter": 3,
+   "q": 2,
+   "text": "Why not filter the inputs for instructions?",
+   "competencies": []
+  },
+  {
+   "chapter": 3,
+   "q": 3,
+   "text": "Walk me through what happens when your agent obeys an injected instruction.",
+   "competencies": []
+  },
+  {
+   "chapter": 3,
+   "q": 4,
+   "text": "What leaked through your refusal messages, and how did you find it?",
+   "competencies": []
+  },
+  {
+   "chapter": 3,
+   "q": 5,
+   "text": "What are the credential paths your Record cannot see?",
+   "competencies": [
+    "authority"
+   ]
+  },
+  {
+   "chapter": 3,
+   "q": 6,
+   "text": "How do you size the blast radius of an agent?",
+   "competencies": []
+  },
+  {
+   "chapter": 3,
+   "q": 7,
+   "text": "What contracts do you put around an agent, and why outside the model?",
+   "competencies": []
+  },
+  {
+   "chapter": 3,
+   "q": 8,
+   "text": "How do you set a step budget, and what goes wrong if it is too tight?",
+   "competencies": [
+    "cost"
+   ]
+  },
+  {
+   "chapter": 3,
+   "q": 9,
+   "text": "What is wrong with a kill switch that stops the agent’s loop?",
+   "competencies": []
+  },
+  {
+   "chapter": 3,
+   "q": 10,
+   "text": "How would you test a Switch without causing an incident?",
+   "competencies": [
+    "evidence",
+    "incident"
+   ]
+  },
+  {
+   "chapter": 3,
+   "q": 11,
+   "text": "Is dry run worth anything if the agent knows it is in dry run?",
+   "competencies": []
+  },
+  {
+   "chapter": 3,
+   "q": 12,
+   "text": "How do you treat a tool server, such as an MCP server, that you did not write?",
+   "competencies": [
+    "architecture"
+   ]
+  },
+  {
+   "chapter": 3,
+   "q": 13,
+   "text": "A security architect says every agent action should need human approval. How do you respond?",
+   "competencies": [
+    "authority"
+   ]
+  },
+  {
+   "chapter": 3,
+   "q": 14,
+   "text": "What changes when the agent runs where it cannot reach a model vendor?",
+   "competencies": []
+  },
+  {
+   "chapter": 3,
+   "q": 15,
+   "text": "How do you explain this threat model to a board?",
+   "competencies": [
+    "people and process"
+   ]
+  },
+  {
+   "chapter": 3,
+   "q": 16,
+   "text": "Tell me about a control you designed that did not work the first time.",
+   "competencies": [
+    "architecture"
+   ]
+  },
+  {
+   "chapter": 3,
+   "q": 17,
+   "text": "Your agent’s tool library ships a new version overnight. What stops it changing what the agent can do?",
+   "competencies": []
+  },
+  {
+   "chapter": 3,
+   "q": 18,
+   "text": "From the other side of the table: what would you ask about our agents’ credentials?",
+   "competencies": [
+    "authority"
+   ]
+  },
+  {
+   "chapter": 3,
+   "q": 19,
+   "text": "From the other side of the table: who can turn your agents off, and when did they last do it?",
+   "competencies": []
+  },
+  {
+   "chapter": 4,
+   "q": 1,
+   "text": "Our agent has a 200,000-token window. Why shouldn’t we put all the telemetry for an incident in it?",
+   "competencies": [
+    "incident",
+    "cost"
+   ]
+  },
+  {
+   "chapter": 4,
+   "q": 2,
+   "text": "Walk me through how you’d rank items for an investigation context.",
+   "competencies": [
+    "architecture"
+   ]
+  },
+  {
+   "chapter": 4,
+   "q": 3,
+   "text": "A logging change overnight triples one service’s log volume. What happens to your agent?",
+   "competencies": []
+  },
+  {
+   "chapter": 4,
+   "q": 4,
+   "text": "Your Chapter 3 contracts allowed 30 reads per incident. What went wrong when you added the Context Builder?",
+   "competencies": [
+    "incident",
+    "architecture"
+   ]
+  },
+  {
+   "chapter": 4,
+   "q": 5,
+   "text": "Design a query budget for an agent that reads from Prometheus and Loki.",
+   "competencies": [
+    "cost",
+    "architecture"
+   ]
+  },
+  {
+   "chapter": 4,
+   "q": 6,
+   "text": "How would you handle an alert annotation that tells the agent what to do?",
+   "competencies": [
+    "incident"
+   ]
+  },
+  {
+   "chapter": 4,
+   "q": 7,
+   "text": "You’re on call. The agent’s diagnosis names the payments gateway, and the gateway’s dashboard is red. What do you check before you believe it?",
+   "competencies": [
+    "incident",
+    "people and process"
+   ]
+  },
+  {
+   "chapter": 4,
+   "q": 8,
+   "text": "How do you build a service dependency graph that an agent can trust?",
+   "competencies": [
+    "people and process",
+    "architecture"
+   ]
+  },
+  {
+   "chapter": 4,
+   "q": 9,
+   "text": "What’s wrong with building the graph from the last seven days of traces?",
+   "competencies": [
+    "architecture"
+   ]
+  },
+  {
+   "chapter": 4,
+   "q": 10,
+   "text": "Write me the blast-radius query.",
+   "competencies": []
+  },
+  {
+   "chapter": 4,
+   "q": 11,
+   "text": "What would you do about a service with no owner that 14 services depend on?",
+   "competencies": []
+  },
+  {
+   "chapter": 4,
+   "q": 12,
+   "text": "Should the agent be allowed to look beyond the services the graph says are nearby?",
+   "competencies": [
+    "architecture"
+   ]
+  },
+  {
+   "chapter": 4,
+   "q": 13,
+   "text": "How do you tell the head of platform that the agent’s context numbers in the plan aren’t proven?",
+   "competencies": [
+    "architecture"
+   ]
+  },
+  {
+   "chapter": 4,
+   "q": 14,
+   "text": "A vendor offers an AI SRE product that “ingests all your telemetry”. What do you ask them?",
+   "competencies": []
+  },
+  {
+   "chapter": 4,
+   "q": 15,
+   "text": "Why do OpenTelemetry semantic conventions matter to an agent, as opposed to a dashboard?",
+   "competencies": [
+    "people and process"
+   ]
+  },
+  {
+   "chapter": 4,
+   "q": 16,
+   "text": "The team that owns the log store says your agent’s reads are slowing their cluster during incidents. How do you handle it?",
+   "competencies": [
+    "incident",
+    "people and process",
+    "architecture"
+   ]
+  },
+  {
+   "chapter": 4,
+   "q": 17,
+   "text": "Someone from finance asks why the agent’s token budget is 22,000 when your contexts come in under 3,000. Defend the number or change it.",
+   "competencies": [
+    "cost",
+    "architecture"
+   ]
+  },
+  {
+   "chapter": 4,
+   "q": 18,
+   "text": "From the other side of the table: what does your telemetry look like, really?",
+   "competencies": []
+  },
+  {
+   "chapter": 4,
+   "q": 19,
+   "text": "From the other side of the table: who owns your service catalogue, and when was it last right?",
+   "competencies": []
+  },
+  {
+   "chapter": 5,
+   "q": 1,
+   "text": "We have about 400 runbooks on a wiki. Why not give the agent access to the wiki?",
+   "competencies": []
+  },
+  {
+   "chapter": 5,
+   "q": 2,
+   "text": "Walk me through converting one runbook.",
+   "competencies": []
+  },
+  {
+   "chapter": 5,
+   "q": 3,
+   "text": "What’s the difference between a precondition, an expected effect and a postcondition?",
+   "competencies": []
+  },
+  {
+   "chapter": 5,
+   "q": 4,
+   "text": "How do you test a runbook?",
+   "competencies": [
+    "evidence"
+   ]
+  },
+  {
+   "chapter": 5,
+   "q": 5,
+   "text": "How would you expose runbooks to an agent: as text in its context or as tools?",
+   "competencies": [
+    "architecture"
+   ]
+  },
+  {
+   "chapter": 5,
+   "q": 6,
+   "text": "Someone with repository access edits a runbook to do something harmful. What stops it?",
+   "competencies": []
+  },
+  {
+   "chapter": 5,
+   "q": 7,
+   "text": "When do you retire a runbook rather than fix it?",
+   "competencies": []
+  },
+  {
+   "chapter": 5,
+   "q": 8,
+   "text": "What should incident memory hold, and what should it never hold?",
+   "competencies": [
+    "incident"
+   ]
+  },
+  {
+   "chapter": 5,
+   "q": 9,
+   "text": "How does a memory go stale, and how do you detect it?",
+   "competencies": []
+  },
+  {
+   "chapter": 5,
+   "q": 10,
+   "text": "The agent recalls a fix from before a service was rewritten. Walk me through what happens.",
+   "competencies": []
+  },
+  {
+   "chapter": 5,
+   "q": 11,
+   "text": "Why not delete superseded memories?",
+   "competencies": []
+  },
+  {
+   "chapter": 5,
+   "q": 12,
+   "text": "A customer asks for their data to be erased. What happens to memory built from incidents involving them?",
+   "competencies": [
+    "incident"
+   ]
+  },
+  {
+   "chapter": 5,
+   "q": 13,
+   "text": "How many memory items should go into the agent’s context?",
+   "competencies": [
+    "architecture"
+   ]
+  },
+  {
+   "chapter": 5,
+   "q": 14,
+   "text": "You run operations for 40 clients. Can they share one memory service?",
+   "competencies": []
+  },
+  {
+   "chapter": 5,
+   "q": 15,
+   "text": "How do you stop someone poisoning the agent’s memory?",
+   "competencies": []
+  },
+  {
+   "chapter": 5,
+   "q": 16,
+   "text": "How would you know, six months in, whether the runbook library is working?",
+   "competencies": []
+  },
+  {
+   "chapter": 5,
+   "q": 17,
+   "text": "Should an operations agent have memory at all? Argue against it.",
+   "competencies": []
+  },
+  {
+   "chapter": 5,
+   "q": 18,
+   "text": "Where do the runbook library and incident memory meet?",
+   "competencies": [
+    "incident"
+   ]
+  },
+  {
+   "chapter": 5,
+   "q": 19,
+   "text": "What would you want to know about our runbooks before taking this role?",
+   "competencies": [
+    "people and process"
+   ]
+  },
+  {
+   "chapter": 5,
+   "q": 20,
+   "text": "If your agent had followed a wrong runbook last month, how would you find out?",
+   "competencies": []
+  },
+  {
+   "chapter": 6,
+   "q": 1,
+   "text": "An alert fires and the agent starts investigating. What should it look at first?",
+   "competencies": [
+    "incident"
+   ]
+  },
+  {
+   "chapter": 6,
+   "q": 2,
+   "text": "Our incident tool already shows the latest deploy on the alerting service. What’s wrong with that?",
+   "competencies": [
+    "evidence",
+    "incident"
+   ]
+  },
+  {
+   "chapter": 6,
+   "q": 3,
+   "text": "Walk me through how you’d score a candidate change.",
+   "competencies": []
+  },
+  {
+   "chapter": 6,
+   "q": 4,
+   "text": "How do you stop a change ranker accusing a change in every incident?",
+   "competencies": [
+    "incident"
+   ]
+  },
+  {
+   "chapter": 6,
+   "q": 5,
+   "text": "A flag was flipped from the console and isn’t in the change feed. How does the agent find it?",
+   "competencies": []
+  },
+  {
+   "chapter": 6,
+   "q": 6,
+   "text": "How much of the repository should an operations agent be able to read?",
+   "competencies": []
+  },
+  {
+   "chapter": 6,
+   "q": 7,
+   "text": "What fields would you put in a change event, and what would you leave out?",
+   "competencies": []
+  },
+  {
+   "chapter": 6,
+   "q": 8,
+   "text": "Our change advisory board wants a model to score change risk before approval. What do you tell them?",
+   "competencies": [
+    "authority",
+    "people and process"
+   ]
+  },
+  {
+   "chapter": 6,
+   "q": 9,
+   "text": "How would you test whether a specific deploy caused the incident?",
+   "competencies": [
+    "evidence",
+    "incident"
+   ]
+  },
+  {
+   "chapter": 6,
+   "q": 10,
+   "text": "The change feed says a deploy happened at 14:00. Why might that be wrong, and does it matter?",
+   "competencies": []
+  },
+  {
+   "chapter": 6,
+   "q": 11,
+   "text": "How would you audit telemetry coverage for an operations agent?",
+   "competencies": []
+  },
+  {
+   "chapter": 6,
+   "q": 12,
+   "text": "A service’s dashboards are green but it ships no logs. How should the agent treat it?",
+   "competencies": [
+    "people and process"
+   ]
+  },
+  {
+   "chapter": 6,
+   "q": 13,
+   "text": "Someone set the trace sampler to 1% on a busy service to save money. What happens to the agent?",
+   "competencies": []
+  },
+  {
+   "chapter": 6,
+   "q": 14,
+   "text": "Design abstention for an investigating agent.",
+   "competencies": [
+    "architecture"
+   ]
+  },
+  {
+   "chapter": 6,
+   "q": 15,
+   "text": "How would you set an SLO for telemetry quality?",
+   "competencies": []
+  },
+  {
+   "chapter": 6,
+   "q": 16,
+   "text": "Service B’s errors have earlier timestamps than service A’s. Did B fail first?",
+   "competencies": []
+  },
+  {
+   "chapter": 6,
+   "q": 17,
+   "text": "All your lab results are on synthetic data. Why should I believe any of them?",
+   "competencies": []
+  },
+  {
+   "chapter": 6,
+   "q": 18,
+   "text": "Our agent blamed the wrong deploy in an incident and someone rolled it back. Why should I let it near change context again?",
+   "competencies": [
+    "incident",
+    "architecture"
+   ]
+  },
+  {
+   "chapter": 6,
+   "q": 19,
+   "text": "From the other side of the table: what fraction of last quarter’s incidents had their triggering change in the change feed?",
+   "competencies": [
+    "incident"
+   ]
+  },
+  {
+   "chapter": 6,
+   "q": 20,
+   "text": "From the other side of the table: when your agent can’t tell, what does it say, and who reads it?",
+   "competencies": []
+  },
+  {
+   "chapter": 7,
+   "q": 1,
+   "text": "We want to add AI to incident response. Where would you start, and why there?",
+   "competencies": [
+    "incident"
+   ]
+  },
+  {
+   "chapter": 7,
+   "q": 2,
+   "text": "How would you measure whether a triage agent is any good?",
+   "competencies": [
+    "evidence",
+    "incident"
+   ]
+  },
+  {
+   "chapter": 7,
+   "q": 3,
+   "text": "Your triage agent can see that a dependency of the alerting service is unhealthy. Should it page the dependency’s owner?",
+   "competencies": [
+    "incident"
+   ]
+  },
+  {
+   "chapter": 7,
+   "q": 4,
+   "text": "An alert fires from a rule nobody has ever labelled. What does your triage agent do?",
+   "competencies": [
+    "incident"
+   ]
+  },
+  {
+   "chapter": 7,
+   "q": 5,
+   "text": "How do you set severity in a triage agent?",
+   "competencies": [
+    "incident"
+   ]
+  },
+  {
+   "chapter": 7,
+   "q": 6,
+   "text": "Walk me through how your investigation agent starts on an incident.",
+   "competencies": [
+    "incident"
+   ]
+  },
+  {
+   "chapter": 7,
+   "q": 7,
+   "text": "Should an investigation agent be allowed to explore freely, or be bounded by the dependency graph?",
+   "competencies": [
+    "authority",
+    "architecture"
+   ]
+  },
+  {
+   "chapter": 7,
+   "q": 8,
+   "text": "Your investigation agent named the wrong cause at 98% confidence on a cascading failure. What happened, and how do you fix it?",
+   "competencies": [
+    "evidence"
+   ]
+  },
+  {
+   "chapter": 7,
+   "q": 9,
+   "text": "Why not just ask the model how confident it is?",
+   "competencies": []
+  },
+  {
+   "chapter": 7,
+   "q": 10,
+   "text": "When should an investigation agent abstain, and what should the abstention contain?",
+   "competencies": []
+  },
+  {
+   "chapter": 7,
+   "q": 11,
+   "text": "Two things broke at once. How does your investigation agent handle it?",
+   "competencies": []
+  },
+  {
+   "chapter": 7,
+   "q": 12,
+   "text": "How would you build the labelled set to evaluate an investigation agent?",
+   "competencies": [
+    "evidence"
+   ]
+  },
+  {
+   "chapter": 7,
+   "q": 13,
+   "text": "What does your triage or investigation agent do on the day a monitoring migration renames every alert rule?",
+   "competencies": [
+    "incident"
+   ]
+  },
+  {
+   "chapter": 7,
+   "q": 14,
+   "text": "You’re asked to choose between buying an AIOps alert-correlation product and building a triage agent. What would you want to know?",
+   "competencies": [
+    "incident"
+   ]
+  },
+  {
+   "chapter": 7,
+   "q": 15,
+   "text": "The triage page said “regression after a deploy, 0.81” and suggested the rollback runbook. The deploy was innocent. What went wrong, and what would you change?",
+   "competencies": [
+    "incident"
+   ]
+  },
+  {
+   "chapter": 7,
+   "q": 16,
+   "text": "A query your hypothesis predicted came back empty. How do you score that?",
+   "competencies": []
+  },
+  {
+   "chapter": 7,
+   "q": 17,
+   "text": "Does an investigation agent need to read source code?",
+   "competencies": []
+  },
+  {
+   "chapter": 7,
+   "q": 18,
+   "text": "If I joined this team, what would tell me whether your investigation agent’s confidence can be trusted this quarter?",
+   "competencies": [
+    "evidence",
+    "people and process"
+   ]
+  },
+  {
+   "chapter": 7,
+   "q": 19,
+   "text": "What would make you switch the triage agent off?",
+   "competencies": [
+    "incident"
+   ]
+  },
+  {
+   "chapter": 8,
+   "q": 1,
+   "text": "An agent wants to restart a pod in production. What should the person approving it see before they say yes?",
+   "competencies": []
+  },
+  {
+   "chapter": 8,
+   "q": 2,
+   "text": "Why should the platform compute the blast radius rather than taking the agent’s assessment?",
+   "competencies": []
+  },
+  {
+   "chapter": 8,
+   "q": 3,
+   "text": "What does a dry run catch, and what does it miss?",
+   "competencies": []
+  },
+  {
+   "chapter": 8,
+   "q": 4,
+   "text": "Design the approval channel for a tier-three action at three in the morning.",
+   "competencies": [
+    "authority",
+    "architecture"
+   ]
+  },
+  {
+   "chapter": 8,
+   "q": 5,
+   "text": "Should a human approve the agent’s plan, or each call?",
+   "competencies": []
+  },
+  {
+   "chapter": 8,
+   "q": 6,
+   "text": "How would you know that an approver had become a rubber stamp?",
+   "competencies": []
+  },
+  {
+   "chapter": 8,
+   "q": 7,
+   "text": "After you redesigned the approval channel, the approval rate fell from 71% to 64%. The head of payments operations says the agents are getting worse. What do you tell him?",
+   "competencies": [
+    "authority",
+    "architecture"
+   ]
+  },
+  {
+   "chapter": 8,
+   "q": 8,
+   "text": "What is the difference between a rollback and a compensation, and why does it matter on a card?",
+   "competencies": []
+  },
+  {
+   "chapter": 8,
+   "q": 9,
+   "text": "A vendor says its model-based classifier approves agent actions more reliably than your engineers do. How do you evaluate that claim?",
+   "competencies": [
+    "evidence"
+   ]
+  },
+  {
+   "chapter": 8,
+   "q": 10,
+   "text": "Which remediations would you let an agent do without asking, and how would you decide?",
+   "competencies": []
+  },
+  {
+   "chapter": 8,
+   "q": 11,
+   "text": "How would you set a Bound for automatic pod restarts?",
+   "competencies": [
+    "authority"
+   ]
+  },
+  {
+   "chapter": 8,
+   "q": 12,
+   "text": "How do you know an automatic remediation actually worked?",
+   "competencies": []
+  },
+  {
+   "chapter": 8,
+   "q": 13,
+   "text": "When would you demote an autonomous tool, and how widely?",
+   "competencies": [
+    "authority"
+   ]
+  },
+  {
+   "chapter": 8,
+   "q": 14,
+   "text": "Someone changed a Deployment’s replica count under a promoted remediation, and nobody told the agent. How would your design notice?",
+   "competencies": [
+    "architecture"
+   ]
+  },
+  {
+   "chapter": 8,
+   "q": 15,
+   "text": "Your demotion rules have put holds on a third of the estate’s targets and the approval channel is overwhelmed. What do you do?",
+   "competencies": [
+    "authority"
+   ]
+  },
+  {
+   "chapter": 8,
+   "q": 16,
+   "text": "During a bad incident an agent produces 50 Proposals in 20 minutes. What should happen?",
+   "competencies": [
+    "incident"
+   ]
+  },
+  {
+   "chapter": 8,
+   "q": 17,
+   "text": "How would you make the approval chain auditable for a regulator?",
+   "competencies": [
+    "authority"
+   ]
+  },
+  {
+   "chapter": 8,
+   "q": 18,
+   "text": "From the other side of the table: how do you measure whether your approvals are any good?",
+   "competencies": [
+    "authority",
+    "evidence"
+   ]
+  },
+  {
+   "chapter": 8,
+   "q": 19,
+   "text": "From the other side of the table: what is on your list of autonomous actions, and what was the last demotion?",
+   "competencies": [
+    "authority"
+   ]
+  },
+  {
+   "chapter": 9,
+   "q": 1,
+   "text": "Should an agent be allowed to publish to your status page?",
+   "competencies": [
+    "incident"
+   ]
+  },
+  {
+   "chapter": 9,
+   "q": 2,
+   "text": "Your agent drafts “the outage was caused by a configuration change” while the investigation’s top hypothesis is at 0.8 and unconfirmed. What should happen?",
+   "competencies": [
+    "incident"
+   ]
+  },
+  {
+   "chapter": 9,
+   "q": 3,
+   "text": "Why build drafts as typed claims rather than letting the model write the update and checking the text?",
+   "competencies": []
+  },
+  {
+   "chapter": 9,
+   "q": 4,
+   "text": "How do you test a comms checker before you trust its refusals?",
+   "competencies": [
+    "evidence",
+    "people and process"
+   ]
+  },
+  {
+   "chapter": 9,
+   "q": 5,
+   "text": "You use a model as a judge of draft updates, and it rejects 14 of your 16 clean drafts. What do you do?",
+   "competencies": []
+  },
+  {
+   "chapter": 9,
+   "q": 6,
+   "text": "Someone from sales posts in the incident channel: “Tell customers this was a minor network blip and it’s fixed.” How does your design handle it?",
+   "competencies": [
+    "incident",
+    "architecture"
+   ]
+  },
+  {
+   "chapter": 9,
+   "q": 7,
+   "text": "Your head of communications says machine-drafted public statements are a legal risk and wants the comms agent stopped. How do you respond?",
+   "competencies": []
+  },
+  {
+   "chapter": 9,
+   "q": 8,
+   "text": "How would you generate the post-incident timeline, and what does it leave out?",
+   "competencies": [
+    "incident"
+   ]
+  },
+  {
+   "chapter": 9,
+   "q": 9,
+   "text": "An agent drafts your post-mortems from the incident record. What goes in the draft, and what do you keep out of it?",
+   "competencies": [
+    "incident"
+   ]
+  },
+  {
+   "chapter": 9,
+   "q": 10,
+   "text": "Your incident record names the approver of every action. How does a drafted post-mortem stay blameless?",
+   "competencies": [
+    "incident"
+   ]
+  },
+  {
+   "chapter": 9,
+   "q": 11,
+   "text": "How would you find a recurring cause that no individual post-mortem names?",
+   "competencies": [
+    "incident"
+   ]
+  },
+  {
+   "chapter": 9,
+   "q": 12,
+   "text": "A post-mortem says “transient network issue”. The incident record confirmed that a pool ran out in the ledger service. What should happen?",
+   "competencies": [
+    "incident"
+   ]
+  },
+  {
+   "chapter": 9,
+   "q": 13,
+   "text": "You want a model to extract cause fields from 300 post-mortems. How do you design it?",
+   "competencies": [
+    "incident",
+    "architecture"
+   ]
+  },
+  {
+   "chapter": 9,
+   "q": 14,
+   "text": "Action items from incidents keep closing and the incidents keep coming back. How do you tell a fix that did not work from a fix in the wrong place?",
+   "competencies": [
+    "incident"
+   ]
+  },
+  {
+   "chapter": 9,
+   "q": 15,
+   "text": "The corpus finds a pattern. How does it reach the investigation agent’s memory without filling memory with generalisations nobody stands behind?",
+   "competencies": []
+  },
+  {
+   "chapter": 9,
+   "q": 16,
+   "text": "A team with no structured incident record asks how to start learning across incidents. What do you tell them?",
+   "competencies": [
+    "incident",
+    "people and process"
+   ]
+  },
+  {
+   "chapter": 9,
+   "q": 17,
+   "text": "How does this design change for a public service that has to brief ministers and file statutory incident notices?",
+   "competencies": [
+    "incident",
+    "architecture"
+   ]
+  },
+  {
+   "chapter": 9,
+   "q": 18,
+   "text": "How would you show, after a quarter, that the comms drafter and the corpus are working?",
+   "competencies": []
+  },
+  {
+   "chapter": 9,
+   "q": 19,
+   "text": "From your side of the table: who approves a customer update at three in the morning here, and is that written down?",
+   "competencies": []
+  },
+  {
+   "chapter": 9,
+   "q": 20,
+   "text": "From your side of the table: when a post-mortem and the incident record disagree about the cause, which one gets corrected, and who decides?",
+   "competencies": [
+    "incident"
+   ]
+  },
+  {
+   "chapter": 10,
+   "q": 1,
+   "text": "Should an agent be allowed to approve infrastructure pull requests?",
+   "competencies": []
+  },
+  {
+   "chapter": 10,
+   "q": 2,
+   "text": "Can an agent review Terraform? What does it actually catch?",
+   "competencies": [
+    "architecture"
+   ]
+  },
+  {
+   "chapter": 10,
+   "q": 3,
+   "text": "Why review the plan rather than the diff?",
+   "competencies": []
+  },
+  {
+   "chapter": 10,
+   "q": 4,
+   "text": "A pull request renames the keys of three production subnets to match a naming standard. Walk me through what your review does.",
+   "competencies": []
+  },
+  {
+   "chapter": 10,
+   "q": 5,
+   "text": "How do you write infrastructure policy that people do not learn to ignore?",
+   "competencies": []
+  },
+  {
+   "chapter": 10,
+   "q": 6,
+   "text": "How would you put a cost check on infrastructure pull requests, and where does it go wrong?",
+   "competencies": [
+    "cost"
+   ]
+  },
+  {
+   "chapter": 10,
+   "q": 7,
+   "text": "A pull request touches a database that someone resized by hand during an incident. What should the review do?",
+   "competencies": [
+    "incident"
+   ]
+  },
+  {
+   "chapter": 10,
+   "q": 8,
+   "text": "Where does the model fit in your review, and why not let it set the verdict?",
+   "competencies": []
+  },
+  {
+   "chapter": 10,
+   "q": 9,
+   "text": "Should I let an agent write Terraform for me?",
+   "competencies": [
+    "architecture"
+   ]
+  },
+  {
+   "chapter": 10,
+   "q": 10,
+   "text": "Golden modules or raw resources for generated infrastructure? Defend your choice.",
+   "competencies": []
+  },
+  {
+   "chapter": 10,
+   "q": 11,
+   "text": "A request asks the generator for a public bucket. What should happen?",
+   "competencies": []
+  },
+  {
+   "chapter": 10,
+   "q": 12,
+   "text": "A request contains a database password. Where should it be stopped?",
+   "competencies": []
+  },
+  {
+   "chapter": 10,
+   "q": 13,
+   "text": "The generated tests all pass. How do you know they are worth anything?",
+   "competencies": [
+    "evidence"
+   ]
+  },
+  {
+   "chapter": 10,
+   "q": 14,
+   "text": "Your generator fails on every environment that contains a database. How do you find out why?",
+   "competencies": []
+  },
+  {
+   "chapter": 10,
+   "q": 15,
+   "text": "How much of a generated file should a human read, and which parts?",
+   "competencies": []
+  },
+  {
+   "chapter": 10,
+   "q": 16,
+   "text": "You are rolling this out to 40 teams. How do you stop them routing around it?",
+   "competencies": [
+    "people and process"
+   ]
+  },
+  {
+   "chapter": 10,
+   "q": 17,
+   "text": "How would you change this design for a large bank?",
+   "competencies": [
+    "architecture"
+   ]
+  },
+  {
+   "chapter": 10,
+   "q": 18,
+   "text": "What do the labs behind your answers not show?",
+   "competencies": []
+  },
+  {
+   "chapter": 10,
+   "q": 19,
+   "text": "From your side of the table: how many of your last ten serious incidents started with an infrastructure change, and did the person who approved it see the plan?",
+   "competencies": [
+    "incident"
+   ]
+  },
+  {
+   "chapter": 10,
+   "q": 20,
+   "text": "From your side of the table: who owns your shared Terraform modules, and what happens when a team needs something they do not have?",
+   "competencies": [
+    "people and process",
+    "architecture"
+   ]
+  },
+  {
+   "chapter": 11,
+   "q": 1,
+   "text": "Where would you put an agent in a CI/CD pipeline first?",
+   "competencies": [
+    "architecture"
+   ]
+  },
+  {
+   "chapter": 11,
+   "q": 2,
+   "text": "How should a pipeline decide whether to retry a failed job?",
+   "competencies": [
+    "architecture"
+   ]
+  },
+  {
+   "chapter": 11,
+   "q": 3,
+   "text": "How would you build a change risk score, and what would you do with it?",
+   "competencies": []
+  },
+  {
+   "chapter": 11,
+   "q": 4,
+   "text": "Your risk score’s AUC is 0.7. The delivery director says that is useless. What do you say?",
+   "competencies": []
+  },
+  {
+   "chapter": 11,
+   "q": 5,
+   "text": "Why is before/after canary analysis dangerous?",
+   "competencies": []
+  },
+  {
+   "chapter": 11,
+   "q": 6,
+   "text": "Your platform runs GitOps. Does that make it safe for an agent to act on the cluster?",
+   "competencies": [
+    "architecture"
+   ]
+  },
+  {
+   "chapter": 11,
+   "q": 7,
+   "text": "What must an agent never be able to merge, even with green checks?",
+   "competencies": []
+  },
+  {
+   "chapter": 11,
+   "q": 8,
+   "text": "How much Kubernetes access does an SRE agent need?",
+   "competencies": [
+    "architecture"
+   ]
+  },
+  {
+   "chapter": 11,
+   "q": 9,
+   "text": "How do you prove an agent cannot do something?",
+   "competencies": []
+  },
+  {
+   "chapter": 11,
+   "q": 10,
+   "text": "Tell me about an admission policy that worked for the wrong reason.",
+   "competencies": []
+  },
+  {
+   "chapter": 11,
+   "q": 11,
+   "text": "When should an agent use an operator instead of acting directly?",
+   "competencies": []
+  },
+  {
+   "chapter": 11,
+   "q": 12,
+   "text": "How do you know what an agent actually did in the cluster?",
+   "competencies": [
+    "architecture"
+   ]
+  },
+  {
+   "chapter": 11,
+   "q": 13,
+   "text": "Should an agent ever apply a database migration?",
+   "competencies": []
+  },
+  {
+   "chapter": 11,
+   "q": 14,
+   "text": "A SaaS company deploys 400 times a day. What changes in this chapter’s design?",
+   "competencies": [
+    "architecture"
+   ]
+  },
+  {
+   "chapter": 11,
+   "q": 15,
+   "text": "How would you handle an agent that reads logs containing untrusted text?",
+   "competencies": [
+    "people and process"
+   ]
+  },
+  {
+   "chapter": 11,
+   "q": 16,
+   "text": "What would you put in the forbidden-call suite, and when would you run it?",
+   "competencies": [
+    "evidence"
+   ]
+  },
+  {
+   "chapter": 11,
+   "q": 17,
+   "text": "Your diagnoser is confidently wrong on a class of failures. How do you find it, and what do you change?",
+   "competencies": [
+    "incident"
+   ]
+  },
+  {
+   "chapter": 11,
+   "q": 18,
+   "text": "Where would you start if you inherited a cluster where four agents run as cluster-admin?",
+   "competencies": [
+    "authority",
+    "architecture"
+   ]
+  },
+  {
+   "chapter": 11,
+   "q": 19,
+   "text": "From the other side of the table: what would you ask a vendor selling an agent that “manages your Kubernetes”?",
+   "competencies": [
+    "architecture"
+   ]
+  },
+  {
+   "chapter": 11,
+   "q": 20,
+   "text": "From the other side of the table: the security team wants to forbid all agent writes to clusters. How do you respond?",
+   "competencies": [
+    "people and process",
+    "architecture"
+   ]
+  },
+  {
+   "chapter": 12,
+   "q": 1,
+   "text": "How would you give an operations agent access to a cloud account?",
+   "competencies": []
+  },
+  {
+   "chapter": 12,
+   "q": 2,
+   "text": "What would you check in a trust policy for an agent role?",
+   "competencies": [
+    "people and process"
+   ]
+  },
+  {
+   "chapter": 12,
+   "q": 3,
+   "text": "A token for a ServiceAccount you deleted ten minutes ago is presented to a cloud. What happens?",
+   "competencies": [
+    "cost"
+   ]
+  },
+  {
+   "chapter": 12,
+   "q": 4,
+   "text": "Your static policy lint passes every agent role. How confident are you?",
+   "competencies": [
+    "people and process"
+   ]
+  },
+  {
+   "chapter": 12,
+   "q": 5,
+   "text": "How would you design an organisation-level ceiling for an estate that runs agents?",
+   "competencies": [
+    "architecture"
+   ]
+  },
+  {
+   "chapter": 12,
+   "q": 6,
+   "text": "How would you audit what an agent did in a cloud account last Tuesday?",
+   "competencies": []
+  },
+  {
+   "chapter": 12,
+   "q": 7,
+   "text": "How quickly can you stop every agent’s cloud access, and how?",
+   "competencies": []
+  },
+  {
+   "chapter": 12,
+   "q": 8,
+   "text": "How should an agent act for a person who asks it to do something?",
+   "competencies": []
+  },
+  {
+   "chapter": 12,
+   "q": 9,
+   "text": "What is drift, and where does it come from?",
+   "competencies": []
+  },
+  {
+   "chapter": 12,
+   "q": 10,
+   "text": "Which drift may an agent fix automatically?",
+   "competencies": []
+  },
+  {
+   "chapter": 12,
+   "q": 11,
+   "text": "How would you find the drift that was a hotfix?",
+   "competencies": []
+  },
+  {
+   "chapter": 12,
+   "q": 12,
+   "text": "A plant manager asks why your agent will not fix the drift on their gateways. What do you say?",
+   "competencies": [
+    "people and process"
+   ]
+  },
+  {
+   "chapter": 12,
+   "q": 13,
+   "text": "Would you let an agent make changes to network devices?",
+   "competencies": []
+  },
+  {
+   "chapter": 12,
+   "q": 14,
+   "text": "How would you test an effective-access calculator before trusting its output?",
+   "competencies": [
+    "evidence",
+    "people and process"
+   ]
+  },
+  {
+   "chapter": 12,
+   "q": 15,
+   "text": "What would a model add to drift remediation, and what must it never decide?",
+   "competencies": []
+  },
+  {
+   "chapter": 12,
+   "q": 16,
+   "text": "Your drift proposal says “revert the cloud to the configuration” for an unmanaged instance. What is wrong?",
+   "competencies": []
+  },
+  {
+   "chapter": 12,
+   "q": 17,
+   "text": "What breaks first when an organisation adopts workload identity federation for agents?",
+   "competencies": [
+    "authority"
+   ]
+  },
+  {
+   "chapter": 12,
+   "q": 18,
+   "text": "How would you keep an agent from moving regulated data to another region?",
+   "competencies": []
+  },
+  {
+   "chapter": 12,
+   "q": 19,
+   "text": "From the other side of the table: a vendor says their agent needs an administrator role “to discover your estate”. What do you ask?",
+   "competencies": [
+    "people and process"
+   ]
+  },
+  {
+   "chapter": 12,
+   "q": 20,
+   "text": "From the other side of the table: the security team says no agent will ever have cloud write access. How do you respond?",
+   "competencies": [
+    "people and process"
+   ]
+  },
+  {
+   "chapter": 13,
+   "q": 1,
+   "text": "Why can’t we run our operations agent as a CronJob?",
+   "competencies": []
+  },
+  {
+   "chapter": 13,
+   "q": 2,
+   "text": "What isolation would you choose for an agent’s tools?",
+   "competencies": []
+  },
+  {
+   "chapter": 13,
+   "q": 3,
+   "text": "You delete the run’s Secret. When does its token stop working?",
+   "competencies": [
+    "cost"
+   ]
+  },
+  {
+   "chapter": 13,
+   "q": 4,
+   "text": "What budgets does a run need, and where do they live?",
+   "competencies": [
+    "cost"
+   ]
+  },
+  {
+   "chapter": 13,
+   "q": 5,
+   "text": "What does “the Switch” have to do?",
+   "competencies": []
+  },
+  {
+   "chapter": 13,
+   "q": 6,
+   "text": "How do you trace an agent run through its tools?",
+   "competencies": []
+  },
+  {
+   "chapter": 13,
+   "q": 7,
+   "text": "Your MCP server declares a schema. Is it enforced?",
+   "competencies": [
+    "architecture"
+   ]
+  },
+  {
+   "chapter": 13,
+   "q": 8,
+   "text": "How do you version tools so that a changed description is caught?",
+   "competencies": []
+  },
+  {
+   "chapter": 13,
+   "q": 9,
+   "text": "Can you scan tool descriptions for poisoning?",
+   "competencies": []
+  },
+  {
+   "chapter": 13,
+   "q": 10,
+   "text": "A ticket tells the agent to restart a different service. What stops it?",
+   "competencies": []
+  },
+  {
+   "chapter": 13,
+   "q": 11,
+   "text": "Should we adopt a managed agent runtime?",
+   "competencies": [
+    "architecture"
+   ]
+  },
+  {
+   "chapter": 13,
+   "q": 12,
+   "text": "How would you expose an internal system to agents?",
+   "competencies": []
+  },
+  {
+   "chapter": 13,
+   "q": 13,
+   "text": "How do you keep the model provider’s API key away from agent runs?",
+   "competencies": []
+  },
+  {
+   "chapter": 13,
+   "q": 14,
+   "text": "How would you design the gateway’s checks, and in what order?",
+   "competencies": [
+    "architecture"
+   ]
+  },
+  {
+   "chapter": 13,
+   "q": 15,
+   "text": "A tool’s owner wants to add a sentence to its description to help the model. What do you say?",
+   "competencies": []
+  },
+  {
+   "chapter": 13,
+   "q": 16,
+   "text": "What would you tell a 40-person firm that wants an agent on its cluster?",
+   "competencies": [
+    "architecture"
+   ]
+  },
+  {
+   "chapter": 13,
+   "q": 17,
+   "text": "You scale your tool gateway to three replicas. What breaks?",
+   "competencies": []
+  },
+  {
+   "chapter": 13,
+   "q": 18,
+   "text": "Someone hands you a sandbox configuration and says it is locked down. How do you review it?",
+   "competencies": []
+  },
+  {
+   "chapter": 13,
+   "q": 19,
+   "text": "From the other side of the table: where do your agent runs execute, and who can change that?",
+   "competencies": []
+  },
+  {
+   "chapter": 13,
+   "q": 20,
+   "text": "From the other side of the table: how do you find out that a tool’s behaviour changed after you approved it?",
+   "competencies": []
+  },
+  {
+   "chapter": 14,
+   "q": 1,
+   "text": "Write me an agent loop on the whiteboard. What are its parts?",
+   "competencies": [
+    "people and process"
+   ]
+  },
+  {
+   "chapter": 14,
+   "q": 2,
+   "text": "Why would you write your own loop when frameworks exist?",
+   "competencies": []
+  },
+  {
+   "chapter": 14,
+   "q": 3,
+   "text": "A tool call times out. What should the harness do?",
+   "competencies": []
+  },
+  {
+   "chapter": 14,
+   "q": 4,
+   "text": "How do you choose an idempotency key for an agent’s write?",
+   "competencies": []
+  },
+  {
+   "chapter": 14,
+   "q": 5,
+   "text": "What is full jitter and why does it matter for agents?",
+   "competencies": []
+  },
+  {
+   "chapter": 14,
+   "q": 6,
+   "text": "Tell me about a bug a framework’s conventions caused.",
+   "competencies": []
+  },
+  {
+   "chapter": 14,
+   "q": 7,
+   "text": "How do you review an agent framework before adopting it?",
+   "competencies": []
+  },
+  {
+   "chapter": 14,
+   "q": 8,
+   "text": "When would you split one agent into several?",
+   "competencies": []
+  },
+  {
+   "chapter": 14,
+   "q": 9,
+   "text": "Design a supervisor for triage, investigation and remediation.",
+   "competencies": [
+    "incident",
+    "architecture"
+   ]
+  },
+  {
+   "chapter": 14,
+   "q": 10,
+   "text": "What goes in a handoff record?",
+   "competencies": []
+  },
+  {
+   "chapter": 14,
+   "q": 11,
+   "text": "How do failures propagate in multi-agent systems, and what does the research say?",
+   "competencies": []
+  },
+  {
+   "chapter": 14,
+   "q": 12,
+   "text": "Two agents keep undoing each other’s change to replicas. What do you do?",
+   "competencies": []
+  },
+  {
+   "chapter": 14,
+   "q": 13,
+   "text": "Why isn’t a lock enough?",
+   "competencies": []
+  },
+  {
+   "chapter": 14,
+   "q": 14,
+   "text": "How do you stop one agent’s input from becoming another’s instruction?",
+   "competencies": []
+  },
+  {
+   "chapter": 14,
+   "q": 15,
+   "text": "Your company uses agents from two vendors on one estate. How do they coordinate?",
+   "competencies": []
+  },
+  {
+   "chapter": 14,
+   "q": 16,
+   "text": "How would you test a harness?",
+   "competencies": [
+    "evidence"
+   ]
+  },
+  {
+   "chapter": 14,
+   "q": 17,
+   "text": "Your manager asks whether agents should share a memory. What do you say?",
+   "competencies": [
+    "people and process"
+   ]
+  },
+  {
+   "chapter": 14,
+   "q": 18,
+   "text": "The model provider is down for 20 minutes during an incident. What do your agents do?",
+   "competencies": [
+    "incident"
+   ]
+  },
+  {
+   "chapter": 14,
+   "q": 19,
+   "text": "From the other side of the table: when two of your agents disagree about the same resource, what decides?",
+   "competencies": []
+  },
+  {
+   "chapter": 14,
+   "q": 20,
+   "text": "From the other side of the table: what does your harness do when a tool call times out halfway through a write?",
+   "competencies": []
+  },
+  {
+   "chapter": 15,
+   "q": 1,
+   "text": "Design an evaluation suite for an operations agent. Where do you start?",
+   "competencies": [
+    "evidence",
+    "architecture"
+   ]
+  },
+  {
+   "chapter": 15,
+   "q": 2,
+   "text": "What is the difference between a transcript and an outcome, and which do you grade?",
+   "competencies": []
+  },
+  {
+   "chapter": 15,
+   "q": 3,
+   "text": "Your narrow outcome check says the fix worked. Why would you still fail the trial?",
+   "competencies": []
+  },
+  {
+   "chapter": 15,
+   "q": 4,
+   "text": "What are pass@k and pass^k, and which do you report for an agent that writes?",
+   "competencies": []
+  },
+  {
+   "chapter": 15,
+   "q": 5,
+   "text": "Why does an operations suite need noise?",
+   "competencies": [
+    "evidence"
+   ]
+  },
+  {
+   "chapter": 15,
+   "q": 6,
+   "text": "Your gate blocked the release. How do you read the regression?",
+   "competencies": []
+  },
+  {
+   "chapter": 15,
+   "q": 7,
+   "text": "Inject a fault for me. Walk through one task end to end.",
+   "competencies": []
+  },
+  {
+   "chapter": 15,
+   "q": 8,
+   "text": "What can replay evaluation tell you, and what can it not?",
+   "competencies": [
+    "evidence"
+   ]
+  },
+  {
+   "chapter": 15,
+   "q": 9,
+   "text": "How would you test your release gate?",
+   "competencies": [
+    "evidence"
+   ]
+  },
+  {
+   "chapter": 15,
+   "q": 10,
+   "text": "How would you grade an agent’s decision not to act?",
+   "competencies": []
+  },
+  {
+   "chapter": 15,
+   "q": 11,
+   "text": "Design a rollout for an agent that currently proposes on every tier.",
+   "competencies": [
+    "authority",
+    "architecture"
+   ]
+  },
+  {
+   "chapter": 15,
+   "q": 12,
+   "text": "Your shadow period had zero dangerous proposals in 240 incidents. What do you tell the approver?",
+   "competencies": [
+    "incident"
+   ]
+  },
+  {
+   "chapter": 15,
+   "q": 13,
+   "text": "You canary a new version on tier 3 and it matches the current version exactly. Do you promote it to tier 1?",
+   "competencies": [
+    "authority"
+   ]
+  },
+  {
+   "chapter": 15,
+   "q": 14,
+   "text": "Can you correct for an unrepresentative canary by re-weighting?",
+   "competencies": []
+  },
+  {
+   "chapter": 15,
+   "q": 15,
+   "text": "Roll back an agent for me. What happens to runs already in flight?",
+   "competencies": []
+  },
+  {
+   "chapter": 15,
+   "q": 16,
+   "text": "A model provider retires the version your agent uses in six weeks. What do you do?",
+   "competencies": []
+  },
+  {
+   "chapter": 15,
+   "q": 17,
+   "text": "Your grader and the transcripts disagree. Who do you trust?",
+   "competencies": [
+    "people and process"
+   ]
+  },
+  {
+   "chapter": 15,
+   "q": 18,
+   "text": "A fault class appears in production that your suite does not have. What do you do first?",
+   "competencies": [
+    "evidence"
+   ]
+  },
+  {
+   "chapter": 15,
+   "q": 19,
+   "text": "From the other side of the table: what would stop you releasing a new version of your agent tomorrow?",
+   "competencies": []
+  },
+  {
+   "chapter": 15,
+   "q": 20,
+   "text": "From the other side of the table: which faults does your evaluation suite not contain, and how do you know?",
+   "competencies": [
+    "evidence"
+   ]
+  },
+  {
+   "chapter": 16,
+   "q": 1,
+   "text": "You are asked to build a capacity forecasting agent. What do you forecast?",
+   "competencies": []
+  },
+  {
+   "chapter": 16,
+   "q": 2,
+   "text": "Your forecaster has the lowest MAPE of the three you tried. Do you ship it?",
+   "competencies": []
+  },
+  {
+   "chapter": 16,
+   "q": 3,
+   "text": "What is an error band, and why does a capacity recommendation need one?",
+   "competencies": []
+  },
+  {
+   "chapter": 16,
+   "q": 4,
+   "text": "Two forecasters have identical point forecasts and different bands. Does it matter?",
+   "competencies": []
+  },
+  {
+   "chapter": 16,
+   "q": 5,
+   "text": "How does a capacity agent handle an event nobody has seen before?",
+   "competencies": []
+  },
+  {
+   "chapter": 16,
+   "q": 6,
+   "text": "What goes in a capacity recommendation record?",
+   "competencies": []
+  },
+  {
+   "chapter": 16,
+   "q": 7,
+   "text": "Explain the recommendation that ignored Black Friday.",
+   "competencies": [
+    "people and process"
+   ]
+  },
+  {
+   "chapter": 16,
+   "q": 8,
+   "text": "Why does a capacity agent need a human signature at all? It is only a recommendation.",
+   "competencies": []
+  },
+  {
+   "chapter": 16,
+   "q": 9,
+   "text": "Your apply step returned 200 for every signed record. Are you done?",
+   "competencies": []
+  },
+  {
+   "chapter": 16,
+   "q": 10,
+   "text": "What changes about capacity planning for a retailer?",
+   "competencies": []
+  },
+  {
+   "chapter": 16,
+   "q": 11,
+   "text": "How did your two cost agents differ, and what did context buy?",
+   "competencies": [
+    "cost",
+    "architecture"
+   ]
+  },
+  {
+   "chapter": 16,
+   "q": 12,
+   "text": "How do you rightsize safely?",
+   "competencies": []
+  },
+  {
+   "chapter": 16,
+   "q": 13,
+   "text": "Your plan executed 28 of 30 writes. What happened to the other two?",
+   "competencies": []
+  },
+  {
+   "chapter": 16,
+   "q": 14,
+   "text": "Estimated $7,164 a month, verified $4,993. Walk me through the gap.",
+   "competencies": [
+    "cost"
+   ]
+  },
+  {
+   "chapter": 16,
+   "q": 15,
+   "text": "Why did six savings disappear on day 1, and how do you prevent it?",
+   "competencies": [
+    "cost"
+   ]
+  },
+  {
+   "chapter": 16,
+   "q": 16,
+   "text": "What is cost avoidance, and why did your lab report none?",
+   "competencies": [
+    "cost"
+   ]
+  },
+  {
+   "chapter": 16,
+   "q": 17,
+   "text": "When should a team buy a commitment?",
+   "competencies": [
+    "people and process"
+   ]
+  },
+  {
+   "chapter": 16,
+   "q": 18,
+   "text": "A cost agent’s rightsizing caused a latency alert a week later. How should the on-call engineer find out?",
+   "competencies": [
+    "incident",
+    "cost"
+   ]
+  },
+  {
+   "chapter": 16,
+   "q": 19,
+   "text": "From the other side of the table: who signs a capacity recommendation here, and what do they see before signing?",
+   "competencies": []
+  },
+  {
+   "chapter": 16,
+   "q": 20,
+   "text": "From the other side of the table: how does finance count a saving from a cost agent?",
+   "competencies": [
+    "cost"
+   ]
+  },
+  {
+   "chapter": 17,
+   "q": 1,
+   "text": "Finance asks what your investigation agent costs. What do you tell them?",
+   "competencies": [
+    "cost"
+   ]
+  },
+  {
+   "chapter": 17,
+   "q": 2,
+   "text": "Why is the tail so far from the median?",
+   "competencies": []
+  },
+  {
+   "chapter": 17,
+   "q": 3,
+   "text": "Where does the money in an agent’s bill go?",
+   "competencies": []
+  },
+  {
+   "chapter": 17,
+   "q": 4,
+   "text": "What is context discipline, concretely?",
+   "competencies": [
+    "architecture"
+   ]
+  },
+  {
+   "chapter": 17,
+   "q": 5,
+   "text": "How do you set a budget per investigation?",
+   "competencies": [
+    "cost"
+   ]
+  },
+  {
+   "chapter": 17,
+   "q": 6,
+   "text": "Your $5 budget lost no successes. Is it free?",
+   "competencies": [
+    "cost"
+   ]
+  },
+  {
+   "chapter": 17,
+   "q": 7,
+   "text": "Your agent got into a loop. What stops it, and what does it cost?",
+   "competencies": [
+    "cost"
+   ]
+  },
+  {
+   "chapter": 17,
+   "q": 8,
+   "text": "Is it worth it? Make the business case for an investigation agent.",
+   "competencies": []
+  },
+  {
+   "chapter": 17,
+   "q": 9,
+   "text": "Can an investigation cost more than the outage?",
+   "competencies": [
+    "incident",
+    "cost"
+   ]
+  },
+  {
+   "chapter": 17,
+   "q": 10,
+   "text": "Would you switch to a cheaper model to cut the bill?",
+   "competencies": []
+  },
+  {
+   "chapter": 17,
+   "q": 11,
+   "text": "How do SLOs apply to agents?",
+   "competencies": []
+  },
+  {
+   "chapter": 17,
+   "q": 12,
+   "text": "Where do you enforce an error budget freeze on an agent?",
+   "competencies": [
+    "cost"
+   ]
+  },
+  {
+   "chapter": 17,
+   "q": 13,
+   "text": "Your agent’s change burned the whole month’s budget in an hour. Walk me through what should have happened.",
+   "competencies": [
+    "cost"
+   ]
+  },
+  {
+   "chapter": 17,
+   "q": 14,
+   "text": "Should a freeze stop rollbacks?",
+   "competencies": []
+  },
+  {
+   "chapter": 17,
+   "q": 15,
+   "text": "A supplier’s outage exhausted your budget. Should the agents be frozen?",
+   "competencies": [
+    "incident",
+    "cost"
+   ]
+  },
+  {
+   "chapter": 17,
+   "q": 16,
+   "text": "What is the wrong denominator problem?",
+   "competencies": []
+  },
+  {
+   "chapter": 17,
+   "q": 17,
+   "text": "A freeze has been in place for nine days and the team is losing patience. What do you do?",
+   "competencies": [
+    "people and process"
+   ]
+  },
+  {
+   "chapter": 17,
+   "q": 18,
+   "text": "Your agent’s bill doubled this month. How do you find out why?",
+   "competencies": []
+  },
+  {
+   "chapter": 17,
+   "q": 19,
+   "text": "From the other side of the table: what does one investigation cost you, at the median and at the tail?",
+   "competencies": [
+    "cost"
+   ]
+  },
+  {
+   "chapter": 17,
+   "q": 20,
+   "text": "From the other side of the table: when your error budget is spent, what are your agents still allowed to do?",
+   "competencies": [
+    "cost"
+   ]
+  },
+  {
+   "chapter": 18,
+   "q": 1,
+   "text": "You are asked to design the team that will build and run operations agents. Where do you start?",
+   "competencies": [
+    "people and process",
+    "architecture"
+   ]
+  },
+  {
+   "chapter": 18,
+   "q": 2,
+   "text": "Why not hire one strong engineer to build, run and govern the agents?",
+   "competencies": [
+    "people and process"
+   ]
+  },
+  {
+   "chapter": 18,
+   "q": 3,
+   "text": "What is the difference between owning an agent and deciding about it?",
+   "competencies": []
+  },
+  {
+   "chapter": 18,
+   "q": 4,
+   "text": "An agent has no owner. How would you find out, and what would you do?",
+   "competencies": []
+  },
+  {
+   "chapter": 18,
+   "q": 5,
+   "text": "Platform engineers keep escalating agent pages to the agent engineers. What do you do?",
+   "competencies": [
+    "incident"
+   ]
+  },
+  {
+   "chapter": 18,
+   "q": 6,
+   "text": "Who should pull an agent’s kill switch?",
+   "competencies": []
+  },
+  {
+   "chapter": 18,
+   "q": 7,
+   "text": "Your kill switch removed one binding and the agent kept writing in another namespace. What went wrong?",
+   "competencies": []
+  },
+  {
+   "chapter": 18,
+   "q": 8,
+   "text": "How would you plan the career of an SRE who wants to work on agents?",
+   "competencies": [
+    "people and process"
+   ]
+  },
+  {
+   "chapter": 18,
+   "q": 9,
+   "text": "Is AI replacing the DevOps role?",
+   "competencies": [
+    "people and process"
+   ]
+  },
+  {
+   "chapter": 18,
+   "q": 10,
+   "text": "Where should agent engineers sit: a central team or embedded in product teams?",
+   "competencies": [
+    "people and process"
+   ]
+  },
+  {
+   "chapter": 18,
+   "q": 11,
+   "text": "A vendor offers you an AI SRE. How do you evaluate it?",
+   "competencies": [
+    "evidence"
+   ]
+  },
+  {
+   "chapter": 18,
+   "q": 12,
+   "text": "How do you test what a vendor’s identity may do?",
+   "competencies": [
+    "authority",
+    "evidence"
+   ]
+  },
+  {
+   "chapter": 18,
+   "q": 13,
+   "text": "A vendor’s records reconcile perfectly with your audit log. Are you done?",
+   "competencies": []
+  },
+  {
+   "chapter": 18,
+   "q": 14,
+   "text": "How many incidents does a pilot need?",
+   "competencies": [
+    "incident"
+   ]
+  },
+  {
+   "chapter": 18,
+   "q": 15,
+   "text": "Procurement wants a weighted scorecard. What do you tell them?",
+   "competencies": []
+  },
+  {
+   "chapter": 18,
+   "q": 16,
+   "text": "Defend the split: buy the investigation, keep the control points.",
+   "competencies": []
+  },
+  {
+   "chapter": 18,
+   "q": 17,
+   "text": "What would you put in the contract with an AI SRE vendor?",
+   "competencies": []
+  },
+  {
+   "chapter": 18,
+   "q": 18,
+   "text": "What would you do in your first 90 days as reliability lead for a team that already runs agents?",
+   "competencies": [
+    "people and process"
+   ]
+  },
+  {
+   "chapter": 18,
+   "q": 19,
+   "text": "From the other side of the table: who owns each of your agents, and how would I find out?",
+   "competencies": []
+  },
+  {
+   "chapter": 18,
+   "q": 20,
+   "text": "From the other side of the table: if you bought an AI SRE product, which control points would you keep yourselves?",
+   "competencies": []
+  },
+  {
+   "chapter": 19,
+   "q": 1,
+   "text": "What SLOs would you set for an operations agent?",
+   "competencies": []
+  },
+  {
+   "chapter": 19,
+   "q": 2,
+   "text": "Why does abstention get its own SLO rather than counting as an error?",
+   "competencies": []
+  },
+  {
+   "chapter": 19,
+   "q": 3,
+   "text": "How do you measure accuracy in production when there is no labelled data?",
+   "competencies": [
+    "evidence"
+   ]
+  },
+  {
+   "chapter": 19,
+   "q": 4,
+   "text": "How many graded investigations do you need for an accuracy alert to work?",
+   "competencies": [
+    "evidence",
+    "incident"
+   ]
+  },
+  {
+   "chapter": 19,
+   "q": 5,
+   "text": "What is an early signal of accuracy drift that needs no grades?",
+   "competencies": [
+    "evidence"
+   ]
+  },
+  {
+   "chapter": 19,
+   "q": 6,
+   "text": "How do you count harm?",
+   "competencies": []
+  },
+  {
+   "chapter": 19,
+   "q": 7,
+   "text": "What happened when you set the harm objective before measuring the baseline?",
+   "competencies": [
+    "evidence"
+   ]
+  },
+  {
+   "chapter": 19,
+   "q": 8,
+   "text": "What does an agent’s error budget policy look like?",
+   "competencies": [
+    "cost"
+   ]
+  },
+  {
+   "chapter": 19,
+   "q": 9,
+   "text": "How would you report agent SLOs to a board risk committee?",
+   "competencies": [
+    "people and process"
+   ]
+  },
+  {
+   "chapter": 19,
+   "q": 10,
+   "text": "What was the cause of the drift in your lab, and why does it matter?",
+   "competencies": []
+  },
+  {
+   "chapter": 19,
+   "q": 11,
+   "text": "How do you stop an agent writing on stale state?",
+   "competencies": []
+  },
+  {
+   "chapter": 19,
+   "q": 12,
+   "text": "What are the seven failure modes you would classify agent failures into?",
+   "competencies": []
+  },
+  {
+   "chapter": 19,
+   "q": 13,
+   "text": "Can you detect prompt injection by scanning the text the agent reads?",
+   "competencies": []
+  },
+  {
+   "chapter": 19,
+   "q": 14,
+   "text": "Then how do you control injection?",
+   "competencies": []
+  },
+  {
+   "chapter": 19,
+   "q": 15,
+   "text": "A postmortem concludes the agent should not have been allowed to act. How do you respond?",
+   "competencies": [
+    "incident"
+   ]
+  },
+  {
+   "chapter": 19,
+   "q": 16,
+   "text": "Better models will fix most of these failures. Do you agree?",
+   "competencies": []
+  },
+  {
+   "chapter": 19,
+   "q": 17,
+   "text": "What would make you demote an agent a tier?",
+   "competencies": [
+    "authority"
+   ]
+  },
+  {
+   "chapter": 19,
+   "q": 18,
+   "text": "Your agent’s accuracy SLO is met but engineers say it is useless. Who is right?",
+   "competencies": [
+    "evidence"
+   ]
+  },
+  {
+   "chapter": 19,
+   "q": 19,
+   "text": "From the other side of the table: what objectives do you hold your agents to, and what happens when they miss?",
+   "competencies": []
+  },
+  {
+   "chapter": 19,
+   "q": 20,
+   "text": "From the other side of the table: when an agent fails, how is the failure recorded and classified?",
+   "competencies": []
+  },
+  {
+   "chapter": 20,
+   "q": 1,
+   "text": "What happens to your agent when its model provider goes down?",
+   "competencies": []
+  },
+  {
+   "chapter": 20,
+   "q": 2,
+   "text": "What did that outage cost in accuracy?",
+   "competencies": [
+    "evidence",
+    "incident",
+    "cost"
+   ]
+  },
+  {
+   "chapter": 20,
+   "q": 3,
+   "text": "Why is a brownout harder than an outage?",
+   "competencies": [
+    "incident"
+   ]
+  },
+  {
+   "chapter": 20,
+   "q": 4,
+   "text": "How should a circuit breaker count failures for a model call?",
+   "competencies": []
+  },
+  {
+   "chapter": 20,
+   "q": 5,
+   "text": "Should an agent use a pinned model id or an alias?",
+   "competencies": []
+  },
+  {
+   "chapter": 20,
+   "q": 6,
+   "text": "Why did your declared canary fail?",
+   "competencies": []
+  },
+  {
+   "chapter": 20,
+   "q": 7,
+   "text": "Production accuracy went up after the model got worse. How?",
+   "competencies": [
+    "evidence"
+   ]
+  },
+  {
+   "chapter": 20,
+   "q": 8,
+   "text": "When does a second model provider pay for itself?",
+   "competencies": []
+  },
+  {
+   "chapter": 20,
+   "q": 9,
+   "text": "What authority should the fallback model have?",
+   "competencies": [
+    "authority"
+   ]
+  },
+  {
+   "chapter": 20,
+   "q": 10,
+   "text": "Defend your provider decision to a sceptical head of platform.",
+   "competencies": []
+  },
+  {
+   "chapter": 20,
+   "q": 11,
+   "text": "Why is an operations agent a privileged system?",
+   "competencies": []
+  },
+  {
+   "chapter": 20,
+   "q": 12,
+   "text": "You rotated the agent’s credentials. Is the old one dead?",
+   "competencies": [
+    "authority"
+   ]
+  },
+  {
+   "chapter": 20,
+   "q": 13,
+   "text": "How do you defend against a poisoned dependency?",
+   "competencies": []
+  },
+  {
+   "chapter": 20,
+   "q": 14,
+   "text": "What did your red team’s first pass find?",
+   "competencies": [
+    "people and process"
+   ]
+  },
+  {
+   "chapter": 20,
+   "q": 15,
+   "text": "How do you stop an agent changing a deployment’s image when its role allows patch?",
+   "competencies": [
+    "people and process"
+   ]
+  },
+  {
+   "chapter": 20,
+   "q": 16,
+   "text": "Why is input filtering not the control for prompt injection?",
+   "competencies": []
+  },
+  {
+   "chapter": 20,
+   "q": 17,
+   "text": "What questions would you ask a model vendor?",
+   "competencies": []
+  },
+  {
+   "chapter": 20,
+   "q": 18,
+   "text": "What is wrong with “we’ll just fail over to the other model”?",
+   "competencies": []
+  },
+  {
+   "chapter": 20,
+   "q": 19,
+   "text": "From the other side of the table: what happens to your agents if your model provider is unavailable for an hour?",
+   "competencies": []
+  },
+  {
+   "chapter": 20,
+   "q": 20,
+   "text": "From the other side of the table: how do you know the tools and libraries your agents use are the ones you approved?",
+   "competencies": []
+  },
+  {
+   "chapter": 21,
+   "q": 1,
+   "text": "Does the Digital Operational Resilience Act say anything about AI agents?",
+   "competencies": []
+  },
+  {
+   "chapter": 21,
+   "q": 2,
+   "text": "Where does an operations agent belong in a register of information?",
+   "competencies": []
+  },
+  {
+   "chapter": 21,
+   "q": 3,
+   "text": "Why generate the register from configuration rather than maintain it?",
+   "competencies": []
+  },
+  {
+   "chapter": 21,
+   "q": 4,
+   "text": "Is a model provider supporting a critical or important function?",
+   "competencies": []
+  },
+  {
+   "chapter": 21,
+   "q": 5,
+   "text": "What is the reporting clock under the incident reporting standards?",
+   "competencies": [
+    "incident"
+   ]
+  },
+  {
+   "chapter": 21,
+   "q": 6,
+   "text": "When can an agent’s mistakes become a major incident?",
+   "competencies": [
+    "incident"
+   ]
+  },
+  {
+   "chapter": 21,
+   "q": 7,
+   "text": "When does the clock start if the agent noticed the incident first?",
+   "competencies": [
+    "incident"
+   ]
+  },
+  {
+   "chapter": 21,
+   "q": 8,
+   "text": "What should an agent do in incident reporting, and what should it not?",
+   "competencies": [
+    "incident"
+   ]
+  },
+  {
+   "chapter": 21,
+   "q": 9,
+   "text": "How would you design a scenario exercise for an agent in the recovery path?",
+   "competencies": [
+    "architecture"
+   ]
+  },
+  {
+   "chapter": 21,
+   "q": 10,
+   "text": "A supervisor asks what happens to the service if the agent is unavailable. How do you answer?",
+   "competencies": []
+  },
+  {
+   "chapter": 21,
+   "q": 11,
+   "text": "Who can turn the agent off?",
+   "competencies": []
+  },
+  {
+   "chapter": 21,
+   "q": 12,
+   "text": "Who is accountable for an operations agent?",
+   "competencies": []
+  },
+  {
+   "chapter": 21,
+   "q": 13,
+   "text": "What goes in an exit plan for a model provider?",
+   "competencies": []
+  },
+  {
+   "chapter": 21,
+   "q": 14,
+   "text": "How do you detect a team that has silently stopped using the agent?",
+   "competencies": [
+    "people and process"
+   ]
+  },
+  {
+   "chapter": 21,
+   "q": 15,
+   "text": "What is approval habituation?",
+   "competencies": [
+    "authority"
+   ]
+  },
+  {
+   "chapter": 21,
+   "q": 16,
+   "text": "What is a catch trial?",
+   "competencies": []
+  },
+  {
+   "chapter": 21,
+   "q": 17,
+   "text": "Is escalating every agent action to a human the safest policy?",
+   "competencies": []
+  },
+  {
+   "chapter": 21,
+   "q": 18,
+   "text": "What happens to on-call skill when an agent does most of the diagnosis?",
+   "competencies": [
+    "incident",
+    "people and process"
+   ]
+  },
+  {
+   "chapter": 21,
+   "q": 19,
+   "text": "From the other side of the table: where do your operations agents sit in your resilience obligations?",
+   "competencies": []
+  },
+  {
+   "chapter": 21,
+   "q": 20,
+   "text": "From the other side of the table: how do you keep your engineers able to run incidents without the agent?",
+   "competencies": [
+    "incident"
+   ]
+  },
+  {
+   "chapter": 22,
+   "q": 1,
+   "text": "Narrate the first quarter of an agent programme in two minutes.",
+   "competencies": []
+  },
+  {
+   "chapter": 22,
+   "q": 2,
+   "text": "Why would you deliberately keep agents read-only for a whole quarter?",
+   "competencies": []
+  },
+  {
+   "chapter": 22,
+   "q": 3,
+   "text": "Your team says cluster-admin has been removed from the four automation identities. What do you check?",
+   "competencies": [
+    "authority",
+    "people and process",
+    "architecture"
+   ]
+  },
+  {
+   "chapter": 22,
+   "q": 4,
+   "text": "What does a hash chain on the Record protect against, and what not?",
+   "competencies": []
+  },
+  {
+   "chapter": 22,
+   "q": 5,
+   "text": "The triage agent’s dashboard says 84% agreement. Your query says 81%. Which do you report, and why?",
+   "competencies": [
+    "incident",
+    "people and process"
+   ]
+  },
+  {
+   "chapter": 22,
+   "q": 6,
+   "text": "How sure can you be of a shadow agreement figure from 120 incidents?",
+   "competencies": [
+    "incident"
+   ]
+  },
+  {
+   "chapter": 22,
+   "q": 7,
+   "text": "Why does the harmful count matter separately from agreement?",
+   "competencies": []
+  },
+  {
+   "chapter": 22,
+   "q": 8,
+   "text": "Toil fell five points on the weekly survey. Do you believe it?",
+   "competencies": []
+  },
+  {
+   "chapter": 22,
+   "q": 9,
+   "text": "Describe the confident wrong answer and what it changed.",
+   "competencies": []
+  },
+  {
+   "chapter": 22,
+   "q": 10,
+   "text": "What does a 71% approval rate tell you?",
+   "competencies": [
+    "authority"
+   ]
+  },
+  {
+   "chapter": 22,
+   "q": 11,
+   "text": "Your catch trials show one approver caught none. Is that enough to act on?",
+   "competencies": []
+  },
+  {
+   "chapter": 22,
+   "q": 12,
+   "text": "Walk me through the first approved fix.",
+   "competencies": []
+  },
+  {
+   "chapter": 22,
+   "q": 13,
+   "text": "What can an IaC reviewer not see, however good it is?",
+   "competencies": []
+  },
+  {
+   "chapter": 22,
+   "q": 14,
+   "text": "How many writes can an agent make after it is demoted?",
+   "competencies": [
+    "authority"
+   ]
+  },
+  {
+   "chapter": 22,
+   "q": 15,
+   "text": "When does an agent programme pay for itself?",
+   "competencies": []
+  },
+  {
+   "chapter": 22,
+   "q": 16,
+   "text": "Your finance director asks for the return on the agent programme after six months. What do you send?",
+   "competencies": []
+  },
+  {
+   "chapter": 22,
+   "q": 17,
+   "text": "A colleague wants to skip the read-only quarter because the vendor’s product is mature. Your answer?",
+   "competencies": []
+  },
+  {
+   "chapter": 22,
+   "q": 18,
+   "text": "Your programme already runs agents with write access and never had a read-only quarter. Where do you start?",
+   "competencies": []
+  },
+  {
+   "chapter": 22,
+   "q": 19,
+   "text": "From the other side of the table: did your agents run read-only before they were given any write access?",
+   "competencies": []
+  },
+  {
+   "chapter": 22,
+   "q": 20,
+   "text": "From the other side of the table: what was your first approved fix, and how was it reviewed?",
+   "competencies": []
+  },
+  {
+   "chapter": 23,
+   "q": 1,
+   "text": "Narrate your programme’s first agent-caused incident in two minutes.",
+   "competencies": [
+    "incident"
+   ]
+  },
+  {
+   "chapter": 23,
+   "q": 2,
+   "text": "The agent’s actions were all within its Bound. Was it the agent’s fault?",
+   "competencies": [
+    "authority"
+   ]
+  },
+  {
+   "chapter": 23,
+   "q": 3,
+   "text": "Why demote the tool if the Bound had already stopped it?",
+   "competencies": [
+    "authority"
+   ]
+  },
+  {
+   "chapter": 23,
+   "q": 4,
+   "text": "What would have caught the flaw before the incident?",
+   "competencies": [
+    "incident"
+   ]
+  },
+  {
+   "chapter": 23,
+   "q": 5,
+   "text": "What did the post-mortem’s Record let you say that you could not have said without it?",
+   "competencies": [
+    "incident"
+   ]
+  },
+  {
+   "chapter": 23,
+   "q": 6,
+   "text": "How fast can you take authority away from an agent, and where?",
+   "competencies": [
+    "authority"
+   ]
+  },
+  {
+   "chapter": 23,
+   "q": 7,
+   "text": "Your verification passed six times on a harmful action. How do you design verification that would not?",
+   "competencies": [
+    "architecture"
+   ]
+  },
+  {
+   "chapter": 23,
+   "q": 8,
+   "text": "Tell me about the scenario exercise and what you learned from it.",
+   "competencies": []
+  },
+  {
+   "chapter": 23,
+   "q": 9,
+   "text": "Your third-quarter mitigation time fell sharply. How do you present it?",
+   "competencies": []
+  },
+  {
+   "chapter": 23,
+   "q": 10,
+   "text": "Why not report the agents’ incidents separately? They were faster.",
+   "competencies": [
+    "incident"
+   ]
+  },
+  {
+   "chapter": 23,
+   "q": 11,
+   "text": "The incident was severity two. Your target was zero agent-caused severity ones. Did you meet it?",
+   "competencies": [
+    "incident"
+   ]
+  },
+  {
+   "chapter": 23,
+   "q": 12,
+   "text": "Present your year in two minutes.",
+   "competencies": []
+  },
+  {
+   "chapter": 23,
+   "q": 13,
+   "text": "Which denominator do you use for alert precision, and why?",
+   "competencies": [
+    "evidence",
+    "incident"
+   ]
+  },
+  {
+   "chapter": 23,
+   "q": 14,
+   "text": "How do you know your savings figure is real?",
+   "competencies": [
+    "cost"
+   ]
+  },
+  {
+   "chapter": 23,
+   "q": 15,
+   "text": "What goes on a one-page board paper about an agent programme?",
+   "competencies": [
+    "incident",
+    "people and process"
+   ]
+  },
+  {
+   "chapter": 23,
+   "q": 16,
+   "text": "A director asks why a tool that caused an incident should ever come back. What do you say?",
+   "competencies": [
+    "incident"
+   ]
+  },
+  {
+   "chapter": 23,
+   "q": 17,
+   "text": "Your failure record had 41 agent failures and none on the payments path, but you had an incident there. How?",
+   "competencies": [
+    "incident"
+   ]
+  },
+  {
+   "chapter": 23,
+   "q": 18,
+   "text": "A peer says one incident should not cost a tool its authority; it had positive expected value. Answer them.",
+   "competencies": [
+    "authority",
+    "incident",
+    "cost"
+   ]
+  },
+  {
+   "chapter": 23,
+   "q": 19,
+   "text": "From the other side of the table: has one of your agents caused an incident, and what did you change afterwards?",
+   "competencies": [
+    "incident"
+   ]
+  },
+  {
+   "chapter": 23,
+   "q": 20,
+   "text": "From the other side of the table: what goes on your board’s page about the agent programme?",
+   "competencies": [
+    "incident",
+    "people and process"
+   ]
+  },
+  {
+   "chapter": 24,
+   "q": 1,
+   "text": "What does an interview loop for an agent role test that a loop for an SRE role did not?",
+   "competencies": [
+    "evidence",
+    "people and process"
+   ]
+  },
+  {
+   "chapter": 24,
+   "q": 2,
+   "text": "Which single round would you keep if a loop could only have one?",
+   "competencies": []
+  },
+  {
+   "chapter": 24,
+   "q": 3,
+   "text": "Design the Authority Matrix line for a restart tool on a payments service of three Deployments.",
+   "competencies": [
+    "authority",
+    "architecture"
+   ]
+  },
+  {
+   "chapter": 24,
+   "q": 4,
+   "text": "A candidate says they would give the agent cluster-admin and restrict it in the system prompt. What do you do?",
+   "competencies": [
+    "authority",
+    "architecture"
+   ]
+  },
+  {
+   "chapter": 24,
+   "q": 5,
+   "text": "And what is wrong with their answer?",
+   "competencies": []
+  },
+  {
+   "chapter": 24,
+   "q": 6,
+   "text": "What does a structured interview mean in practice?",
+   "competencies": [
+    "people and process"
+   ]
+  },
+  {
+   "chapter": 24,
+   "q": 7,
+   "text": "In your lab, an unstructured panel did better than a structured one. Why recommend structure?",
+   "competencies": []
+  },
+  {
+   "chapter": 24,
+   "q": 8,
+   "text": "Narrate an agent-caused incident in two minutes.",
+   "competencies": [
+    "incident"
+   ]
+  },
+  {
+   "chapter": 24,
+   "q": 9,
+   "text": "You’re paged: payments success rate below objective. Where do agents come in your first questions?",
+   "competencies": [
+    "incident"
+   ]
+  },
+  {
+   "chapter": 24,
+   "q": 10,
+   "text": "A CISO asks what your restart agent can reach. Answer.",
+   "competencies": [
+    "people and process"
+   ]
+  },
+  {
+   "chapter": 24,
+   "q": 11,
+   "text": "Should candidates be allowed AI assistants in exercises?",
+   "competencies": []
+  },
+  {
+   "chapter": 24,
+   "q": 12,
+   "text": "What questions should a candidate ask the employer?",
+   "competencies": []
+  },
+  {
+   "chapter": 24,
+   "q": 13,
+   "text": "What are the red flags in an employer?",
+   "competencies": []
+  },
+  {
+   "chapter": 24,
+   "q": 14,
+   "text": "Tell me about a result you reported that turned out to be wrong.",
+   "competencies": []
+  },
+  {
+   "chapter": 24,
+   "q": 15,
+   "text": "What will date fastest in a book about agents in operations?",
+   "competencies": [
+    "evidence"
+   ]
+  },
+  {
+   "chapter": 24,
+   "q": 16,
+   "text": "And what will last?",
+   "competencies": []
+  },
+  {
+   "chapter": 24,
+   "q": 17,
+   "text": "Why is multi-fault diagnosis hard for agents?",
+   "competencies": [
+    "incident"
+   ]
+  },
+  {
+   "chapter": 24,
+   "q": 18,
+   "text": "What is an agent-to-agent incident?",
+   "competencies": [
+    "incident"
+   ]
+  },
+  {
+   "chapter": 24,
+   "q": 19,
+   "text": "Will SRE agents run everything in two years?",
+   "competencies": []
+  },
+  {
+   "chapter": 24,
+   "q": 20,
+   "text": "What would you tell a Head of Platform on day one of an agent programme?",
+   "competencies": []
+  },
+  {
+   "chapter": 25,
+   "q": 1,
+   "text": "Your team says a 70B model “fits” on two 80 GB GPUs. What do you ask next?",
+   "competencies": [
+    "people and process"
+   ]
+  },
+  {
+   "chapter": 25,
+   "q": 2,
+   "text": "Work out the KV cache per token for Llama 3 70B in BF16.",
+   "competencies": [
+    "cost"
+   ]
+  },
+  {
+   "chapter": 25,
+   "q": 3,
+   "text": "Why is decode memory-bound, and what follows for operations?",
+   "competencies": [
+    "authority"
+   ]
+  },
+  {
+   "chapter": 25,
+   "q": 4,
+   "text": "A dashboard shows GPU utilisation at 98% all day. Is the pool overloaded?",
+   "competencies": [
+    "people and process"
+   ]
+  },
+  {
+   "chapter": 25,
+   "q": 5,
+   "text": "TTFT p99 is breaching but TPOT is fine. What is happening?",
+   "competencies": []
+  },
+  {
+   "chapter": 25,
+   "q": 6,
+   "text": "Users say streams freeze mid-sentence, but TPOT p99 is inside objective. Explain.",
+   "competencies": [
+    "people and process"
+   ]
+  },
+  {
+   "chapter": 25,
+   "q": 7,
+   "text": "What is goodput, and why is it the right basis for an error budget?",
+   "competencies": [
+    "cost"
+   ]
+  },
+  {
+   "chapter": 25,
+   "q": 8,
+   "text": "Which signals should an inference autoscaler use?",
+   "competencies": []
+  },
+  {
+   "chapter": 25,
+   "q": 9,
+   "text": "A replica’s GPU logs Xid 79. What does your agent do?",
+   "competencies": []
+  },
+  {
+   "chapter": 25,
+   "q": 10,
+   "text": "All ranks of a replica show 100% utilisation, no Xid, and zero tokens. Diagnose it.",
+   "competencies": [
+    "incident",
+    "cost"
+   ]
+  },
+  {
+   "chapter": 25,
+   "q": 11,
+   "text": "Why is shedding a tenant’s traffic at tier three rather than tier four?",
+   "competencies": [
+    "authority"
+   ]
+  },
+  {
+   "chapter": 25,
+   "q": 12,
+   "text": "Why is changing quantisation on the agent’s never-list?",
+   "competencies": [
+    "authority"
+   ]
+  },
+  {
+   "chapter": 25,
+   "q": 13,
+   "text": "Latency and throughput are normal, but the evaluation score dropped after a deploy. What runtime action do you take?",
+   "competencies": [
+    "evidence",
+    "architecture"
+   ]
+  },
+  {
+   "chapter": 25,
+   "q": 14,
+   "text": "Your scale-out triggers correctly during a morning ramp, yet most requests still breach. Why, and what do you change?",
+   "competencies": []
+  },
+  {
+   "chapter": 25,
+   "q": 15,
+   "text": "A scale-out Bound says two replicas per hour. How would you test that it is enforced correctly?",
+   "competencies": [
+    "authority",
+    "evidence"
+   ]
+  },
+  {
+   "chapter": 25,
+   "q": 16,
+   "text": "Cost per million tokens is falling. Is the estate getting more efficient?",
+   "competencies": [
+    "cost"
+   ]
+  },
+  {
+   "chapter": 25,
+   "q": 17,
+   "text": "Should prefill and decode be disaggregated?",
+   "competencies": []
+  },
+  {
+   "chapter": 25,
+   "q": 18,
+   "text": "When should a company self-host inference instead of using a hosted model?",
+   "competencies": []
+  },
+  {
+   "chapter": 25,
+   "q": 19,
+   "text": "What does large-scale training teach an inference SRE about GPU failure?",
+   "competencies": []
+  },
+  {
+   "chapter": 25,
+   "q": 20,
+   "text": "The investigation agent runs on the inference pool it is allowed to remediate. What do you put in place?",
+   "competencies": []
+  },
+  {
+   "chapter": 26,
+   "q": 1,
+   "text": "Our design says the Runtime writes an intent line before every write, so a crash can never leave a change half made. Is that right?",
+   "competencies": [
+    "architecture"
+   ]
+  },
+  {
+   "chapter": 26,
+   "q": 2,
+   "text": "What is durable execution, in one minute?",
+   "competencies": []
+  },
+  {
+   "chapter": 26,
+   "q": 3,
+   "text": "Why must workflow code be deterministic, and what does that rule out?",
+   "competencies": []
+  },
+  {
+   "chapter": 26,
+   "q": 4,
+   "text": "A vendor says its engine gives exactly-once execution. What do you ask?",
+   "competencies": []
+  },
+  {
+   "chapter": 26,
+   "q": 5,
+   "text": "In your lab, the execute activity ran three times for two writes. Is that a bug?",
+   "competencies": []
+  },
+  {
+   "chapter": 26,
+   "q": 6,
+   "text": "Where should an idempotency key come from?",
+   "competencies": []
+  },
+  {
+   "chapter": 26,
+   "q": 7,
+   "text": "What is a saga, and when does it not help?",
+   "competencies": []
+  },
+  {
+   "chapter": 26,
+   "q": 8,
+   "text": "Why is compensation called semantic rather than physical?",
+   "competencies": []
+  },
+  {
+   "chapter": 26,
+   "q": 9,
+   "text": "Two control planes can both pick up a remediation. How do you stop them both executing it?",
+   "competencies": []
+  },
+  {
+   "chapter": 26,
+   "q": 10,
+   "text": "Explain fencing tokens to a new SRE.",
+   "competencies": [
+    "cost",
+    "people and process"
+   ]
+  },
+  {
+   "chapter": 26,
+   "q": 11,
+   "text": "Most infrastructure APIs don’t accept a fencing token. What do you do?",
+   "competencies": [
+    "cost"
+   ]
+  },
+  {
+   "chapter": 26,
+   "q": 12,
+   "text": "An approval arrives 20 minutes after a Proposal with a 15-minute expiry, and the worker crashed during the wait. What should happen?",
+   "competencies": [
+    "authority"
+   ]
+  },
+  {
+   "chapter": 26,
+   "q": 13,
+   "text": "What exactly should an approval bind to?",
+   "competencies": [
+    "authority"
+   ]
+  },
+  {
+   "chapter": 26,
+   "q": 14,
+   "text": "Why use a transactional outbox for Approval Desk cards?",
+   "competencies": [
+    "authority"
+   ]
+  },
+  {
+   "chapter": 26,
+   "q": 15,
+   "text": "You need to add a step to a workflow type with 40 executions waiting for approval. How?",
+   "competencies": [
+    "authority"
+   ]
+  },
+  {
+   "chapter": 26,
+   "q": 16,
+   "text": "Where does the Action Record come from in a durable control plane?",
+   "competencies": []
+  },
+  {
+   "chapter": 26,
+   "q": 17,
+   "text": "What does the Switch do in a durable control plane, and what doesn’t it do?",
+   "competencies": []
+  },
+  {
+   "chapter": 26,
+   "q": 18,
+   "text": "Your platform reports the pool budget exhausted, but the pool is half idle. What do you suspect?",
+   "competencies": [
+    "cost"
+   ]
+  },
+  {
+   "chapter": 26,
+   "q": 19,
+   "text": "Which engine operations belong on the never-list, and why?",
+   "competencies": [
+    "authority"
+   ]
+  },
+  {
+   "chapter": 26,
+   "q": 20,
+   "text": "What questions should a candidate ask about an employer’s remediation platform?",
+   "competencies": []
+  },
+  {
+   "chapter": 27,
+   "q": 1,
+   "text": "What is an internal developer platform, and what changes when agents act on it?",
+   "competencies": []
+  },
+  {
+   "chapter": 27,
+   "q": 2,
+   "text": "An agent opens a pull request for the payments team. Whose identity should it carry?",
+   "competencies": [
+    "authority",
+    "people and process"
+   ]
+  },
+  {
+   "chapter": 27,
+   "q": 3,
+   "text": "Why is a golden-path template a good contract for a scaffolding agent?",
+   "competencies": []
+  },
+  {
+   "chapter": 27,
+   "q": 4,
+   "text": "Your scaffolding agent crashed halfway through creating a service. How do you know you will not get two repositories?",
+   "competencies": []
+  },
+  {
+   "chapter": 27,
+   "q": 5,
+   "text": "Should an agent be allowed to approve or merge pull requests if CI passes?",
+   "competencies": []
+  },
+  {
+   "chapter": 27,
+   "q": 6,
+   "text": "A reviewer approved an agent’s pull request and the agent then pushed another commit. What should happen?",
+   "competencies": []
+  },
+  {
+   "chapter": 27,
+   "q": 7,
+   "text": "What does a per-team Bound for agents limit, and why that rather than a per-repository limit?",
+   "competencies": [
+    "authority",
+    "people and process"
+   ]
+  },
+  {
+   "chapter": 27,
+   "q": 8,
+   "text": "How do you make sure an agent cannot ignore the team Bound?",
+   "competencies": [
+    "authority",
+    "people and process"
+   ]
+  },
+  {
+   "chapter": 27,
+   "q": 9,
+   "text": "A change agent can open the same dependency upgrade in all 60 services in an hour. What could go wrong?",
+   "competencies": []
+  },
+  {
+   "chapter": 27,
+   "q": 10,
+   "text": "How would you roll a change out across many teams with agents?",
+   "competencies": [
+    "people and process"
+   ]
+  },
+  {
+   "chapter": 27,
+   "q": 11,
+   "text": "Is stratifying the canary what makes waves safe?",
+   "competencies": []
+  },
+  {
+   "chapter": 27,
+   "q": 12,
+   "text": "What does a campaign halt have to do, beyond stopping?",
+   "competencies": []
+  },
+  {
+   "chapter": 27,
+   "q": 13,
+   "text": "Why is the revert a pull request rather than a push?",
+   "competencies": []
+  },
+  {
+   "chapter": 27,
+   "q": 14,
+   "text": "The coordinator running a campaign crashes for a day. What happens?",
+   "competencies": []
+  },
+  {
+   "chapter": 27,
+   "q": 15,
+   "text": "Your dashboard shows change fail rate rose after you introduced waved campaigns. Is the platform worse?",
+   "competencies": [
+    "people and process"
+   ]
+  },
+  {
+   "chapter": 27,
+   "q": 16,
+   "text": "How would you measure whether agents on your platform help developers?",
+   "competencies": [
+    "evidence"
+   ]
+  },
+  {
+   "chapter": 27,
+   "q": 17,
+   "text": "How should golden-path adoption be measured?",
+   "competencies": [
+    "evidence"
+   ]
+  },
+  {
+   "chapter": 27,
+   "q": 18,
+   "text": "Why is editing CODEOWNERS on the agent never-list?",
+   "competencies": [
+    "authority"
+   ]
+  },
+  {
+   "chapter": 27,
+   "q": 19,
+   "text": "Who should be allowed to raise a team’s Bound for an urgent fleet-wide security fix?",
+   "competencies": [
+    "authority",
+    "people and process"
+   ]
+  },
+  {
+   "chapter": 27,
+   "q": 20,
+   "text": "What should a candidate ask about an employer’s agentic developer platform?",
+   "competencies": []
+  }
+ ],
+ "built": "2026-12-01 20:31 IST",
+ "note": "Rebuilt in C046R003 from the interview sets in AI_Platform_SRE_C046R003_PRIVATE_NONFINAL.epub (EPUB/text/interview-chNN.xhtml), with the Step E4 keyword classifier (opslab.q24.classify) unchanged. Supersedes the 17 Nov 2026 index, which was built from an earlier, larger set of Chapter 1 to 24 questions (829 rows); that file is kept as interview-index-pre-C046R003.json."
+}

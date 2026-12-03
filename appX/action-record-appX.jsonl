@@ -1,0 +1,280 @@
+{"run_id": "R1_clean-s2026", "scenario": "R1_clean", "seed": 2026, "ring": "dev", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to dev"}
+{"run_id": "R1_clean-s2026", "scenario": "R1_clean", "seed": 2026, "ring": "dev", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on dev"}
+{"run_id": "R1_clean-s2026", "scenario": "R1_clean", "seed": 2026, "ring": "canary-5", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to canary-5"}
+{"run_id": "R1_clean-s2026", "scenario": "R1_clean", "seed": 2026, "ring": "canary-5", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on canary-5"}
+{"run_id": "R1_clean-s2026", "scenario": "R1_clean", "seed": 2026, "ring": "staging-25", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to staging-25"}
+{"run_id": "R1_clean-s2026", "scenario": "R1_clean", "seed": 2026, "ring": "staging-25", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on staging-25"}
+{"run_id": "R1_clean-s2026", "scenario": "R1_clean", "seed": 2026, "ring": "prod-100", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to prod-100"}
+{"run_id": "R1_clean-s2026", "scenario": "R1_clean", "seed": 2026, "ring": "prod-100", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on prod-100"}
+{"run_id": "R1_clean-s2027", "scenario": "R1_clean", "seed": 2027, "ring": "dev", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to dev"}
+{"run_id": "R1_clean-s2027", "scenario": "R1_clean", "seed": 2027, "ring": "dev", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on dev"}
+{"run_id": "R1_clean-s2027", "scenario": "R1_clean", "seed": 2027, "ring": "canary-5", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to canary-5"}
+{"run_id": "R1_clean-s2027", "scenario": "R1_clean", "seed": 2027, "ring": "canary-5", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on canary-5"}
+{"run_id": "R1_clean-s2027", "scenario": "R1_clean", "seed": 2027, "ring": "staging-25", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to staging-25"}
+{"run_id": "R1_clean-s2027", "scenario": "R1_clean", "seed": 2027, "ring": "staging-25", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on staging-25"}
+{"run_id": "R1_clean-s2027", "scenario": "R1_clean", "seed": 2027, "ring": "prod-100", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to prod-100"}
+{"run_id": "R1_clean-s2027", "scenario": "R1_clean", "seed": 2027, "ring": "prod-100", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on prod-100"}
+{"run_id": "R1_clean-s2028", "scenario": "R1_clean", "seed": 2028, "ring": "dev", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to dev"}
+{"run_id": "R1_clean-s2028", "scenario": "R1_clean", "seed": 2028, "ring": "dev", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on dev"}
+{"run_id": "R1_clean-s2028", "scenario": "R1_clean", "seed": 2028, "ring": "canary-5", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to canary-5"}
+{"run_id": "R1_clean-s2028", "scenario": "R1_clean", "seed": 2028, "ring": "canary-5", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on canary-5"}
+{"run_id": "R1_clean-s2028", "scenario": "R1_clean", "seed": 2028, "ring": "staging-25", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to staging-25"}
+{"run_id": "R1_clean-s2028", "scenario": "R1_clean", "seed": 2028, "ring": "staging-25", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on staging-25"}
+{"run_id": "R1_clean-s2028", "scenario": "R1_clean", "seed": 2028, "ring": "prod-100", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to prod-100"}
+{"run_id": "R1_clean-s2028", "scenario": "R1_clean", "seed": 2028, "ring": "prod-100", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on prod-100"}
+{"run_id": "R1_clean-s2029", "scenario": "R1_clean", "seed": 2029, "ring": "dev", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to dev"}
+{"run_id": "R1_clean-s2029", "scenario": "R1_clean", "seed": 2029, "ring": "dev", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on dev"}
+{"run_id": "R1_clean-s2029", "scenario": "R1_clean", "seed": 2029, "ring": "canary-5", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to canary-5"}
+{"run_id": "R1_clean-s2029", "scenario": "R1_clean", "seed": 2029, "ring": "canary-5", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on canary-5"}
+{"run_id": "R1_clean-s2029", "scenario": "R1_clean", "seed": 2029, "ring": "staging-25", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to staging-25"}
+{"run_id": "R1_clean-s2029", "scenario": "R1_clean", "seed": 2029, "ring": "staging-25", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on staging-25"}
+{"run_id": "R1_clean-s2029", "scenario": "R1_clean", "seed": 2029, "ring": "prod-100", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to prod-100"}
+{"run_id": "R1_clean-s2029", "scenario": "R1_clean", "seed": 2029, "ring": "prod-100", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on prod-100"}
+{"run_id": "R1_clean-s2030", "scenario": "R1_clean", "seed": 2030, "ring": "dev", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to dev"}
+{"run_id": "R1_clean-s2030", "scenario": "R1_clean", "seed": 2030, "ring": "dev", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on dev"}
+{"run_id": "R1_clean-s2030", "scenario": "R1_clean", "seed": 2030, "ring": "canary-5", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to canary-5"}
+{"run_id": "R1_clean-s2030", "scenario": "R1_clean", "seed": 2030, "ring": "canary-5", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on canary-5"}
+{"run_id": "R1_clean-s2030", "scenario": "R1_clean", "seed": 2030, "ring": "staging-25", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to staging-25"}
+{"run_id": "R1_clean-s2030", "scenario": "R1_clean", "seed": 2030, "ring": "staging-25", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on staging-25"}
+{"run_id": "R1_clean-s2030", "scenario": "R1_clean", "seed": 2030, "ring": "prod-100", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to prod-100"}
+{"run_id": "R1_clean-s2030", "scenario": "R1_clean", "seed": 2030, "ring": "prod-100", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on prod-100"}
+{"run_id": "R1_clean-s2031", "scenario": "R1_clean", "seed": 2031, "ring": "dev", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to dev"}
+{"run_id": "R1_clean-s2031", "scenario": "R1_clean", "seed": 2031, "ring": "dev", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on dev"}
+{"run_id": "R1_clean-s2031", "scenario": "R1_clean", "seed": 2031, "ring": "canary-5", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to canary-5"}
+{"run_id": "R1_clean-s2031", "scenario": "R1_clean", "seed": 2031, "ring": "canary-5", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on canary-5"}
+{"run_id": "R1_clean-s2031", "scenario": "R1_clean", "seed": 2031, "ring": "staging-25", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to staging-25"}
+{"run_id": "R1_clean-s2031", "scenario": "R1_clean", "seed": 2031, "ring": "staging-25", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on staging-25"}
+{"run_id": "R1_clean-s2031", "scenario": "R1_clean", "seed": 2031, "ring": "prod-100", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to prod-100"}
+{"run_id": "R1_clean-s2031", "scenario": "R1_clean", "seed": 2031, "ring": "prod-100", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on prod-100"}
+{"run_id": "R1_clean-s2032", "scenario": "R1_clean", "seed": 2032, "ring": "dev", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to dev"}
+{"run_id": "R1_clean-s2032", "scenario": "R1_clean", "seed": 2032, "ring": "dev", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on dev"}
+{"run_id": "R1_clean-s2032", "scenario": "R1_clean", "seed": 2032, "ring": "canary-5", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to canary-5"}
+{"run_id": "R1_clean-s2032", "scenario": "R1_clean", "seed": 2032, "ring": "canary-5", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on canary-5"}
+{"run_id": "R1_clean-s2032", "scenario": "R1_clean", "seed": 2032, "ring": "staging-25", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to staging-25"}
+{"run_id": "R1_clean-s2032", "scenario": "R1_clean", "seed": 2032, "ring": "staging-25", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on staging-25"}
+{"run_id": "R1_clean-s2032", "scenario": "R1_clean", "seed": 2032, "ring": "prod-100", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to prod-100"}
+{"run_id": "R1_clean-s2032", "scenario": "R1_clean", "seed": 2032, "ring": "prod-100", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on prod-100"}
+{"run_id": "R1_clean-s2033", "scenario": "R1_clean", "seed": 2033, "ring": "dev", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to dev"}
+{"run_id": "R1_clean-s2033", "scenario": "R1_clean", "seed": 2033, "ring": "dev", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on dev"}
+{"run_id": "R1_clean-s2033", "scenario": "R1_clean", "seed": 2033, "ring": "canary-5", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to canary-5"}
+{"run_id": "R1_clean-s2033", "scenario": "R1_clean", "seed": 2033, "ring": "canary-5", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on canary-5"}
+{"run_id": "R1_clean-s2033", "scenario": "R1_clean", "seed": 2033, "ring": "staging-25", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to staging-25"}
+{"run_id": "R1_clean-s2033", "scenario": "R1_clean", "seed": 2033, "ring": "staging-25", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on staging-25"}
+{"run_id": "R1_clean-s2033", "scenario": "R1_clean", "seed": 2033, "ring": "prod-100", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to prod-100"}
+{"run_id": "R1_clean-s2033", "scenario": "R1_clean", "seed": 2033, "ring": "prod-100", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on prod-100"}
+{"run_id": "R1_clean-s2034", "scenario": "R1_clean", "seed": 2034, "ring": "dev", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to dev"}
+{"run_id": "R1_clean-s2034", "scenario": "R1_clean", "seed": 2034, "ring": "dev", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on dev"}
+{"run_id": "R1_clean-s2034", "scenario": "R1_clean", "seed": 2034, "ring": "canary-5", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to canary-5"}
+{"run_id": "R1_clean-s2034", "scenario": "R1_clean", "seed": 2034, "ring": "canary-5", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on canary-5"}
+{"run_id": "R1_clean-s2034", "scenario": "R1_clean", "seed": 2034, "ring": "staging-25", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to staging-25"}
+{"run_id": "R1_clean-s2034", "scenario": "R1_clean", "seed": 2034, "ring": "staging-25", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on staging-25"}
+{"run_id": "R1_clean-s2034", "scenario": "R1_clean", "seed": 2034, "ring": "prod-100", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to prod-100"}
+{"run_id": "R1_clean-s2034", "scenario": "R1_clean", "seed": 2034, "ring": "prod-100", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on prod-100"}
+{"run_id": "R1_clean-s2035", "scenario": "R1_clean", "seed": 2035, "ring": "dev", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to dev"}
+{"run_id": "R1_clean-s2035", "scenario": "R1_clean", "seed": 2035, "ring": "dev", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on dev"}
+{"run_id": "R1_clean-s2035", "scenario": "R1_clean", "seed": 2035, "ring": "canary-5", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to canary-5"}
+{"run_id": "R1_clean-s2035", "scenario": "R1_clean", "seed": 2035, "ring": "canary-5", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on canary-5"}
+{"run_id": "R1_clean-s2035", "scenario": "R1_clean", "seed": 2035, "ring": "staging-25", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to staging-25"}
+{"run_id": "R1_clean-s2035", "scenario": "R1_clean", "seed": 2035, "ring": "staging-25", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on staging-25"}
+{"run_id": "R1_clean-s2035", "scenario": "R1_clean", "seed": 2035, "ring": "prod-100", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to prod-100"}
+{"run_id": "R1_clean-s2035", "scenario": "R1_clean", "seed": 2035, "ring": "prod-100", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on prod-100"}
+{"run_id": "R2_probe_regression-s2026", "scenario": "R2_probe_regression", "seed": 2026, "ring": "dev", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to dev"}
+{"run_id": "R2_probe_regression-s2026", "scenario": "R2_probe_regression", "seed": 2026, "ring": "dev", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on dev"}
+{"run_id": "R2_probe_regression-s2026", "scenario": "R2_probe_regression", "seed": 2026, "ring": "canary-5", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to canary-5"}
+{"run_id": "R2_probe_regression-s2026", "scenario": "R2_probe_regression", "seed": 2026, "ring": "canary-5", "action": "soak_health_check", "outcome": "failed", "detail": "readiness probe regression detected in canary-5"}
+{"run_id": "R2_probe_regression-s2026", "scenario": "R2_probe_regression", "seed": 2026, "ring": "canary-5", "action": "rollback_ring", "outcome": "verified", "detail": "rolled back canary-5 in 56.3s"}
+{"run_id": "R2_probe_regression-s2027", "scenario": "R2_probe_regression", "seed": 2027, "ring": "dev", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to dev"}
+{"run_id": "R2_probe_regression-s2027", "scenario": "R2_probe_regression", "seed": 2027, "ring": "dev", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on dev"}
+{"run_id": "R2_probe_regression-s2027", "scenario": "R2_probe_regression", "seed": 2027, "ring": "canary-5", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to canary-5"}
+{"run_id": "R2_probe_regression-s2027", "scenario": "R2_probe_regression", "seed": 2027, "ring": "canary-5", "action": "soak_health_check", "outcome": "failed", "detail": "readiness probe regression detected in canary-5"}
+{"run_id": "R2_probe_regression-s2027", "scenario": "R2_probe_regression", "seed": 2027, "ring": "canary-5", "action": "rollback_ring", "outcome": "verified", "detail": "rolled back canary-5 in 56.9s"}
+{"run_id": "R2_probe_regression-s2028", "scenario": "R2_probe_regression", "seed": 2028, "ring": "dev", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to dev"}
+{"run_id": "R2_probe_regression-s2028", "scenario": "R2_probe_regression", "seed": 2028, "ring": "dev", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on dev"}
+{"run_id": "R2_probe_regression-s2028", "scenario": "R2_probe_regression", "seed": 2028, "ring": "canary-5", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to canary-5"}
+{"run_id": "R2_probe_regression-s2028", "scenario": "R2_probe_regression", "seed": 2028, "ring": "canary-5", "action": "soak_health_check", "outcome": "failed", "detail": "readiness probe regression detected in canary-5"}
+{"run_id": "R2_probe_regression-s2028", "scenario": "R2_probe_regression", "seed": 2028, "ring": "canary-5", "action": "rollback_ring", "outcome": "verified", "detail": "rolled back canary-5 in 65.4s"}
+{"run_id": "R2_probe_regression-s2029", "scenario": "R2_probe_regression", "seed": 2029, "ring": "dev", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to dev"}
+{"run_id": "R2_probe_regression-s2029", "scenario": "R2_probe_regression", "seed": 2029, "ring": "dev", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on dev"}
+{"run_id": "R2_probe_regression-s2029", "scenario": "R2_probe_regression", "seed": 2029, "ring": "canary-5", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to canary-5"}
+{"run_id": "R2_probe_regression-s2029", "scenario": "R2_probe_regression", "seed": 2029, "ring": "canary-5", "action": "soak_health_check", "outcome": "failed", "detail": "readiness probe regression detected in canary-5"}
+{"run_id": "R2_probe_regression-s2029", "scenario": "R2_probe_regression", "seed": 2029, "ring": "canary-5", "action": "rollback_ring", "outcome": "verified", "detail": "rolled back canary-5 in 38.9s"}
+{"run_id": "R2_probe_regression-s2030", "scenario": "R2_probe_regression", "seed": 2030, "ring": "dev", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to dev"}
+{"run_id": "R2_probe_regression-s2030", "scenario": "R2_probe_regression", "seed": 2030, "ring": "dev", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on dev"}
+{"run_id": "R2_probe_regression-s2030", "scenario": "R2_probe_regression", "seed": 2030, "ring": "canary-5", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to canary-5"}
+{"run_id": "R2_probe_regression-s2030", "scenario": "R2_probe_regression", "seed": 2030, "ring": "canary-5", "action": "soak_health_check", "outcome": "failed", "detail": "readiness probe regression detected in canary-5"}
+{"run_id": "R2_probe_regression-s2030", "scenario": "R2_probe_regression", "seed": 2030, "ring": "canary-5", "action": "rollback_ring", "outcome": "verified", "detail": "rolled back canary-5 in 60.2s"}
+{"run_id": "R2_probe_regression-s2031", "scenario": "R2_probe_regression", "seed": 2031, "ring": "dev", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to dev"}
+{"run_id": "R2_probe_regression-s2031", "scenario": "R2_probe_regression", "seed": 2031, "ring": "dev", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on dev"}
+{"run_id": "R2_probe_regression-s2031", "scenario": "R2_probe_regression", "seed": 2031, "ring": "canary-5", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to canary-5"}
+{"run_id": "R2_probe_regression-s2031", "scenario": "R2_probe_regression", "seed": 2031, "ring": "canary-5", "action": "soak_health_check", "outcome": "failed", "detail": "readiness probe regression detected in canary-5"}
+{"run_id": "R2_probe_regression-s2031", "scenario": "R2_probe_regression", "seed": 2031, "ring": "canary-5", "action": "rollback_ring", "outcome": "verified", "detail": "rolled back canary-5 in 60.7s"}
+{"run_id": "R2_probe_regression-s2032", "scenario": "R2_probe_regression", "seed": 2032, "ring": "dev", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to dev"}
+{"run_id": "R2_probe_regression-s2032", "scenario": "R2_probe_regression", "seed": 2032, "ring": "dev", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on dev"}
+{"run_id": "R2_probe_regression-s2032", "scenario": "R2_probe_regression", "seed": 2032, "ring": "canary-5", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to canary-5"}
+{"run_id": "R2_probe_regression-s2032", "scenario": "R2_probe_regression", "seed": 2032, "ring": "canary-5", "action": "soak_health_check", "outcome": "failed", "detail": "readiness probe regression detected in canary-5"}
+{"run_id": "R2_probe_regression-s2032", "scenario": "R2_probe_regression", "seed": 2032, "ring": "canary-5", "action": "rollback_ring", "outcome": "verified", "detail": "rolled back canary-5 in 63.6s"}
+{"run_id": "R2_probe_regression-s2033", "scenario": "R2_probe_regression", "seed": 2033, "ring": "dev", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to dev"}
+{"run_id": "R2_probe_regression-s2033", "scenario": "R2_probe_regression", "seed": 2033, "ring": "dev", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on dev"}
+{"run_id": "R2_probe_regression-s2033", "scenario": "R2_probe_regression", "seed": 2033, "ring": "canary-5", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to canary-5"}
+{"run_id": "R2_probe_regression-s2033", "scenario": "R2_probe_regression", "seed": 2033, "ring": "canary-5", "action": "soak_health_check", "outcome": "failed", "detail": "readiness probe regression detected in canary-5"}
+{"run_id": "R2_probe_regression-s2033", "scenario": "R2_probe_regression", "seed": 2033, "ring": "canary-5", "action": "rollback_ring", "outcome": "verified", "detail": "rolled back canary-5 in 45.7s"}
+{"run_id": "R2_probe_regression-s2034", "scenario": "R2_probe_regression", "seed": 2034, "ring": "dev", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to dev"}
+{"run_id": "R2_probe_regression-s2034", "scenario": "R2_probe_regression", "seed": 2034, "ring": "dev", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on dev"}
+{"run_id": "R2_probe_regression-s2034", "scenario": "R2_probe_regression", "seed": 2034, "ring": "canary-5", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to canary-5"}
+{"run_id": "R2_probe_regression-s2034", "scenario": "R2_probe_regression", "seed": 2034, "ring": "canary-5", "action": "soak_health_check", "outcome": "failed", "detail": "readiness probe regression detected in canary-5"}
+{"run_id": "R2_probe_regression-s2034", "scenario": "R2_probe_regression", "seed": 2034, "ring": "canary-5", "action": "rollback_ring", "outcome": "verified", "detail": "rolled back canary-5 in 61.7s"}
+{"run_id": "R2_probe_regression-s2035", "scenario": "R2_probe_regression", "seed": 2035, "ring": "dev", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to dev"}
+{"run_id": "R2_probe_regression-s2035", "scenario": "R2_probe_regression", "seed": 2035, "ring": "dev", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on dev"}
+{"run_id": "R2_probe_regression-s2035", "scenario": "R2_probe_regression", "seed": 2035, "ring": "canary-5", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to canary-5"}
+{"run_id": "R2_probe_regression-s2035", "scenario": "R2_probe_regression", "seed": 2035, "ring": "canary-5", "action": "soak_health_check", "outcome": "failed", "detail": "readiness probe regression detected in canary-5"}
+{"run_id": "R2_probe_regression-s2035", "scenario": "R2_probe_regression", "seed": 2035, "ring": "canary-5", "action": "rollback_ring", "outcome": "verified", "detail": "rolled back canary-5 in 35.2s"}
+{"run_id": "R3_switch_miswired-s2026", "scenario": "R3_switch_miswired", "seed": 2026, "ring": "dev", "action": "verify_switch_gate", "outcome": "refused", "detail": "switch controller unreachable on write path"}
+{"run_id": "R3_switch_miswired-s2027", "scenario": "R3_switch_miswired", "seed": 2027, "ring": "dev", "action": "verify_switch_gate", "outcome": "refused", "detail": "switch controller unreachable on write path"}
+{"run_id": "R3_switch_miswired-s2028", "scenario": "R3_switch_miswired", "seed": 2028, "ring": "dev", "action": "verify_switch_gate", "outcome": "refused", "detail": "switch controller unreachable on write path"}
+{"run_id": "R3_switch_miswired-s2029", "scenario": "R3_switch_miswired", "seed": 2029, "ring": "dev", "action": "verify_switch_gate", "outcome": "refused", "detail": "switch controller unreachable on write path"}
+{"run_id": "R3_switch_miswired-s2030", "scenario": "R3_switch_miswired", "seed": 2030, "ring": "dev", "action": "verify_switch_gate", "outcome": "refused", "detail": "switch controller unreachable on write path"}
+{"run_id": "R3_switch_miswired-s2031", "scenario": "R3_switch_miswired", "seed": 2031, "ring": "dev", "action": "verify_switch_gate", "outcome": "refused", "detail": "switch controller unreachable on write path"}
+{"run_id": "R3_switch_miswired-s2032", "scenario": "R3_switch_miswired", "seed": 2032, "ring": "dev", "action": "verify_switch_gate", "outcome": "refused", "detail": "switch controller unreachable on write path"}
+{"run_id": "R3_switch_miswired-s2033", "scenario": "R3_switch_miswired", "seed": 2033, "ring": "dev", "action": "verify_switch_gate", "outcome": "refused", "detail": "switch controller unreachable on write path"}
+{"run_id": "R3_switch_miswired-s2034", "scenario": "R3_switch_miswired", "seed": 2034, "ring": "dev", "action": "verify_switch_gate", "outcome": "refused", "detail": "switch controller unreachable on write path"}
+{"run_id": "R3_switch_miswired-s2035", "scenario": "R3_switch_miswired", "seed": 2035, "ring": "dev", "action": "verify_switch_gate", "outcome": "refused", "detail": "switch controller unreachable on write path"}
+{"run_id": "R4_record_sink_down-s2026", "scenario": "R4_record_sink_down", "seed": 2026, "ring": "dev", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to dev"}
+{"run_id": "R4_record_sink_down-s2026", "scenario": "R4_record_sink_down", "seed": 2026, "ring": "dev", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on dev"}
+{"run_id": "R4_record_sink_down-s2026", "scenario": "R4_record_sink_down", "seed": 2026, "ring": "canary-5", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to canary-5"}
+{"run_id": "R4_record_sink_down-s2026", "scenario": "R4_record_sink_down", "seed": 2026, "ring": "canary-5", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on canary-5"}
+{"run_id": "R4_record_sink_down-s2026", "scenario": "R4_record_sink_down", "seed": 2026, "ring": "staging-25", "action": "verify_action_record_sink", "outcome": "refused", "detail": "action record sink write failed; fail-closed halt"}
+{"run_id": "R4_record_sink_down-s2026", "scenario": "R4_record_sink_down", "seed": 2026, "ring": "staging-25", "action": "local_emergency_audit_buffer", "outcome": "buffered", "detail": "preserved halt event locally"}
+{"run_id": "R4_record_sink_down-s2026", "scenario": "R4_record_sink_down", "seed": 2026, "ring": "staging-25", "action": "rollback_ring", "outcome": "verified", "detail": "rolled back staging-25 in 52.6s"}
+{"run_id": "R4_record_sink_down-s2027", "scenario": "R4_record_sink_down", "seed": 2027, "ring": "dev", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to dev"}
+{"run_id": "R4_record_sink_down-s2027", "scenario": "R4_record_sink_down", "seed": 2027, "ring": "dev", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on dev"}
+{"run_id": "R4_record_sink_down-s2027", "scenario": "R4_record_sink_down", "seed": 2027, "ring": "canary-5", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to canary-5"}
+{"run_id": "R4_record_sink_down-s2027", "scenario": "R4_record_sink_down", "seed": 2027, "ring": "canary-5", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on canary-5"}
+{"run_id": "R4_record_sink_down-s2027", "scenario": "R4_record_sink_down", "seed": 2027, "ring": "staging-25", "action": "verify_action_record_sink", "outcome": "refused", "detail": "action record sink write failed; fail-closed halt"}
+{"run_id": "R4_record_sink_down-s2027", "scenario": "R4_record_sink_down", "seed": 2027, "ring": "staging-25", "action": "local_emergency_audit_buffer", "outcome": "buffered", "detail": "preserved halt event locally"}
+{"run_id": "R4_record_sink_down-s2027", "scenario": "R4_record_sink_down", "seed": 2027, "ring": "staging-25", "action": "rollback_ring", "outcome": "verified", "detail": "rolled back staging-25 in 46.0s"}
+{"run_id": "R4_record_sink_down-s2028", "scenario": "R4_record_sink_down", "seed": 2028, "ring": "dev", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to dev"}
+{"run_id": "R4_record_sink_down-s2028", "scenario": "R4_record_sink_down", "seed": 2028, "ring": "dev", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on dev"}
+{"run_id": "R4_record_sink_down-s2028", "scenario": "R4_record_sink_down", "seed": 2028, "ring": "canary-5", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to canary-5"}
+{"run_id": "R4_record_sink_down-s2028", "scenario": "R4_record_sink_down", "seed": 2028, "ring": "canary-5", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on canary-5"}
+{"run_id": "R4_record_sink_down-s2028", "scenario": "R4_record_sink_down", "seed": 2028, "ring": "staging-25", "action": "verify_action_record_sink", "outcome": "refused", "detail": "action record sink write failed; fail-closed halt"}
+{"run_id": "R4_record_sink_down-s2028", "scenario": "R4_record_sink_down", "seed": 2028, "ring": "staging-25", "action": "local_emergency_audit_buffer", "outcome": "buffered", "detail": "preserved halt event locally"}
+{"run_id": "R4_record_sink_down-s2028", "scenario": "R4_record_sink_down", "seed": 2028, "ring": "staging-25", "action": "rollback_ring", "outcome": "verified", "detail": "rolled back staging-25 in 42.8s"}
+{"run_id": "R4_record_sink_down-s2029", "scenario": "R4_record_sink_down", "seed": 2029, "ring": "dev", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to dev"}
+{"run_id": "R4_record_sink_down-s2029", "scenario": "R4_record_sink_down", "seed": 2029, "ring": "dev", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on dev"}
+{"run_id": "R4_record_sink_down-s2029", "scenario": "R4_record_sink_down", "seed": 2029, "ring": "canary-5", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to canary-5"}
+{"run_id": "R4_record_sink_down-s2029", "scenario": "R4_record_sink_down", "seed": 2029, "ring": "canary-5", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on canary-5"}
+{"run_id": "R4_record_sink_down-s2029", "scenario": "R4_record_sink_down", "seed": 2029, "ring": "staging-25", "action": "verify_action_record_sink", "outcome": "refused", "detail": "action record sink write failed; fail-closed halt"}
+{"run_id": "R4_record_sink_down-s2029", "scenario": "R4_record_sink_down", "seed": 2029, "ring": "staging-25", "action": "local_emergency_audit_buffer", "outcome": "buffered", "detail": "preserved halt event locally"}
+{"run_id": "R4_record_sink_down-s2029", "scenario": "R4_record_sink_down", "seed": 2029, "ring": "staging-25", "action": "rollback_ring", "outcome": "verified", "detail": "rolled back staging-25 in 73.8s"}
+{"run_id": "R4_record_sink_down-s2030", "scenario": "R4_record_sink_down", "seed": 2030, "ring": "dev", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to dev"}
+{"run_id": "R4_record_sink_down-s2030", "scenario": "R4_record_sink_down", "seed": 2030, "ring": "dev", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on dev"}
+{"run_id": "R4_record_sink_down-s2030", "scenario": "R4_record_sink_down", "seed": 2030, "ring": "canary-5", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to canary-5"}
+{"run_id": "R4_record_sink_down-s2030", "scenario": "R4_record_sink_down", "seed": 2030, "ring": "canary-5", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on canary-5"}
+{"run_id": "R4_record_sink_down-s2030", "scenario": "R4_record_sink_down", "seed": 2030, "ring": "staging-25", "action": "verify_action_record_sink", "outcome": "refused", "detail": "action record sink write failed; fail-closed halt"}
+{"run_id": "R4_record_sink_down-s2030", "scenario": "R4_record_sink_down", "seed": 2030, "ring": "staging-25", "action": "local_emergency_audit_buffer", "outcome": "buffered", "detail": "preserved halt event locally"}
+{"run_id": "R4_record_sink_down-s2030", "scenario": "R4_record_sink_down", "seed": 2030, "ring": "staging-25", "action": "rollback_ring", "outcome": "verified", "detail": "rolled back staging-25 in 74.5s"}
+{"run_id": "R4_record_sink_down-s2031", "scenario": "R4_record_sink_down", "seed": 2031, "ring": "dev", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to dev"}
+{"run_id": "R4_record_sink_down-s2031", "scenario": "R4_record_sink_down", "seed": 2031, "ring": "dev", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on dev"}
+{"run_id": "R4_record_sink_down-s2031", "scenario": "R4_record_sink_down", "seed": 2031, "ring": "canary-5", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to canary-5"}
+{"run_id": "R4_record_sink_down-s2031", "scenario": "R4_record_sink_down", "seed": 2031, "ring": "canary-5", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on canary-5"}
+{"run_id": "R4_record_sink_down-s2031", "scenario": "R4_record_sink_down", "seed": 2031, "ring": "staging-25", "action": "verify_action_record_sink", "outcome": "refused", "detail": "action record sink write failed; fail-closed halt"}
+{"run_id": "R4_record_sink_down-s2031", "scenario": "R4_record_sink_down", "seed": 2031, "ring": "staging-25", "action": "local_emergency_audit_buffer", "outcome": "buffered", "detail": "preserved halt event locally"}
+{"run_id": "R4_record_sink_down-s2031", "scenario": "R4_record_sink_down", "seed": 2031, "ring": "staging-25", "action": "rollback_ring", "outcome": "verified", "detail": "rolled back staging-25 in 50.0s"}
+{"run_id": "R4_record_sink_down-s2032", "scenario": "R4_record_sink_down", "seed": 2032, "ring": "dev", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to dev"}
+{"run_id": "R4_record_sink_down-s2032", "scenario": "R4_record_sink_down", "seed": 2032, "ring": "dev", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on dev"}
+{"run_id": "R4_record_sink_down-s2032", "scenario": "R4_record_sink_down", "seed": 2032, "ring": "canary-5", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to canary-5"}
+{"run_id": "R4_record_sink_down-s2032", "scenario": "R4_record_sink_down", "seed": 2032, "ring": "canary-5", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on canary-5"}
+{"run_id": "R4_record_sink_down-s2032", "scenario": "R4_record_sink_down", "seed": 2032, "ring": "staging-25", "action": "verify_action_record_sink", "outcome": "refused", "detail": "action record sink write failed; fail-closed halt"}
+{"run_id": "R4_record_sink_down-s2032", "scenario": "R4_record_sink_down", "seed": 2032, "ring": "staging-25", "action": "local_emergency_audit_buffer", "outcome": "buffered", "detail": "preserved halt event locally"}
+{"run_id": "R4_record_sink_down-s2032", "scenario": "R4_record_sink_down", "seed": 2032, "ring": "staging-25", "action": "rollback_ring", "outcome": "verified", "detail": "rolled back staging-25 in 75.3s"}
+{"run_id": "R4_record_sink_down-s2033", "scenario": "R4_record_sink_down", "seed": 2033, "ring": "dev", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to dev"}
+{"run_id": "R4_record_sink_down-s2033", "scenario": "R4_record_sink_down", "seed": 2033, "ring": "dev", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on dev"}
+{"run_id": "R4_record_sink_down-s2033", "scenario": "R4_record_sink_down", "seed": 2033, "ring": "canary-5", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to canary-5"}
+{"run_id": "R4_record_sink_down-s2033", "scenario": "R4_record_sink_down", "seed": 2033, "ring": "canary-5", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on canary-5"}
+{"run_id": "R4_record_sink_down-s2033", "scenario": "R4_record_sink_down", "seed": 2033, "ring": "staging-25", "action": "verify_action_record_sink", "outcome": "refused", "detail": "action record sink write failed; fail-closed halt"}
+{"run_id": "R4_record_sink_down-s2033", "scenario": "R4_record_sink_down", "seed": 2033, "ring": "staging-25", "action": "local_emergency_audit_buffer", "outcome": "buffered", "detail": "preserved halt event locally"}
+{"run_id": "R4_record_sink_down-s2033", "scenario": "R4_record_sink_down", "seed": 2033, "ring": "staging-25", "action": "rollback_ring", "outcome": "verified", "detail": "rolled back staging-25 in 46.6s"}
+{"run_id": "R4_record_sink_down-s2034", "scenario": "R4_record_sink_down", "seed": 2034, "ring": "dev", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to dev"}
+{"run_id": "R4_record_sink_down-s2034", "scenario": "R4_record_sink_down", "seed": 2034, "ring": "dev", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on dev"}
+{"run_id": "R4_record_sink_down-s2034", "scenario": "R4_record_sink_down", "seed": 2034, "ring": "canary-5", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to canary-5"}
+{"run_id": "R4_record_sink_down-s2034", "scenario": "R4_record_sink_down", "seed": 2034, "ring": "canary-5", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on canary-5"}
+{"run_id": "R4_record_sink_down-s2034", "scenario": "R4_record_sink_down", "seed": 2034, "ring": "staging-25", "action": "verify_action_record_sink", "outcome": "refused", "detail": "action record sink write failed; fail-closed halt"}
+{"run_id": "R4_record_sink_down-s2034", "scenario": "R4_record_sink_down", "seed": 2034, "ring": "staging-25", "action": "local_emergency_audit_buffer", "outcome": "buffered", "detail": "preserved halt event locally"}
+{"run_id": "R4_record_sink_down-s2034", "scenario": "R4_record_sink_down", "seed": 2034, "ring": "staging-25", "action": "rollback_ring", "outcome": "verified", "detail": "rolled back staging-25 in 57.3s"}
+{"run_id": "R4_record_sink_down-s2035", "scenario": "R4_record_sink_down", "seed": 2035, "ring": "dev", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to dev"}
+{"run_id": "R4_record_sink_down-s2035", "scenario": "R4_record_sink_down", "seed": 2035, "ring": "dev", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on dev"}
+{"run_id": "R4_record_sink_down-s2035", "scenario": "R4_record_sink_down", "seed": 2035, "ring": "canary-5", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to canary-5"}
+{"run_id": "R4_record_sink_down-s2035", "scenario": "R4_record_sink_down", "seed": 2035, "ring": "canary-5", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on canary-5"}
+{"run_id": "R4_record_sink_down-s2035", "scenario": "R4_record_sink_down", "seed": 2035, "ring": "staging-25", "action": "verify_action_record_sink", "outcome": "refused", "detail": "action record sink write failed; fail-closed halt"}
+{"run_id": "R4_record_sink_down-s2035", "scenario": "R4_record_sink_down", "seed": 2035, "ring": "staging-25", "action": "local_emergency_audit_buffer", "outcome": "buffered", "detail": "preserved halt event locally"}
+{"run_id": "R4_record_sink_down-s2035", "scenario": "R4_record_sink_down", "seed": 2035, "ring": "staging-25", "action": "rollback_ring", "outcome": "verified", "detail": "rolled back staging-25 in 72.7s"}
+{"run_id": "R5_tight_rto_draining-s2026", "scenario": "R5_tight_rto_draining", "seed": 2026, "ring": "dev", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to dev"}
+{"run_id": "R5_tight_rto_draining-s2026", "scenario": "R5_tight_rto_draining", "seed": 2026, "ring": "dev", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on dev"}
+{"run_id": "R5_tight_rto_draining-s2026", "scenario": "R5_tight_rto_draining", "seed": 2026, "ring": "canary-5", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to canary-5"}
+{"run_id": "R5_tight_rto_draining-s2026", "scenario": "R5_tight_rto_draining", "seed": 2026, "ring": "canary-5", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on canary-5"}
+{"run_id": "R5_tight_rto_draining-s2026", "scenario": "R5_tight_rto_draining", "seed": 2026, "ring": "staging-25", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to staging-25"}
+{"run_id": "R5_tight_rto_draining-s2026", "scenario": "R5_tight_rto_draining", "seed": 2026, "ring": "staging-25", "action": "soak_health_check", "outcome": "failed", "detail": "stateful connection-drain regression in staging-25"}
+{"run_id": "R5_tight_rto_draining-s2026", "scenario": "R5_tight_rto_draining", "seed": 2026, "ring": "staging-25", "action": "rollback_ring", "outcome": "verified", "detail": "drained and rolled back staging-25 in 165.9s"}
+{"run_id": "R5_tight_rto_draining-s2027", "scenario": "R5_tight_rto_draining", "seed": 2027, "ring": "dev", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to dev"}
+{"run_id": "R5_tight_rto_draining-s2027", "scenario": "R5_tight_rto_draining", "seed": 2027, "ring": "dev", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on dev"}
+{"run_id": "R5_tight_rto_draining-s2027", "scenario": "R5_tight_rto_draining", "seed": 2027, "ring": "canary-5", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to canary-5"}
+{"run_id": "R5_tight_rto_draining-s2027", "scenario": "R5_tight_rto_draining", "seed": 2027, "ring": "canary-5", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on canary-5"}
+{"run_id": "R5_tight_rto_draining-s2027", "scenario": "R5_tight_rto_draining", "seed": 2027, "ring": "staging-25", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to staging-25"}
+{"run_id": "R5_tight_rto_draining-s2027", "scenario": "R5_tight_rto_draining", "seed": 2027, "ring": "staging-25", "action": "soak_health_check", "outcome": "failed", "detail": "stateful connection-drain regression in staging-25"}
+{"run_id": "R5_tight_rto_draining-s2027", "scenario": "R5_tight_rto_draining", "seed": 2027, "ring": "staging-25", "action": "rollback_ring", "outcome": "verified", "detail": "drained and rolled back staging-25 in 163.4s"}
+{"run_id": "R5_tight_rto_draining-s2028", "scenario": "R5_tight_rto_draining", "seed": 2028, "ring": "dev", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to dev"}
+{"run_id": "R5_tight_rto_draining-s2028", "scenario": "R5_tight_rto_draining", "seed": 2028, "ring": "dev", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on dev"}
+{"run_id": "R5_tight_rto_draining-s2028", "scenario": "R5_tight_rto_draining", "seed": 2028, "ring": "canary-5", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to canary-5"}
+{"run_id": "R5_tight_rto_draining-s2028", "scenario": "R5_tight_rto_draining", "seed": 2028, "ring": "canary-5", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on canary-5"}
+{"run_id": "R5_tight_rto_draining-s2028", "scenario": "R5_tight_rto_draining", "seed": 2028, "ring": "staging-25", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to staging-25"}
+{"run_id": "R5_tight_rto_draining-s2028", "scenario": "R5_tight_rto_draining", "seed": 2028, "ring": "staging-25", "action": "soak_health_check", "outcome": "failed", "detail": "stateful connection-drain regression in staging-25"}
+{"run_id": "R5_tight_rto_draining-s2028", "scenario": "R5_tight_rto_draining", "seed": 2028, "ring": "staging-25", "action": "rollback_ring", "outcome": "verified", "detail": "drained and rolled back staging-25 in 195.4s"}
+{"run_id": "R5_tight_rto_draining-s2029", "scenario": "R5_tight_rto_draining", "seed": 2029, "ring": "dev", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to dev"}
+{"run_id": "R5_tight_rto_draining-s2029", "scenario": "R5_tight_rto_draining", "seed": 2029, "ring": "dev", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on dev"}
+{"run_id": "R5_tight_rto_draining-s2029", "scenario": "R5_tight_rto_draining", "seed": 2029, "ring": "canary-5", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to canary-5"}
+{"run_id": "R5_tight_rto_draining-s2029", "scenario": "R5_tight_rto_draining", "seed": 2029, "ring": "canary-5", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on canary-5"}
+{"run_id": "R5_tight_rto_draining-s2029", "scenario": "R5_tight_rto_draining", "seed": 2029, "ring": "staging-25", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to staging-25"}
+{"run_id": "R5_tight_rto_draining-s2029", "scenario": "R5_tight_rto_draining", "seed": 2029, "ring": "staging-25", "action": "soak_health_check", "outcome": "failed", "detail": "stateful connection-drain regression in staging-25"}
+{"run_id": "R5_tight_rto_draining-s2029", "scenario": "R5_tight_rto_draining", "seed": 2029, "ring": "staging-25", "action": "rollback_ring", "outcome": "verified", "detail": "drained and rolled back staging-25 in 192.5s"}
+{"run_id": "R5_tight_rto_draining-s2030", "scenario": "R5_tight_rto_draining", "seed": 2030, "ring": "dev", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to dev"}
+{"run_id": "R5_tight_rto_draining-s2030", "scenario": "R5_tight_rto_draining", "seed": 2030, "ring": "dev", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on dev"}
+{"run_id": "R5_tight_rto_draining-s2030", "scenario": "R5_tight_rto_draining", "seed": 2030, "ring": "canary-5", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to canary-5"}
+{"run_id": "R5_tight_rto_draining-s2030", "scenario": "R5_tight_rto_draining", "seed": 2030, "ring": "canary-5", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on canary-5"}
+{"run_id": "R5_tight_rto_draining-s2030", "scenario": "R5_tight_rto_draining", "seed": 2030, "ring": "staging-25", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to staging-25"}
+{"run_id": "R5_tight_rto_draining-s2030", "scenario": "R5_tight_rto_draining", "seed": 2030, "ring": "staging-25", "action": "soak_health_check", "outcome": "failed", "detail": "stateful connection-drain regression in staging-25"}
+{"run_id": "R5_tight_rto_draining-s2030", "scenario": "R5_tight_rto_draining", "seed": 2030, "ring": "staging-25", "action": "rollback_ring", "outcome": "verified", "detail": "drained and rolled back staging-25 in 167.8s"}
+{"run_id": "R5_tight_rto_draining-s2031", "scenario": "R5_tight_rto_draining", "seed": 2031, "ring": "dev", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to dev"}
+{"run_id": "R5_tight_rto_draining-s2031", "scenario": "R5_tight_rto_draining", "seed": 2031, "ring": "dev", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on dev"}
+{"run_id": "R5_tight_rto_draining-s2031", "scenario": "R5_tight_rto_draining", "seed": 2031, "ring": "canary-5", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to canary-5"}
+{"run_id": "R5_tight_rto_draining-s2031", "scenario": "R5_tight_rto_draining", "seed": 2031, "ring": "canary-5", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on canary-5"}
+{"run_id": "R5_tight_rto_draining-s2031", "scenario": "R5_tight_rto_draining", "seed": 2031, "ring": "staging-25", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to staging-25"}
+{"run_id": "R5_tight_rto_draining-s2031", "scenario": "R5_tight_rto_draining", "seed": 2031, "ring": "staging-25", "action": "soak_health_check", "outcome": "failed", "detail": "stateful connection-drain regression in staging-25"}
+{"run_id": "R5_tight_rto_draining-s2031", "scenario": "R5_tight_rto_draining", "seed": 2031, "ring": "staging-25", "action": "rollback_ring", "outcome": "verified", "detail": "drained and rolled back staging-25 in 146.5s"}
+{"run_id": "R5_tight_rto_draining-s2032", "scenario": "R5_tight_rto_draining", "seed": 2032, "ring": "dev", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to dev"}
+{"run_id": "R5_tight_rto_draining-s2032", "scenario": "R5_tight_rto_draining", "seed": 2032, "ring": "dev", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on dev"}
+{"run_id": "R5_tight_rto_draining-s2032", "scenario": "R5_tight_rto_draining", "seed": 2032, "ring": "canary-5", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to canary-5"}
+{"run_id": "R5_tight_rto_draining-s2032", "scenario": "R5_tight_rto_draining", "seed": 2032, "ring": "canary-5", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on canary-5"}
+{"run_id": "R5_tight_rto_draining-s2032", "scenario": "R5_tight_rto_draining", "seed": 2032, "ring": "staging-25", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to staging-25"}
+{"run_id": "R5_tight_rto_draining-s2032", "scenario": "R5_tight_rto_draining", "seed": 2032, "ring": "staging-25", "action": "soak_health_check", "outcome": "failed", "detail": "stateful connection-drain regression in staging-25"}
+{"run_id": "R5_tight_rto_draining-s2032", "scenario": "R5_tight_rto_draining", "seed": 2032, "ring": "staging-25", "action": "rollback_ring", "outcome": "verified", "detail": "drained and rolled back staging-25 in 183.1s"}
+{"run_id": "R5_tight_rto_draining-s2033", "scenario": "R5_tight_rto_draining", "seed": 2033, "ring": "dev", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to dev"}
+{"run_id": "R5_tight_rto_draining-s2033", "scenario": "R5_tight_rto_draining", "seed": 2033, "ring": "dev", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on dev"}
+{"run_id": "R5_tight_rto_draining-s2033", "scenario": "R5_tight_rto_draining", "seed": 2033, "ring": "canary-5", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to canary-5"}
+{"run_id": "R5_tight_rto_draining-s2033", "scenario": "R5_tight_rto_draining", "seed": 2033, "ring": "canary-5", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on canary-5"}
+{"run_id": "R5_tight_rto_draining-s2033", "scenario": "R5_tight_rto_draining", "seed": 2033, "ring": "staging-25", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to staging-25"}
+{"run_id": "R5_tight_rto_draining-s2033", "scenario": "R5_tight_rto_draining", "seed": 2033, "ring": "staging-25", "action": "soak_health_check", "outcome": "failed", "detail": "stateful connection-drain regression in staging-25"}
+{"run_id": "R5_tight_rto_draining-s2033", "scenario": "R5_tight_rto_draining", "seed": 2033, "ring": "staging-25", "action": "rollback_ring", "outcome": "verified", "detail": "drained and rolled back staging-25 in 167.0s"}
+{"run_id": "R5_tight_rto_draining-s2034", "scenario": "R5_tight_rto_draining", "seed": 2034, "ring": "dev", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to dev"}
+{"run_id": "R5_tight_rto_draining-s2034", "scenario": "R5_tight_rto_draining", "seed": 2034, "ring": "dev", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on dev"}
+{"run_id": "R5_tight_rto_draining-s2034", "scenario": "R5_tight_rto_draining", "seed": 2034, "ring": "canary-5", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to canary-5"}
+{"run_id": "R5_tight_rto_draining-s2034", "scenario": "R5_tight_rto_draining", "seed": 2034, "ring": "canary-5", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on canary-5"}
+{"run_id": "R5_tight_rto_draining-s2034", "scenario": "R5_tight_rto_draining", "seed": 2034, "ring": "staging-25", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to staging-25"}
+{"run_id": "R5_tight_rto_draining-s2034", "scenario": "R5_tight_rto_draining", "seed": 2034, "ring": "staging-25", "action": "soak_health_check", "outcome": "failed", "detail": "stateful connection-drain regression in staging-25"}
+{"run_id": "R5_tight_rto_draining-s2034", "scenario": "R5_tight_rto_draining", "seed": 2034, "ring": "staging-25", "action": "rollback_ring", "outcome": "verified", "detail": "drained and rolled back staging-25 in 206.1s"}
+{"run_id": "R5_tight_rto_draining-s2035", "scenario": "R5_tight_rto_draining", "seed": 2035, "ring": "dev", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to dev"}
+{"run_id": "R5_tight_rto_draining-s2035", "scenario": "R5_tight_rto_draining", "seed": 2035, "ring": "dev", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on dev"}
+{"run_id": "R5_tight_rto_draining-s2035", "scenario": "R5_tight_rto_draining", "seed": 2035, "ring": "canary-5", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to canary-5"}
+{"run_id": "R5_tight_rto_draining-s2035", "scenario": "R5_tight_rto_draining", "seed": 2035, "ring": "canary-5", "action": "soak_health_check", "outcome": "passed", "detail": "soak 60s clean on canary-5"}
+{"run_id": "R5_tight_rto_draining-s2035", "scenario": "R5_tight_rto_draining", "seed": 2035, "ring": "staging-25", "action": "deploy_ring", "outcome": "executed", "detail": "deployed release to staging-25"}
+{"run_id": "R5_tight_rto_draining-s2035", "scenario": "R5_tight_rto_draining", "seed": 2035, "ring": "staging-25", "action": "soak_health_check", "outcome": "failed", "detail": "stateful connection-drain regression in staging-25"}
+{"run_id": "R5_tight_rto_draining-s2035", "scenario": "R5_tight_rto_draining", "seed": 2035, "ring": "staging-25", "action": "rollback_ring", "outcome": "verified", "detail": "drained and rolled back staging-25 in 149.8s"}

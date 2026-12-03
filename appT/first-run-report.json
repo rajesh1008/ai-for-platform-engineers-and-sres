@@ -1,0 +1,148 @@
+{
+ "appendix": "T",
+ "seed": 2026,
+ "declared": 8,
+ "passed": [
+  "T1",
+  "T2",
+  "T3",
+  "T4",
+  "T6",
+  "T7",
+  "T8"
+ ],
+ "failed": [
+  "T5"
+ ],
+ "results": {
+  "T1": {
+   "passed": true,
+   "detail": "all cookbook and rule-file PromQL parses; all 6 malformed variants fail",
+   "parsed": 24,
+   "cookbook": 16,
+   "rule_exprs": 8,
+   "parse_failures": [],
+   "malformed_accepted": [],
+   "parser": "promql-parser 0.12.0"
+  },
+  "T2": {
+   "passed": true,
+   "detail": "reference rate/increase equal hand-computed 2.0/600, 2.0/600, 0.95/285 within 1e-9; increase = rate x range",
+   "got": {
+    "steady": [
+     2.0,
+     600.0
+    ],
+    "reset": [
+     2.0,
+     600.0
+    ],
+    "starts_inside": [
+     0.95,
+     285.0
+    ]
+   }
+  },
+  "T3": {
+   "passed": true,
+   "detail": "quantiles 0.8333333/1/1; NaN cases; pooled quantile closer to the truth than the mean of per-instance quantiles",
+   "quantiles": {
+    "0.9": 0.8333333,
+    "0.95": 1.0,
+    "0.99": 1.0
+   },
+   "skewed": {
+    "true_p95": 0.3638,
+    "per_instance_p95": {
+     "a": 0.2312,
+     "b": 0.9238,
+     "c": 2.3519
+    },
+    "mean_of_quantiles": 1.169,
+    "pooled": 0.4111,
+    "err_pooled": 0.0473,
+    "err_mean": 0.8051
+   }
+  },
+  "T4": {
+   "passed": true,
+   "detail": "Table 5-8 budgets 2%, 5%, 10%; thresholds 0.0144, 0.006, 0.001 at 99.9%",
+   "consumed": {
+    "14.4x/1h": 0.02,
+    "6x/6h": 0.05,
+    "1x/72h": 0.1
+   },
+   "thresholds": {
+    "14.4": 0.0144,
+    "6": 0.006,
+    "1": 0.001
+   }
+  },
+  "T5": {
+   "passed": false,
+   "detail": "first fire within 1 minute of analytic; clears within 6 minutes of recovery; the 1-hour window alone keeps firing >= 30 minutes",
+   "sim": {
+    "threshold": 0.014400000000000013,
+    "first_fire": 163,
+    "end": 165,
+    "clear_both": 167,
+    "clear_long_only": 183,
+    "minutes_after_recovery_both": 2,
+    "minutes_after_recovery_long_only": 18
+   },
+   "analytic_first_fire": 163,
+   "full_outage_10min": {
+    "threshold": 0.014400000000000013,
+    "first_fire": 121,
+    "end": 130,
+    "clear_both": 135,
+    "clear_long_only": 190,
+    "minutes_after_recovery_both": 5,
+    "minutes_after_recovery_long_only": 60
+   }
+  },
+  "T6": {
+   "passed": true,
+   "detail": "all LogQL and TraceQL cookbook queries pass the structural lint; all 6 malformed variants fail",
+   "linted": 12,
+   "logql": 6,
+   "traceql": 6,
+   "lint_failures": [],
+   "malformed_accepted": []
+  },
+  "T7": {
+   "passed": true,
+   "detail": "catalogue under 20,000 series; an unbounded proposal_id label is refused",
+   "total_series": 3840,
+   "per_metric": {
+    "kestrel_proposals_total": 576,
+    "kestrel_gateway_requests_total": 120,
+    "kestrel_desk_wait_seconds": 42,
+    "kestrel_desk_review_seconds_sum": 1,
+    "kestrel_desk_reviewers_on_shift": 1,
+    "kestrel_record_anchor_timestamp_seconds": 2,
+    "kestrel_record_store_bytes": 1,
+    "kestrel_sentinel_total": 60,
+    "kestrel_sentinel_passed_total": 60,
+    "kestrel_error_budget_remaining_ratio": 1,
+    "kestrel_actions_total": 1536,
+    "kestrel_never_refusals_total": 240,
+    "gen_ai_client_inference_duration_seconds": 1200
+   },
+   "bad_errors": [
+    "kestrel_proposals_by_id_total: unbounded label proposal_id (50,000 values)",
+    "total 53,840 series over the budget of 20,000"
+   ]
+  },
+  "T8": {
+   "passed": true,
+   "detail": "no network or process library imported by cookbook_t or appT",
+   "banned_imports": {
+    "opslab.cookbook_t": [],
+    "__main__": []
+   }
+  }
+ },
+ "generated": "2026-12-02 14:14:20 IST",
+ "cpu_s": 0.05
+}

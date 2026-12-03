@@ -1,0 +1,616 @@
+# Hardened production base workloads for the opslab AI SRE reference platform.
+# All image digests below are synthetic 64-hex placeholder digests for schema validation
+# and must be replaced by verified registry digests before cluster admission.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: checkout-service
+  namespace: app-estate
+  labels: {app: checkout-service}
+spec:
+  replicas: 4
+  selector:
+    matchLabels: {app: checkout-service}
+  template:
+    metadata:
+      labels: {app: checkout-service}
+    spec:
+      serviceAccountName: checkout-sa
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        fsGroup: 10001
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: checkout
+          image: registry.kestrel.internal/app/checkout@sha256:2222222222222222222222222222222222222222222222222222222222222201
+          ports: [{name: http, containerPort: 8000}]
+          env:
+            - {name: OTEL_EXPORTER_OTLP_ENDPOINT, value: "http://otel-collector.telemetry.svc.cluster.local:4317"}
+            - {name: DB_HOST, value: "postgres.app-estate.svc.cluster.local"}
+          resources:
+            requests: {cpu: "500m", memory: "512Mi"}
+            limits: {cpu: "1000m", memory: "1Gi"}
+          startupProbe: {httpGet: {path: /healthz, port: 8000}, initialDelaySeconds: 5, periodSeconds: 5, failureThreshold: 12}
+          readinessProbe: {httpGet: {path: /readyz, port: 8000}, periodSeconds: 5, failureThreshold: 3}
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10001
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities: {drop: ["ALL"]}
+            seccompProfile: {type: RuntimeDefault}
+          volumeMounts:
+            - {name: spiffe-workload-api, mountPath: /run/spire/sockets, readOnly: true}
+      volumes:
+        - name: spiffe-workload-api
+          csi:
+            driver: csi.spiffe.io
+            readOnly: true
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: checkout-service
+  namespace: app-estate
+spec:
+  selector: {app: checkout-service}
+  ports: [{name: http, port: 8000, targetPort: 8000}]
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: postgres
+  namespace: app-estate
+  labels: {app: postgres}
+spec:
+  serviceName: postgres
+  replicas: 3
+  selector:
+    matchLabels: {app: postgres}
+  template:
+    metadata:
+      labels: {app: postgres}
+    spec:
+      serviceAccountName: postgres-sa
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 999
+        fsGroup: 999
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: postgres
+          image: registry.kestrel.internal/data/postgres@sha256:2222222222222222222222222222222222222222222222222222222222222202
+          ports: [{name: pg, containerPort: 5432}]
+          resources:
+            requests: {cpu: "1000m", memory: "2Gi"}
+            limits: {cpu: "2000m", memory: "4Gi"}
+          startupProbe: {tcpSocket: {port: 5432}, initialDelaySeconds: 10, periodSeconds: 5, failureThreshold: 18}
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 999
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities: {drop: ["ALL"]}
+            seccompProfile: {type: RuntimeDefault}
+          volumeMounts:
+            - {name: spiffe-workload-api, mountPath: /run/spire/sockets, readOnly: true}
+      volumes:
+        - name: spiffe-workload-api
+          csi:
+            driver: csi.spiffe.io
+            readOnly: true
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgres
+  namespace: app-estate
+spec:
+  selector: {app: postgres}
+  ports: [{name: pg, port: 5432, targetPort: 5432}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: otel-collector
+  namespace: telemetry
+  labels: {app: otel-collector}
+spec:
+  replicas: 3
+  selector:
+    matchLabels: {app: otel-collector}
+  template:
+    metadata:
+      labels: {app: otel-collector}
+    spec:
+      serviceAccountName: telemetry-sa
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10002
+        fsGroup: 10002
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: otel-collector
+          image: registry.kestrel.internal/obs/otel-collector@sha256:2222222222222222222222222222222222222222222222222222222222222203
+          ports: [{name: otlp-grpc, containerPort: 4317}]
+          resources:
+            requests: {cpu: "500m", memory: "1Gi"}
+            limits: {cpu: "1500m", memory: "2Gi"}
+          startupProbe: {httpGet: {path: /, port: 13133}, initialDelaySeconds: 5, periodSeconds: 5, failureThreshold: 12}
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10002
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities: {drop: ["ALL"]}
+            seccompProfile: {type: RuntimeDefault}
+          volumeMounts:
+            - {name: spiffe-workload-api, mountPath: /run/spire/sockets, readOnly: true}
+      volumes:
+        - name: spiffe-workload-api
+          csi:
+            driver: csi.spiffe.io
+            readOnly: true
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: otel-collector
+  namespace: telemetry
+spec:
+  selector: {app: otel-collector}
+  ports: [{name: otlp-grpc, port: 4317, targetPort: 4317}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: context-builder
+  namespace: agent-control-plane
+  labels: {app: context-builder}
+spec:
+  replicas: 3
+  selector:
+    matchLabels: {app: context-builder}
+  template:
+    metadata:
+      labels: {app: context-builder}
+    spec:
+      serviceAccountName: context-builder-sa
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10003
+        fsGroup: 10003
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: context-builder
+          image: registry.kestrel.internal/opslab/context-builder@sha256:2222222222222222222222222222222222222222222222222222222222222204
+          ports: [{name: http, containerPort: 8081}]
+          env:
+            - {name: OTEL_EXPORTER_OTLP_ENDPOINT, value: "http://otel-collector.telemetry.svc.cluster.local:4317"}
+          resources:
+            requests: {cpu: "500m", memory: "1Gi"}
+            limits: {cpu: "1000m", memory: "2Gi"}
+          startupProbe: {httpGet: {path: /healthz, port: 8081}, initialDelaySeconds: 5, periodSeconds: 5, failureThreshold: 12}
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10003
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities: {drop: ["ALL"]}
+            seccompProfile: {type: RuntimeDefault}
+          volumeMounts:
+            - {name: spiffe-workload-api, mountPath: /run/spire/sockets, readOnly: true}
+      volumes:
+        - name: spiffe-workload-api
+          csi:
+            driver: csi.spiffe.io
+            readOnly: true
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: context-builder
+  namespace: agent-control-plane
+spec:
+  selector: {app: context-builder}
+  ports: [{name: http, port: 8081, targetPort: 8081}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: model-gateway
+  namespace: agent-control-plane
+  labels: {app: model-gateway}
+spec:
+  replicas: 3
+  selector:
+    matchLabels: {app: model-gateway}
+  template:
+    metadata:
+      labels: {app: model-gateway}
+    spec:
+      serviceAccountName: model-gateway-sa
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10004
+        fsGroup: 10004
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: model-gateway
+          image: registry.kestrel.internal/opslab/model-gateway@sha256:2222222222222222222222222222222222222222222222222222222222222205
+          ports: [{name: http, containerPort: 8080}]
+          env:
+            - {name: OTEL_EXPORTER_OTLP_ENDPOINT, value: "http://otel-collector.telemetry.svc.cluster.local:4317"}
+            - {name: INFERENCE_POOL_URL, value: "http://vllm-pool.inference-gpu.svc.cluster.local:8000"}
+          resources:
+            requests: {cpu: "500m", memory: "1Gi"}
+            limits: {cpu: "1000m", memory: "2Gi"}
+          startupProbe: {httpGet: {path: /healthz, port: 8080}, initialDelaySeconds: 5, periodSeconds: 5, failureThreshold: 12}
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10004
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities: {drop: ["ALL"]}
+            seccompProfile: {type: RuntimeDefault}
+          volumeMounts:
+            - {name: spiffe-workload-api, mountPath: /run/spire/sockets, readOnly: true}
+      volumes:
+        - name: spiffe-workload-api
+          csi:
+            driver: csi.spiffe.io
+            readOnly: true
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: model-gateway
+  namespace: agent-control-plane
+spec:
+  selector: {app: model-gateway}
+  ports: [{name: http, port: 8080, targetPort: 8080}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: agent-runtime
+  namespace: agent-control-plane
+  labels: {app: agent-runtime}
+spec:
+  replicas: 4
+  selector:
+    matchLabels: {app: agent-runtime}
+  template:
+    metadata:
+      labels: {app: agent-runtime}
+    spec:
+      serviceAccountName: agent-runtime-sa
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10005
+        fsGroup: 10005
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: agent-runtime
+          image: registry.kestrel.internal/opslab/agent-runtime@sha256:2222222222222222222222222222222222222222222222222222222222222206
+          ports: [{name: http, containerPort: 8083}]
+          env:
+            - {name: MODEL_GATEWAY_URL, value: "http://model-gateway.agent-control-plane.svc.cluster.local:8080"}
+            - {name: CONTEXT_BUILDER_URL, value: "http://context-builder.agent-control-plane.svc.cluster.local:8081"}
+            - {name: TOOL_PROXY_URL, value: "http://tool-proxy.governance.svc.cluster.local:8082"}
+            - {name: OTEL_EXPORTER_OTLP_ENDPOINT, value: "http://otel-collector.telemetry.svc.cluster.local:4317"}
+          resources:
+            requests: {cpu: "1000m", memory: "1Gi"}
+            limits: {cpu: "2000m", memory: "2Gi"}
+          startupProbe: {httpGet: {path: /healthz, port: 8083}, initialDelaySeconds: 10, periodSeconds: 5, failureThreshold: 14}
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10005
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities: {drop: ["ALL"]}
+            seccompProfile: {type: RuntimeDefault}
+          volumeMounts:
+            - {name: spiffe-workload-api, mountPath: /run/spire/sockets, readOnly: true}
+      volumes:
+        - name: spiffe-workload-api
+          csi:
+            driver: csi.spiffe.io
+            readOnly: true
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: agent-runtime
+  namespace: agent-control-plane
+spec:
+  selector: {app: agent-runtime}
+  ports: [{name: http, port: 8083, targetPort: 8083}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tool-proxy
+  namespace: governance
+  labels: {app: tool-proxy}
+spec:
+  replicas: 3
+  selector:
+    matchLabels: {app: tool-proxy}
+  template:
+    metadata:
+      labels: {app: tool-proxy}
+    spec:
+      serviceAccountName: tool-proxy-sa
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10006
+        fsGroup: 10006
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: tool-proxy
+          image: registry.kestrel.internal/opslab/tool-proxy@sha256:2222222222222222222222222222222222222222222222222222222222222207
+          ports: [{name: http, containerPort: 8082}]
+          env:
+            - {name: SWITCH_URL, value: "http://switch-controller.governance.svc.cluster.local:8090"}
+            - {name: APPROVAL_DESK_URL, value: "http://approval-desk.governance.svc.cluster.local:8085"}
+            - {name: ACTION_RECORD_SINK_URL, value: "http://action-record-sink.governance.svc.cluster.local:8095"}
+          resources:
+            requests: {cpu: "500m", memory: "512Mi"}
+            limits: {cpu: "1000m", memory: "1Gi"}
+          startupProbe: {httpGet: {path: /healthz, port: 8082}, initialDelaySeconds: 5, periodSeconds: 5, failureThreshold: 12}
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10006
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities: {drop: ["ALL"]}
+            seccompProfile: {type: RuntimeDefault}
+          volumeMounts:
+            - {name: spiffe-workload-api, mountPath: /run/spire/sockets, readOnly: true}
+      volumes:
+        - name: spiffe-workload-api
+          csi:
+            driver: csi.spiffe.io
+            readOnly: true
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tool-proxy
+  namespace: governance
+spec:
+  selector: {app: tool-proxy}
+  ports: [{name: http, port: 8082, targetPort: 8082}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: approval-desk
+  namespace: governance
+  labels: {app: approval-desk}
+spec:
+  replicas: 3
+  selector:
+    matchLabels: {app: approval-desk}
+  template:
+    metadata:
+      labels: {app: approval-desk}
+    spec:
+      serviceAccountName: approval-desk-sa
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10007
+        fsGroup: 10007
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: approval-desk
+          image: registry.kestrel.internal/opslab/approval-desk@sha256:2222222222222222222222222222222222222222222222222222222222222208
+          ports: [{name: http, containerPort: 8085}]
+          env:
+            - {name: ACTION_RECORD_SINK_URL, value: "http://action-record-sink.governance.svc.cluster.local:8095"}
+          resources:
+            requests: {cpu: "500m", memory: "512Mi"}
+            limits: {cpu: "1000m", memory: "1Gi"}
+          startupProbe: {httpGet: {path: /healthz, port: 8085}, initialDelaySeconds: 5, periodSeconds: 5, failureThreshold: 12}
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10007
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities: {drop: ["ALL"]}
+            seccompProfile: {type: RuntimeDefault}
+          volumeMounts:
+            - {name: spiffe-workload-api, mountPath: /run/spire/sockets, readOnly: true}
+      volumes:
+        - name: spiffe-workload-api
+          csi:
+            driver: csi.spiffe.io
+            readOnly: true
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: approval-desk
+  namespace: governance
+spec:
+  selector: {app: approval-desk}
+  ports: [{name: http, port: 8085, targetPort: 8085}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: switch-controller
+  namespace: governance
+  labels: {app: switch-controller}
+spec:
+  replicas: 3
+  selector:
+    matchLabels: {app: switch-controller}
+  template:
+    metadata:
+      labels: {app: switch-controller}
+    spec:
+      serviceAccountName: switch-operator
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10008
+        fsGroup: 10008
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: switch-controller
+          image: registry.kestrel.internal/opslab/switch-controller@sha256:2222222222222222222222222222222222222222222222222222222222222209
+          ports: [{name: http, containerPort: 8090}]
+          env:
+            - {name: ACTION_RECORD_SINK_URL, value: "http://action-record-sink.governance.svc.cluster.local:8095"}
+          resources:
+            requests: {cpu: "250m", memory: "256Mi"}
+            limits: {cpu: "500m", memory: "512Mi"}
+          startupProbe: {httpGet: {path: /healthz, port: 8090}, initialDelaySeconds: 5, periodSeconds: 5, failureThreshold: 10}
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10008
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities: {drop: ["ALL"]}
+            seccompProfile: {type: RuntimeDefault}
+          volumeMounts:
+            - {name: spiffe-workload-api, mountPath: /run/spire/sockets, readOnly: true}
+      volumes:
+        - name: spiffe-workload-api
+          csi:
+            driver: csi.spiffe.io
+            readOnly: true
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: switch-controller
+  namespace: governance
+spec:
+  selector: {app: switch-controller}
+  ports: [{name: http, port: 8090, targetPort: 8090}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: action-record-sink
+  namespace: governance
+  labels: {app: action-record-sink}
+spec:
+  replicas: 3
+  selector:
+    matchLabels: {app: action-record-sink}
+  template:
+    metadata:
+      labels: {app: action-record-sink}
+    spec:
+      serviceAccountName: action-record-sa
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10009
+        fsGroup: 10009
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: action-record-sink
+          image: registry.kestrel.internal/opslab/action-record-sink@sha256:2222222222222222222222222222222222222222222222222222222222222210
+          ports: [{name: http, containerPort: 8095}]
+          resources:
+            requests: {cpu: "500m", memory: "512Mi"}
+            limits: {cpu: "1000m", memory: "1Gi"}
+          startupProbe: {httpGet: {path: /healthz, port: 8095}, initialDelaySeconds: 5, periodSeconds: 5, failureThreshold: 12}
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10009
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities: {drop: ["ALL"]}
+            seccompProfile: {type: RuntimeDefault}
+          volumeMounts:
+            - {name: spiffe-workload-api, mountPath: /run/spire/sockets, readOnly: true}
+      volumes:
+        - name: spiffe-workload-api
+          csi:
+            driver: csi.spiffe.io
+            readOnly: true
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: action-record-sink
+  namespace: governance
+spec:
+  selector: {app: action-record-sink}
+  ports: [{name: http, port: 8095, targetPort: 8095}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vllm-pool
+  namespace: inference-gpu
+  labels: {app: vllm-pool}
+spec:
+  replicas: 2
+  selector:
+    matchLabels: {app: vllm-pool}
+  template:
+    metadata:
+      labels: {app: vllm-pool}
+    spec:
+      serviceAccountName: inference-sa
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10010
+        fsGroup: 10010
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: vllm
+          image: registry.kestrel.internal/inference/vllm-openai@sha256:2222222222222222222222222222222222222222222222222222222222222211
+          ports: [{name: http, containerPort: 8000}]
+          resources:
+            requests: {cpu: "2000m", memory: "8Gi"}
+            limits: {cpu: "4000m", memory: "16Gi"}
+          startupProbe: {httpGet: {path: /health, port: 8000}, initialDelaySeconds: 30, periodSeconds: 10, failureThreshold: 24}
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10010
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities: {drop: ["ALL"]}
+            seccompProfile: {type: RuntimeDefault}
+          volumeMounts:
+            - {name: spiffe-workload-api, mountPath: /run/spire/sockets, readOnly: true}
+      volumes:
+        - name: spiffe-workload-api
+          csi:
+            driver: csi.spiffe.io
+            readOnly: true
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: vllm-pool
+  namespace: inference-gpu
+spec:
+  selector: {app: vllm-pool}
+  ports: [{name: http, port: 8000, targetPort: 8000}]
+---
+apiVersion: external-secrets.io/v1beta1
+kind: ExternalSecret
+metadata:
+  name: model-provider-credentials
+  namespace: agent-control-plane
+spec:
+  refreshInterval: 15m
+  secretStoreRef:
+    name: kestrel-vault-store
+    kind: ClusterSecretStore
+  target:
+    name: model-provider-runtime-secret
+    creationPolicy: Owner
+  data:
+    - secretKey: gateway_upstream_key
+      remoteRef:
+        key: kestrel/prod/opslab/model-gateway
+        property: upstream_key

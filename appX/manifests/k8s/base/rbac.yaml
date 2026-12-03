@@ -1,0 +1,78 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: agent-runtime-sa, namespace: agent-control-plane}
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: tool-proxy-sa, namespace: governance}
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: approval-desk-sa, namespace: governance}
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: switch-operator, namespace: governance}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: {name: agent-runtime-propose-only, namespace: agent-control-plane}
+rules:
+  - apiGroups: ["opslab.kestrel.io"]
+    resources: ["proposals"]
+    verbs: ["create", "get", "list", "watch"]
+  - apiGroups: [""]
+    resources: ["pods", "services", "events"]
+    verbs: ["get", "list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: agent-runtime-propose-only-binding, namespace: agent-control-plane}
+subjects:
+  - kind: ServiceAccount
+    name: agent-runtime-sa
+    namespace: agent-control-plane
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: agent-runtime-propose-only
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: {name: switch-operator-role, namespace: governance}
+rules:
+  - apiGroups: ["opslab.kestrel.io"]
+    resources: ["switches"]
+    verbs: ["get", "list", "watch", "update", "patch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: switch-operator-binding, namespace: governance}
+subjects:
+  - kind: ServiceAccount
+    name: switch-operator
+    namespace: governance
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: switch-operator-role
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: {name: approval-desk-role, namespace: governance}
+rules:
+  - apiGroups: ["opslab.kestrel.io"]
+    resources: ["approvals"]
+    verbs: ["create", "get", "list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: approval-desk-binding, namespace: governance}
+subjects:
+  - kind: ServiceAccount
+    name: approval-desk-sa
+    namespace: governance
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: approval-desk-role

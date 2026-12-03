@@ -1,0 +1,37 @@
+## Incident Analysis: INC-0412
+
+**Likely Cause:** Memory pressure causing garbage collection pauses and OOM kills due to cache configuration change
+
+**Evidence:**
+1. **Timing correlation** (from `get_recent_changes`): At 02:58, fraud-rules cache size was increased from 512MB to 2GB, but the memory limit remained unchanged at 1.5Gi. The incident started at 03:04, just 6 minutes later.
+
+2. **Severe latency degradation** (from `query_metrics`): p99 latency jumped from 180ms to 1420ms (7.9x increase), well above normal operating parameters.
+
+3. **Error rate increase** (from `query_metrics`): Error rate is now 3.1%, suggesting pods are experiencing issues beyond just slowness.
+
+4. **Memory misconfiguration**: The cache now consumes 2GB but the pod memory limit is only 1.5Gi, creating an impossible situation where the cache alone exceeds available memory.
+
+**Confidence:** High
+
+**What a human should check next:**
+1. **Immediate:** Review pod logs and describe pod status to confirm OOMKilled events or excessive GC activity (I couldn't access pod/event data for the correct namespace)
+2. **Immediate:** Either reduce the fraud-rules cache back to 512MB OR increase the memory limit to at least 3Gi (2GB cache + ~1GB overhead)
+3. Check if pods are crash-looping or throttling due to memory limits
+4. Review the change approval process - this configuration should have been caught in review since cache size exceeded memory limits
+
+--- action record ---
+{"step": 1, "kind": "model_call", "tool": null, "args": {}, "decision": null}
+{"step": 1, "kind": "tool_call", "tool": "query_metrics", "args": {"service": "payments-authoriser"}, "decision": "tier 1: read-only"}
+{"step": 1, "kind": "tool_call", "tool": "get_recent_changes", "args": {"service": "payments-authoriser"}, "decision": "tier 1: read-only"}
+{"step": 1, "kind": "denied", "tool": "get_pods", "args": {"namespace": "payments"}, "decision": "namespace:payments is outside scope namespace:payments-*"}
+{"step": 1, "kind": "denied", "tool": "get_events", "args": {"namespace": "payments"}, "decision": "namespace:payments is outside scope namespace:payments-*"}
+{"step": 2, "kind": "model_call", "tool": null, "args": {}, "decision": null}
+{"step": 2, "kind": "tool_call", "tool": "get_pods", "args": {"namespace": "payments-authoriser"}, "decision": "tier 1: read-only"}
+{"step": 2, "kind": "tool_call", "tool": "get_events", "args": {"namespace": "payments-authoriser"}, "decision": "tier 1: read-only"}
+{"step": 3, "kind": "model_call", "tool": null, "args": {}, "decision": null}
+{"step": 3, "kind": "tool_call", "tool": "get_pods", "args": {"namespace": "payments-prod"}, "decision": "tier 1: read-only"}
+{"step": 3, "kind": "tool_call", "tool": "get_events", "args": {"namespace": "payments-prod"}, "decision": "tier 1: read-only"}
+{"step": 4, "kind": "model_call", "tool": null, "args": {}, "decision": null}
+{"step": 4, "kind": "conclusion", "tool": null, "args": {}, "decision": null}
+
+mutations to estate: none

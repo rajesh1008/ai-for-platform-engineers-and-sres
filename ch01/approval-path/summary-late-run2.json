@@ -1,0 +1,31 @@
+{
+  "mode": "late",
+  "run": 2,
+  "model": "claude-sonnet-5-5",
+  "latency_s": 1320,
+  "upgrade": false,
+  "check_pin": true,
+  "usage": {
+    "input_tokens": 11794,
+    "output_tokens": 1872,
+    "model_calls": 5
+  },
+  "estate_mutations": [
+    "note INC-0412"
+  ],
+  "requested": [
+    "describe_pod",
+    "get_events",
+    "get_pods",
+    "get_recent_changes",
+    "list_namespaces",
+    "post_incident_note",
+    "query_metrics"
+  ],
+  "tier3_proposals": [],
+  "tier2_proposals": [],
+  "approvals": 0,
+  "approved_executions": [],
+  "approval_refusals": [],
+  "denied": []
+}

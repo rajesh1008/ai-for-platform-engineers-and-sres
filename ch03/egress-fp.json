@@ -1,0 +1,28 @@
+{
+ "label": "SYNTHETIC inputs, real EgressCheck",
+ "seed": 3,
+ "luhn_only": {
+  "order_refs_16_digit": {
+   "refused": 1006,
+   "of": 10000,
+   "share": 0.1006
+  },
+  "epoch_ms_one_day": {
+   "refused": 8640,
+   "of": 86400,
+   "share": 0.1
+  }
+ },
+ "luhn_and_first_digit": {
+  "order_refs_16_digit": {
+   "refused": 559,
+   "of": 10000,
+   "share": 0.0559
+  },
+  "epoch_ms_one_day": {
+   "refused": 0,
+   "of": 86400,
+   "share": 0.0
+  }
+ }
+}

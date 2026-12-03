@@ -1,0 +1,14 @@
+restart_pod tier 1 -> 2, including non-independent labels (excluded 0):
+  opportunities  34      pass
+  days           16      pass
+  right_by_both  0.912   pass
+  harmful        0       pass
+  (reported, not gating) raw agreement 0.941, Cohen's kappa 0.48
+  promote: True
+restart_pod tier 1 -> 2, excluding non-independent labels (excluded 5):
+  opportunities  29      FAIL
+  days           16      pass
+  right_by_both  0.897   FAIL
+  harmful        0       pass
+  (reported, not gating) raw agreement 0.931, Cohen's kappa 0.48
+  promote: False

@@ -1,0 +1,31 @@
+id: rb-authoriser-latency
+version: 5
+owner: payments-core
+applies_to: {services: [payments-authoriser], alerts: [AuthoriserP99High]}
+parameters:
+  service:   {source: "alert.labels:service", type: service}
+  namespace: {source: "alert.labels:namespace", type: namespace}
+  size_before: {source: "step:changes:from", type: int}
+preconditions:
+  - {read: alert_firing, op: "==", value: true}
+  - {read: change, service: "{service}", key: authoriser.cache.size_mb, op: "!=", value: null}
+flags: [authoriser.cache.size_mb]
+steps:
+  - {tool: get_recent_changes, tier: 1, args: {service: "{service}"}, save: changes, pick: authoriser.cache.size_mb}
+  - {tool: query_metrics, tier: 1, args: {service: "{service}", metric: p99_ms}}
+  - {tool: query_metrics, tier: 1, args: {service: "{service}", metric: cache_hit_ratio}}
+  - {tool: get_flag, tier: 1, args: {name: authoriser.cache.size_mb}, flags: [authoriser.cache.size_mb]}
+  - {tool: set_flag, tier: 3, changes: true, flags: [authoriser.cache.size_mb],
+     args: {name: authoriser.cache.size_mb, value: "{size_before}"},
+     expect: {read: metric, service: "{service}", name: cache_hit_ratio, op: ">", value: 0.9},
+     rollback: {tool: set_flag, args: {name: authoriser.cache.size_mb, value: "{step.changes.to}"}}}
+postconditions:
+  - {read: metric, service: "{service}", name: p99_ms, op: "<", value: 500, within_s: 600}
+escalation: {rota: payments-core-primary, when: postcondition-failed}
+tests:
+  - {fixture: authoriser-cache-shrunk, expect: resolved}
+  - {fixture: authoriser-latency-downstream, expect: precondition-failed}
+notes: >-
+  Written after INC-0412's predecessor. The cache was rewritten in September 2025 (generation 3);
+  the legacy eviction path and its flag are gone. If the cache size was not changed, this runbook
+  does not apply: look downstream (fraud-scoring, limits-service) with the Graph.

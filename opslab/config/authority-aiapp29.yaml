@@ -1,0 +1,22 @@
+# Chapter 29: the AI-application lines of Kestrel's Authority Matrix (Signature 26, proposed).
+# Tiers: 1 observe, 2 propose, 3 act with approval, 4 act within a Bound.
+# compensable: true names the compensation; compensable: false is a PIVOT (Chapter 26 / Signature 25): it runs last, only with a
+# person's approval digest bound to the state it was approved against, and a failure after it escalates, never compensates.
+actions:
+  read_slis_and_spans:        {tier: 1, agent: true,  compensable: true,  bound: "read-only"}
+  run_stratified_evaluation:  {tier: 1, agent: true,  compensable: true,  bound: "read-only; evaluation set is not modified"}
+  propose_embedding_fix:      {tier: 2, agent: true,  compensable: true,  bound: "a Proposal only; no writes"}
+  propose_memory_write:       {tier: 2, agent: true,  compensable: true,  bound: "quarantine until a person or the user confirms; provenance from retrieved documents and tool outputs never written automatically"}
+  set_query_encoder_version:  {tier: 4, agent: true,  compensable: true,  compensation: "set it back to the previous version", bound: "version must equal the index manifest"}
+  publish_index_batch:        {tier: 4, agent: true,  compensable: true,  compensation: "do not publish; the previous index remains the alias", bound: "freshness, completeness and contract checks; one embedding version per index"}
+  build_index_version:        {tier: 4, agent: true,  compensable: true,  compensation: "drop the unused side index", bound: "built beside the live index; not aliased until the stratified gate passes"}
+  move_index_alias:           {tier: 4, agent: true,  compensable: true,  compensation: "move the alias back", bound: "stratified evaluation gate passed; previous version retained"}
+  delete_index_version:       {tier: 3, agent: true,  compensable: false, requires: [approval_digest, soak_gate], bound: "alias at the new version for at least 168 h; digest bound to the evaluation report; failure escalates"}
+  issue_refund:               {tier: 3, agent: true,  compensable: true,  compensation: "reverse the refund if the payment provider still allows it", bound_gbp: 50, bound: "at most £50; a Proposal and a person's approval above that"}
+  write_long_term_memory:     {tier: 2, agent: true,  compensable: true,  compensation: "delete the record", bound: "user- or person-confirmed only when provenance is a tool output or a retrieved document"}
+  erase_subject:              {tier: 3, agent: true,  compensable: false, requires: [approval_digest], bound: "erasure covers the store and every embedding index that holds a vector of the subject; verified empty in both; failure escalates"}
+  enable_content_capture:     {tier: 3, agent: false, compensable: true,  requires: [redaction, named_environment], bound: "OTEL_INSTRUMENTATION_GENAI_CAPTURE_CONTENT set only in a named environment; redaction on; content never captured unredacted"}
+  approve_pivot:              {tier: 3, agent: false, compensable: true,  who: "the owning team's application or data owner; binds to the evaluation-report digest"}
+  engage_switch:              {tier: 1, agent: false, compensable: true,  who: "any on-call human; scopes: application, embedding pipeline, index, model version, campaign"}
+  release_switch:             {tier: 3, agent: false, compensable: true,  who: "whoever owns the scope"}
+never: [widen_own_bound, release_switch_as_agent, approve_own_pivot, evaluate_own_release, capture_content_unredacted, write_retrieved_content_to_memory, delete_index_without_soak]

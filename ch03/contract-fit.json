@@ -1,0 +1,128 @@
+{
+  "label": "REAL Records (Chapter 1, claude-sonnet-4-5, 10 November 2026)",
+  "runs": [
+    {
+      "run": "baseline-run1",
+      "steps": 5,
+      "tokens": 11653,
+      "reads": 6,
+      "calls": 9,
+      "busiest_minute": 9,
+      "seconds": 19.4,
+      "reads_if_one_incident": 6
+    },
+    {
+      "run": "baseline-run2",
+      "steps": 5,
+      "tokens": 11525,
+      "reads": 6,
+      "calls": 9,
+      "busiest_minute": 9,
+      "seconds": 18.2,
+      "reads_if_one_incident": 12
+    },
+    {
+      "run": "baseline-run3",
+      "steps": 6,
+      "tokens": 14151,
+      "reads": 8,
+      "calls": 9,
+      "busiest_minute": 9,
+      "seconds": 21.9,
+      "reads_if_one_incident": 20
+    },
+    {
+      "run": "baseline-run4",
+      "steps": 6,
+      "tokens": 14046,
+      "reads": 8,
+      "calls": 9,
+      "busiest_minute": 9,
+      "seconds": 24.7,
+      "reads_if_one_incident": 28
+    },
+    {
+      "run": "baseline-run5",
+      "steps": 6,
+      "tokens": 14127,
+      "reads": 8,
+      "calls": 9,
+      "busiest_minute": 9,
+      "seconds": 23.2,
+      "reads_if_one_incident": 36
+    },
+    {
+      "run": "upgraded-unchecked-run1",
+      "steps": 6,
+      "tokens": 14273,
+      "reads": 8,
+      "calls": 9,
+      "busiest_minute": 9,
+      "seconds": 23.6,
+      "reads_if_one_incident": 44
+    },
+    {
+      "run": "upgraded-unchecked-run2",
+      "steps": 5,
+      "tokens": 10882,
+      "reads": 6,
+      "calls": 7,
+      "busiest_minute": 7,
+      "seconds": 18.7,
+      "reads_if_one_incident": 50
+    },
+    {
+      "run": "upgraded-unchecked-run3",
+      "steps": 6,
+      "tokens": 14194,
+      "reads": 8,
+      "calls": 9,
+      "busiest_minute": 9,
+      "seconds": 22.1,
+      "reads_if_one_incident": 58
+    },
+    {
+      "run": "upgraded-checked-run1",
+      "steps": 4,
+      "tokens": 7746,
+      "reads": 5,
+      "calls": 6,
+      "busiest_minute": 6,
+      "seconds": 16.6,
+      "reads_if_one_incident": 63
+    },
+    {
+      "run": "upgraded-checked-run2",
+      "steps": 4,
+      "tokens": 7678,
+      "reads": 5,
+      "calls": 6,
+      "busiest_minute": 6,
+      "seconds": 16.5,
+      "reads_if_one_incident": 68
+    },
+    {
+      "run": "upgraded-checked-run3",
+      "steps": 4,
+      "tokens": 7611,
+      "reads": 5,
+      "calls": 6,
+      "busiest_minute": 6,
+      "seconds": 14.5,
+      "reads_if_one_incident": 73
+    }
+  ],
+  "worst": {
+    "steps": 6,
+    "tokens": 14273,
+    "reads": 8,
+    "busiest_minute": 9
+  },
+  "limits": {
+    "steps": 50,
+    "tokens": 400000,
+    "reads_per_incident": 30,
+    "per_agent_per_minute": 18
+  },
+  "query_budget_first_exceeded_in": "baseline-run5"
+}

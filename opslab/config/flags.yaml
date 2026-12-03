@@ -1,0 +1,9 @@
+# The flag service's registry as the Runbook Library sees it (Chapter 5 lab; synthetic).
+# Retired flags still accept writes for a grace period and do nothing: that is the trap.
+flags:
+  authoriser.cache.legacy_eviction: {state: retired, retired: 2025-09-08, by: cache rewrite (generation 3)}
+  authoriser.cache.prewarm_v1:      {state: retired, retired: 2025-09-08, by: cache rewrite (generation 3)}
+  authoriser.cache.size_mb:         {state: live, value: 2048}
+  authoriser.cache.prewarm:         {state: live, value: false}
+  fx.rates.fallback_provider:       {state: live, value: false}
+  limits.burst_multiplier:          {state: live, value: 2}

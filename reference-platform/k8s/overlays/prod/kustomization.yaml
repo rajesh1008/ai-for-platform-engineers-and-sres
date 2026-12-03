@@ -1,0 +1,8 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../base
+  - gpu-inference-pool.yaml
+commonLabels:
+  opslab.kestrel.io/environment: production
+  opslab.kestrel.io/gitops-managed: "true"

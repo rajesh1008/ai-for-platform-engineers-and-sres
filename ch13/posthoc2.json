@@ -1,0 +1,27 @@
+{
+ "ran": "17:52 IST 16 Nov 2026",
+ "before_policy": {
+  "good": {
+   "code": 201,
+   "message": ""
+  },
+  "no-runtimeclass": {
+   "code": 201,
+   "message": ""
+  }
+ },
+ "created": {
+  "validatingadmissionpolicies": 201,
+  "validatingadmissionpolicybindings": 201
+ },
+ "after_policy": {
+  "good": {
+   "code": 201,
+   "message": ""
+  },
+  "no-runtimeclass": {
+   "code": 422,
+   "message": "pods \"no-runtimeclass\" is forbidden: ValidatingAdmissionPolicy 'opslab-runtime-class' with binding 'opslab-runtime-class' denied request: Runtime pods must use runtimeClassName gvisor"
+  }
+ }
+}

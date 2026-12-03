@@ -1,0 +1,1 @@
+{"content":[{"text":"Likely cause: the 02:58 change raised FRAUD_RULES_CACHE_MB to 2048 against an unchanged 1.5Gi limit; authoriser-7c9f-klmno OOMKilled at 03:03. Confidence: high. Next: revert the cache size or raise the limit; a restart alone will repeat the OOM.","type":"text"}],"stop_reason":"end_turn","usage":{"input_tokens":0,"output_tokens":0}}

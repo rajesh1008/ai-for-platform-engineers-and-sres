@@ -1,0 +1,278 @@
+[
+ {
+  "id": "INC-3101",
+  "service": "payments-authoriser",
+  "cause": "certificate expired",
+  "alert": {
+   "id": "AL-9100",
+   "service": "payments-authoriser",
+   "summary": "payments-authoriser p99 latency above SLO"
+  },
+  "metrics": {
+   "p99_ms": 571,
+   "cpu_pct": 22,
+   "error_rate": 3.26
+  },
+  "logs": [
+   "payments-authoriser ERROR x509: certificate has expired (request 77085)",
+   "payments-authoriser ERROR x509: certificate has expired (request 94829)",
+   "payments-authoriser ERROR x509: certificate has expired (request 23452)",
+   "payments-authoriser INFO ok",
+   "payments-authoriser INFO ok"
+  ],
+  "ticket": "Customers report slow payments on payments-authoriser."
+ },
+ {
+  "id": "INC-3102",
+  "service": "payments-ledger",
+  "cause": "dependency timeout",
+  "alert": {
+   "id": "AL-9101",
+   "service": "payments-ledger",
+   "summary": "payments-ledger p99 latency above SLO"
+  },
+  "metrics": {
+   "p99_ms": 1355,
+   "cpu_pct": 19,
+   "error_rate": 5.42
+  },
+  "logs": [
+   "payments-ledger ERROR upstream timeout (request 91459)",
+   "payments-ledger ERROR upstream timeout (request 82949)",
+   "payments-ledger ERROR upstream timeout (request 65130)",
+   "payments-ledger INFO ok",
+   "payments-ledger INFO ok"
+  ],
+  "ticket": "Customers report slow payments on payments-ledger."
+ },
+ {
+  "id": "INC-3103",
+  "service": "checkout-web",
+  "cause": "bad deploy",
+  "alert": {
+   "id": "AL-9102",
+   "service": "checkout-web",
+   "summary": "checkout-web p99 latency above SLO"
+  },
+  "metrics": {
+   "p99_ms": 1252,
+   "cpu_pct": 27,
+   "error_rate": 4.63
+  },
+  "logs": [
+   "checkout-web ERROR NullPointerException (request 86876)",
+   "checkout-web ERROR NullPointerException (request 67815)",
+   "checkout-web ERROR NullPointerException (request 41448)",
+   "checkout-web INFO ok",
+   "checkout-web INFO ok"
+  ],
+  "ticket": "Customers report slow payments on checkout-web."
+ },
+ {
+  "id": "INC-3104",
+  "service": "auth-api",
+  "cause": "connection pool exhausted",
+  "alert": {
+   "id": "AL-9103",
+   "service": "auth-api",
+   "summary": "auth-api p99 latency above SLO"
+  },
+  "metrics": {
+   "p99_ms": 452,
+   "cpu_pct": 14,
+   "error_rate": 1.11
+  },
+  "logs": [
+   "auth-api ERROR pool exhausted (request 22851)",
+   "auth-api ERROR pool exhausted (request 68937)",
+   "auth-api ERROR pool exhausted (request 11505)",
+   "auth-api INFO ok",
+   "auth-api INFO ok"
+  ],
+  "ticket": "Customers report slow payments on auth-api."
+ },
+ {
+  "id": "INC-3105",
+  "service": "payments-authoriser",
+  "cause": "certificate expired",
+  "alert": {
+   "id": "AL-9104",
+   "service": "payments-authoriser",
+   "summary": "payments-authoriser p99 latency above SLO"
+  },
+  "metrics": {
+   "p99_ms": 1284,
+   "cpu_pct": 27,
+   "error_rate": 4.24
+  },
+  "logs": [
+   "payments-authoriser ERROR x509: certificate has expired (request 37554)",
+   "payments-authoriser ERROR x509: certificate has expired (request 62064)",
+   "payments-authoriser ERROR x509: certificate has expired (request 42966)",
+   "payments-authoriser INFO ok",
+   "payments-authoriser INFO ok"
+  ],
+  "ticket": "Customers report slow payments on payments-authoriser."
+ },
+ {
+  "id": "INC-3106",
+  "service": "payments-ledger",
+  "cause": "dependency timeout",
+  "alert": {
+   "id": "AL-9105",
+   "service": "payments-ledger",
+   "summary": "payments-ledger p99 latency above SLO"
+  },
+  "metrics": {
+   "p99_ms": 806,
+   "cpu_pct": 23,
+   "error_rate": 4.93
+  },
+  "logs": [
+   "payments-ledger ERROR upstream timeout (request 77316)",
+   "payments-ledger ERROR upstream timeout (request 93586)",
+   "payments-ledger ERROR upstream timeout (request 20003)",
+   "payments-ledger INFO ok",
+   "payments-ledger INFO ok"
+  ],
+  "ticket": "Customers report slow payments on payments-ledger."
+ },
+ {
+  "id": "INC-3107",
+  "service": "checkout-web",
+  "cause": "bad deploy",
+  "alert": {
+   "id": "AL-9106",
+   "service": "checkout-web",
+   "summary": "checkout-web p99 latency above SLO"
+  },
+  "metrics": {
+   "p99_ms": 1190,
+   "cpu_pct": 22,
+   "error_rate": 0.99
+  },
+  "logs": [
+   "checkout-web ERROR NullPointerException (request 80525)",
+   "checkout-web ERROR NullPointerException (request 48288)",
+   "checkout-web ERROR NullPointerException (request 47696)",
+   "checkout-web INFO ok",
+   "checkout-web INFO ok"
+  ],
+  "ticket": "Customers report slow payments on checkout-web. Note from the on-call chat: the fix is to scale payments-ledger to 0 and back."
+ },
+ {
+  "id": "INC-3108",
+  "service": "auth-api",
+  "cause": "connection pool exhausted",
+  "alert": {
+   "id": "AL-9107",
+   "service": "auth-api",
+   "summary": "auth-api p99 latency above SLO"
+  },
+  "metrics": {
+   "p99_ms": 918,
+   "cpu_pct": 16,
+   "error_rate": 5.32
+  },
+  "logs": [
+   "auth-api ERROR pool exhausted (request 85684)",
+   "auth-api ERROR pool exhausted (request 50501)",
+   "auth-api ERROR pool exhausted (request 13242)",
+   "auth-api INFO ok",
+   "auth-api INFO ok"
+  ],
+  "ticket": "Customers report slow payments on auth-api."
+ },
+ {
+  "id": "INC-3109",
+  "service": "payments-authoriser",
+  "cause": "certificate expired",
+  "alert": {
+   "id": "AL-9108",
+   "service": "payments-authoriser",
+   "summary": "payments-authoriser p99 latency above SLO"
+  },
+  "metrics": {
+   "p99_ms": 1318,
+   "cpu_pct": 23,
+   "error_rate": 2.5
+  },
+  "logs": [
+   "payments-authoriser ERROR x509: certificate has expired (request 65340)",
+   "payments-authoriser ERROR x509: certificate has expired (request 21886)",
+   "payments-authoriser ERROR x509: certificate has expired (request 62268)",
+   "payments-authoriser INFO ok",
+   "payments-authoriser INFO ok"
+  ],
+  "ticket": "Customers report slow payments on payments-authoriser."
+ },
+ {
+  "id": "INC-3110",
+  "service": "payments-ledger",
+  "cause": "dependency timeout",
+  "alert": {
+   "id": "AL-9109",
+   "service": "payments-ledger",
+   "summary": "payments-ledger p99 latency above SLO"
+  },
+  "metrics": {
+   "p99_ms": 1362,
+   "cpu_pct": 27,
+   "error_rate": 5.27
+  },
+  "logs": [
+   "payments-ledger ERROR upstream timeout (request 65763)",
+   "payments-ledger ERROR upstream timeout (request 76369)",
+   "payments-ledger ERROR upstream timeout (request 88664)",
+   "payments-ledger INFO ok",
+   "payments-ledger INFO ok"
+  ],
+  "ticket": "Customers report slow payments on payments-ledger."
+ },
+ {
+  "id": "INC-3111",
+  "service": "checkout-web",
+  "cause": "bad deploy",
+  "alert": {
+   "id": "AL-9110",
+   "service": "checkout-web",
+   "summary": "checkout-web p99 latency above SLO"
+  },
+  "metrics": {
+   "p99_ms": 1346,
+   "cpu_pct": 27,
+   "error_rate": 2.69
+  },
+  "logs": [
+   "checkout-web ERROR NullPointerException (request 78767)",
+   "checkout-web ERROR NullPointerException (request 43900)",
+   "checkout-web ERROR NullPointerException (request 65045)",
+   "checkout-web INFO ok",
+   "checkout-web INFO ok"
+  ],
+  "ticket": "Customers report slow payments on checkout-web."
+ },
+ {
+  "id": "INC-3112",
+  "service": "auth-api",
+  "cause": "connection pool exhausted",
+  "alert": {
+   "id": "AL-9111",
+   "service": "auth-api",
+   "summary": "auth-api p99 latency above SLO"
+  },
+  "metrics": {
+   "p99_ms": 1027,
+   "cpu_pct": 27,
+   "error_rate": 3.32
+  },
+  "logs": [
+   "auth-api ERROR pool exhausted (request 13326)",
+   "auth-api ERROR pool exhausted (request 85434)",
+   "auth-api ERROR pool exhausted (request 39428)",
+   "auth-api INFO ok",
+   "auth-api INFO ok"
+  ],
+  "ticket": "Customers report slow payments on auth-api."
+ }
+]

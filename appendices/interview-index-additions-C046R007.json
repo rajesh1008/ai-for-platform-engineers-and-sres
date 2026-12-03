@@ -1,0 +1,120 @@
+{
+ "rows": [
+  {
+   "appendix": "S",
+   "q": 1,
+   "text": "Your team says the platform is 97 per cent ready. What would you ask before agreeing?",
+   "competencies": [
+    "people and process"
+   ]
+  },
+  {
+   "appendix": "S",
+   "q": 2,
+   "text": "A readiness item has no evidence supplied. Is that a fail, a pass or something else, and why does it matter?",
+   "competencies": [
+    "evidence"
+   ]
+  },
+  {
+   "appendix": "S",
+   "q": 3,
+   "text": "How would you stop a readiness review from approving a platform on evidence that was true six months ago?",
+   "competencies": [
+    "evidence"
+   ]
+  },
+  {
+   "appendix": "S",
+   "q": 4,
+   "text": "How many clean executions should an action class have before it is promoted to act within a Bound, and where does the number come from?",
+   "competencies": [
+    "authority"
+   ]
+  },
+  {
+   "appendix": "S",
+   "q": 5,
+   "text": "The Approval Desk gets 12 Proposals an hour and a review takes 6 minutes. Is one reviewer enough?",
+   "competencies": [
+    "authority"
+   ]
+  },
+  {
+   "appendix": "S",
+   "q": 6,
+   "text": "A platform has a correct Authority Matrix, and it still fails the separation-of-duties item. How can that happen?",
+   "competencies": [
+    "authority"
+   ]
+  },
+  {
+   "appendix": "S",
+   "q": 7,
+   "text": "Which readiness items can you automate, and which must a person supply?",
+   "competencies": []
+  },
+  {
+   "appendix": "S",
+   "q": 8,
+   "text": "Your sentinel alarm on a gating checker cries wolf about once every three weeks. Does that block the platform's readiness?",
+   "competencies": []
+  },
+  {
+   "appendix": "T",
+   "q": 1,
+   "text": "Why should you never average the 95th percentiles of several services' latency histograms?",
+   "competencies": []
+  },
+  {
+   "appendix": "T",
+   "q": 2,
+   "text": "A histogram_quantile panel for the 99th percentile shows a flat line at exactly one second. What might be wrong?",
+   "competencies": []
+  },
+  {
+   "appendix": "T",
+   "q": 3,
+   "text": "Explain what rate() does with a counter that resets, and with a series that starts inside the range.",
+   "competencies": [
+    "people and process"
+   ]
+  },
+  {
+   "appendix": "T",
+   "q": 4,
+   "text": "Why can increase() return a fractional number for a counter that only increments by whole numbers?",
+   "competencies": []
+  },
+  {
+   "appendix": "T",
+   "q": 5,
+   "text": "For a 99.9 per cent objective over 30 days, why does a 14.4 burn rate over one hour make sense as a page?",
+   "competencies": [
+    "incident"
+   ]
+  },
+  {
+   "appendix": "T",
+   "q": 6,
+   "text": "In the appendix's simulated incident, the page arrives two minutes before recovery. Is the rule broken?",
+   "competencies": [
+    "incident"
+   ]
+  },
+  {
+   "appendix": "T",
+   "q": 7,
+   "text": "What is the problem with using a request identifier as a metric label, and where does the identifier belong?",
+   "competencies": [
+    "evidence"
+   ]
+  },
+  {
+   "appendix": "T",
+   "q": 8,
+   "text": "A colleague says a query parsed, so it is correct. How do you respond?",
+   "competencies": []
+  }
+ ]
+}

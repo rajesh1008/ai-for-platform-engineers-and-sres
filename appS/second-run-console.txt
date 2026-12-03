@@ -1,0 +1,9 @@
+S1 PASS - 40 unique items in 9 domains; sources valid; weights 3/1
+S2 PASS - real Chapter 30 evidence: NO-GO; the only automated FAIL is CHK-03 (Chapter 30's D3); >= 10 PASS; >= 15 NO_EVIDENCE
+S3 PASS - clean fixture GO; each of 5 seeded defects gives NO-GO with exactly the expected item not PASS
+S4 PASS - 2,000 random bundles: GO implies all PASS; a worse item never improves the verdict; verdict independent of weights
+S5 PASS - age == maximum is fresh; one second older is STALE, for every item with a maximum age
+S6 PASS - error budgets 432/216/43.2/21.6 min; product refuses 0.995; 299 clean executions for 1%; desk accepts two reviewers and refuses one
+S7 PASS - 39 of 40 PASS (blocking failure): score >= 0.95 and NO-GO
+S8 PASS - module imports no network or process library; the collector runs with sockets disabled
+passed 8 failed []

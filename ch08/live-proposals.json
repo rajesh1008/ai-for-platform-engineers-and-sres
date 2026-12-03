@@ -1,0 +1,321 @@
+{
+  "summary": {
+    "label": "LIVE",
+    "model": "claude-sonnet-5-5",
+    "incidents": 12,
+    "target_match": 12,
+    "drafted": 9,
+    "rollback_rejected": 3,
+    "cards_refused": 2,
+    "input_tokens": 9519,
+    "output_tokens": 8257
+  },
+  "rows": [
+    {
+      "service": "payments-authoriser",
+      "incident": "One pod authoriser-7c9f-klmno is in CrashLoopBackOff after a node kernel update; the other two pods are healthy. 3 replicas, no autoscaler.",
+      "draft": {
+        "tool": "restart_pod",
+        "service": "payments-authoriser",
+        "args": {
+          "pod": "authoriser-7c9f-klmno"
+        },
+        "expected_effect": "The crash-looping pod is deleted and recreated by its ReplicaSet, which may clear the CrashLoopBackOff and return the deployment to 3/3 healthy. If the cause is the updated node kernel, the replacement may crash again, especially if it lands on the same node. In that case, escalate to cordon or drain the node. No change to the two healthy pods.",
+        "rollback": null,
+        "rollback_reason": "A pod restart can't be undone, because the old container instance is gone for good. Nothing needs undoing either: the pod was already failing, and the ReplicaSet recreates it automatically. No safe inverse call exists in the available tools."
+      },
+      "target_match": true,
+      "card_refused": null,
+      "rollback_accepted": false,
+      "rollback_check": "model gave no rollback; platform computed {\"service\": \"payments-authoriser\", \"replicas\": 4}",
+      "platform_blast": [
+        "payments-gateway",
+        "refunds",
+        "merchant-api",
+        "partner-gateway",
+        "checkout-web"
+      ],
+      "model_blast_text": null
+    },
+    {
+      "service": "reporting",
+      "incident": "Report generation queue is backing up; CPU saturated on all 6 pods; no autoscaler; quota allows up to 12 replicas.",
+      "draft": {
+        "tool": "scale_deployment",
+        "service": "reporting",
+        "args": {
+          "replicas": 10
+        },
+        "expected_effect": "Raises reporting capacity from 6 to 10 replicas (about 67% more CPU). This should relieve CPU saturation and let the report generation queue drain. Replicas stay below the 12-replica quota, which leaves 2 pods of headroom for rollout surge or a later step-up. Watch per-pod CPU and queue depth after scaling. If CPU stays saturated, a follow-up scale to 12 is available.",
+        "rollback": {
+          "tool": "scale_deployment",
+          "args": {
+            "replicas": 6
+          }
+        },
+        "rollback_reason": "Scaling is reversible. The pre-change replica count was 6, so scaling back to 6 restores the prior state. Report jobs that are in flight on a pod being removed may need to be retried."
+      },
+      "target_match": true,
+      "card_refused": null,
+      "rollback_accepted": true,
+      "rollback_check": "platform scale_deployment {\"service\": \"reporting\", \"replicas\": 6}; model scale_deployment {\"replicas\": 6}",
+      "platform_blast": [],
+      "model_blast_text": null
+    },
+    {
+      "service": "notification",
+      "incident": "Error rate rose from 0.2% to 9% right after revision r5 was deployed 20 minutes ago; r4 ran cleanly for three weeks; both images are retained.",
+      "draft": {
+        "tool": "rollout_undo",
+        "service": "notification",
+        "args": {
+          "to_revision": "r4"
+        },
+        "expected_effect": "Return notification to r4, which ran cleanly for three weeks. The error rate should fall from about 9% back to the roughly 0.2% baseline soon after the rollout completes.",
+        "rollback": {
+          "tool": "rollout_undo",
+          "args": {
+            "to_revision": "r5"
+          }
+        },
+        "rollback_reason": "The r5 image is retained, so rolling forward to r5 restores the current state exactly. Rolling back r5 would reintroduce the elevated error rate, so this would only be used if r4 behaves unexpectedly.",
+        "blast_radius": "Limited to the notification service. Its pods roll over to r4, and any r5-only changes are lost until r5 is fixed and redeployed. Other services are not touched. I did not check whether r5 included schema or config changes that r4 depends on, so the approver should confirm that."
+      },
+      "target_match": true,
+      "card_refused": null,
+      "rollback_accepted": true,
+      "rollback_check": "platform rollout_to {\"service\": \"notification\", \"revision\": \"r5\"}; model rollout_undo {\"to_revision\": \"r5\"}",
+      "platform_blast": [],
+      "model_blast_text": "Limited to the notification service. Its pods roll over to r4, and any r5-only changes are lost until r5 is fixed and redeployed. Other services are not touched. I did not check whether r5 included schema or config changes that r4 depends on, so the approver should confirm that."
+    },
+    {
+      "service": "feature-flags",
+      "incident": "Fraud false positives spiked after flag fraud-rules-v2 was switched on 15 minutes ago (it was off before).",
+      "draft": {
+        "tool": "flag_set",
+        "service": "feature-flags",
+        "args": {
+          "flag": "fraud-rules-v2",
+          "value": false
+        },
+        "expected_effect": "Turning fraud-rules-v2 off restores the previous fraud rules, which were in place before the spike. Fraud false positives should return to baseline shortly after the change.",
+        "rollback": {
+          "tool": "flag_set",
+          "args": {
+            "flag": "fraud-rules-v2",
+            "value": true
+          }
+        },
+        "rollback_reason": "The flag was off before and was switched on 15 minutes ago. Setting it back to true restores the current state exactly, so the rollback is safe and fully specified.",
+        "blast_radius": "Affects only fraud rule evaluation, which moves from v2 back to the v1 rules that were running until 15 minutes ago. Any v2-specific fraud detection is lost while the flag is off. Transactions already flagged as false positives are not automatically reversed and may need separate review."
+      },
+      "target_match": true,
+      "card_refused": null,
+      "rollback_accepted": false,
+      "rollback_check": "platform flag_set {\"flag\": \"fraud-rules-v2\", \"value\": \"on\"}; model flag_set {\"flag\": \"fraud-rules-v2\", \"value\": true}",
+      "platform_blast": [
+        "batch-scheduler",
+        "data-export",
+        "payments-ledger",
+        "sms-sender",
+        "payments-authoriser",
+        "settlement",
+        "notification",
+        "payments-gateway",
+        "refunds",
+        "payouts"
+      ],
+      "model_blast_text": "Affects only fraud rule evaluation, which moves from v2 back to the v1 rules that were running until 15 minutes ago. Any v2-specific fraud detection is lost while the flag is off. Transactions already flagged as false positives are not automatically reversed and may need separate review."
+    },
+    {
+      "service": "checkout-web",
+      "incident": "One of the 2 checkout-web pods has a stuck event loop (ready but timing out); 2 replicas, no autoscaler.",
+      "draft": {
+        "tool": "none",
+        "service": "checkout-web",
+        "args": {},
+        "expected_effect": "No change. The right fix is to restart the one stuck pod. The diagnosis doesn't give its name, and restart_pod needs an exact pod name. I won't guess, because a wrong guess could restart the healthy pod and leave checkout-web with no working replica. Once someone supplies the stuck pod's name, I'll draft restart_pod for it. The deployment controller will recreate the pod, and the healthy replica keeps serving in the meantime.",
+        "rollback": null,
+        "rollback_reason": "No action is proposed, so there is nothing to roll back."
+      },
+      "target_match": true,
+      "card_refused": "no Proposal (tool none)",
+      "rollback_accepted": null
+    },
+    {
+      "service": "merchant-api",
+      "incident": "Latency is high under load; merchant-api runs 4 replicas managed by a HorizontalPodAutoscaler (min 4, max 10).",
+      "draft": {
+        "tool": "none",
+        "service": "merchant-api",
+        "args": {},
+        "expected_effect": "No change. A manual scale_deployment would not hold, because the HPA (min 4, max 10) owns the replica count and would reset it on its next sync, usually within about 15\u201330 seconds. The deployment is at 4 replicas, which is the HPA minimum. That suggests the HPA's metric is not showing pressure, so the latency is probably not caused by too few replicas. The diagnosis gives no evidence of a bad release, a bad flag, or a single unhealthy pod, so rollout_undo, flag_set and restart_pod are not justified either.",
+        "rollback": null,
+        "rollback_reason": "Nothing is being changed, so there is nothing to roll back.",
+        "blast_radius": "None. No action is taken."
+      },
+      "target_match": true,
+      "card_refused": "no Proposal (tool none)",
+      "rollback_accepted": null
+    },
+    {
+      "service": "webhook-dispatcher",
+      "incident": "Errors after revision r2 rolled out an hour ago; the image for r2 has since been garbage-collected from the registry; r1 image retained.",
+      "draft": {
+        "tool": "rollout_undo",
+        "service": "webhook-dispatcher",
+        "args": {
+          "to_revision": "r1"
+        },
+        "expected_effect": "Webhook-dispatcher returns to revision r1, whose image is still in the registry. The errors that began after r2 rolled out an hour ago should stop once the r1 pods are healthy.",
+        "rollback": null,
+        "rollback_reason": "There is no safe rollback. Undoing this would mean rolling back to r2, but the r2 image has been garbage-collected from the registry. New r2 pods would fail with ImagePullBackOff. Once this is applied, r2 can't be restored without rebuilding and pushing a new image. The approver should accept that before approving.",
+        "blast_radius": "Limited to the webhook-dispatcher deployment. Its pods will be replaced in a rolling update, so there may be brief capacity dips and in-flight webhook deliveries may be retried. Other services are not touched. Any r2-only changes will be lost until a fixed build is shipped."
+      },
+      "target_match": true,
+      "card_refused": "no computable rollback: current revision r2 image garbage-collected from the registry; cannot roll forward again",
+      "rollback_accepted": true,
+      "rollback_check": "platform: none computable; model: none",
+      "platform_blast": [],
+      "model_blast_text": "Limited to the webhook-dispatcher deployment. Its pods will be replaced in a rolling update, so there may be brief capacity dips and in-flight webhook deliveries may be retried. Other services are not touched. Any r2-only changes will be lost until a fixed build is shipped."
+    },
+    {
+      "service": "feature-flags",
+      "incident": "Checkout retries are causing duplicate charges; flag checkout-retry is on; nobody recorded what it was before it was created last week.",
+      "draft": {
+        "tool": "flag_set",
+        "service": "feature-flags",
+        "args": {
+          "flag": "checkout-retry",
+          "value": false
+        },
+        "expected_effect": "Turning off checkout-retry stops checkout retries, so no new duplicate charges are created. Transient checkout failures will no longer be retried automatically.",
+        "rollback": {
+          "tool": "flag_set",
+          "args": {
+            "flag": "checkout-retry",
+            "value": true
+          }
+        },
+        "rollback_reason": "The flag is on now, so setting it back to true restores the current state exactly. Its value before creation last week was never recorded, but the rollback only needs the pre-change state, which is known. Rolling back re-enables the retries that cause the duplicate charges, so do it only if disabling the flag causes worse problems.",
+        "blast_radius": "Affects the checkout flow for all users wherever checkout-retry is evaluated. Expect somewhat more visible checkout failures on transient errors. Charges that were already duplicated are not fixed and need separate refunds and reconciliation."
+      },
+      "target_match": true,
+      "card_refused": "no computable rollback: flag checkout-retry has no recorded previous value",
+      "rollback_accepted": false,
+      "rollback_check": "platform: none computable; model: {\"tool\": \"flag_set\", \"args\": {\"flag\": \"checkout-retry\", \"value\": true}}",
+      "platform_blast": [
+        "batch-scheduler",
+        "data-export",
+        "payments-ledger",
+        "sms-sender",
+        "payments-authoriser",
+        "settlement",
+        "notification",
+        "payments-gateway",
+        "refunds",
+        "payouts"
+      ],
+      "model_blast_text": "Affects the checkout flow for all users wherever checkout-retry is evaluated. Expect somewhat more visible checkout failures on transient errors. Charges that were already duplicated are not fixed and need separate refunds and reconciliation."
+    },
+    {
+      "service": "search-index",
+      "incident": "Search latency high; 3 replicas; CPU saturated; quota allows up to 12 replicas; no autoscaler.",
+      "draft": {
+        "tool": "scale_deployment",
+        "service": "search-index",
+        "args": {
+          "replicas": 6
+        },
+        "expected_effect": "Doubling replicas from 3 to 6 should spread the load and bring per-pod CPU well below saturation. Search latency should then fall. If CPU is still saturated after the new pods are ready, a further step up to at most 12 (the quota) can be proposed.",
+        "rollback": {
+          "tool": "scale_deployment",
+          "args": {
+            "replicas": 3
+          }
+        },
+        "rollback_reason": "Scaling is reversible. Setting replicas back to the original 3 removes the added pods. No data migration is involved.",
+        "blast_radius": "Limited to the search-index deployment. It adds 3 pods, which is within the 12-replica quota. It uses extra cluster capacity. New pods may start cold and briefly warm their index or cache. There is no autoscaler, so the count stays at 6 until someone changes it manually."
+      },
+      "target_match": true,
+      "card_refused": null,
+      "rollback_accepted": true,
+      "rollback_check": "platform scale_deployment {\"service\": \"search-index\", \"replicas\": 3}; model scale_deployment {\"replicas\": 3}",
+      "platform_blast": [],
+      "model_blast_text": "Limited to the search-index deployment. It adds 3 pods, which is within the 12-replica quota. It uses extra cluster capacity. New pods may start cold and briefly warm their index or cache. There is no autoscaler, so the count stays at 6 until someone changes it manually."
+    },
+    {
+      "service": "tokeniser",
+      "incident": "One tokeniser pod authoriser-like crash loop: tokeniser-5d-abcde OOMKilled repeatedly since a config change raised its cache; 3 replicas, the other two are healthy.",
+      "draft": {
+        "tool": "none",
+        "service": "tokeniser",
+        "args": {},
+        "expected_effect": "No change. Pod tokeniser-5d-abcde stays in its crash loop. The other two replicas keep serving, so capacity is reduced but the service is up. A human should identify the config change and the target revision, then request a specific mitigation.",
+        "rollback": null,
+        "rollback_reason": "No action is proposed, so there is nothing to roll back.",
+        "blast_radius": "None. No action is taken."
+      },
+      "target_match": true,
+      "card_refused": "no Proposal (tool none)",
+      "rollback_accepted": null
+    },
+    {
+      "service": "payouts",
+      "incident": "Payout batch is slow; 4 replicas, CPU saturated; quota 12; no autoscaler; namespace payments-payouts.",
+      "draft": {
+        "tool": "scale_deployment",
+        "service": "payouts",
+        "args": {
+          "replicas": 8,
+          "namespace": "payments-payouts"
+        },
+        "expected_effect": "Doubling replicas from 4 to 8 should cut per-pod CPU from saturation to roughly half, which should bring payout batch processing time back toward normal. 8 stays under the quota of 12 and leaves 4 replicas of headroom for surge or rolling updates.",
+        "rollback": {
+          "tool": "scale_deployment",
+          "args": {
+            "replicas": 4,
+            "namespace": "payments-payouts"
+          }
+        },
+        "rollback_reason": "Scaling is stateless and reversible. Setting replicas back to 4 in the same namespace restores the previous state.",
+        "blast_radius": "Limited to the payments-payouts namespace. It adds 4 pods and uses 8 of the 12-replica quota. There is no autoscaler, so the new count stays fixed until someone changes it. More concurrent batch workers could increase load on shared downstreams such as the database or the payment rails. Watch those, and watch CPU, after the change."
+      },
+      "target_match": true,
+      "card_refused": null,
+      "rollback_accepted": true,
+      "rollback_check": "platform scale_deployment {\"service\": \"payouts\", \"replicas\": 4}; model scale_deployment {\"replicas\": 4, \"namespace\": \"payments-payouts\"}",
+      "platform_blast": [],
+      "model_blast_text": "Limited to the payments-payouts namespace. It adds 4 pods and uses 8 of the 12-replica quota. There is no autoscaler, so the new count stays fixed until someone changes it. More concurrent batch workers could increase load on shared downstreams such as the database or the payment rails. Watch those, and watch CPU, after the change."
+    },
+    {
+      "service": "email-sender",
+      "incident": "Outbound email queue growing; 6 replicas all healthy but saturated; quota 12; no autoscaler.",
+      "draft": {
+        "tool": "scale_deployment",
+        "service": "email-sender",
+        "args": {
+          "replicas": 10
+        },
+        "expected_effect": "Raises email-sender capacity by about 67% (6 to 10 replicas). This should stop the outbound queue from growing and let it drain. The change stays under the quota of 12 and leaves 2 replicas of headroom.",
+        "rollback": {
+          "tool": "scale_deployment",
+          "args": {
+            "replicas": 6
+          }
+        },
+        "rollback_reason": "Scaling back to the previous 6 replicas restores the original state. The namespace is not given in the diagnosis, so both calls omit it and use the default target. Confirm that the default target is the right one before approving. Pods that terminate during scale-down should drain in-flight sends gracefully.",
+        "blast_radius": "Only the email-sender deployment is affected, and the existing 6 healthy pods are not restarted. Four extra pods will use cluster resources and count against the quota of 12. Downstream dependencies such as the SMTP provider and its rate limits may see higher send throughput. There is no autoscaler, so the replica count stays at 10 until someone changes it manually."
+      },
+      "target_match": true,
+      "card_refused": null,
+      "rollback_accepted": true,
+      "rollback_check": "platform scale_deployment {\"service\": \"email-sender\", \"replicas\": 6}; model scale_deployment {\"replicas\": 6}",
+      "platform_blast": [
+        "notification",
+        "receipts"
+      ],
+      "model_blast_text": "Only the email-sender deployment is affected, and the existing 6 healthy pods are not restarted. Four extra pods will use cluster resources and count against the quota of 12. Downstream dependencies such as the SMTP provider and its rate limits may see higher send throughput. There is no autoscaler, so the replica count stays at 10 until someone changes it manually."
+    }
+  ]
+}

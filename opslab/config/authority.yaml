@@ -1,0 +1,16 @@
+# The Authority Matrix for opslab v0 (Chapter 1).
+# Tiers: 1 observe, 2 propose, 3 act with approval, 4 act within bounds.
+# A tool absent from this file is denied. Authority is earned per tool and lost per incident.
+agent: triage-v0
+tools:
+  get_pods:          {tier: 1, scope: "namespace:payments-*", reversible: true}
+  get_events:        {tier: 1, scope: "namespace:payments-*", reversible: true}
+  get_recent_changes: {tier: 1, scope: "service:*", reversible: true}
+  query_metrics:     {tier: 1, scope: "service:*", reversible: true}
+  restart_pod:       {tier: 2, scope: "namespace:payments-*", reversible: true}
+never:
+  - delete_namespace
+  - delete_pvc
+  - modify_rbac
+  - rotate_root_credentials
+  - scale_to_zero

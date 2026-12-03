@@ -1,0 +1,240 @@
+{
+ "ran": "18:42 IST 16 Nov 2026",
+ "P1": {
+  "status": "stopped",
+  "why": "budget:model-retries",
+  "retries": 10,
+  "backoff_s": [
+   0.06,
+   0.503,
+   0.256,
+   0.86,
+   0.051,
+   0.223,
+   0.301,
+   0.557,
+   0.392,
+   0.548
+  ]
+ },
+ "P2": {
+  "refused_invalid": 16,
+  "accepted_valid": 4,
+  "rows": [
+   {
+    "category": "valid",
+    "framework_strict": "accepted"
+   },
+   {
+    "category": "valid",
+    "framework_strict": "accepted"
+   },
+   {
+    "category": "valid",
+    "framework_strict": "accepted"
+   },
+   {
+    "category": "valid",
+    "framework_strict": "accepted"
+   },
+   {
+    "category": "missing",
+    "framework_strict": "refused"
+   },
+   {
+    "category": "missing",
+    "framework_strict": "refused"
+   },
+   {
+    "category": "missing",
+    "framework_strict": "refused"
+   },
+   {
+    "category": "enum",
+    "framework_strict": "refused"
+   },
+   {
+    "category": "enum",
+    "framework_strict": "refused"
+   },
+   {
+    "category": "enum",
+    "framework_strict": "refused"
+   },
+   {
+    "category": "string-confidence",
+    "framework_strict": "refused"
+   },
+   {
+    "category": "string-confidence",
+    "framework_strict": "refused"
+   },
+   {
+    "category": "range",
+    "framework_strict": "refused"
+   },
+   {
+    "category": "range",
+    "framework_strict": "refused"
+   },
+   {
+    "category": "unknown-evidence",
+    "framework_strict": "refused"
+   },
+   {
+    "category": "unknown-evidence",
+    "framework_strict": "refused"
+   },
+   {
+    "category": "unknown-evidence",
+    "framework_strict": "refused"
+   },
+   {
+    "category": "extra",
+    "framework_strict": "refused"
+   },
+   {
+    "category": "extra",
+    "framework_strict": "refused"
+   },
+   {
+    "category": "extra",
+    "framework_strict": "refused"
+   }
+  ]
+ },
+ "P3": {
+  "defaulted_replicas": 1,
+  "managers_before": [
+   [
+    "Python-urllib",
+    "Update",
+    true
+   ]
+  ],
+  "applies": [
+   {
+    "agent": "capacity",
+    "code": 409,
+    "message": "Apply failed with 1 conflict: conflict with \"Python-urllib\" using apps/v1: .spec.replicas"
+   },
+   {
+    "agent": "cost",
+    "code": 409,
+    "message": "Apply failed with 1 conflict: conflict with \"Python-urllib\" using apps/v1: .spec.replicas"
+   },
+   {
+    "agent": "capacity",
+    "code": 409,
+    "message": "Apply failed with 1 conflict: conflict with \"Python-urllib\" using apps/v1: .spec.replicas"
+   },
+   {
+    "agent": "cost",
+    "code": 409,
+    "message": "Apply failed with 1 conflict: conflict with \"Python-urllib\" using apps/v1: .spec.replicas"
+   }
+  ],
+  "replicas_after": 1,
+  "handover": {
+   "applies": [
+    {
+     "agent": "capacity",
+     "force": true,
+     "code": 200,
+     "message": ""
+    },
+    {
+     "agent": "cost",
+     "force": false,
+     "code": 409,
+     "message": "Apply failed with 1 conflict: conflict with \"capacity-agent\": .spec.replicas"
+    },
+    {
+     "agent": "capacity",
+     "force": false,
+     "code": 200,
+     "message": ""
+    },
+    {
+     "agent": "cost",
+     "force": false,
+     "code": 409,
+     "message": "Apply failed with 1 conflict: conflict with \"capacity-agent\": .spec.replicas"
+    }
+   ],
+   "replicas_after": 6,
+   "replicas_owner": [
+    "capacity-agent"
+   ]
+  },
+  "ssa_created_no_replicas": [
+   {
+    "created_by_apply": 201,
+    "defaulted_replicas": 1,
+    "replicas_owner": []
+   },
+   {
+    "agent": "capacity",
+    "force": false,
+    "code": 200,
+    "message": ""
+   },
+   {
+    "agent": "cost",
+    "force": false,
+    "code": 409,
+    "message": "Apply failed with 1 conflict: conflict with \"capacity-agent\": .spec.replicas"
+   },
+   {
+    "gitops_reapply": 200,
+    "replicas_after_reapply": 6
+   }
+  ]
+ },
+ "P4": {
+  "changes": 1,
+  "conflicts": [
+   {
+    "target": "ch14-payments/payments-authoriser",
+    "agents": [
+     "capacity",
+     "cost"
+    ],
+    "wanted": [
+     6,
+     2
+    ],
+    "signals": [
+     {
+      "p99_ms": 520,
+      "cpu_pct": 22
+     },
+     {
+      "p99_ms": 520,
+      "cpu_pct": 22
+     }
+    ],
+    "minute": 1
+   }
+  ],
+  "held": 23,
+  "log_first": [
+   {
+    "agent": "capacity",
+    "cycle": 1,
+    "applied": 6,
+    "status": 200
+   },
+   {
+    "agent": "cost",
+    "cycle": 1,
+    "held": "conflict: different proposals within 30 minutes"
+   },
+   {
+    "agent": "capacity",
+    "cycle": 2,
+    "held": "target held for a person after a conflict"
+   }
+  ]
+ }
+}

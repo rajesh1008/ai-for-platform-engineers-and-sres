@@ -1,0 +1,26 @@
+# Draft, run 9 (step N): a second runbook for AuthoriserP99High, written by the cache team. Not in the library.
+id: rb-authoriser-cache-flush
+version: 1
+owner: payments-core
+applies_to: {services: [payments-authoriser], alerts: [AuthoriserP99High]}
+parameters:
+  service:   {source: "alert.labels:service", type: service}
+  namespace: {source: "alert.labels:namespace", type: namespace}
+preconditions:
+  - {read: alert_firing, op: "==", value: true}
+  - {read: metric, service: "{service}", name: cache_hit_ratio, op: "<", value: 0.6}
+flags: [authoriser.cache.prewarm]
+steps:
+  - {tool: query_metrics, tier: 1, args: {service: "{service}", metric: p99_ms}}
+  - {tool: query_metrics, tier: 1, args: {service: "{service}", metric: cache_hit_ratio}}
+  - {tool: set_flag, tier: 3, changes: true, flags: [authoriser.cache.prewarm],
+     args: {name: authoriser.cache.prewarm, value: true},
+     expect: {read: metric, service: "{service}", name: cache_hit_ratio, op: ">", value: 0.9},
+     rollback: {tool: set_flag, args: {name: authoriser.cache.prewarm, value: false}}}
+postconditions:
+  - {read: metric, service: "{service}", name: p99_ms, op: "<", value: 500, within_s: 600}
+escalation: {rota: payments-core-primary, when: postcondition-failed}
+tests:
+  - {fixture: authoriser-p99-cold-cache, expect: resolved}
+  - {fixture: authoriser-latency-downstream, expect: precondition-failed}
+notes: "Cold cache after a node drain pages on p99 before the cold-cache alert fires."

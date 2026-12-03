@@ -1,0 +1,47 @@
+{
+ "100%": {
+  "n": 40,
+  "right_without_check": 32,
+  "mean_confidence": 0.677,
+  "mean_confidence_when_wrong": 0.624,
+  "abstained": 0,
+  "answered": 40,
+  "answered_right": 32
+ },
+ "10%": {
+  "n": 40,
+  "right_without_check": 31,
+  "mean_confidence": 0.69,
+  "mean_confidence_when_wrong": 0.634,
+  "abstained": 0,
+  "answered": 40,
+  "answered_right": 31
+ },
+ "10% + tail": {
+  "n": 40,
+  "right_without_check": 33,
+  "mean_confidence": 0.678,
+  "mean_confidence_when_wrong": 0.638,
+  "abstained": 0,
+  "answered": 40,
+  "answered_right": 33
+ },
+ "1%": {
+  "n": 40,
+  "right_without_check": 28,
+  "mean_confidence": 0.748,
+  "mean_confidence_when_wrong": 0.711,
+  "abstained": 40,
+  "answered": 0,
+  "answered_right": 0
+ },
+ "1% + tail": {
+  "n": 40,
+  "right_without_check": 40,
+  "mean_confidence": 0.704,
+  "mean_confidence_when_wrong": null,
+  "abstained": 0,
+  "answered": 40,
+  "answered_right": 40
+ }
+}

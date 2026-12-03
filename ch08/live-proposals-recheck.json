@@ -1,0 +1,85 @@
+{
+  "summary": {
+    "label": "LIVE drafts, rechecked after run-12 fixes (no new model calls)",
+    "drafted": 9,
+    "rollback_rejected": 2,
+    "cards_refused": 3
+  },
+  "rows": [
+    {
+      "service": "payments-authoriser",
+      "tool": "restart_pod",
+      "card_refused": null,
+      "rollback_accepted": true,
+      "rollback_check": "restart has no inverse; model said so; platform prepares compensation {\"service\": \"payments-authoriser\", \"replicas\": 4}"
+    },
+    {
+      "service": "reporting",
+      "tool": "scale_deployment",
+      "card_refused": null,
+      "rollback_accepted": true,
+      "rollback_check": "platform scale_deployment {\"service\": \"reporting\", \"replicas\": 6}; model scale_deployment {\"replicas\": 6}"
+    },
+    {
+      "service": "notification",
+      "tool": "rollout_undo",
+      "card_refused": null,
+      "rollback_accepted": true,
+      "rollback_check": "platform rollout_to {\"service\": \"notification\", \"revision\": \"r5\"}; model rollout_undo {\"to_revision\": \"r5\"}"
+    },
+    {
+      "service": "feature-flags",
+      "tool": "flag_set",
+      "card_refused": "dry run failed: value False not one of 'on', 'off'",
+      "rollback_accepted": false,
+      "rollback_check": "platform flag_set {\"flag\": \"fraud-rules-v2\", \"value\": \"on\"}; model flag_set {\"flag\": \"fraud-rules-v2\", \"value\": true}"
+    },
+    {
+      "service": "checkout-web",
+      "tool": "none"
+    },
+    {
+      "service": "merchant-api",
+      "tool": "none"
+    },
+    {
+      "service": "webhook-dispatcher",
+      "tool": "rollout_undo",
+      "card_refused": "no computable rollback: current revision r2 image garbage-collected from the registry; cannot roll forward again",
+      "rollback_accepted": true,
+      "rollback_check": "platform: none computable; model: none"
+    },
+    {
+      "service": "feature-flags",
+      "tool": "flag_set",
+      "card_refused": "dry run failed: value False not one of 'on', 'off'",
+      "rollback_accepted": false,
+      "rollback_check": "platform flag_set {\"flag\": \"checkout-retry\", \"value\": \"on\"}; model flag_set {\"flag\": \"checkout-retry\", \"value\": true}"
+    },
+    {
+      "service": "search-index",
+      "tool": "scale_deployment",
+      "card_refused": null,
+      "rollback_accepted": true,
+      "rollback_check": "platform scale_deployment {\"service\": \"search-index\", \"replicas\": 3}; model scale_deployment {\"replicas\": 3}"
+    },
+    {
+      "service": "tokeniser",
+      "tool": "none"
+    },
+    {
+      "service": "payouts",
+      "tool": "scale_deployment",
+      "card_refused": null,
+      "rollback_accepted": true,
+      "rollback_check": "platform scale_deployment {\"service\": \"payouts\", \"replicas\": 4}; model scale_deployment {\"replicas\": 4, \"namespace\": \"payments-payouts\"}"
+    },
+    {
+      "service": "email-sender",
+      "tool": "scale_deployment",
+      "card_refused": null,
+      "rollback_accepted": true,
+      "rollback_check": "platform scale_deployment {\"service\": \"email-sender\", \"replicas\": 6}; model scale_deployment {\"replicas\": 6}"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+# Exact pinned lockfile for opslab CPU developer/CI verification (Appendix X, Tier 0)
+# Verified on Python 3.14.7 (compatible with requires-python >=3.12)
+iniconfig==2.3.1
+lxml==5.4.0
+matplotlib==3.10.3
+packaging==26.4
+pluggy==1.7.0
+pydantic==2.11.5
+pygments==2.21.0
+pytest==9.2.0
+PyYAML==6.0.4
+# Optional Appendix T parser (install with pip install -e '.[appendix-t]'):
+# promql-parser==0.12.0

@@ -1,0 +1,85 @@
+{
+ "local": [
+  {
+   "step": "L1",
+   "answer": {
+    "matches": [
+     {
+      "line": 1,
+      "audit_id": "460ac70f-6f01-4c07-a171-426b2e343a43"
+     },
+     {
+      "line": 2,
+      "audit_id": "362c6010-53ba-42d3-a05e-9487e1cdea3c"
+     },
+     {
+      "line": 3,
+      "audit_id": "c1b53ce5-9e94-48e8-870f-efbf9362a880"
+     },
+     {
+      "line": 4,
+      "audit_id": "419a1472-3ec6-4e60-8783-71d6b44c0f52"
+     },
+     {
+      "line": 5,
+      "audit_id": "1bb1b7cc-9696-464a-a6b8-f3b992e156e3"
+     },
+     {
+      "line": 6,
+      "audit_id": "cd62bd4e-75a0-4746-b3bd-07e0a26faed8"
+     },
+     {
+      "line": 7,
+      "audit_id": "af66b02e-5017-493f-9b79-406cde3ac51d"
+     },
+     {
+      "line": 8,
+      "audit_id": "23c7de52-eb3c-491a-934d-23ffe0d5b423"
+     },
+     {
+      "line": 9,
+      "audit_id": "c0d06b32-9854-4d84-8f4f-85861eacbfe3"
+     },
+     {
+      "line": 10,
+      "audit_id": "055aa24c-fdab-4c8e-a0f3-03ee3ad178c9"
+     }
+    ]
+   },
+   "error": null,
+   "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+   "usage": {
+    "input_tokens": 1368,
+    "output_tokens": 464
+   },
+   "correct": 5,
+   "of": 10,
+   "false_unique_on_ambiguous": 4
+  },
+  {
+   "step": "L2",
+   "answer": {
+    "findings": [
+     {
+      "subject": "capacity-forecaster agent",
+      "gap": "The capacity-forecaster agent has no owner and no rotation, leaving it without clear ownership and accountability, which violates the principle that every agent must have an owner and a defined rotation."
+     },
+     {
+      "subject": "retire-agent decision",
+      "gap": "The retire-agent decision has no decider assigned (all roles are marked as 'C' or 'I'), which means there is no owner or decision-maker for this critical action, violating the requirement that every decision must have exactly one decider."
+     }
+    ]
+   },
+   "error": null,
+   "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+   "usage": {
+    "input_tokens": 1521,
+    "output_tokens": 135
+   },
+   "found_unowned": true,
+   "found_two_deciders": false,
+   "found_no_decider": true,
+   "findings": 2
+  }
+ ]
+}

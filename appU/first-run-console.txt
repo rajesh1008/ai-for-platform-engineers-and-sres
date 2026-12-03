@@ -1,0 +1,9 @@
+U1 PASS - Chapter 25 reproduced: Table 25.1 tokens and concurrency, Table 25.2 ITL floors, E1 cost, G1 load time
+U2 PASS - simulated knee in [14, 16); attainment >= 0.99 at 0.8 x knee for three seeds; roofline >= 2 x the knee's tokens/s
+U3 PASS - 70B FP8 TP=1: H100 no, H200 yes; ITL ratio = bandwidth ratio within 1%; 8B loads on L40S and its b64 roofline < 30% of H100's
+U4 PASS - 5,000 random cases: f x knee respected with all up and with spares lost; monotone; >= 1 + spares; interruptions scale with TP
+U5 PASS - cost identity (1/L); hourly plan uses fewer GPU-hours than static and no fewer than the ideal; energy identity at 700 W
+U6 PASS - break-even identity holds; cheaper exactly when L > L*; prices at which L* > 0.8 reported
+U7 PASS - Chapter 25 timing 300 + 57 + 180 = 537 s; a plan at f_max absorbs the ramp, f_max + 0.05 does not
+U8 PASS - module imports no network or process library; the calculator runs with sockets disabled
+passed 8 failed [] cpu_s 36.37

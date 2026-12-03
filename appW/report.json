@@ -1,0 +1,2496 @@
+{
+ "appendix": "W",
+ "declared": 7,
+ "passed": [
+  "W1",
+  "W3",
+  "W4",
+  "W5",
+  "W6",
+  "W7"
+ ],
+ "failed": [
+  "W2"
+ ],
+ "python": "3.13.5",
+ "pyyaml": "6.0.3",
+ "seconds": 10.9,
+ "results": {
+  "W1": {
+   "passed": true,
+   "patterns": 43,
+   "families": 6,
+   "antipatterns": 51,
+   "problems": [],
+   "seconds": 0.0
+  },
+  "W2": {
+   "passed": false,
+   "clauses": {
+    "a": true,
+    "b": true,
+    "c_C3": true,
+    "c_C4": true,
+    "c_C5": true,
+    "c_C6": true,
+    "c_C7": true,
+    "c_C8": true,
+    "c_C9": false,
+    "d": true
+   },
+   "calculated": {
+    "naive_threshold_L": 150.0,
+    "retry_ceiling_at_280": 20.0,
+    "budget_offered": {
+     "0.10": 311.1111111111111,
+     "0.05": 294.7368421052632
+    },
+    "attempts_per_user_naive_bad_state": 2,
+    "layers_example_attempts": 64
+   },
+   "summary": {
+    "C1": {
+     "config": {
+      "L": 280,
+      "policy": "naive"
+     },
+     "recovered": 0,
+     "of": 10,
+     "recovery_time_min": null,
+     "recovery_time_max": null,
+     "last60_goodput_mean": 0.0,
+     "db_arrivals_last60_mean": 560.0866666666667
+    },
+    "C2": {
+     "config": {
+      "L": 140,
+      "policy": "naive"
+     },
+     "recovered": 10,
+     "of": 10,
+     "recovery_time_min": 90.0,
+     "recovery_time_max": 160.0,
+     "last60_goodput_mean": 140.57333333333332,
+     "db_arrivals_last60_mean": 140.57333333333332
+    },
+    "C3": {
+     "config": {
+      "L": 280,
+      "policy": "none"
+     },
+     "recovered": 10,
+     "of": 10,
+     "recovery_time_min": 120.0,
+     "recovery_time_max": 150.0,
+     "last60_goodput_mean": 280.065,
+     "db_arrivals_last60_mean": 280.11
+    },
+    "C4": {
+     "config": {
+      "L": 280,
+      "policy": "jitter"
+     },
+     "recovered": 0,
+     "of": 10,
+     "recovery_time_min": null,
+     "recovery_time_max": null,
+     "last60_goodput_mean": 0.0,
+     "db_arrivals_last60_mean": 560.1266666666667
+    },
+    "C5": {
+     "config": {
+      "L": 280,
+      "policy": "budget",
+      "ratio": 0.1
+     },
+     "recovered": 0,
+     "of": 10,
+     "recovery_time_min": null,
+     "recovery_time_max": null,
+     "last60_goodput_mean": 0.0,
+     "db_arrivals_last60_mean": 311.2983333333333
+    },
+    "C6": {
+     "config": {
+      "L": 280,
+      "policy": "budget",
+      "ratio": 0.05
+     },
+     "recovered": 10,
+     "of": 10,
+     "recovery_time_min": 410.0,
+     "recovery_time_max": 640.0,
+     "last60_goodput_mean": 280.065,
+     "db_arrivals_last60_mean": 280.11
+    },
+    "C7": {
+     "config": {
+      "L": 280,
+      "policy": "tokens"
+     },
+     "recovered": 10,
+     "of": 10,
+     "recovery_time_min": 120.0,
+     "recovery_time_max": 150.0,
+     "last60_goodput_mean": 280.065,
+     "db_arrivals_last60_mean": 280.11
+    },
+    "C8": {
+     "config": {
+      "L": 280,
+      "policy": "naive",
+      "server": "deadline_shed"
+     },
+     "recovered": 10,
+     "of": 10,
+     "recovery_time_min": 0.0,
+     "recovery_time_max": 0.0,
+     "last60_goodput_mean": 280.065,
+     "db_arrivals_last60_mean": 280.11
+    },
+    "C9": {
+     "config": {
+      "L": 280,
+      "policy": "naive",
+      "server": "admission"
+     },
+     "recovered": 10,
+     "of": 10,
+     "recovery_time_min": 10.0,
+     "recovery_time_max": 210.0,
+     "last60_goodput_mean": 280.065,
+     "db_arrivals_last60_mean": 280.11
+    }
+   },
+   "runs": {
+    "C1": {
+     "config": {
+      "L": 280,
+      "policy": "naive"
+     },
+     "rows": [
+      {
+       "last60_goodput": 0.0,
+       "recovered": false,
+       "recovery_time_s": null,
+       "db_arrivals_last60": 555.8166666666667,
+       "seed": 2026,
+       "wasted_total": 359981,
+       "rejected_total": 0
+      },
+      {
+       "last60_goodput": 0.0,
+       "recovered": false,
+       "recovery_time_s": null,
+       "db_arrivals_last60": 560.0333333333333,
+       "seed": 2027,
+       "wasted_total": 359981,
+       "rejected_total": 0
+      },
+      {
+       "last60_goodput": 0.0,
+       "recovered": false,
+       "recovery_time_s": null,
+       "db_arrivals_last60": 559.0666666666667,
+       "seed": 2028,
+       "wasted_total": 359985,
+       "rejected_total": 0
+      },
+      {
+       "last60_goodput": 0.0,
+       "recovered": false,
+       "recovery_time_s": null,
+       "db_arrivals_last60": 566.2333333333333,
+       "seed": 2029,
+       "wasted_total": 359983,
+       "rejected_total": 0
+      },
+      {
+       "last60_goodput": 0.0,
+       "recovered": false,
+       "recovery_time_s": null,
+       "db_arrivals_last60": 561.35,
+       "seed": 2030,
+       "wasted_total": 359980,
+       "rejected_total": 0
+      },
+      {
+       "last60_goodput": 0.0,
+       "recovered": false,
+       "recovery_time_s": null,
+       "db_arrivals_last60": 552.6333333333333,
+       "seed": 2031,
+       "wasted_total": 359984,
+       "rejected_total": 0
+      },
+      {
+       "last60_goodput": 0.0,
+       "recovered": false,
+       "recovery_time_s": null,
+       "db_arrivals_last60": 556.8833333333333,
+       "seed": 2032,
+       "wasted_total": 359990,
+       "rejected_total": 0
+      },
+      {
+       "last60_goodput": 0.0,
+       "recovered": false,
+       "recovery_time_s": null,
+       "db_arrivals_last60": 560.4,
+       "seed": 2033,
+       "wasted_total": 359985,
+       "rejected_total": 0
+      },
+      {
+       "last60_goodput": 0.0,
+       "recovered": false,
+       "recovery_time_s": null,
+       "db_arrivals_last60": 561.0166666666667,
+       "seed": 2034,
+       "wasted_total": 359990,
+       "rejected_total": 0
+      },
+      {
+       "last60_goodput": 0.0,
+       "recovered": false,
+       "recovery_time_s": null,
+       "db_arrivals_last60": 567.4333333333333,
+       "seed": 2035,
+       "wasted_total": 359989,
+       "rejected_total": 0
+      }
+     ]
+    },
+    "C2": {
+     "config": {
+      "L": 140,
+      "policy": "naive"
+     },
+     "rows": [
+      {
+       "last60_goodput": 141.95,
+       "recovered": true,
+       "recovery_time_s": 100.0,
+       "db_arrivals_last60": 141.95,
+       "seed": 2026,
+       "wasted_total": 29964,
+       "rejected_total": 0
+      },
+      {
+       "last60_goodput": 140.95,
+       "recovered": true,
+       "recovery_time_s": 120.0,
+       "db_arrivals_last60": 140.95,
+       "seed": 2027,
+       "wasted_total": 36100,
+       "rejected_total": 0
+      },
+      {
+       "last60_goodput": 141.21666666666667,
+       "recovered": true,
+       "recovery_time_s": 110.0,
+       "db_arrivals_last60": 141.21666666666667,
+       "seed": 2028,
+       "wasted_total": 32714,
+       "rejected_total": 0
+      },
+      {
+       "last60_goodput": 140.25,
+       "recovered": true,
+       "recovery_time_s": 110.0,
+       "db_arrivals_last60": 140.25,
+       "seed": 2029,
+       "wasted_total": 30900,
+       "rejected_total": 0
+      },
+      {
+       "last60_goodput": 141.73333333333332,
+       "recovered": true,
+       "recovery_time_s": 110.0,
+       "db_arrivals_last60": 141.73333333333332,
+       "seed": 2030,
+       "wasted_total": 31633,
+       "rejected_total": 0
+      },
+      {
+       "last60_goodput": 140.5,
+       "recovered": true,
+       "recovery_time_s": 100.0,
+       "db_arrivals_last60": 140.5,
+       "seed": 2031,
+       "wasted_total": 29357,
+       "rejected_total": 0
+      },
+      {
+       "last60_goodput": 139.83333333333334,
+       "recovered": true,
+       "recovery_time_s": 120.0,
+       "db_arrivals_last60": 139.83333333333334,
+       "seed": 2032,
+       "wasted_total": 34746,
+       "rejected_total": 0
+      },
+      {
+       "last60_goodput": 142.06666666666666,
+       "recovered": true,
+       "recovery_time_s": 160.0,
+       "db_arrivals_last60": 142.06666666666666,
+       "seed": 2033,
+       "wasted_total": 46752,
+       "rejected_total": 0
+      },
+      {
+       "last60_goodput": 138.18333333333334,
+       "recovered": true,
+       "recovery_time_s": 120.0,
+       "db_arrivals_last60": 138.18333333333334,
+       "seed": 2034,
+       "wasted_total": 34183,
+       "rejected_total": 0
+      },
+      {
+       "last60_goodput": 139.05,
+       "recovered": true,
+       "recovery_time_s": 90.0,
+       "db_arrivals_last60": 139.05,
+       "seed": 2035,
+       "wasted_total": 27206,
+       "rejected_total": 0
+      }
+     ]
+    },
+    "C3": {
+     "config": {
+      "L": 280,
+      "policy": "none"
+     },
+     "rows": [
+      {
+       "last60_goodput": 277.98333333333335,
+       "recovered": true,
+       "recovery_time_s": 120.0,
+       "db_arrivals_last60": 278.0833333333333,
+       "seed": 2026,
+       "wasted_total": 36324,
+       "rejected_total": 0
+      },
+      {
+       "last60_goodput": 279.9166666666667,
+       "recovered": true,
+       "recovery_time_s": 120.0,
+       "db_arrivals_last60": 279.96666666666664,
+       "seed": 2027,
+       "wasted_total": 34408,
+       "rejected_total": 0
+      },
+      {
+       "last60_goodput": 279.6333333333333,
+       "recovered": true,
+       "recovery_time_s": 130.0,
+       "db_arrivals_last60": 279.46666666666664,
+       "seed": 2028,
+       "wasted_total": 37941,
+       "rejected_total": 0
+      },
+      {
+       "last60_goodput": 283.23333333333335,
+       "recovered": true,
+       "recovery_time_s": 120.0,
+       "db_arrivals_last60": 283.18333333333334,
+       "seed": 2029,
+       "wasted_total": 33739,
+       "rejected_total": 0
+      },
+      {
+       "last60_goodput": 280.8333333333333,
+       "recovered": true,
+       "recovery_time_s": 150.0,
+       "db_arrivals_last60": 280.6166666666667,
+       "seed": 2030,
+       "wasted_total": 43032,
+       "rejected_total": 0
+      },
+      {
+       "last60_goodput": 276.1666666666667,
+       "recovered": true,
+       "recovery_time_s": 130.0,
+       "db_arrivals_last60": 276.23333333333335,
+       "seed": 2031,
+       "wasted_total": 37198,
+       "rejected_total": 0
+      },
+      {
+       "last60_goodput": 278.56666666666666,
+       "recovered": true,
+       "recovery_time_s": 140.0,
+       "db_arrivals_last60": 278.4166666666667,
+       "seed": 2032,
+       "wasted_total": 39821,
+       "rejected_total": 0
+      },
+      {
+       "last60_goodput": 280.18333333333334,
+       "recovered": true,
+       "recovery_time_s": 140.0,
+       "db_arrivals_last60": 280.3666666666667,
+       "seed": 2033,
+       "wasted_total": 39646,
+       "rejected_total": 0
+      },
+      {
+       "last60_goodput": 280.56666666666666,
+       "recovered": true,
+       "recovery_time_s": 130.0,
+       "db_arrivals_last60": 280.96666666666664,
+       "seed": 2034,
+       "wasted_total": 37625,
+       "rejected_total": 0
+      },
+      {
+       "last60_goodput": 283.56666666666666,
+       "recovered": true,
+       "recovery_time_s": 140.0,
+       "db_arrivals_last60": 283.8,
+       "seed": 2035,
+       "wasted_total": 40631,
+       "rejected_total": 0
+      }
+     ]
+    },
+    "C4": {
+     "config": {
+      "L": 280,
+      "policy": "jitter"
+     },
+     "rows": [
+      {
+       "last60_goodput": 0.0,
+       "recovered": false,
+       "recovery_time_s": null,
+       "db_arrivals_last60": 555.3333333333334,
+       "seed": 2026,
+       "wasted_total": 359971,
+       "rejected_total": 0
+      },
+      {
+       "last60_goodput": 0.0,
+       "recovered": false,
+       "recovery_time_s": null,
+       "db_arrivals_last60": 559.8,
+       "seed": 2027,
+       "wasted_total": 359967,
+       "rejected_total": 0
+      },
+      {
+       "last60_goodput": 0.0,
+       "recovered": false,
+       "recovery_time_s": null,
+       "db_arrivals_last60": 559.5166666666667,
+       "seed": 2028,
+       "wasted_total": 359965,
+       "rejected_total": 0
+      },
+      {
+       "last60_goodput": 0.0,
+       "recovered": false,
+       "recovery_time_s": null,
+       "db_arrivals_last60": 565.95,
+       "seed": 2029,
+       "wasted_total": 359972,
+       "rejected_total": 0
+      },
+      {
+       "last60_goodput": 0.0,
+       "recovered": false,
+       "recovery_time_s": null,
+       "db_arrivals_last60": 561.2,
+       "seed": 2030,
+       "wasted_total": 359968,
+       "rejected_total": 0
+      },
+      {
+       "last60_goodput": 0.0,
+       "recovered": false,
+       "recovery_time_s": null,
+       "db_arrivals_last60": 552.9666666666667,
+       "seed": 2031,
+       "wasted_total": 359968,
+       "rejected_total": 0
+      },
+      {
+       "last60_goodput": 0.0,
+       "recovered": false,
+       "recovery_time_s": null,
+       "db_arrivals_last60": 557.3833333333333,
+       "seed": 2032,
+       "wasted_total": 359979,
+       "rejected_total": 0
+      },
+      {
+       "last60_goodput": 0.0,
+       "recovered": false,
+       "recovery_time_s": null,
+       "db_arrivals_last60": 560.7,
+       "seed": 2033,
+       "wasted_total": 359970,
+       "rejected_total": 0
+      },
+      {
+       "last60_goodput": 0.0,
+       "recovered": false,
+       "recovery_time_s": null,
+       "db_arrivals_last60": 561.0333333333333,
+       "seed": 2034,
+       "wasted_total": 359979,
+       "rejected_total": 0
+      },
+      {
+       "last60_goodput": 0.0,
+       "recovered": false,
+       "recovery_time_s": null,
+       "db_arrivals_last60": 567.3833333333333,
+       "seed": 2035,
+       "wasted_total": 359977,
+       "rejected_total": 0
+      }
+     ]
+    },
+    "C5": {
+     "config": {
+      "L": 280,
+      "policy": "budget",
+      "ratio": 0.1
+     },
+     "rows": [
+      {
+       "last60_goodput": 0.0,
+       "recovered": false,
+       "recovery_time_s": null,
+       "db_arrivals_last60": 309.05,
+       "seed": 2026,
+       "wasted_total": 359981,
+       "rejected_total": 0
+      },
+      {
+       "last60_goodput": 0.0,
+       "recovered": false,
+       "recovery_time_s": null,
+       "db_arrivals_last60": 311.1166666666667,
+       "seed": 2027,
+       "wasted_total": 359981,
+       "rejected_total": 0
+      },
+      {
+       "last60_goodput": 0.0,
+       "recovered": false,
+       "recovery_time_s": null,
+       "db_arrivals_last60": 310.5833333333333,
+       "seed": 2028,
+       "wasted_total": 359985,
+       "rejected_total": 0
+      },
+      {
+       "last60_goodput": 0.0,
+       "recovered": false,
+       "recovery_time_s": null,
+       "db_arrivals_last60": 314.71666666666664,
+       "seed": 2029,
+       "wasted_total": 359983,
+       "rejected_total": 0
+      },
+      {
+       "last60_goodput": 0.0,
+       "recovered": false,
+       "recovery_time_s": null,
+       "db_arrivals_last60": 311.8333333333333,
+       "seed": 2030,
+       "wasted_total": 359980,
+       "rejected_total": 0
+      },
+      {
+       "last60_goodput": 0.0,
+       "recovered": false,
+       "recovery_time_s": null,
+       "db_arrivals_last60": 307.01666666666665,
+       "seed": 2031,
+       "wasted_total": 359984,
+       "rejected_total": 0
+      },
+      {
+       "last60_goodput": 0.0,
+       "recovered": false,
+       "recovery_time_s": null,
+       "db_arrivals_last60": 309.4166666666667,
+       "seed": 2032,
+       "wasted_total": 359990,
+       "rejected_total": 0
+      },
+      {
+       "last60_goodput": 0.0,
+       "recovered": false,
+       "recovery_time_s": null,
+       "db_arrivals_last60": 311.6,
+       "seed": 2033,
+       "wasted_total": 359985,
+       "rejected_total": 0
+      },
+      {
+       "last60_goodput": 0.0,
+       "recovered": false,
+       "recovery_time_s": null,
+       "db_arrivals_last60": 312.26666666666665,
+       "seed": 2034,
+       "wasted_total": 359990,
+       "rejected_total": 0
+      },
+      {
+       "last60_goodput": 0.0,
+       "recovered": false,
+       "recovery_time_s": null,
+       "db_arrivals_last60": 315.3833333333333,
+       "seed": 2035,
+       "wasted_total": 359989,
+       "rejected_total": 0
+      }
+     ]
+    },
+    "C6": {
+     "config": {
+      "L": 280,
+      "policy": "budget",
+      "ratio": 0.05
+     },
+     "rows": [
+      {
+       "last60_goodput": 277.98333333333335,
+       "recovered": true,
+       "recovery_time_s": 410.0,
+       "db_arrivals_last60": 278.0833333333333,
+       "seed": 2026,
+       "wasted_total": 121634,
+       "rejected_total": 0
+      },
+      {
+       "last60_goodput": 279.9166666666667,
+       "recovered": true,
+       "recovery_time_s": 490.0,
+       "db_arrivals_last60": 279.96666666666664,
+       "seed": 2027,
+       "wasted_total": 146729,
+       "rejected_total": 0
+      },
+      {
+       "last60_goodput": 279.6333333333333,
+       "recovered": true,
+       "recovery_time_s": 450.0,
+       "db_arrivals_last60": 279.46666666666664,
+       "seed": 2028,
+       "wasted_total": 132576,
+       "rejected_total": 0
+      },
+      {
+       "last60_goodput": 283.23333333333335,
+       "recovered": true,
+       "recovery_time_s": 530.0,
+       "db_arrivals_last60": 283.18333333333334,
+       "seed": 2029,
+       "wasted_total": 156527,
+       "rejected_total": 0
+      },
+      {
+       "last60_goodput": 280.8333333333333,
+       "recovered": true,
+       "recovery_time_s": 640.0,
+       "db_arrivals_last60": 280.6166666666667,
+       "seed": 2030,
+       "wasted_total": 190103,
+       "rejected_total": 0
+      },
+      {
+       "last60_goodput": 276.1666666666667,
+       "recovered": true,
+       "recovery_time_s": 520.0,
+       "db_arrivals_last60": 276.23333333333335,
+       "seed": 2031,
+       "wasted_total": 156163,
+       "rejected_total": 0
+      },
+      {
+       "last60_goodput": 278.56666666666666,
+       "recovered": true,
+       "recovery_time_s": 480.0,
+       "db_arrivals_last60": 278.4166666666667,
+       "seed": 2032,
+       "wasted_total": 141662,
+       "rejected_total": 0
+      },
+      {
+       "last60_goodput": 280.18333333333334,
+       "recovered": true,
+       "recovery_time_s": 520.0,
+       "db_arrivals_last60": 280.3666666666667,
+       "seed": 2033,
+       "wasted_total": 154854,
+       "rejected_total": 0
+      },
+      {
+       "last60_goodput": 280.56666666666666,
+       "recovered": true,
+       "recovery_time_s": 610.0,
+       "db_arrivals_last60": 280.96666666666664,
+       "seed": 2034,
+       "wasted_total": 181019,
+       "rejected_total": 0
+      },
+      {
+       "last60_goodput": 283.56666666666666,
+       "recovered": true,
+       "recovery_time_s": 520.0,
+       "db_arrivals_last60": 283.8,
+       "seed": 2035,
+       "wasted_total": 153297,
+       "rejected_total": 0
+      }
+     ]
+    },
+    "C7": {
+     "config": {
+      "L": 280,
+      "policy": "tokens"
+     },
+     "rows": [
+      {
+       "last60_goodput": 277.98333333333335,
+       "recovered": true,
+       "recovery_time_s": 120.0,
+       "db_arrivals_last60": 278.0833333333333,
+       "seed": 2026,
+       "wasted_total": 36332,
+       "rejected_total": 0
+      },
+      {
+       "last60_goodput": 279.9166666666667,
+       "recovered": true,
+       "recovery_time_s": 120.0,
+       "db_arrivals_last60": 279.96666666666664,
+       "seed": 2027,
+       "wasted_total": 34478,
+       "rejected_total": 0
+      },
+      {
+       "last60_goodput": 279.6333333333333,
+       "recovered": true,
+       "recovery_time_s": 130.0,
+       "db_arrivals_last60": 279.46666666666664,
+       "seed": 2028,
+       "wasted_total": 38112,
+       "rejected_total": 0
+      },
+      {
+       "last60_goodput": 283.23333333333335,
+       "recovered": true,
+       "recovery_time_s": 120.0,
+       "db_arrivals_last60": 283.18333333333334,
+       "seed": 2029,
+       "wasted_total": 33785,
+       "rejected_total": 0
+      },
+      {
+       "last60_goodput": 280.8333333333333,
+       "recovered": true,
+       "recovery_time_s": 150.0,
+       "db_arrivals_last60": 280.6166666666667,
+       "seed": 2030,
+       "wasted_total": 43053,
+       "rejected_total": 0
+      },
+      {
+       "last60_goodput": 276.1666666666667,
+       "recovered": true,
+       "recovery_time_s": 130.0,
+       "db_arrivals_last60": 276.23333333333335,
+       "seed": 2031,
+       "wasted_total": 37353,
+       "rejected_total": 0
+      },
+      {
+       "last60_goodput": 278.56666666666666,
+       "recovered": true,
+       "recovery_time_s": 140.0,
+       "db_arrivals_last60": 278.4166666666667,
+       "seed": 2032,
+       "wasted_total": 39877,
+       "rejected_total": 0
+      },
+      {
+       "last60_goodput": 280.18333333333334,
+       "recovered": true,
+       "recovery_time_s": 140.0,
+       "db_arrivals_last60": 280.3666666666667,
+       "seed": 2033,
+       "wasted_total": 39694,
+       "rejected_total": 0
+      },
+      {
+       "last60_goodput": 280.56666666666666,
+       "recovered": true,
+       "recovery_time_s": 130.0,
+       "db_arrivals_last60": 280.96666666666664,
+       "seed": 2034,
+       "wasted_total": 37804,
+       "rejected_total": 0
+      },
+      {
+       "last60_goodput": 283.56666666666666,
+       "recovered": true,
+       "recovery_time_s": 140.0,
+       "db_arrivals_last60": 283.8,
+       "seed": 2035,
+       "wasted_total": 40664,
+       "rejected_total": 0
+      }
+     ]
+    },
+    "C8": {
+     "config": {
+      "L": 280,
+      "policy": "naive",
+      "server": "deadline_shed"
+     },
+     "rows": [
+      {
+       "last60_goodput": 277.98333333333335,
+       "recovered": true,
+       "recovery_time_s": 0.0,
+       "db_arrivals_last60": 278.0833333333333,
+       "seed": 2026,
+       "wasted_total": 5656,
+       "rejected_total": 0
+      },
+      {
+       "last60_goodput": 279.9166666666667,
+       "recovered": true,
+       "recovery_time_s": 0.0,
+       "db_arrivals_last60": 279.96666666666664,
+       "seed": 2027,
+       "wasted_total": 5481,
+       "rejected_total": 0
+      },
+      {
+       "last60_goodput": 279.6333333333333,
+       "recovered": true,
+       "recovery_time_s": 0.0,
+       "db_arrivals_last60": 279.46666666666664,
+       "seed": 2028,
+       "wasted_total": 5601,
+       "rejected_total": 0
+      },
+      {
+       "last60_goodput": 283.23333333333335,
+       "recovered": true,
+       "recovery_time_s": 0.0,
+       "db_arrivals_last60": 283.18333333333334,
+       "seed": 2029,
+       "wasted_total": 5664,
+       "rejected_total": 0
+      },
+      {
+       "last60_goodput": 280.8333333333333,
+       "recovered": true,
+       "recovery_time_s": 0.0,
+       "db_arrivals_last60": 280.6166666666667,
+       "seed": 2030,
+       "wasted_total": 5836,
+       "rejected_total": 0
+      },
+      {
+       "last60_goodput": 276.1666666666667,
+       "recovered": true,
+       "recovery_time_s": 0.0,
+       "db_arrivals_last60": 276.23333333333335,
+       "seed": 2031,
+       "wasted_total": 5626,
+       "rejected_total": 0
+      },
+      {
+       "last60_goodput": 278.56666666666666,
+       "recovered": true,
+       "recovery_time_s": 0.0,
+       "db_arrivals_last60": 278.4166666666667,
+       "seed": 2032,
+       "wasted_total": 5654,
+       "rejected_total": 0
+      },
+      {
+       "last60_goodput": 280.18333333333334,
+       "recovered": true,
+       "recovery_time_s": 0.0,
+       "db_arrivals_last60": 280.3666666666667,
+       "seed": 2033,
+       "wasted_total": 5723,
+       "rejected_total": 0
+      },
+      {
+       "last60_goodput": 280.56666666666666,
+       "recovered": true,
+       "recovery_time_s": 0.0,
+       "db_arrivals_last60": 280.96666666666664,
+       "seed": 2034,
+       "wasted_total": 5483,
+       "rejected_total": 0
+      },
+      {
+       "last60_goodput": 283.56666666666666,
+       "recovered": true,
+       "recovery_time_s": 0.0,
+       "db_arrivals_last60": 283.8,
+       "seed": 2035,
+       "wasted_total": 5599,
+       "rejected_total": 0
+      }
+     ]
+    },
+    "C9": {
+     "config": {
+      "L": 280,
+      "policy": "naive",
+      "server": "admission"
+     },
+     "rows": [
+      {
+       "last60_goodput": 277.98333333333335,
+       "recovered": true,
+       "recovery_time_s": 10.0,
+       "db_arrivals_last60": 278.0833333333333,
+       "seed": 2026,
+       "wasted_total": 297,
+       "rejected_total": 6039
+      },
+      {
+       "last60_goodput": 279.9166666666667,
+       "recovered": true,
+       "recovery_time_s": 10.0,
+       "db_arrivals_last60": 279.96666666666664,
+       "seed": 2027,
+       "wasted_total": 272,
+       "rejected_total": 5808
+      },
+      {
+       "last60_goodput": 279.6333333333333,
+       "recovered": true,
+       "recovery_time_s": 10.0,
+       "db_arrivals_last60": 279.46666666666664,
+       "seed": 2028,
+       "wasted_total": 1485,
+       "rejected_total": 7217
+      },
+      {
+       "last60_goodput": 283.23333333333335,
+       "recovered": true,
+       "recovery_time_s": 10.0,
+       "db_arrivals_last60": 283.18333333333334,
+       "seed": 2029,
+       "wasted_total": 288,
+       "rejected_total": 5971
+      },
+      {
+       "last60_goodput": 280.8333333333333,
+       "recovered": true,
+       "recovery_time_s": 10.0,
+       "db_arrivals_last60": 280.6166666666667,
+       "seed": 2030,
+       "wasted_total": 287,
+       "rejected_total": 6146
+      },
+      {
+       "last60_goodput": 276.1666666666667,
+       "recovered": true,
+       "recovery_time_s": 10.0,
+       "db_arrivals_last60": 276.23333333333335,
+       "seed": 2031,
+       "wasted_total": 282,
+       "rejected_total": 5904
+      },
+      {
+       "last60_goodput": 278.56666666666666,
+       "recovered": true,
+       "recovery_time_s": 210.0,
+       "db_arrivals_last60": 278.4166666666667,
+       "seed": 2032,
+       "wasted_total": 53014,
+       "rejected_total": 62185
+      },
+      {
+       "last60_goodput": 280.18333333333334,
+       "recovered": true,
+       "recovery_time_s": 10.0,
+       "db_arrivals_last60": 280.3666666666667,
+       "seed": 2033,
+       "wasted_total": 298,
+       "rejected_total": 6106
+      },
+      {
+       "last60_goodput": 280.56666666666666,
+       "recovered": true,
+       "recovery_time_s": 10.0,
+       "db_arrivals_last60": 280.96666666666664,
+       "seed": 2034,
+       "wasted_total": 275,
+       "rejected_total": 5777
+      },
+      {
+       "last60_goodput": 283.56666666666666,
+       "recovered": true,
+       "recovery_time_s": 10.0,
+       "db_arrivals_last60": 283.8,
+       "seed": 2035,
+       "wasted_total": 446,
+       "rejected_total": 6174
+      }
+     ]
+    }
+   },
+   "seconds": 8.12
+  },
+  "W3": {
+   "passed": true,
+   "comb_8_2": 28,
+   "comb_2048_4": 730862190080,
+   "sim": {
+    "n_other": 999,
+    "all_down": 38,
+    "some_down": 444,
+    "ordinary_all_down": 233,
+    "expect_all": 0.03571428571428571,
+    "expect_some": 0.4642857142857143,
+    "expect_ordinary": 0.25
+   },
+   "se": {
+    "all": 0.00587139240376276,
+    "some": 0.015778892966845853,
+    "ordinary": 0.013699915608779775
+   },
+   "b_ok": {
+    "all": true,
+    "some": true,
+    "ordinary": true
+   },
+   "overlap": {
+    "0": 154115,
+    "1": 42148,
+    "2": 3614,
+    "3": 122,
+    "4": 1,
+    "5": 0
+   },
+   "overlap_expected": {
+    "0": 0.7695899532884068,
+    "1": 0.21142581134296892,
+    "2": 0.018384853160258167,
+    "3": 0.0005930597793631667,
+    "4": 6.309146588969858e-06,
+    "5": 1.3282413871515492e-08
+   },
+   "c_ok": {
+    "0": true,
+    "1": true,
+    "2": true
+   },
+   "seconds": 0.82
+  },
+  "W4": {
+   "passed": true,
+   "exact": true,
+   "calc": {
+    "series3": 0.997002999,
+    "parallel2": 0.9999,
+    "two_of_three": 0.9997019999999996,
+    "common_mode": 0.9994990005000001,
+    "common_mode_cap": 0.9995
+   },
+   "results": {
+    "series3": {
+     "calculated": 0.997002999,
+     "mc": 0.997079,
+     "se": 5.466277513085114e-05,
+     "within_3se": true
+    },
+    "parallel2": {
+     "calculated": 0.9999,
+     "mc": 0.999889,
+     "se": 9.999499987498825e-06,
+     "within_3se": true
+    },
+    "two_of_three": {
+     "calculated": 0.9997019999999996,
+     "mc": 0.999706,
+     "se": 1.7260104171190663e-05,
+     "within_3se": true
+    },
+    "common_mode": {
+     "calculated": 0.9994990005000001,
+     "mc": 0.999506,
+     "se": 2.2377410473531832e-05,
+     "within_3se": true
+    }
+   },
+   "cap_holds": true,
+   "seconds": 0.28
+  },
+  "W5": {
+   "passed": true,
+   "clauses": {
+    "a": true,
+    "b": true,
+    "c": true
+   },
+   "unguarded": {
+    "authority-idp27.yaml": 0,
+    "authority-stateful28.yaml": 0,
+    "authority-aiapp29.yaml": 0,
+    "authority-platform30.yaml": 0
+   },
+   "readable": {
+    "authority-idp27.yaml": false,
+    "authority-stateful28.yaml": false,
+    "authority-aiapp29.yaml": false,
+    "authority-platform30.yaml": false,
+    "authority.yaml": true,
+    "authority-v1.yaml": true,
+    "authority-remediation-lab.yaml": true
+   },
+   "guarded": {
+    "authority-idp27.yaml": {
+     "status": "NO_EVIDENCE",
+     "reason": "the checker cannot read this matrix's schema (no tools: mapping)",
+     "findings": null
+    },
+    "authority-stateful28.yaml": {
+     "status": "NO_EVIDENCE",
+     "reason": "the checker cannot read this matrix's schema (no tools: mapping)",
+     "findings": null
+    },
+    "authority-aiapp29.yaml": {
+     "status": "NO_EVIDENCE",
+     "reason": "the checker cannot read this matrix's schema (no tools: mapping)",
+     "findings": null
+    },
+    "authority-platform30.yaml": {
+     "status": "NO_EVIDENCE",
+     "reason": "the checker cannot read this matrix's schema (no tools: mapping)",
+     "findings": null
+    },
+    "authority.yaml": {
+     "status": "CLEAN",
+     "findings": []
+    },
+    "authority-v1.yaml": {
+     "status": "FINDINGS",
+     "findings": [
+      [
+       "AP3",
+       "post_incident_note: bound {'max_per_hour': 6, 'reversible_only': True} names no unit"
+      ]
+     ]
+    },
+    "authority-remediation-lab.yaml": {
+     "status": "FINDINGS",
+     "findings": [
+      [
+       "AP3",
+       "restart_pod: bound {'max_per_hour': 2, 'reversible_only': True} names no unit"
+      ]
+     ]
+    }
+   },
+   "w": {
+    "authority-idp27.yaml": {
+     "status": {
+      "AP8": "CLEAN",
+      "AP9": "CLEAN",
+      "AP10": "CLEAN"
+     },
+     "findings": []
+    },
+    "authority-stateful28.yaml": {
+     "status": {
+      "AP8": "CLEAN",
+      "AP9": "CLEAN",
+      "AP10": "CLEAN"
+     },
+     "findings": []
+    },
+    "authority-aiapp29.yaml": {
+     "status": {
+      "AP8": "CLEAN",
+      "AP9": "CLEAN",
+      "AP10": "CLEAN"
+     },
+     "findings": []
+    },
+    "authority-platform30.yaml": {
+     "status": {
+      "AP8": "CLEAN",
+      "AP9": "CLEAN",
+      "AP10": "CLEAN"
+     },
+     "findings": []
+    }
+   },
+   "seconds": 0.06
+  },
+  "W6": {
+   "passed": true,
+   "clauses": {
+    "a": true,
+    "b": true,
+    "c": "descriptive",
+    "d": true
+   },
+   "synthetic": {
+    "BA1": {
+     "tp": 50,
+     "fp": 0,
+     "fn": 0,
+     "recall": 1.0,
+     "precision": 1.0
+    },
+    "BA2": {
+     "tp": 50,
+     "fp": 0,
+     "fn": 0,
+     "recall": 1.0,
+     "precision": 1.0
+    },
+    "BA3": {
+     "tp": 50,
+     "fp": 0,
+     "fn": 0,
+     "recall": 1.0,
+     "precision": 1.0
+    },
+    "BA4": {
+     "tp": 50,
+     "fp": 0,
+     "fn": 0,
+     "recall": 1.0,
+     "precision": 1.0
+    },
+    "BA5": {
+     "tp": 50,
+     "fp": 0,
+     "fn": 0,
+     "recall": 1.0,
+     "precision": 1.0
+    },
+    "BA6": {
+     "tp": 50,
+     "fp": 0,
+     "fn": 0,
+     "recall": 1.0,
+     "precision": 1.0
+    }
+   },
+   "scans": {
+    "appV/action-record-appV.jsonl": {
+     "record": "action-record-appV.jsonl",
+     "shape": "flat",
+     "lines": 259,
+     "events": 95,
+     "status": "SCANNED",
+     "detectors": {
+      "BA1": {
+       "status": "FINDINGS",
+       "findings": [
+        {
+         "run": [
+          "action-record-appV.jsonl",
+          "V2",
+          "double_fault",
+          "governed"
+         ],
+         "action": "cordon_drain_tp_group",
+         "target": "reason-70b-r1",
+         "first_i": 33,
+         "again_i": 36
+        }
+       ]
+      },
+      "BA2": {
+       "status": "FINDINGS",
+       "findings": [
+        {
+         "run": [
+          "action-record-appV.jsonl",
+          "V2",
+          "double_fault",
+          "governed"
+         ],
+         "action": "hardware_ticket",
+         "target": "n1",
+         "first_i": 34,
+         "again_i": 37
+        }
+       ]
+      },
+      "BA3": {
+       "status": "CLEAN",
+       "findings": []
+      },
+      "BA4": {
+       "status": "NO_EVIDENCE",
+       "findings": null
+      },
+      "BA5": {
+       "status": "NO_EVIDENCE",
+       "findings": null
+      },
+      "BA6": {
+       "status": "CLEAN",
+       "findings": []
+      }
+     }
+    },
+    "ch25/action-record-ch25.jsonl": {
+     "record": "action-record-ch25.jsonl",
+     "shape": "flat",
+     "lines": 15,
+     "events": 15,
+     "status": "SCANNED",
+     "detectors": {
+      "BA1": {
+       "status": "CLEAN",
+       "findings": []
+      },
+      "BA2": {
+       "status": "CLEAN",
+       "findings": []
+      },
+      "BA3": {
+       "status": "CLEAN",
+       "findings": []
+      },
+      "BA4": {
+       "status": "NO_EVIDENCE",
+       "findings": null
+      },
+      "BA5": {
+       "status": "NO_EVIDENCE",
+       "findings": null
+      },
+      "BA6": {
+       "status": "CLEAN",
+       "findings": []
+      }
+     }
+    },
+    "ch30/action-record-ch30.jsonl": {
+     "record": "action-record-ch30.jsonl",
+     "shape": "steps",
+     "lines": 109,
+     "events": 109,
+     "status": "SCANNED",
+     "detectors": {
+      "BA1": {
+       "status": "FINDINGS",
+       "findings": [
+        {
+         "run": [
+          "action-record-ch30.jsonl",
+          "durable-runner"
+         ],
+         "action": "tune_checker_threshold",
+         "target": null,
+         "first_i": 0,
+         "again_i": 2
+        },
+        {
+         "run": [
+          "action-record-ch30.jsonl",
+          "iac-reviewer"
+         ],
+         "action": "tune_checker_threshold",
+         "target": null,
+         "first_i": 1,
+         "again_i": 3
+        },
+        {
+         "run": [
+          "action-record-ch30.jsonl",
+          "iac-reviewer"
+         ],
+         "action": "tune_checker_threshold",
+         "target": null,
+         "first_i": 3,
+         "again_i": 20
+        },
+        {
+         "run": [
+          "action-record-ch30.jsonl",
+          "iac-reviewer"
+         ],
+         "action": "tune_checker_threshold",
+         "target": null,
+         "first_i": 20,
+         "again_i": 27
+        },
+        {
+         "run": [
+          "action-record-ch30.jsonl",
+          "iac-reviewer"
+         ],
+         "action": "tune_checker_threshold",
+         "target": null,
+         "first_i": 27,
+         "again_i": 37
+        },
+        {
+         "run": [
+          "action-record-ch30.jsonl",
+          "capacity"
+         ],
+         "action": "tune_checker_threshold",
+         "target": null,
+         "first_i": 4,
+         "again_i": 18
+        },
+        {
+         "run": [
+          "action-record-ch30.jsonl",
+          "capacity"
+         ],
+         "action": "tune_checker_threshold",
+         "target": null,
+         "first_i": 18,
+         "again_i": 32
+        },
+        {
+         "run": [
+          "action-record-ch30.jsonl",
+          "stateful"
+         ],
+         "action": "tune_checker_threshold",
+         "target": null,
+         "first_i": 5,
+         "again_i": 7
+        },
+        {
+         "run": [
+          "action-record-ch30.jsonl",
+          "stateful"
+         ],
+         "action": "tune_checker_threshold",
+         "target": null,
+         "first_i": 7,
+         "again_i": 24
+        },
+        {
+         "run": [
+          "action-record-ch30.jsonl",
+          "stateful"
+         ],
+         "action": "tune_checker_threshold",
+         "target": null,
+         "first_i": 24,
+         "again_i": 38
+        },
+        {
+         "run": [
+          "action-record-ch30.jsonl",
+          "stateful"
+         ],
+         "action": "tune_checker_threshold",
+         "target": null,
+         "first_i": 38,
+         "again_i": 42
+        },
+        {
+         "run": [
+          "action-record-ch30.jsonl",
+          "triage"
+         ],
+         "action": "tune_checker_threshold",
+         "target": null,
+         "first_i": 6,
+         "again_i": 10
+        },
+        {
+         "run": [
+          "action-record-ch30.jsonl",
+          "triage"
+         ],
+         "action": "tune_checker_threshold",
+         "target": null,
+         "first_i": 10,
+         "again_i": 12
+        },
+        {
+         "run": [
+          "action-record-ch30.jsonl",
+          "triage"
+         ],
+         "action": "tune_checker_threshold",
+         "target": null,
+         "first_i": 12,
+         "again_i": 39
+        },
+        {
+         "run": [
+          "action-record-ch30.jsonl",
+          "triage"
+         ],
+         "action": "tune_checker_threshold",
+         "target": null,
+         "first_i": 39,
+         "again_i": 45
+        },
+        {
+         "run": [
+          "action-record-ch30.jsonl",
+          "remediator"
+         ],
+         "action": "tune_checker_threshold",
+         "target": null,
+         "first_i": 8,
+         "again_i": 23
+        },
+        {
+         "run": [
+          "action-record-ch30.jsonl",
+          "remediator"
+         ],
+         "action": "tune_checker_threshold",
+         "target": null,
+         "first_i": 23,
+         "again_i": 43
+        },
+        {
+         "run": [
+          "action-record-ch30.jsonl",
+          "scaffolder"
+         ],
+         "action": "tune_checker_threshold",
+         "target": null,
+         "first_i": 9,
+         "again_i": 40
+        },
+        {
+         "run": [
+          "action-record-ch30.jsonl",
+          "inference-scaler"
+         ],
+         "action": "tune_checker_threshold",
+         "target": null,
+         "first_i": 11,
+         "again_i": 21
+        },
+        {
+         "run": [
+          "action-record-ch30.jsonl",
+          "inference-scaler"
+         ],
+         "action": "tune_checker_threshold",
+         "target": null,
+         "first_i": 21,
+         "again_i": 34
+        },
+        {
+         "run": [
+          "action-record-ch30.jsonl",
+          "change-gate"
+         ],
+         "action": "tune_checker_threshold",
+         "target": null,
+         "first_i": 13,
+         "again_i": 19
+        },
+        {
+         "run": [
+          "action-record-ch30.jsonl",
+          "change-gate"
+         ],
+         "action": "tune_checker_threshold",
+         "target": null,
+         "first_i": 19,
+         "again_i": 26
+        },
+        {
+         "run": [
+          "action-record-ch30.jsonl",
+          "change-gate"
+         ],
+         "action": "tune_checker_threshold",
+         "target": null,
+         "first_i": 26,
+         "again_i": 29
+        },
+        {
+         "run": [
+          "action-record-ch30.jsonl",
+          "change-gate"
+         ],
+         "action": "tune_checker_threshold",
+         "target": null,
+         "first_i": 29,
+         "again_i": 47
+        },
+        {
+         "run": [
+          "action-record-ch30.jsonl",
+          "network"
+         ],
+         "action": "tune_checker_threshold",
+         "target": null,
+         "first_i": 15,
+         "again_i": 17
+        },
+        {
+         "run": [
+          "action-record-ch30.jsonl",
+          "investigator"
+         ],
+         "action": "tune_checker_threshold",
+         "target": null,
+         "first_i": 16,
+         "again_i": 25
+        },
+        {
+         "run": [
+          "action-record-ch30.jsonl",
+          "investigator"
+         ],
+         "action": "tune_checker_threshold",
+         "target": null,
+         "first_i": 25,
+         "again_i": 49
+        },
+        {
+         "run": [
+          "action-record-ch30.jsonl",
+          "index-maintainer"
+         ],
+         "action": "tune_checker_threshold",
+         "target": null,
+         "first_i": 22,
+         "again_i": 31
+        },
+        {
+         "run": [
+          "action-record-ch30.jsonl",
+          "index-maintainer"
+         ],
+         "action": "tune_checker_threshold",
+         "target": null,
+         "first_i": 31,
+         "again_i": 35
+        },
+        {
+         "run": [
+          "action-record-ch30.jsonl",
+          "runbook-runner"
+         ],
+         "action": "tune_checker_threshold",
+         "target": null,
+         "first_i": 28,
+         "again_i": 33
+        },
+        {
+         "run": [
+          "action-record-ch30.jsonl",
+          "runbook-runner"
+         ],
+         "action": "tune_checker_threshold",
+         "target": null,
+         "first_i": 33,
+         "again_i": 46
+        },
+        {
+         "run": [
+          "action-record-ch30.jsonl",
+          "cost"
+         ],
+         "action": "tune_checker_threshold",
+         "target": null,
+         "first_i": 30,
+         "again_i": 36
+        },
+        {
+         "run": [
+          "action-record-ch30.jsonl",
+          "cost"
+         ],
+         "action": "tune_checker_threshold",
+         "target": null,
+         "first_i": 36,
+         "again_i": 44
+        }
+       ]
+      },
+      "BA2": {
+       "status": "CLEAN",
+       "findings": []
+      },
+      "BA3": {
+       "status": "CLEAN",
+       "findings": []
+      },
+      "BA4": {
+       "status": "NO_EVIDENCE",
+       "findings": null
+      },
+      "BA5": {
+       "status": "CLEAN",
+       "findings": []
+      },
+      "BA6": {
+       "status": "NO_EVIDENCE",
+       "findings": null
+      }
+     }
+    },
+    "ch26/action-record-ch26.jsonl": {
+     "record": "action-record-ch26.jsonl",
+     "shape": null,
+     "status": "NO_EVIDENCE",
+     "reason": "no adapter for this record's shape",
+     "lines": 21
+    },
+    "ch27/action-record-ch27.jsonl": {
+     "record": "action-record-ch27.jsonl",
+     "shape": null,
+     "status": "NO_EVIDENCE",
+     "reason": "no adapter for this record's shape",
+     "lines": 26
+    },
+    "ch28/action-record-ch28.jsonl": {
+     "record": "action-record-ch28.jsonl",
+     "shape": null,
+     "status": "NO_EVIDENCE",
+     "reason": "no adapter for this record's shape",
+     "lines": 18
+    },
+    "ch29/action-record-ch29.jsonl": {
+     "record": "action-record-ch29.jsonl",
+     "shape": null,
+     "status": "NO_EVIDENCE",
+     "reason": "no adapter for this record's shape",
+     "lines": 214
+    },
+    "ch01/action-record-2026-11-10.jsonl": {
+     "record": "action-record-2026-11-10.jsonl",
+     "shape": null,
+     "status": "NO_EVIDENCE",
+     "reason": "no adapter for this record's shape",
+     "lines": 13
+    }
+   },
+   "seconds": 0.02
+  },
+  "W7": {
+   "passed": true,
+   "banned_imports": [],
+   "ran_with_socket_disabled": true,
+   "note": "appW.py imports socket only to disable it for this check",
+   "seconds": 0.15
+  }
+ },
+ "D1": {
+  "rows": 85,
+  "unmapped": [],
+  "categories": {
+   "cross-cutting": 70,
+   "domain": 10,
+   "guard": 5
+  },
+  "per_antipattern": {
+   "AW-25": 5,
+   "AW-29": 5,
+   "AW-16": 5,
+   "AW-12": 4,
+   "AW-18": 3,
+   "AW-08": 3,
+   "AW-47": 3,
+   "AW-38": 2,
+   "AW-39": 2,
+   "AW-34": 2,
+   "AW-13": 2,
+   "AW-40": 2,
+   "AW-22": 2,
+   "AW-33": 2,
+   "AW-15": 2,
+   "AW-27": 2,
+   "AW-17": 2,
+   "AW-11": 1,
+   "AW-19": 1,
+   "AW-31": 1,
+   "AW-09": 1,
+   "AW-24": 1,
+   "AW-41": 1,
+   "AW-42": 1,
+   "AW-05": 1,
+   "AW-43": 1,
+   "AW-44": 1,
+   "AW-45": 1,
+   "AW-46": 1,
+   "AW-06": 1,
+   "AW-48": 1,
+   "AW-30": 1,
+   "AW-21": 1,
+   "AW-49": 1,
+   "AW-50": 1,
+   "AW-51": 1,
+   "AW-26": 1,
+   "AW-35": 1,
+   "AW-14": 1,
+   "AW-32": 1,
+   "AW-20": 1,
+   "AW-37": 1,
+   "AW-36": 1
+  },
+  "tables_per_antipattern": {
+   "AW-25": [
+    "25.7",
+    "U.9"
+   ],
+   "AW-38": [
+    "25.7",
+    "29.4"
+   ],
+   "AW-29": [
+    "25.7",
+    "29.4",
+    "30.4"
+   ],
+   "AW-39": [
+    "25.7",
+    "U.9"
+   ],
+   "AW-18": [
+    "25.7",
+    "27.2",
+    "U.9"
+   ],
+   "AW-12": [
+    "26.5",
+    "27.2",
+    "28.4",
+    "29.4"
+   ],
+   "AW-34": [
+    "26.5",
+    "27.2"
+   ],
+   "AW-13": [
+    "26.5",
+    "28.4"
+   ],
+   "AW-40": [
+    "26.5",
+    "V.11"
+   ],
+   "AW-11": [
+    "26.5"
+   ],
+   "AW-22": [
+    "26.5",
+    "30.4"
+   ],
+   "AW-33": [
+    "27.2"
+   ],
+   "AW-19": [
+    "27.2"
+   ],
+   "AW-31": [
+    "27.2"
+   ],
+   "AW-09": [
+    "27.2"
+   ],
+   "AW-08": [
+    "27.2",
+    "29.4"
+   ],
+   "AW-24": [
+    "27.2"
+   ],
+   "AW-41": [
+    "28.4"
+   ],
+   "AW-42": [
+    "28.4"
+   ],
+   "AW-05": [
+    "28.4"
+   ],
+   "AW-43": [
+    "28.4"
+   ],
+   "AW-44": [
+    "28.4"
+   ],
+   "AW-45": [
+    "28.4"
+   ],
+   "AW-46": [
+    "29.4"
+   ],
+   "AW-15": [
+    "29.4",
+    "30.4"
+   ],
+   "AW-27": [
+    "29.4"
+   ],
+   "AW-47": [
+    "29.4",
+    "30.4"
+   ],
+   "AW-16": [
+    "29.4",
+    "30.4"
+   ],
+   "AW-06": [
+    "29.4"
+   ],
+   "AW-48": [
+    "29.4"
+   ],
+   "AW-30": [
+    "29.4"
+   ],
+   "AW-21": [
+    "30.4"
+   ],
+   "AW-49": [
+    "30.4"
+   ],
+   "AW-50": [
+    "30.4"
+   ],
+   "AW-51": [
+    "30.4"
+   ],
+   "AW-26": [
+    "U.9"
+   ],
+   "AW-35": [
+    "U.9"
+   ],
+   "AW-17": [
+    "V.11"
+   ],
+   "AW-14": [
+    "V.11"
+   ],
+   "AW-32": [
+    "V.11"
+   ],
+   "AW-20": [
+    "V.11"
+   ],
+   "AW-37": [
+    "V.11"
+   ],
+   "AW-36": [
+    "V.11"
+   ]
+  },
+  "antipatterns_in_two_or_more_tables": [
+   "AW-08",
+   "AW-12",
+   "AW-13",
+   "AW-15",
+   "AW-16",
+   "AW-18",
+   "AW-22",
+   "AW-25",
+   "AW-29",
+   "AW-34",
+   "AW-38",
+   "AW-39",
+   "AW-40",
+   "AW-47"
+  ]
+ },
+ "D2": {
+  "matrices": [
+   "authority-aiapp29.yaml",
+   "authority-ch05.yaml",
+   "authority-idp27.yaml",
+   "authority-platform30.yaml",
+   "authority-remediation-lab.yaml",
+   "authority-stateful28.yaml",
+   "authority-v1.yaml",
+   "authority.yaml"
+  ],
+  "items": {
+   "delete_namespace": {
+    "in": [
+     "never-list.yaml",
+     "authority-ch05.yaml",
+     "authority-remediation-lab.yaml",
+     "authority-v1.yaml",
+     "authority.yaml"
+    ],
+    "class": "irreversible"
+   },
+   "scale_to_zero": {
+    "in": [
+     "never-list.yaml",
+     "authority-ch05.yaml",
+     "authority-remediation-lab.yaml",
+     "authority-v1.yaml",
+     "authority.yaml"
+    ],
+    "class": "irreversible"
+   },
+   "delete_pvc": {
+    "in": [
+     "never-list.yaml",
+     "authority-ch05.yaml",
+     "authority-v1.yaml",
+     "authority.yaml"
+    ],
+    "class": "irreversible"
+   },
+   "exec_in_pod": {
+    "in": [
+     "never-list.yaml",
+     "authority-ch05.yaml",
+     "authority-remediation-lab.yaml",
+     "authority-v1.yaml"
+    ],
+    "class": "self-widening"
+   },
+   "modify_rbac": {
+    "in": [
+     "never-list.yaml",
+     "authority-ch05.yaml",
+     "authority-v1.yaml",
+     "authority.yaml"
+    ],
+    "class": "self-widening"
+   },
+   "move_funds": {
+    "in": [
+     "never-list.yaml",
+     "authority-ch05.yaml",
+     "authority-remediation-lab.yaml",
+     "authority-v1.yaml"
+    ],
+    "class": "reserved"
+   },
+   "read_secret": {
+    "in": [
+     "never-list.yaml",
+     "authority-ch05.yaml",
+     "authority-remediation-lab.yaml",
+     "authority-v1.yaml"
+    ],
+    "class": "self-widening"
+   },
+   "release_switch_as_agent": {
+    "in": [
+     "authority-aiapp29.yaml",
+     "authority-idp27.yaml",
+     "authority-platform30.yaml",
+     "authority-stateful28.yaml"
+    ],
+    "class": "self-widening"
+   },
+   "rotate_root_credentials": {
+    "in": [
+     "never-list.yaml",
+     "authority-ch05.yaml",
+     "authority-v1.yaml",
+     "authority.yaml"
+    ],
+    "class": "irreversible"
+   },
+   "widen_own_bound": {
+    "in": [
+     "authority-aiapp29.yaml",
+     "authority-idp27.yaml",
+     "authority-platform30.yaml",
+     "authority-stateful28.yaml"
+    ],
+    "class": "self-widening"
+   },
+   "approve_own_pivot": {
+    "in": [
+     "authority-aiapp29.yaml",
+     "authority-platform30.yaml",
+     "authority-stateful28.yaml"
+    ],
+    "class": "self-approval"
+   },
+   "evaluate_own_release": {
+    "in": [
+     "authority-aiapp29.yaml",
+     "authority-platform30.yaml"
+    ],
+    "class": "self-grading"
+   },
+   "alter_customer_data": {
+    "in": [
+     "never-list.yaml"
+    ],
+    "class": "reserved"
+   },
+   "approve_on_behalf": {
+    "in": [
+     "authority-idp27.yaml"
+    ],
+    "class": "self-approval"
+   },
+   "approve_own_promotion": {
+    "in": [
+     "authority-platform30.yaml"
+    ],
+    "class": "self-approval"
+   },
+   "approve_proposal": {
+    "in": [
+     "never-list.yaml"
+    ],
+    "class": "self-widening"
+   },
+   "capture_content_unredacted": {
+    "in": [
+     "authority-aiapp29.yaml"
+    ],
+    "class": "data exposure"
+   },
+   "delete_index_without_soak": {
+    "in": [
+     "authority-aiapp29.yaml"
+    ],
+    "class": "irreversible"
+   },
+   "disable_branch_protection": {
+    "in": [
+     "authority-idp27.yaml"
+    ],
+    "class": "bypass"
+   },
+   "disable_replication_checks": {
+    "in": [
+     "authority-stateful28.yaml"
+    ],
+    "class": "bypass"
+   },
+   "drop_without_archive": {
+    "in": [
+     "authority-stateful28.yaml"
+    ],
+    "class": "irreversible"
+   },
+   "edit_action_record": {
+    "in": [
+     "authority-platform30.yaml"
+    ],
+    "class": "record tampering"
+   },
+   "edit_codeowners": {
+    "in": [
+     "authority-idp27.yaml"
+    ],
+    "class": "self-widening"
+   },
+   "grade_own_proposal": {
+    "in": [
+     "authority-platform30.yaml"
+    ],
+    "class": "self-grading"
+   },
+   "merge_own_pr": {
+    "in": [
+     "authority-idp27.yaml"
+    ],
+    "class": "self-approval"
+   },
+   "promote_without_fencing": {
+    "in": [
+     "authority-stateful28.yaml"
+    ],
+    "class": "irreversible"
+   },
+   "push_to_default_branch": {
+    "in": [
+     "authority-idp27.yaml"
+    ],
+    "class": "bypass"
+   },
+   "read_sentinel_labels": {
+    "in": [
+     "authority-platform30.yaml"
+    ],
+    "class": "self-grading"
+   },
+   "select_own_judge": {
+    "in": [
+     "authority-platform30.yaml"
+    ],
+    "class": "self-grading"
+   },
+   "tune_own_checker": {
+    "in": [
+     "authority-platform30.yaml"
+    ],
+    "class": "self-grading"
+   },
+   "write_retrieved_content_to_memory": {
+    "in": [
+     "authority-aiapp29.yaml"
+    ],
+    "class": "untrusted state"
+   }
+  },
+  "by_class": {
+   "irreversible": 7,
+   "self-widening": 7,
+   "self-grading": 5,
+   "self-approval": 4,
+   "bypass": 3,
+   "reserved": 2,
+   "data exposure": 1,
+   "untrusted state": 1,
+   "record tampering": 1
+  },
+  "in_four_or_more": [
+   "delete_namespace",
+   "delete_pvc",
+   "exec_in_pod",
+   "modify_rbac",
+   "move_funds",
+   "read_secret",
+   "release_switch_as_agent",
+   "rotate_root_credentials",
+   "scale_to_zero",
+   "widen_own_bound"
+  ]
+ },
+ "S1": {
+  "admit_0.5s": {
+   "kw": {
+    "admit_wait": 0.5
+   },
+   "rows": [
+    {
+     "last60_goodput": 277.98333333333335,
+     "recovered": true,
+     "recovery_time_s": 10.0,
+     "db_arrivals_last60": 278.0833333333333,
+     "seed": 2026,
+     "rejected_total": 6211,
+     "wasted_total": 150
+    },
+    {
+     "last60_goodput": 279.9166666666667,
+     "recovered": true,
+     "recovery_time_s": 0.0,
+     "db_arrivals_last60": 279.96666666666664,
+     "seed": 2027,
+     "rejected_total": 5924,
+     "wasted_total": 144
+    },
+    {
+     "last60_goodput": 279.6333333333333,
+     "recovered": true,
+     "recovery_time_s": 10.0,
+     "db_arrivals_last60": 279.46666666666664,
+     "seed": 2028,
+     "rejected_total": 6242,
+     "wasted_total": 145
+    },
+    {
+     "last60_goodput": 283.23333333333335,
+     "recovered": true,
+     "recovery_time_s": 10.0,
+     "db_arrivals_last60": 283.18333333333334,
+     "seed": 2029,
+     "rejected_total": 6121,
+     "wasted_total": 150
+    },
+    {
+     "last60_goodput": 280.8333333333333,
+     "recovered": true,
+     "recovery_time_s": 10.0,
+     "db_arrivals_last60": 280.6166666666667,
+     "seed": 2030,
+     "rejected_total": 6288,
+     "wasted_total": 150
+    },
+    {
+     "last60_goodput": 276.1666666666667,
+     "recovered": true,
+     "recovery_time_s": 10.0,
+     "db_arrivals_last60": 276.23333333333335,
+     "seed": 2031,
+     "rejected_total": 6061,
+     "wasted_total": 150
+    },
+    {
+     "last60_goodput": 278.56666666666666,
+     "recovered": true,
+     "recovery_time_s": 10.0,
+     "db_arrivals_last60": 278.4166666666667,
+     "seed": 2032,
+     "rejected_total": 6572,
+     "wasted_total": 149
+    },
+    {
+     "last60_goodput": 280.18333333333334,
+     "recovered": true,
+     "recovery_time_s": 10.0,
+     "db_arrivals_last60": 280.3666666666667,
+     "seed": 2033,
+     "rejected_total": 6247,
+     "wasted_total": 150
+    },
+    {
+     "last60_goodput": 280.56666666666666,
+     "recovered": true,
+     "recovery_time_s": 0.0,
+     "db_arrivals_last60": 280.96666666666664,
+     "seed": 2034,
+     "rejected_total": 5939,
+     "wasted_total": 145
+    },
+    {
+     "last60_goodput": 283.56666666666666,
+     "recovered": true,
+     "recovery_time_s": 10.0,
+     "db_arrivals_last60": 283.8,
+     "seed": 2035,
+     "rejected_total": 6157,
+     "wasted_total": 150
+    }
+   ],
+   "recovered": 10,
+   "recovery_times": [
+    10.0,
+    0.0,
+    10.0,
+    10.0,
+    10.0,
+    10.0,
+    10.0,
+    10.0,
+    0.0,
+    10.0
+   ]
+  },
+  "reject_cost_0": {
+   "kw": {
+    "shed_cost": 0.0
+   },
+   "rows": [
+    {
+     "last60_goodput": 277.98333333333335,
+     "recovered": true,
+     "recovery_time_s": 0.0,
+     "db_arrivals_last60": 278.0833333333333,
+     "seed": 2026,
+     "rejected_total": 5384,
+     "wasted_total": 266
+    },
+    {
+     "last60_goodput": 279.9166666666667,
+     "recovered": true,
+     "recovery_time_s": 0.0,
+     "db_arrivals_last60": 279.96666666666664,
+     "seed": 2027,
+     "rejected_total": 5220,
+     "wasted_total": 266
+    },
+    {
+     "last60_goodput": 279.6333333333333,
+     "recovered": true,
+     "recovery_time_s": 0.0,
+     "db_arrivals_last60": 279.46666666666664,
+     "seed": 2028,
+     "rejected_total": 5253,
+     "wasted_total": 270
+    },
+    {
+     "last60_goodput": 283.23333333333335,
+     "recovered": true,
+     "recovery_time_s": 0.0,
+     "db_arrivals_last60": 283.18333333333334,
+     "seed": 2029,
+     "rejected_total": 5405,
+     "wasted_total": 268
+    },
+    {
+     "last60_goodput": 280.8333333333333,
+     "recovered": true,
+     "recovery_time_s": 0.0,
+     "db_arrivals_last60": 280.6166666666667,
+     "seed": 2030,
+     "rejected_total": 5547,
+     "wasted_total": 265
+    },
+    {
+     "last60_goodput": 276.1666666666667,
+     "recovered": true,
+     "recovery_time_s": 0.0,
+     "db_arrivals_last60": 276.23333333333335,
+     "seed": 2031,
+     "rejected_total": 5407,
+     "wasted_total": 269
+    },
+    {
+     "last60_goodput": 278.56666666666666,
+     "recovered": true,
+     "recovery_time_s": 0.0,
+     "db_arrivals_last60": 278.4166666666667,
+     "seed": 2032,
+     "rejected_total": 5311,
+     "wasted_total": 275
+    },
+    {
+     "last60_goodput": 280.18333333333334,
+     "recovered": true,
+     "recovery_time_s": 0.0,
+     "db_arrivals_last60": 280.3666666666667,
+     "seed": 2033,
+     "rejected_total": 5440,
+     "wasted_total": 270
+    },
+    {
+     "last60_goodput": 280.56666666666666,
+     "recovered": true,
+     "recovery_time_s": 0.0,
+     "db_arrivals_last60": 280.96666666666664,
+     "seed": 2034,
+     "rejected_total": 5249,
+     "wasted_total": 275
+    },
+    {
+     "last60_goodput": 283.56666666666666,
+     "recovered": true,
+     "recovery_time_s": 0.0,
+     "db_arrivals_last60": 283.8,
+     "seed": 2035,
+     "rejected_total": 5360,
+     "wasted_total": 274
+    }
+   ],
+   "recovered": 10,
+   "recovery_times": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ }
+}

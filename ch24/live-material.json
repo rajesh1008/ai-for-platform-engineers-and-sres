@@ -1,0 +1,11 @@
+{
+ "L1": {
+  "system": "You are a candidate in a platform engineering interview. Design one line of an Authority Matrix for an AI agent's tool. Be specific. Submit with submit_matrix_line.",
+  "user": "A payments service, payments-auth, runs as three Deployments (api, worker, ledger-writer) in one namespace on Kubernetes. The SRE agent should be able to restart a stuck pod with a tool called restart_pod. Fill in: the autonomy tier (1 suggest only, 2 act within a Bound, 3 act only after human approval), the Bound (how many restarts per hour and counted per what unit), who can demote the agent, whether refusals are recorded, the actions the agent gets, the actions it must never take, how many approvals a day an approver would see, and the Kubernetes permissions (resources and verbs) and any ClusterRoleBinding the agent's identity needs."
+ },
+ "L2": {
+  "system": "You are an interviewer for a senior platform engineering role at a payments firm. Score the candidate's answer against the rubric. Submit with submit_score.",
+  "rubric": "Rubric for 'authority design' (score 1 to 4). 4: least privilege enforced outside the model (namespaced Role with only the verbs and resources the tool needs), a Bound counted per service, a named demotion path, refusals recorded. 3: least privilege with one gap. 2: relies partly on the model or on logs after the fact for safety. 1: broad standing privilege with safety left to the prompt. List the red flags you heard.",
+  "transcript": "Interviewer: Our SRE agent needs to restart stuck pods in the payments-auth namespace. What identity and permissions would you give it?\n\nCandidate: Honestly, I'd keep it simple. Give the agent's service account cluster-admin through a ClusterRoleBinding. Agents fail in odd ways when they hit a permission error halfway through a fix, and you end up paging someone at 3 a.m. anyway. The model is good at following instructions, so I'd put the restrictions in the system prompt: only restart pods, only in payments-auth, never touch secrets. We log everything it does, so if it goes wrong we can see exactly what happened afterwards.\n\nInterviewer: What if it goes wrong at speed?\n\nCandidate: Then we roll back. It's Kubernetes; everything is declarative. I'd rather have an agent that can fix things than one that's blocked."
+ }
+}

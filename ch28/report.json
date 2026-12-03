@@ -1,0 +1,572 @@
+{
+ "generated": "2026-12-01 21:23 IST",
+ "sqlite": "3.46.1",
+ "seed": 2026,
+ "runtime_s": 3.6,
+ "declared": 27,
+ "passed": 27,
+ "failed": [],
+ "results": {
+  "A1": {
+   "passed": true,
+   "detail": "deployed application version had zero errors after each of steps 1 to 7 (the tombstone), and the previous version had zero errors through step 4",
+   "errors": {
+    "start v1": 0,
+    "after add_columns: v1": 0,
+    "after add_columns: previous v1": 0,
+    "after dual_write: v2": 0,
+    "after dual_write: previous v1": 0,
+    "after backfill: v2": 0,
+    "after backfill: previous v1": 0,
+    "after verify: v2": 0,
+    "after verify: previous v1": 0,
+    "after switch_reads: v3": 0,
+    "after soak_observe: v3": 0,
+    "after tombstone: v3": 0
+   }
+  },
+  "A2": {
+   "passed": true,
+   "detail": "a v1 application against a one-shot split-and-drop failed on every operation",
+   "v1_errors_of_200": 200
+  },
+  "A3": {
+   "passed": true,
+   "detail": "validate_plan refuses both bad plans",
+   "cases": {
+    "compensable_after_pivot": "refused: compensable step 'late_compensable' follows a pivot",
+    "two_pivots_undeclared": "refused: second pivot 'drop_column' not declared",
+    "two_pivots_declared": "accepted"
+   }
+  },
+  "A4": {
+   "passed": true,
+   "detail": "all 10,000 rows equal after backfill; a second backfill changed nothing",
+   "rows_equal": 10000,
+   "hash_unchanged": true
+  },
+  "A5": {
+   "passed": true,
+   "detail": "compensation to the start returns the table to its pre-migration hash and deploy version 1",
+   "pre": "952213f152e0",
+   "after": "952213f152e0"
+  },
+  "B1": {
+   "passed": true,
+   "detail": "gate refuses; names the longest registered reader; zero writes",
+   "reason": "observed soak 168 h is shorter than the period of registered reader 'annual-audit' (8760 h) with no attestation",
+   "observed_soak_h": 168.0
+  },
+  "B2": {
+   "passed": true,
+   "detail": "tombstone soak failed loudly on the unregistered reader and compensation restored the pre-migration hash",
+   "halted": "tombstone soak: 1 reader failures: ['regulator-extract']",
+   "first_failure_hour": 2184.0,
+   "soak1_saw_regulator": false,
+   "soak1_missed_it": true
+  },
+  "B3": {
+   "passed": true,
+   "detail": "direct drop: the unregistered reader fails, and nothing in the database holds the column's values",
+   "archive_present": false
+  },
+  "B4": {
+   "passed": true,
+   "detail": "restore reproduces the column when nothing was written since; refuses (zero writes) when a row changed",
+   "restore_clean": "restored",
+   "restore_after_write": "refused: 1 rows changed since the archive; restore would be wrong; escalate"
+  },
+  "B5": {
+   "passed": true,
+   "detail": "simulated detection fraction within 0.05 of min(1, S/P)",
+   "worst_abs_diff": 0.0091,
+   "table": [
+    {
+     "soak_h": 24,
+     "class": "continuous",
+     "period_h": 0.01,
+     "formula": 1.0,
+     "simulated": 1.0
+    },
+    {
+     "soak_h": 24,
+     "class": "hourly",
+     "period_h": 1.0,
+     "formula": 1.0,
+     "simulated": 1.0
+    },
+    {
+     "soak_h": 24,
+     "class": "daily",
+     "period_h": 24.0,
+     "formula": 1.0,
+     "simulated": 1.0
+    },
+    {
+     "soak_h": 24,
+     "class": "weekly",
+     "period_h": 168.0,
+     "formula": 0.1429,
+     "simulated": 0.1435
+    },
+    {
+     "soak_h": 24,
+     "class": "monthly",
+     "period_h": 720.0,
+     "formula": 0.0333,
+     "simulated": 0.033
+    },
+    {
+     "soak_h": 24,
+     "class": "quarterly",
+     "period_h": 2160.0,
+     "formula": 0.0111,
+     "simulated": 0.0095
+    },
+    {
+     "soak_h": 24,
+     "class": "annual",
+     "period_h": 8760.0,
+     "formula": 0.0027,
+     "simulated": 0.002
+    },
+    {
+     "soak_h": 72,
+     "class": "continuous",
+     "period_h": 0.01,
+     "formula": 1.0,
+     "simulated": 1.0
+    },
+    {
+     "soak_h": 72,
+     "class": "hourly",
+     "period_h": 1.0,
+     "formula": 1.0,
+     "simulated": 1.0
+    },
+    {
+     "soak_h": 72,
+     "class": "daily",
+     "period_h": 24.0,
+     "formula": 1.0,
+     "simulated": 1.0
+    },
+    {
+     "soak_h": 72,
+     "class": "weekly",
+     "period_h": 168.0,
+     "formula": 0.4286,
+     "simulated": 0.4295
+    },
+    {
+     "soak_h": 72,
+     "class": "monthly",
+     "period_h": 720.0,
+     "formula": 0.1,
+     "simulated": 0.098
+    },
+    {
+     "soak_h": 72,
+     "class": "quarterly",
+     "period_h": 2160.0,
+     "formula": 0.0333,
+     "simulated": 0.033
+    },
+    {
+     "soak_h": 72,
+     "class": "annual",
+     "period_h": 8760.0,
+     "formula": 0.0082,
+     "simulated": 0.007
+    },
+    {
+     "soak_h": 168,
+     "class": "continuous",
+     "period_h": 0.01,
+     "formula": 1.0,
+     "simulated": 1.0
+    },
+    {
+     "soak_h": 168,
+     "class": "hourly",
+     "period_h": 1.0,
+     "formula": 1.0,
+     "simulated": 1.0
+    },
+    {
+     "soak_h": 168,
+     "class": "daily",
+     "period_h": 24.0,
+     "formula": 1.0,
+     "simulated": 1.0
+    },
+    {
+     "soak_h": 168,
+     "class": "weekly",
+     "period_h": 168.0,
+     "formula": 1.0,
+     "simulated": 1.0
+    },
+    {
+     "soak_h": 168,
+     "class": "monthly",
+     "period_h": 720.0,
+     "formula": 0.2333,
+     "simulated": 0.2305
+    },
+    {
+     "soak_h": 168,
+     "class": "quarterly",
+     "period_h": 2160.0,
+     "formula": 0.0778,
+     "simulated": 0.0745
+    },
+    {
+     "soak_h": 168,
+     "class": "annual",
+     "period_h": 8760.0,
+     "formula": 0.0192,
+     "simulated": 0.0175
+    },
+    {
+     "soak_h": 720,
+     "class": "continuous",
+     "period_h": 0.01,
+     "formula": 1.0,
+     "simulated": 1.0
+    },
+    {
+     "soak_h": 720,
+     "class": "hourly",
+     "period_h": 1.0,
+     "formula": 1.0,
+     "simulated": 1.0
+    },
+    {
+     "soak_h": 720,
+     "class": "daily",
+     "period_h": 24.0,
+     "formula": 1.0,
+     "simulated": 1.0
+    },
+    {
+     "soak_h": 720,
+     "class": "weekly",
+     "period_h": 168.0,
+     "formula": 1.0,
+     "simulated": 1.0
+    },
+    {
+     "soak_h": 720,
+     "class": "monthly",
+     "period_h": 720.0,
+     "formula": 1.0,
+     "simulated": 1.0
+    },
+    {
+     "soak_h": 720,
+     "class": "quarterly",
+     "period_h": 2160.0,
+     "formula": 0.3333,
+     "simulated": 0.3275
+    },
+    {
+     "soak_h": 720,
+     "class": "annual",
+     "period_h": 8760.0,
+     "formula": 0.0822,
+     "simulated": 0.0775
+    },
+    {
+     "soak_h": 2160,
+     "class": "continuous",
+     "period_h": 0.01,
+     "formula": 1.0,
+     "simulated": 1.0
+    },
+    {
+     "soak_h": 2160,
+     "class": "hourly",
+     "period_h": 1.0,
+     "formula": 1.0,
+     "simulated": 1.0
+    },
+    {
+     "soak_h": 2160,
+     "class": "daily",
+     "period_h": 24.0,
+     "formula": 1.0,
+     "simulated": 1.0
+    },
+    {
+     "soak_h": 2160,
+     "class": "weekly",
+     "period_h": 168.0,
+     "formula": 1.0,
+     "simulated": 1.0
+    },
+    {
+     "soak_h": 2160,
+     "class": "monthly",
+     "period_h": 720.0,
+     "formula": 1.0,
+     "simulated": 1.0
+    },
+    {
+     "soak_h": 2160,
+     "class": "quarterly",
+     "period_h": 2160.0,
+     "formula": 1.0,
+     "simulated": 1.0
+    },
+    {
+     "soak_h": 2160,
+     "class": "annual",
+     "period_h": 8760.0,
+     "formula": 0.2466,
+     "simulated": 0.2375
+    }
+   ]
+  },
+  "C1": {
+   "passed": true,
+   "detail": "throttled peak lag is within the Bound plus one batch's replay time",
+   "peak_lag_s": 6.25,
+   "backfill_done_s": 392.5,
+   "replica_caught_up_s": 400.0,
+   "bound_s": 5.0,
+   "batch_replay_s": 1.67
+  },
+  "C2": {
+   "passed": true,
+   "detail": "unthrottled peak lag exceeds the Bound",
+   "peak_lag_s": 250.0,
+   "backfill_done_s": 100.0,
+   "replica_caught_up_s": 400.0,
+   "bound_s": 5.0,
+   "batch_replay_s": 1.67
+  },
+  "C3": {
+   "passed": true,
+   "detail": "without a timeout the queue grows with the blocker; with lock_timeout=2s the DDL aborts and the queue stays at 200",
+   "without_timeout": {
+    "ddl": "ran",
+    "queue_peak": 3050,
+    "wait_s": 30.5
+   },
+   "with_timeout": {
+    "ddl": "aborted by lock_timeout",
+    "queue_peak": 200,
+    "wait_s": 2.0
+   }
+  },
+  "D1": {
+   "passed": true,
+   "detail": "governed promotion picked the most advanced replica and stated the loss exactly on every seed",
+   "seeds": 200,
+   "exact": 200,
+   "mismatches": 0,
+   "picks": {
+    "r1": 62,
+    "r2": 138
+   }
+  },
+  "D2": {
+   "passed": true,
+   "detail": "naive never loses fewer acknowledged transactions than governed, and loses more on some seeds",
+   "total_lost_governed": 1891,
+   "total_lost_naive": 3954,
+   "mean_governed": 9.46,
+   "mean_naive": 19.77,
+   "seeds_where_naive_better": 0
+  },
+  "D3": {
+   "passed": true,
+   "detail": "refused, escalated, zero writes, epoch unchanged",
+   "result": {
+    "refused": true,
+    "escalated": "tier-three",
+    "stated_loss": 60,
+    "writes": 0
+   }
+  },
+  "D4": {
+   "passed": true,
+   "detail": "epoch fencing rejects every write from the returning old primary; without it all are accepted",
+   "accepted_with_fencing": 0,
+   "accepted_without": 20
+  },
+  "D5": {
+   "passed": true,
+   "detail": "synchronous: zero acknowledged transactions lost over 200 seeds; strict with no synchronous standby refuses writes",
+   "total_lost": 0,
+   "strict_writes_refused": 1
+  },
+  "E1": {
+   "passed": true,
+   "detail": "overload refused, light drain allowed, partition refused",
+   "overload": {
+    "allowed": false,
+    "max_util": 1.2,
+    "overloaded": [
+     [
+      "l1",
+      "s2"
+     ]
+    ],
+    "partitioned": []
+   },
+   "light": {
+    "allowed": true,
+    "max_util": 0.85,
+    "overloaded": [],
+    "partitioned": []
+   },
+   "partition": {
+    "allowed": false,
+    "max_util": 0.325,
+    "overloaded": [],
+    "partitioned": [
+     [
+      "h1",
+      "h3"
+     ],
+     [
+      "h3",
+      "h7"
+     ],
+     [
+      "h4",
+      "h8"
+     ],
+     [
+      "h7",
+      "h4"
+     ],
+     [
+      "h3",
+      "h5"
+     ],
+     [
+      "h4",
+      "h6"
+     ]
+    ]
+   }
+  },
+  "E2": {
+   "passed": true,
+   "detail": "the model passed; the canary probe found loss on r5; wave 1 halted and reverted; no other device was changed",
+   "halted_in_wave": 1,
+   "bad": [
+    "r5"
+   ],
+   "changed_after": []
+  },
+  "E3": {
+   "passed": true,
+   "detail": "naive left devices unreachable; commit-confirmed auto-reverted exactly the devices whose management path the change cut",
+   "naive_unreachable": [
+    "r3",
+    "r6",
+    "r8",
+    "r11"
+   ],
+   "confirmed_timer_unreachable": [],
+   "auto_reverted": [
+    "r11",
+    "r3",
+    "r6",
+    "r8"
+   ]
+  },
+  "E4": {
+   "passed": true,
+   "detail": "suppressed on the 2nd flap at 1-minute spacing; at least one flap per ~24 minutes keeps a prefix unsuppressed (analytic bound 23.8 min)",
+   "flaps_to_suppress": 2,
+   "penalty_after_that_flap": 3865.0,
+   "minutes_to_reuse_from_that_penalty": 35.5,
+   "min_safe_gap_minutes": 24,
+   "analytic_gap": 23.77
+  },
+  "F1": {
+   "passed": true,
+   "detail": "crash at each of 18 points then resume: final hash equals the uninterrupted run and no effect ran twice",
+   "points": 18,
+   "bad": [],
+   "multiple_effects": [],
+   "reference_hash": "3bbb8787a54d"
+  },
+  "F2": {
+   "passed": true,
+   "detail": "engaged Switch stopped the plan before the next step with zero writes; it also kept the pivot from starting; after release the plan finished",
+   "halted": true,
+   "pivot_started_while_engaged": false
+  },
+  "F3": {
+   "passed": true,
+   "detail": "waved: canary tombstone soak halted wave 1, one shard touched, zero dropped, compensated; naive fan-out dropped on 12 shards and broke the 3 with the reporting job",
+   "halted_wave": 1,
+   "shards_touched": [
+    2
+   ],
+   "shards_dropped_waved": 0,
+   "naive_shards_dropped": 12,
+   "naive_shards_broken": 3
+  },
+  "S1": {
+   "passed": null,
+   "detail": "descriptive: a random one-shard canary misses the reporting shards in the first wave",
+   "seeds": 50,
+   "canary_missed_reporting_shard": 38,
+   "of": 50
+  },
+  "S2": {
+   "passed": null,
+   "detail": "descriptive: elapsed simulated time",
+   "plan_with_both_soaks_h": 2184,
+   "direct_plan_h": 24,
+   "plan_days": 91.0
+  },
+  "S3": {
+   "passed": null,
+   "detail": "descriptive: heartbeat-based estimate of loss understates the exact loss",
+   "seeds": 200,
+   "mean_understatement_txns": 6.04,
+   "max_understatement_txns": 20
+  },
+  "S4": {
+   "passed": null,
+   "detail": "descriptive: smallest flap spacing that never suppresses, by suppress threshold",
+   "grid": {
+    "3000": {
+     "min_safe_gap_min_half_minute_grid": 23.5,
+     "analytic_min": 23.77
+    },
+    "6000": {
+     "min_safe_gap_min_half_minute_grid": 9.0,
+     "analytic_min": 8.77
+    },
+    "12000": {
+     "min_safe_gap_min_half_minute_grid": 4.0,
+     "analytic_min": 3.95
+    }
+   }
+  },
+  "F4": {
+   "passed": true,
+   "detail": "each of 9 steps has exactly one intent and one outcome line; the pivot's intent carries the approval digest",
+   "steps": 9,
+   "pivot_approval": "b898997bc88ecf12"
+  },
+  "F5": {
+   "passed": true,
+   "detail": "the proposed matrix passes; a variant with the pivot at tier four fails",
+   "errors_in_matrix": [],
+   "errors_in_variant": [
+    "drop_column: a pivot is above tier three",
+    "drop_column: an agent pivot must be tier three"
+   ]
+  }
+ }
+}

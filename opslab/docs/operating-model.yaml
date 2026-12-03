@@ -1,0 +1,33 @@
+{
+  "_note": "Kestrel's operating model for the operations agents (Chapter 18). Written in JSON flow style, which is valid YAML 1.2, so the lab reads it with the standard library. capacity-forecaster is the declared failure injection: no owner, no rotation.",
+  "team": {
+    "platform": ["pe1", "pe2", "pe3", "pe4", "pe5", "pe6"],
+    "agent_engineers": ["ae1", "ae2"],
+    "reliability_lead": "rl1"
+  },
+  "rotations": {
+    "platform-oncall": {"members": ["pe1", "pe2", "pe3", "pe4", "pe5", "pe6", "ae1", "ae2"], "shape": "primary and secondary, week-long", "hours": "24x7"},
+    "agent-escalation": {"members": ["ae1", "ae2"], "shape": "escalation", "hours": "business"},
+    "reliability-lead": {"members": ["rl1"], "shape": "escalation", "hours": "business"}
+  },
+  "alert_classes": ["loop-or-stall", "budget-breach", "auth-failure", "wrong-action", "eval-drift", "tool-error"],
+  "runbooks": {"budget-breach": "runbooks/agents/budget-breach.md", "auth-failure": "runbooks/agents/auth-failure.md"},
+  "agents": [
+    {"name": "investigator", "owner": "agent-engineering", "rotation": "platform-oncall", "tier": "read", "kill_switch": "rolebinding/investigator",
+     "alert_classes": ["loop-or-stall", "budget-breach", "eval-drift", "tool-error"]},
+    {"name": "remediation-agent", "owner": "agent-engineering", "rotation": "platform-oncall", "tier": "act-with-approval", "kill_switch": "rolebinding/remediation-agent",
+     "alert_classes": ["wrong-action", "auth-failure", "loop-or-stall", "tool-error"]},
+    {"name": "deploy-agent", "owner": "platform", "rotation": "platform-oncall", "tier": "act", "kill_switch": "rolebinding/deploy-agent",
+     "alert_classes": ["wrong-action", "budget-breach", "auth-failure"]},
+    {"name": "rollback-agent", "owner": "platform", "rotation": "platform-oncall", "tier": "act", "kill_switch": "rolebinding/rollback-agent",
+     "alert_classes": ["wrong-action", "auth-failure", "tool-error"]},
+    {"name": "experiment-agent", "owner": "reliability", "rotation": "platform-oncall", "tier": "act", "kill_switch": "rolebinding/experiment-agent",
+     "alert_classes": ["budget-breach", "wrong-action"]},
+    {"name": "iac-reviewer", "owner": "platform", "rotation": "platform-oncall", "tier": "propose", "kill_switch": "rolebinding/iac-reviewer",
+     "alert_classes": ["eval-drift", "tool-error"]},
+    {"name": "cost-reporter", "owner": "reliability", "rotation": "platform-oncall", "tier": "read", "kill_switch": "rolebinding/cost-reporter",
+     "alert_classes": ["budget-breach", "tool-error"]},
+    {"name": "capacity-forecaster", "owner": null, "rotation": null, "tier": "act", "kill_switch": "rolebinding/capacity-forecaster",
+     "alert_classes": ["wrong-action", "eval-drift", "tool-error"]}
+  ]
+}

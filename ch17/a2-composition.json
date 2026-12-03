@@ -1,0 +1,17 @@
+{
+ "ran": "21:20 IST 16 Nov 2026",
+ "label": "measurement rerun after the first run (no design change): a2 without remediation",
+ "input_by_source": {
+  "prefix": 4992000,
+  "alerts": 120002,
+  "metrics": 474397,
+  "note": 535950,
+  "deploys": 226234,
+  "kube_get": 198570,
+  "logs": 1745628,
+  "dependencies": 6948
+ },
+ "total": 8299729,
+ "steps": 1664,
+ "cost": 21.9898
+}

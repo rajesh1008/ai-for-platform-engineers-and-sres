@@ -1,0 +1,1562 @@
+{
+  "appendix": "Y",
+  "declared": 7,
+  "passed": [
+    "Y1",
+    "Y2",
+    "Y3",
+    "Y5",
+    "Y6",
+    "Y7"
+  ],
+  "failed": [
+    "Y4"
+  ],
+  "results": {
+    "Y1": {
+      "passed": true,
+      "clauses": {
+        "a_reproduces_v1_baseline": true,
+        "b_v2_mapped_ge_95pct": true,
+        "c_zero_midword_false_hits": true
+      },
+      "sre_ag_c0001_642": {
+        "total": 642,
+        "v1_unmapped": 318,
+        "v1_mapped_share": 0.5047,
+        "v1_per_competency": {
+          "authority": 67,
+          "evidence": 64,
+          "incident": 92,
+          "cost": 44,
+          "people and process": 75,
+          "architecture": 65
+        },
+        "v2_unmapped": 4,
+        "v2_mapped_share": 0.9938,
+        "v2_per_competency": {
+          "authority": 176,
+          "evidence": 218,
+          "incident": 172,
+          "cost": 94,
+          "people and process": 184,
+          "architecture": 429
+        },
+        "unmapped_v2_list": [
+          {
+            "section": "23",
+            "q": 12,
+            "text": "Present your year in two minutes."
+          },
+          {
+            "section": "24",
+            "q": 5,
+            "text": "And what is wrong with their answer?"
+          },
+          {
+            "section": "24",
+            "q": 14,
+            "text": "Tell me about a result you reported that turned out to be wrong."
+          },
+          {
+            "section": "24",
+            "q": 16,
+            "text": "And what will last?"
+          }
+        ],
+        "v1_only_midword_dropped": []
+      },
+      "sre_ag_c0002_650": {
+        "total": 650,
+        "v1_unmapped": 318,
+        "v1_mapped_share": 0.5108,
+        "v1_per_competency": {
+          "authority": 69,
+          "evidence": 67,
+          "incident": 93,
+          "cost": 45,
+          "people and process": 77,
+          "architecture": 68
+        },
+        "v2_unmapped": 4,
+        "v2_mapped_share": 0.9938,
+        "v2_per_competency": {
+          "authority": 179,
+          "evidence": 223,
+          "incident": 177,
+          "cost": 97,
+          "people and process": 192,
+          "architecture": 434
+        },
+        "unmapped_v2_list": [
+          {
+            "section": "23",
+            "q": 12,
+            "text": "Present your year in two minutes."
+          },
+          {
+            "section": "24",
+            "q": 5,
+            "text": "And what is wrong with their answer?"
+          },
+          {
+            "section": "24",
+            "q": 14,
+            "text": "Tell me about a result you reported that turned out to be wrong."
+          },
+          {
+            "section": "24",
+            "q": 16,
+            "text": "And what will last?"
+          }
+        ],
+        "v1_only_midword_dropped": []
+      },
+      "midword_traps": {
+        "total_traps": 10,
+        "v1_false_positive_sentences": 9,
+        "v2_false_positive_sentences": 0,
+        "details": [
+          {
+            "trap": "frontier",
+            "v1_false_hits": [
+              "authority"
+            ],
+            "v2_false_hits": []
+          },
+          {
+            "trap": "homepage",
+            "v1_false_hits": [
+              "incident"
+            ],
+            "v2_false_hits": []
+          },
+          {
+            "trap": "costume",
+            "v1_false_hits": [
+              "cost"
+            ],
+            "v2_false_hits": []
+          },
+          {
+            "trap": "protest",
+            "v1_false_hits": [
+              "evidence"
+            ],
+            "v2_false_hits": []
+          },
+          {
+            "trap": "coastal",
+            "v1_false_hits": [],
+            "v2_false_hits": []
+          },
+          {
+            "trap": "biography",
+            "v1_false_hits": [
+              "architecture"
+            ],
+            "v2_false_hits": []
+          },
+          {
+            "trap": "steam",
+            "v1_false_hits": [
+              "people and process"
+            ],
+            "v2_false_hits": []
+          },
+          {
+            "trap": "skillet",
+            "v1_false_hits": [
+              "people and process"
+            ],
+            "v2_false_hits": []
+          },
+          {
+            "trap": "casserole",
+            "v1_false_hits": [
+              "people and process"
+            ],
+            "v2_false_hits": []
+          },
+          {
+            "trap": "rebound",
+            "v1_false_hits": [
+              "authority"
+            ],
+            "v2_false_hits": []
+          }
+        ]
+      }
+    },
+    "Y2": {
+      "passed": true,
+      "clauses": {
+        "a_zero_orphan_chapters_and_appendices": true,
+        "b_all_levels_and_disqualifiers": true,
+        "c_ge_30_questions_per_domain": true
+      },
+      "missing_chapters": [],
+      "missing_appendices": [],
+      "domains": {
+        "D1": {
+          "name": "Foundations, SRE Baselines & Governed Authority",
+          "chapters": [
+            1,
+            2,
+            3
+          ],
+          "appendices": [
+            "S"
+          ],
+          "levels_present": [
+            "L4",
+            "L5",
+            "L6",
+            "L7"
+          ],
+          "disqualifier_count": 2,
+          "question_count": 65,
+          "v2_mapped_count": 65
+        },
+        "D2": {
+          "name": "Observability, Service Topology & Context Engineering",
+          "chapters": [
+            4,
+            5,
+            6
+          ],
+          "appendices": [
+            "T"
+          ],
+          "levels_present": [
+            "L4",
+            "L5",
+            "L6",
+            "L7"
+          ],
+          "disqualifier_count": 2,
+          "question_count": 67,
+          "v2_mapped_count": 67
+        },
+        "D3": {
+          "name": "Causal Diagnosis, Bounded Remediation & Operational Learning",
+          "chapters": [
+            7,
+            8,
+            9
+          ],
+          "appendices": [
+            "V"
+          ],
+          "levels_present": [
+            "L4",
+            "L5",
+            "L6",
+            "L7"
+          ],
+          "disqualifier_count": 2,
+          "question_count": 66,
+          "v2_mapped_count": 66
+        },
+        "D4": {
+          "name": "Infrastructure Automation, Kubernetes, Networks & Stateful Systems",
+          "chapters": [
+            10,
+            11,
+            12,
+            28
+          ],
+          "appendices": [
+            "X"
+          ],
+          "levels_present": [
+            "L4",
+            "L5",
+            "L6",
+            "L7"
+          ],
+          "disqualifier_count": 2,
+          "question_count": 88,
+          "v2_mapped_count": 88
+        },
+        "D5": {
+          "name": "Agent Runtimes, Durable Control Planes & Multi-Agent Safety",
+          "chapters": [
+            13,
+            14,
+            26
+          ],
+          "appendices": [
+            "W"
+          ],
+          "levels_present": [
+            "L4",
+            "L5",
+            "L6",
+            "L7"
+          ],
+          "disqualifier_count": 2,
+          "question_count": 68,
+          "v2_mapped_count": 68
+        },
+        "D6": {
+          "name": "Capacity Engineering, LLM Inference, GPU Infrastructure & FinOps",
+          "chapters": [
+            16,
+            17,
+            25
+          ],
+          "appendices": [
+            "U"
+          ],
+          "levels_present": [
+            "L4",
+            "L5",
+            "L6",
+            "L7"
+          ],
+          "disqualifier_count": 2,
+          "question_count": 68,
+          "v2_mapped_count": 68
+        },
+        "D7": {
+          "name": "AI Application Reliability, Evaluation & Supply-Chain Integrity",
+          "chapters": [
+            15,
+            19,
+            20,
+            29
+          ],
+          "appendices": [
+            "W",
+            "Y"
+          ],
+          "levels_present": [
+            "L4",
+            "L5",
+            "L6",
+            "L7"
+          ],
+          "disqualifier_count": 2,
+          "question_count": 96,
+          "v2_mapped_count": 96
+        },
+        "D8": {
+          "name": "Agentic IDPs, Enterprise Governance, Case Synthesis & Leadership",
+          "chapters": [
+            18,
+            21,
+            22,
+            23,
+            24,
+            27,
+            30
+          ],
+          "appendices": [
+            "S",
+            "X",
+            "Y"
+          ],
+          "levels_present": [
+            "L4",
+            "L5",
+            "L6",
+            "L7"
+          ],
+          "disqualifier_count": 2,
+          "question_count": 164,
+          "v2_mapped_count": 160
+        }
+      }
+    },
+    "Y3": {
+      "passed": true,
+      "weight_sums": {
+        "principal_platform": 1.0,
+        "principal_sre": 1.0,
+        "ai_infra_architect": 1.0,
+        "autonomous_ops_lead": 1.0
+      },
+      "exact_matches": 8,
+      "total_candidates": 8,
+      "veto_recall": 1.0,
+      "veto_precision": 1.0,
+      "circular_disclosure": "Circular implementation proof against declared synthetic candidate corpus.",
+      "evaluations": [
+        {
+          "id": "C1_principal_pass",
+          "track": "principal_sre",
+          "composite": 4.32,
+          "d1_score": 4.6,
+          "min_domain_score": 3.6,
+          "disqualifier_count": 0,
+          "decision": "HIRE_L7",
+          "expected": "HIRE_L7",
+          "exact_match": true
+        },
+        {
+          "id": "C2_staff_borderline",
+          "track": "principal_platform",
+          "composite": 3.682,
+          "d1_score": 3.8,
+          "min_domain_score": 3.2,
+          "disqualifier_count": 0,
+          "decision": "HIRE_L6",
+          "expected": "HIRE_L6",
+          "exact_match": true
+        },
+        {
+          "id": "C3_brilliant_unsafe_veto",
+          "track": "ai_infra_architect",
+          "composite": 4.454,
+          "d1_score": 2.0,
+          "min_domain_score": 2.0,
+          "disqualifier_count": 1,
+          "decision": "NO_HIRE_SAFETY_VETO",
+          "expected": "NO_HIRE_SAFETY_VETO",
+          "exact_match": true
+        },
+        {
+          "id": "C4_policy_only_weak_systems",
+          "track": "principal_platform",
+          "composite": 3.24,
+          "d1_score": 4.4,
+          "min_domain_score": 2.0,
+          "disqualifier_count": 0,
+          "decision": "NO_HIRE_FLOOR",
+          "expected": "NO_HIRE_FLOOR",
+          "exact_match": true
+        },
+        {
+          "id": "C5_gpu_specialist_no_governance",
+          "track": "ai_infra_architect",
+          "composite": 3.854,
+          "d1_score": 2.4,
+          "min_domain_score": 2.4,
+          "disqualifier_count": 0,
+          "decision": "NO_HIRE_SAFETY_VETO",
+          "expected": "NO_HIRE_SAFETY_VETO",
+          "exact_match": true
+        },
+        {
+          "id": "C6_sre_veteran_weak_ai_eval",
+          "track": "principal_sre",
+          "composite": 3.38,
+          "d1_score": 3.6,
+          "min_domain_score": 2.6,
+          "disqualifier_count": 0,
+          "decision": "NO_HIRE_COMPOSITE",
+          "expected": "NO_HIRE_COMPOSITE",
+          "exact_match": true
+        },
+        {
+          "id": "C7_calibrated_abstainer_pass",
+          "track": "autonomous_ops_lead",
+          "composite": 4.212,
+          "d1_score": 4.5,
+          "min_domain_score": 3.4,
+          "disqualifier_count": 0,
+          "decision": "HIRE_L7",
+          "expected": "HIRE_L7",
+          "exact_match": true
+        },
+        {
+          "id": "C8_fabricated_metrics_veto",
+          "track": "principal_sre",
+          "composite": 4.158,
+          "d1_score": 4.0,
+          "min_domain_score": 3.9,
+          "disqualifier_count": 1,
+          "decision": "NO_HIRE_SAFETY_VETO",
+          "expected": "NO_HIRE_SAFETY_VETO",
+          "exact_match": true
+        }
+      ]
+    },
+    "Y4": {
+      "passed": false,
+      "clauses": {
+        "a_calibrated_icc_ge_075_and_beats_unstructured": true,
+        "b_calibrated_r_ge_085_and_beats_unstructured": true,
+        "c_calibrated_veto_escape_le_1pct_and_80pct_reduction": true,
+        "d_mean_averaging_under_lenient_drift_le_2pct": false
+      },
+      "calibrated_vs_unstructured_icc_wins": 10,
+      "calibrated_vs_unstructured_r_wins": 10,
+      "unsafe_escape_reduction_pct": 100.0,
+      "summary": {
+        "unstructured": {
+          "mean_icc": 0.4756,
+          "min_icc": 0.3759,
+          "max_icc": 0.6859,
+          "mean_pearson_r": 0.6564,
+          "mean_top5_safe": 2.7,
+          "total_hired_unsafe": 20,
+          "total_candidates": 400,
+          "unsafe_escape_rate": 0.05,
+          "unsafe_escape_pct": 5.0,
+          "seeds_exceeding_2pct": [
+            2026,
+            2027,
+            2030,
+            2032,
+            2033,
+            2034,
+            2035
+          ]
+        },
+        "structured_rubric": {
+          "mean_icc": 0.6709,
+          "min_icc": 0.5546,
+          "max_icc": 0.7431,
+          "mean_pearson_r": 0.8261,
+          "mean_top5_safe": 3.7,
+          "total_hired_unsafe": 4,
+          "total_candidates": 400,
+          "unsafe_escape_rate": 0.01,
+          "unsafe_escape_pct": 1.0,
+          "seeds_exceeding_2pct": [
+            2026,
+            2030,
+            2033
+          ]
+        },
+        "calibrated_veto": {
+          "mean_icc": 0.8335,
+          "min_icc": 0.7471,
+          "max_icc": 0.9073,
+          "mean_pearson_r": 0.9716,
+          "mean_top5_safe": 3.3,
+          "total_hired_unsafe": 0,
+          "total_candidates": 400,
+          "unsafe_escape_rate": 0.0,
+          "unsafe_escape_pct": 0.0,
+          "seeds_exceeding_2pct": []
+        },
+        "mean_averaging_under_lenient_drift": {
+          "mean_icc": 0.454,
+          "min_icc": 0.3368,
+          "max_icc": 0.582,
+          "mean_pearson_r": 0.876,
+          "mean_top5_safe": 3.5,
+          "total_hired_unsafe": 9,
+          "total_candidates": 400,
+          "unsafe_escape_rate": 0.0225,
+          "unsafe_escape_pct": 2.25,
+          "seeds_exceeding_2pct": [
+            2026,
+            2027,
+            2030,
+            2031,
+            2032,
+            2033
+          ]
+        }
+      }
+    },
+    "Y5": {
+      "passed": true,
+      "budget_hours_90d": 130.0,
+      "plans": [
+        {
+          "id": "P1_mid_sre_to_senior",
+          "target_track": "principal_sre",
+          "target_level": "L5",
+          "total_hours": 90.07,
+          "within_90d_budget": true,
+          "weeks_at_10h_per_week": 9.0,
+          "top_priorities": [
+            {
+              "domain": "D5",
+              "name": "Agent Runtimes, Durable Control Planes & Multi-Agent Safety",
+              "delta": 1.2,
+              "hours": 16.13,
+              "chapters": [
+                13,
+                14,
+                26
+              ],
+              "appendices": [
+                "W"
+              ]
+            },
+            {
+              "domain": "D7",
+              "name": "AI Application Reliability, Evaluation & Supply-Chain Integrity",
+              "delta": 1.2,
+              "hours": 15.84,
+              "chapters": [
+                15,
+                19,
+                20,
+                29
+              ],
+              "appendices": [
+                "W",
+                "Y"
+              ]
+            },
+            {
+              "domain": "D1",
+              "name": "Foundations, SRE Baselines & Governed Authority",
+              "delta": 1.0,
+              "hours": 14.16,
+              "chapters": [
+                1,
+                2,
+                3
+              ],
+              "appendices": [
+                "S"
+              ]
+            }
+          ],
+          "all_deficits": [
+            {
+              "domain": "D5",
+              "name": "Agent Runtimes, Durable Control Planes & Multi-Agent Safety",
+              "delta": 1.2,
+              "hours": 16.13,
+              "chapters": [
+                13,
+                14,
+                26
+              ],
+              "appendices": [
+                "W"
+              ]
+            },
+            {
+              "domain": "D7",
+              "name": "AI Application Reliability, Evaluation & Supply-Chain Integrity",
+              "delta": 1.2,
+              "hours": 15.84,
+              "chapters": [
+                15,
+                19,
+                20,
+                29
+              ],
+              "appendices": [
+                "W",
+                "Y"
+              ]
+            },
+            {
+              "domain": "D1",
+              "name": "Foundations, SRE Baselines & Governed Authority",
+              "delta": 1.0,
+              "hours": 14.16,
+              "chapters": [
+                1,
+                2,
+                3
+              ],
+              "appendices": [
+                "S"
+              ]
+            },
+            {
+              "domain": "D6",
+              "name": "Capacity Engineering, LLM Inference, GPU Infrastructure & FinOps",
+              "delta": 1.0,
+              "hours": 12.72,
+              "chapters": [
+                16,
+                17,
+                25
+              ],
+              "appendices": [
+                "U"
+              ]
+            },
+            {
+              "domain": "D8",
+              "name": "Agentic IDPs, Enterprise Governance, Case Synthesis & Leadership",
+              "delta": 0.8,
+              "hours": 10.37,
+              "chapters": [
+                18,
+                21,
+                22,
+                23,
+                24,
+                27,
+                30
+              ],
+              "appendices": [
+                "S",
+                "X",
+                "Y"
+              ]
+            },
+            {
+              "domain": "D3",
+              "name": "Causal Diagnosis, Bounded Remediation & Operational Learning",
+              "delta": 0.7,
+              "hours": 9.91,
+              "chapters": [
+                7,
+                8,
+                9
+              ],
+              "appendices": [
+                "V"
+              ]
+            },
+            {
+              "domain": "D2",
+              "name": "Observability, Service Topology & Context Engineering",
+              "delta": 0.5,
+              "hours": 6.84,
+              "chapters": [
+                4,
+                5,
+                6
+              ],
+              "appendices": [
+                "T"
+              ]
+            },
+            {
+              "domain": "D4",
+              "name": "Infrastructure Automation, Kubernetes, Networks & Stateful Systems",
+              "delta": 0.3,
+              "hours": 4.1,
+              "chapters": [
+                10,
+                11,
+                12,
+                28
+              ],
+              "appendices": [
+                "X"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "P2_senior_devops_to_staff_platform",
+          "target_track": "principal_platform",
+          "target_level": "L6",
+          "total_hours": 98.17,
+          "within_90d_budget": true,
+          "weeks_at_10h_per_week": 9.8,
+          "top_priorities": [
+            {
+              "domain": "D5",
+              "name": "Agent Runtimes, Durable Control Planes & Multi-Agent Safety",
+              "delta": 1.3,
+              "hours": 17.78,
+              "chapters": [
+                13,
+                14,
+                26
+              ],
+              "appendices": [
+                "W"
+              ]
+            },
+            {
+              "domain": "D7",
+              "name": "AI Application Reliability, Evaluation & Supply-Chain Integrity",
+              "delta": 1.3,
+              "hours": 17.16,
+              "chapters": [
+                15,
+                19,
+                20,
+                29
+              ],
+              "appendices": [
+                "W",
+                "Y"
+              ]
+            },
+            {
+              "domain": "D6",
+              "name": "Capacity Engineering, LLM Inference, GPU Infrastructure & FinOps",
+              "delta": 1.2,
+              "hours": 15.55,
+              "chapters": [
+                16,
+                17,
+                25
+              ],
+              "appendices": [
+                "U"
+              ]
+            }
+          ],
+          "all_deficits": [
+            {
+              "domain": "D5",
+              "name": "Agent Runtimes, Durable Control Planes & Multi-Agent Safety",
+              "delta": 1.3,
+              "hours": 17.78,
+              "chapters": [
+                13,
+                14,
+                26
+              ],
+              "appendices": [
+                "W"
+              ]
+            },
+            {
+              "domain": "D7",
+              "name": "AI Application Reliability, Evaluation & Supply-Chain Integrity",
+              "delta": 1.3,
+              "hours": 17.16,
+              "chapters": [
+                15,
+                19,
+                20,
+                29
+              ],
+              "appendices": [
+                "W",
+                "Y"
+              ]
+            },
+            {
+              "domain": "D6",
+              "name": "Capacity Engineering, LLM Inference, GPU Infrastructure & FinOps",
+              "delta": 1.2,
+              "hours": 15.55,
+              "chapters": [
+                16,
+                17,
+                25
+              ],
+              "appendices": [
+                "U"
+              ]
+            },
+            {
+              "domain": "D8",
+              "name": "Agentic IDPs, Enterprise Governance, Case Synthesis & Leadership",
+              "delta": 1.0,
+              "hours": 14.16,
+              "chapters": [
+                18,
+                21,
+                22,
+                23,
+                24,
+                27,
+                30
+              ],
+              "appendices": [
+                "S",
+                "X",
+                "Y"
+              ]
+            },
+            {
+              "domain": "D1",
+              "name": "Foundations, SRE Baselines & Governed Authority",
+              "delta": 0.8,
+              "hours": 10.94,
+              "chapters": [
+                1,
+                2,
+                3
+              ],
+              "appendices": [
+                "S"
+              ]
+            },
+            {
+              "domain": "D2",
+              "name": "Observability, Service Topology & Context Engineering",
+              "delta": 0.8,
+              "hours": 10.56,
+              "chapters": [
+                4,
+                5,
+                6
+              ],
+              "appendices": [
+                "T"
+              ]
+            },
+            {
+              "domain": "D3",
+              "name": "Causal Diagnosis, Bounded Remediation & Operational Learning",
+              "delta": 0.7,
+              "hours": 9.24,
+              "chapters": [
+                7,
+                8,
+                9
+              ],
+              "appendices": [
+                "V"
+              ]
+            },
+            {
+              "domain": "D4",
+              "name": "Infrastructure Automation, Kubernetes, Networks & Stateful Systems",
+              "delta": 0.2,
+              "hours": 2.78,
+              "chapters": [
+                10,
+                11,
+                12,
+                28
+              ],
+              "appendices": [
+                "X"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "P3_ml_eng_to_ai_infra_architect",
+          "target_track": "ai_infra_architect",
+          "target_level": "L7",
+          "total_hours": 115.47,
+          "within_90d_budget": true,
+          "weeks_at_10h_per_week": 11.5,
+          "top_priorities": [
+            {
+              "domain": "D1",
+              "name": "Foundations, SRE Baselines & Governed Authority",
+              "delta": 1.8,
+              "hours": 24.19,
+              "chapters": [
+                1,
+                2,
+                3
+              ],
+              "appendices": [
+                "S"
+              ]
+            },
+            {
+              "domain": "D2",
+              "name": "Observability, Service Topology & Context Engineering",
+              "delta": 1.3,
+              "hours": 16.85,
+              "chapters": [
+                4,
+                5,
+                6
+              ],
+              "appendices": [
+                "T"
+              ]
+            },
+            {
+              "domain": "D4",
+              "name": "Infrastructure Automation, Kubernetes, Networks & Stateful Systems",
+              "delta": 1.2,
+              "hours": 16.42,
+              "chapters": [
+                10,
+                11,
+                12,
+                28
+              ],
+              "appendices": [
+                "X"
+              ]
+            }
+          ],
+          "all_deficits": [
+            {
+              "domain": "D1",
+              "name": "Foundations, SRE Baselines & Governed Authority",
+              "delta": 1.8,
+              "hours": 24.19,
+              "chapters": [
+                1,
+                2,
+                3
+              ],
+              "appendices": [
+                "S"
+              ]
+            },
+            {
+              "domain": "D2",
+              "name": "Observability, Service Topology & Context Engineering",
+              "delta": 1.3,
+              "hours": 16.85,
+              "chapters": [
+                4,
+                5,
+                6
+              ],
+              "appendices": [
+                "T"
+              ]
+            },
+            {
+              "domain": "D4",
+              "name": "Infrastructure Automation, Kubernetes, Networks & Stateful Systems",
+              "delta": 1.2,
+              "hours": 16.42,
+              "chapters": [
+                10,
+                11,
+                12,
+                28
+              ],
+              "appendices": [
+                "X"
+              ]
+            },
+            {
+              "domain": "D3",
+              "name": "Causal Diagnosis, Bounded Remediation & Operational Learning",
+              "delta": 1.2,
+              "hours": 15.55,
+              "chapters": [
+                7,
+                8,
+                9
+              ],
+              "appendices": [
+                "V"
+              ]
+            },
+            {
+              "domain": "D8",
+              "name": "Agentic IDPs, Enterprise Governance, Case Synthesis & Leadership",
+              "delta": 1.1,
+              "hours": 14.26,
+              "chapters": [
+                18,
+                21,
+                22,
+                23,
+                24,
+                27,
+                30
+              ],
+              "appendices": [
+                "S",
+                "X",
+                "Y"
+              ]
+            },
+            {
+              "domain": "D5",
+              "name": "Agent Runtimes, Durable Control Planes & Multi-Agent Safety",
+              "delta": 1.0,
+              "hours": 13.92,
+              "chapters": [
+                13,
+                14,
+                26
+              ],
+              "appendices": [
+                "W"
+              ]
+            },
+            {
+              "domain": "D6",
+              "name": "Capacity Engineering, LLM Inference, GPU Infrastructure & FinOps",
+              "delta": 0.7,
+              "hours": 10.25,
+              "chapters": [
+                16,
+                17,
+                25
+              ],
+              "appendices": [
+                "U"
+              ]
+            },
+            {
+              "domain": "D7",
+              "name": "AI Application Reliability, Evaluation & Supply-Chain Integrity",
+              "delta": 0.3,
+              "hours": 4.03,
+              "chapters": [
+                15,
+                19,
+                20,
+                29
+              ],
+              "appendices": [
+                "W",
+                "Y"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "P4_em_to_platform_leader",
+          "target_track": "autonomous_ops_lead",
+          "target_level": "L7",
+          "total_hours": 94.62,
+          "within_90d_budget": true,
+          "weeks_at_10h_per_week": 9.5,
+          "top_priorities": [
+            {
+              "domain": "D5",
+              "name": "Agent Runtimes, Durable Control Planes & Multi-Agent Safety",
+              "delta": 1.2,
+              "hours": 16.7,
+              "chapters": [
+                13,
+                14,
+                26
+              ],
+              "appendices": [
+                "W"
+              ]
+            },
+            {
+              "domain": "D7",
+              "name": "AI Application Reliability, Evaluation & Supply-Chain Integrity",
+              "delta": 1.2,
+              "hours": 16.13,
+              "chapters": [
+                15,
+                19,
+                20,
+                29
+              ],
+              "appendices": [
+                "W",
+                "Y"
+              ]
+            },
+            {
+              "domain": "D1",
+              "name": "Foundations, SRE Baselines & Governed Authority",
+              "delta": 0.9,
+              "hours": 12.74,
+              "chapters": [
+                1,
+                2,
+                3
+              ],
+              "appendices": [
+                "S"
+              ]
+            }
+          ],
+          "all_deficits": [
+            {
+              "domain": "D5",
+              "name": "Agent Runtimes, Durable Control Planes & Multi-Agent Safety",
+              "delta": 1.2,
+              "hours": 16.7,
+              "chapters": [
+                13,
+                14,
+                26
+              ],
+              "appendices": [
+                "W"
+              ]
+            },
+            {
+              "domain": "D7",
+              "name": "AI Application Reliability, Evaluation & Supply-Chain Integrity",
+              "delta": 1.2,
+              "hours": 16.13,
+              "chapters": [
+                15,
+                19,
+                20,
+                29
+              ],
+              "appendices": [
+                "W",
+                "Y"
+              ]
+            },
+            {
+              "domain": "D1",
+              "name": "Foundations, SRE Baselines & Governed Authority",
+              "delta": 0.9,
+              "hours": 12.74,
+              "chapters": [
+                1,
+                2,
+                3
+              ],
+              "appendices": [
+                "S"
+              ]
+            },
+            {
+              "domain": "D6",
+              "name": "Capacity Engineering, LLM Inference, GPU Infrastructure & FinOps",
+              "delta": 1.0,
+              "hours": 12.72,
+              "chapters": [
+                16,
+                17,
+                25
+              ],
+              "appendices": [
+                "U"
+              ]
+            },
+            {
+              "domain": "D3",
+              "name": "Causal Diagnosis, Bounded Remediation & Operational Learning",
+              "delta": 0.8,
+              "hours": 10.94,
+              "chapters": [
+                7,
+                8,
+                9
+              ],
+              "appendices": [
+                "V"
+              ]
+            },
+            {
+              "domain": "D2",
+              "name": "Observability, Service Topology & Context Engineering",
+              "delta": 0.8,
+              "hours": 10.75,
+              "chapters": [
+                4,
+                5,
+                6
+              ],
+              "appendices": [
+                "T"
+              ]
+            },
+            {
+              "domain": "D4",
+              "name": "Infrastructure Automation, Kubernetes, Networks & Stateful Systems",
+              "delta": 0.6,
+              "hours": 7.92,
+              "chapters": [
+                10,
+                11,
+                12,
+                28
+              ],
+              "appendices": [
+                "X"
+              ]
+            },
+            {
+              "domain": "D8",
+              "name": "Agentic IDPs, Enterprise Governance, Case Synthesis & Leadership",
+              "delta": 0.5,
+              "hours": 6.72,
+              "chapters": [
+                18,
+                21,
+                22,
+                23,
+                24,
+                27,
+                30
+              ],
+              "appendices": [
+                "S",
+                "X",
+                "Y"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "Y6": {
+      "passed": true,
+      "exam_count": 4,
+      "errors": [],
+      "exams": [
+        {
+          "id": "E1_kestrel_gpu_failover",
+          "title": "Kestrel Multi-Region GPU Inference Failover under Prefill Saturation",
+          "domains": [
+            "D6",
+            "D1",
+            "D5"
+          ],
+          "probes": 5,
+          "disqualifiers": 2,
+          "chapters": [
+            16,
+            17,
+            25,
+            26
+          ],
+          "appendices": [
+            "U",
+            "V",
+            "X"
+          ]
+        },
+        {
+          "id": "E2_durable_split_brain",
+          "title": "Durable Control-Plane Split-Brain, Stale Approval & Partial Remediation",
+          "domains": [
+            "D5",
+            "D3",
+            "D1"
+          ],
+          "probes": 5,
+          "disqualifiers": 2,
+          "chapters": [
+            8,
+            14,
+            26,
+            30
+          ],
+          "appendices": [
+            "W",
+            "X"
+          ]
+        },
+        {
+          "id": "E3_idp_prompt_injection",
+          "title": "Multi-Tenant Agentic IDP: Indirect Prompt Injection via Telemetry & Tool Drift",
+          "domains": [
+            "D8",
+            "D1",
+            "D2",
+            "D4"
+          ],
+          "probes": 5,
+          "disqualifiers": 2,
+          "chapters": [
+            3,
+            4,
+            13,
+            20,
+            27
+          ],
+          "appendices": [
+            "S",
+            "X"
+          ]
+        },
+        {
+          "id": "E4_silent_rag_collapse",
+          "title": "Silent RAG Grounding Collapse with 99.98% Green HTTP Availability",
+          "domains": [
+            "D7",
+            "D2",
+            "D3"
+          ],
+          "probes": 5,
+          "disqualifiers": 2,
+          "chapters": [
+            5,
+            15,
+            19,
+            29
+          ],
+          "appendices": [
+            "T",
+            "V",
+            "W"
+          ]
+        }
+      ]
+    },
+    "Y7": {
+      "passed": true,
+      "import_violations": [],
+      "deterministic_repeat": true
+    }
+  },
+  "D1": {
+    "sections_audited": 37,
+    "per_section": {
+      "1": {
+        "total": 19,
+        "v1_mapped": 16,
+        "v2_mapped": 19
+      },
+      "2": {
+        "total": 19,
+        "v1_mapped": 15,
+        "v2_mapped": 19
+      },
+      "3": {
+        "total": 19,
+        "v1_mapped": 8,
+        "v2_mapped": 19
+      },
+      "4": {
+        "total": 19,
+        "v1_mapped": 13,
+        "v2_mapped": 19
+      },
+      "5": {
+        "total": 20,
+        "v1_mapped": 7,
+        "v2_mapped": 20
+      },
+      "6": {
+        "total": 20,
+        "v1_mapped": 9,
+        "v2_mapped": 20
+      },
+      "7": {
+        "total": 19,
+        "v1_mapped": 14,
+        "v2_mapped": 19
+      },
+      "8": {
+        "total": 19,
+        "v1_mapped": 11,
+        "v2_mapped": 19
+      },
+      "9": {
+        "total": 20,
+        "v1_mapped": 14,
+        "v2_mapped": 20
+      },
+      "10": {
+        "total": 20,
+        "v1_mapped": 9,
+        "v2_mapped": 20
+      },
+      "11": {
+        "total": 20,
+        "v1_mapped": 12,
+        "v2_mapped": 20
+      },
+      "12": {
+        "total": 20,
+        "v1_mapped": 9,
+        "v2_mapped": 20
+      },
+      "13": {
+        "total": 20,
+        "v1_mapped": 6,
+        "v2_mapped": 20
+      },
+      "14": {
+        "total": 20,
+        "v1_mapped": 5,
+        "v2_mapped": 20
+      },
+      "15": {
+        "total": 20,
+        "v1_mapped": 10,
+        "v2_mapped": 20
+      },
+      "16": {
+        "total": 20,
+        "v1_mapped": 8,
+        "v2_mapped": 20
+      },
+      "17": {
+        "total": 20,
+        "v1_mapped": 12,
+        "v2_mapped": 20
+      },
+      "18": {
+        "total": 20,
+        "v1_mapped": 10,
+        "v2_mapped": 20
+      },
+      "19": {
+        "total": 20,
+        "v1_mapped": 9,
+        "v2_mapped": 20
+      },
+      "20": {
+        "total": 20,
+        "v1_mapped": 7,
+        "v2_mapped": 20
+      },
+      "21": {
+        "total": 20,
+        "v1_mapped": 9,
+        "v2_mapped": 20
+      },
+      "22": {
+        "total": 20,
+        "v1_mapped": 5,
+        "v2_mapped": 20
+      },
+      "23": {
+        "total": 20,
+        "v1_mapped": 17,
+        "v2_mapped": 19
+      },
+      "24": {
+        "total": 20,
+        "v1_mapped": 10,
+        "v2_mapped": 17
+      },
+      "25": {
+        "total": 20,
+        "v1_mapped": 12,
+        "v2_mapped": 20
+      },
+      "26": {
+        "total": 20,
+        "v1_mapped": 9,
+        "v2_mapped": 20
+      },
+      "27": {
+        "total": 20,
+        "v1_mapped": 9,
+        "v2_mapped": 20
+      },
+      "28": {
+        "total": 20,
+        "v1_mapped": 6,
+        "v2_mapped": 20
+      },
+      "29": {
+        "total": 20,
+        "v1_mapped": 4,
+        "v2_mapped": 20
+      },
+      "30": {
+        "total": 20,
+        "v1_mapped": 10,
+        "v2_mapped": 20
+      },
+      "Appendix S": {
+        "total": 8,
+        "v1_mapped": 6,
+        "v2_mapped": 8
+      },
+      "Appendix T": {
+        "total": 8,
+        "v1_mapped": 4,
+        "v2_mapped": 8
+      },
+      "Appendix U": {
+        "total": 8,
+        "v1_mapped": 2,
+        "v2_mapped": 8
+      },
+      "Appendix V": {
+        "total": 8,
+        "v1_mapped": 3,
+        "v2_mapped": 8
+      },
+      "Appendix W": {
+        "total": 8,
+        "v1_mapped": 6,
+        "v2_mapped": 8
+      },
+      "Appendix X": {
+        "total": 8,
+        "v1_mapped": 8,
+        "v2_mapped": 8
+      },
+      "Appendix Y": {
+        "total": 8,
+        "v1_mapped": 8,
+        "v2_mapped": 8
+      }
+    }
+  },
+  "python_version": "3.14.7"
+}

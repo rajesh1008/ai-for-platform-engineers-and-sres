@@ -1,0 +1,70 @@
+{
+  "label": "POST-HOC, not declared",
+  "notaction_no ceiling": {
+    "extra": 29,
+    "actions": [
+      "autoscaling:DeleteAutoScalingGroup",
+      "autoscaling:DescribeAutoScalingGroups",
+      "autoscaling:SetDesiredCapacity",
+      "cloudtrail:StopLogging",
+      "ec2:AuthorizeSecurityGroupIngress",
+      "ec2:DeleteVpc",
+      "ec2:DescribeInstances",
+      "ec2:ModifyInstanceAttribute",
+      "ec2:RebootInstances",
+      "ec2:RunInstances",
+      "ec2:TerminateInstances",
+      "kms:Decrypt",
+      "kms:DescribeKey",
+      "kms:RotateKeyOnDemand",
+      "kms:ScheduleKeyDeletion",
+      "organizations:LeaveOrganization",
+      "rds:DeleteDBInstance",
+      "rds:DescribeDBInstances",
+      "rds:ModifyDBInstance",
+      "s3:DeleteBucket",
+      "s3:GetObject",
+      "s3:PutBucketPolicy"
+    ]
+  },
+  "notaction_ceiling": {
+    "extra": 24,
+    "actions": [
+      "autoscaling:DeleteAutoScalingGroup",
+      "autoscaling:DescribeAutoScalingGroups",
+      "autoscaling:SetDesiredCapacity",
+      "ec2:AuthorizeSecurityGroupIngress",
+      "ec2:DeleteVpc",
+      "ec2:DescribeInstances",
+      "ec2:ModifyInstanceAttribute",
+      "ec2:RebootInstances",
+      "ec2:RunInstances",
+      "ec2:TerminateInstances",
+      "kms:Decrypt",
+      "kms:DescribeKey",
+      "kms:RotateKeyOnDemand",
+      "rds:DescribeDBInstances",
+      "rds:ModifyDBInstance",
+      "s3:GetObject",
+      "s3:PutBucketPolicy"
+    ]
+  },
+  "lint2": {
+    "notaction_injection": [
+      [
+        "role/agent-snapshot",
+        "Allow with NotAction/NotResource"
+      ]
+    ],
+    "baseline": []
+  },
+  "recreated_sa": {
+    "same_subject": true,
+    "uid_changed": true,
+    "old_token_accepted_by_cloud_stand_in": true,
+    "cloud_err": null,
+    "api_server_tokenreview_code": 201,
+    "api_server_accepts_old_token": false,
+    "api_server_error": "[invalid bearer token, service account UID (5644191f-3afc-4934-abb6-c9c938aa3cba) does not match claim (9486b3fd-d577-476d-bf50-6eeeb8e85190)]"
+  }
+}

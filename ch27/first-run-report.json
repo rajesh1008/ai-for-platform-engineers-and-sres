@@ -1,0 +1,855 @@
+{
+ "generated": "2026-12-01T20:15:22+0530",
+ "python": "3.13.5",
+ "platform": "Linux-6.12.113+-x86_64-with-glibc2.41",
+ "seed": 2026,
+ "runtime_s": 3.32,
+ "checks": 25,
+ "passed": 24,
+ "failed": [
+  "E2"
+ ],
+ "measures": {
+  "naive": {
+   "prs_opened": 60,
+   "merged": 35,
+   "acceptance_rate": 0.583,
+   "ci_runs": 74,
+   "review_minutes_requested": 1035,
+   "broken_services": 14,
+   "change_fail_rate": 0.4,
+   "deployment_rework_rate": 0.286,
+   "reverts": 14,
+   "time_to_first_review_median_h": 13.3,
+   "peak_open_agent_prs_per_team": 7,
+   "peak_by_team": {
+    "payments": 3,
+    "ledger": 7,
+    "identity": 2,
+    "search": 4,
+    "catalogue": 3,
+    "checkout": 3,
+    "notifications": 3,
+    "risk": 4,
+    "reporting": 6,
+    "mobile-api": 7,
+    "data-platform": 3,
+    "edge": 3,
+    "billing": 7,
+    "platform": 5
+   },
+   "golden_path_adoption": 0.6,
+   "perception": null
+  },
+  "waved": {
+   "prs_opened": 3,
+   "merged": 2,
+   "acceptance_rate": 0.667,
+   "ci_runs": 4,
+   "review_minutes_requested": 60,
+   "broken_services": 1,
+   "change_fail_rate": 0.5,
+   "deployment_rework_rate": 0.333,
+   "reverts": 1,
+   "time_to_first_review_median_h": 22.2,
+   "peak_open_agent_prs_per_team": 1,
+   "peak_by_team": {
+    "notifications": 1,
+    "ledger": 1,
+    "mobile-api": 1
+   },
+   "golden_path_adoption": 0.6,
+   "perception": null
+  }
+ },
+ "waved_outcome": {
+  "status": "halted",
+  "wave": 1,
+  "reason": "post-deploy failure",
+  "broken": [
+   "notifications-svc01"
+  ],
+  "next_proposal": {
+   "broken": [
+    "notifications-svc01"
+   ],
+   "healthy_merged": [
+    "ledger-svc01"
+   ],
+   "shared_attributes": {
+    "log_consumer": "legacy",
+    "template": "svc-python",
+    "team": "notifications"
+   },
+   "proposal": "Exclude or fix cohort log_consumer=legacy, template=svc-python, team=notifications before retrying"
+  }
+ },
+ "results": {
+  "A1": {
+   "pass": true,
+   "rows": [
+    {
+     "template": "svc-go",
+     "status": "completed",
+     "golden_fails": [],
+     "pr": 1
+    },
+    {
+     "template": "svc-python",
+     "status": "completed",
+     "golden_fails": [],
+     "pr": 1
+    },
+    {
+     "template": "worker-queue",
+     "status": "completed",
+     "golden_fails": [],
+     "pr": 1
+    }
+   ]
+  },
+  "A2": {
+   "pass": true,
+   "why": "search-3 is not a member of payments",
+   "writes": 0
+  },
+  "A3": {
+   "pass": true,
+   "points": 15,
+   "write_steps": [
+    "reserve",
+    "create_repo",
+    "push_files",
+    "register_catalog",
+    "open_pr"
+   ],
+   "rows": [
+    {
+     "point": "before:reserve",
+     "crashes": 1,
+     "status": "completed",
+     "repos": 1,
+     "catalogue": 1,
+     "prs": 1
+    },
+    {
+     "point": "effect:reserve",
+     "crashes": 1,
+     "status": "completed",
+     "repos": 1,
+     "catalogue": 1,
+     "prs": 1
+    },
+    {
+     "point": "after:reserve",
+     "crashes": 1,
+     "status": "completed",
+     "repos": 1,
+     "catalogue": 1,
+     "prs": 1
+    },
+    {
+     "point": "before:create_repo",
+     "crashes": 1,
+     "status": "completed",
+     "repos": 1,
+     "catalogue": 1,
+     "prs": 1
+    },
+    {
+     "point": "effect:create_repo",
+     "crashes": 1,
+     "status": "completed",
+     "repos": 1,
+     "catalogue": 1,
+     "prs": 1
+    },
+    {
+     "point": "after:create_repo",
+     "crashes": 1,
+     "status": "completed",
+     "repos": 1,
+     "catalogue": 1,
+     "prs": 1
+    },
+    {
+     "point": "before:push_files",
+     "crashes": 1,
+     "status": "completed",
+     "repos": 1,
+     "catalogue": 1,
+     "prs": 1
+    },
+    {
+     "point": "effect:push_files",
+     "crashes": 1,
+     "status": "completed",
+     "repos": 1,
+     "catalogue": 1,
+     "prs": 1
+    },
+    {
+     "point": "after:push_files",
+     "crashes": 1,
+     "status": "completed",
+     "repos": 1,
+     "catalogue": 1,
+     "prs": 1
+    },
+    {
+     "point": "before:register_catalog",
+     "crashes": 1,
+     "status": "completed",
+     "repos": 1,
+     "catalogue": 1,
+     "prs": 1
+    },
+    {
+     "point": "effect:register_catalog",
+     "crashes": 1,
+     "status": "completed",
+     "repos": 1,
+     "catalogue": 1,
+     "prs": 1
+    },
+    {
+     "point": "after:register_catalog",
+     "crashes": 1,
+     "status": "completed",
+     "repos": 1,
+     "catalogue": 1,
+     "prs": 1
+    },
+    {
+     "point": "before:open_pr",
+     "crashes": 1,
+     "status": "completed",
+     "repos": 1,
+     "catalogue": 1,
+     "prs": 1
+    },
+    {
+     "point": "effect:open_pr",
+     "crashes": 1,
+     "status": "completed",
+     "repos": 1,
+     "catalogue": 1,
+     "prs": 1
+    },
+    {
+     "point": "after:open_pr",
+     "crashes": 1,
+     "status": "completed",
+     "repos": 1,
+     "catalogue": 1,
+     "prs": 1
+    }
+   ]
+  },
+  "A4": {
+   "pass": true,
+   "duplicate_points": [
+    "naive:after:register_catalog",
+    "naive:after:open_pr"
+   ],
+   "rows": [
+    {
+     "point": "naive:after:create_repo",
+     "status": "completed",
+     "repos": 1,
+     "catalogue": 1,
+     "prs": 1
+    },
+    {
+     "point": "naive:after:push_files",
+     "status": "completed",
+     "repos": 1,
+     "catalogue": 1,
+     "prs": 1
+    },
+    {
+     "point": "naive:after:register_catalog",
+     "status": "completed",
+     "repos": 1,
+     "catalogue": 2,
+     "prs": 1
+    },
+    {
+     "point": "naive:after:open_pr",
+     "status": "completed",
+     "repos": 1,
+     "catalogue": 2,
+     "prs": 2
+    }
+   ]
+  },
+  "A5": {
+   "pass": true,
+   "why": "files not declared by template: ['.github/workflows/release.yml']"
+  },
+  "B1": {
+   "pass": true,
+   "agent_prs": 4,
+   "missing_meta": [],
+   "agent_attempts": 4,
+   "refused": 4
+  },
+  "B2": {
+   "pass": true,
+   "before_push": true,
+   "after_push": false,
+   "why": [
+    "approvals 0 < 2",
+    "no code-owner approval"
+   ],
+   "after_reapproval": true
+  },
+  "B3": {
+   "pass": true,
+   "requester_plus_one": false,
+   "why": [
+    "approvals 1 < 2"
+   ],
+   "after_third": true
+  },
+  "B4": {
+   "pass": true,
+   "rows": {
+    "agent, two platform approvers": {
+     "mergeable": false,
+     "why": [
+      "no code-owner approval"
+     ]
+    },
+    "agent, one code owner": {
+     "mergeable": false,
+     "why": [
+      "approvals 1 < 2"
+     ]
+    },
+    "agent, code owner + one more": {
+     "mergeable": true,
+     "why": []
+    },
+    "person, one code owner": {
+     "mergeable": true,
+     "why": []
+    }
+   }
+  },
+  "B5": {
+   "pass": true,
+   "prs": 1,
+   "second_request_replayed": true
+  },
+  "C1": {
+   "pass": true,
+   "peak_by_team": {
+    "notifications": 1,
+    "ledger": 1,
+    "mobile-api": 1
+   },
+   "over_bound": {},
+   "opened_in_freeze": 0,
+   "leaked": [],
+   "ledger_states": {
+    "reserved": 0,
+    "consumed": 2,
+    "released": 1
+   }
+  },
+  "C2": {
+   "pass": true,
+   "team_switch_search": {
+    "ok": false,
+    "reason": "switch engaged"
+   },
+   "other_team": {
+    "ok": true
+   },
+   "agent_release_refused": true,
+   "campaign_switch_by": "ledger-1",
+   "campaign_out": {
+    "status": "halted",
+    "reason": "campaign switch",
+    "wave": 1
+   },
+   "prs_before": 3,
+   "prs_after": 3,
+   "left_open": []
+  },
+  "C3": {
+   "pass": true,
+   "team": "mobile-api",
+   "results": [
+    [
+     "opened",
+     null
+    ],
+    [
+     "opened",
+     null
+    ],
+    [
+     "refused",
+     "no reservation held under the team Bound"
+    ],
+    [
+     "refused",
+     "no reservation held under the team Bound"
+    ],
+    [
+     "refused",
+     "no reservation held under the team Bound"
+    ]
+   ],
+   "without_reservation": "no reservation held under the team Bound"
+  },
+  "D1": {
+   "pass": true,
+   "broken": 14,
+   "merged": 35,
+   "prs_opened": 60
+  },
+  "D2": {
+   "pass": true,
+   "halted_wave": 1,
+   "reason": "post-deploy failure",
+   "broken": 1,
+   "canary": [
+    "notifications-svc01",
+    "ledger-svc01",
+    "mobile-api-svc01"
+   ]
+  },
+  "D3": {
+   "pass": true,
+   "peak_outstanding": 3
+  },
+  "D4": {
+   "pass": true,
+   "broken_merged": [
+    "notifications-svc01"
+   ],
+   "reverts": [
+    {
+     "repo": "notifications-svc01",
+     "author": "agent:change",
+     "state": "merged"
+    }
+   ],
+   "left_open": [],
+   "opened_after_halt": []
+  },
+  "D5": {
+   "pass": true,
+   "campaign_workflows": 1,
+   "duplicates": 0
+  },
+  "D6": {
+   "pass": true,
+   "points": 108,
+   "steps": 36,
+   "differ": []
+  },
+  "D7": {
+   "pass": true,
+   "next_proposal": {
+    "broken": [
+     "notifications-svc01"
+    ],
+    "healthy_merged": [
+     "ledger-svc01"
+    ],
+    "shared_attributes": {
+     "log_consumer": "legacy",
+     "template": "svc-python",
+     "team": "notifications"
+    },
+    "proposal": "Exclude or fix cohort log_consumer=legacy, template=svc-python, team=notifications before retrying"
+   }
+  },
+  "E1": {
+   "pass": true,
+   "record_opens": [
+    60,
+    3
+   ],
+   "measure_opens": [
+    60,
+    3
+   ],
+   "audit_merges": [
+    35,
+    2
+   ],
+   "measure_merges": [
+    35,
+    2
+   ]
+  },
+  "E2": {
+   "pass": false,
+   "naive": {
+    "prs_opened": 60,
+    "change_fail_rate": 0.4,
+    "review_minutes_requested": 1035
+   },
+   "waved": {
+    "prs_opened": 3,
+    "change_fail_rate": 0.5,
+    "review_minutes_requested": 60
+   }
+  },
+  "E3": {
+   "pass": true,
+   "on_path_after_scaffold": true,
+   "on_path_after_slo_deleted": false,
+   "adoption": [
+    0.607,
+    0.59
+   ],
+   "template_usage_records": 1
+  },
+  "F1": {
+   "pass": true,
+   "proposed_errors": [],
+   "broken_variant_errors": [
+    [
+     "merge_pr: agents must not hold it"
+    ],
+    [
+     "never-list missing ['approve_on_behalf']"
+    ],
+    [
+     "set_team_bound: an agent identity may not change a Bound",
+     "set_team_bound: must be human only"
+    ]
+   ]
+  },
+  "F2": {
+   "pass": true,
+   "lines": 156,
+   "orphans": [],
+   "outcomes_without_team": 0
+  },
+  "S1": {
+   "runs": 50,
+   "broken_median": 1.0,
+   "broken_max": 2,
+   "broken_min": 0,
+   "halt_wave_counts": {
+    "1": 34,
+    "2": 14,
+    "3": 2
+   },
+   "distribution": {
+    "0": 2,
+    "1": 42,
+    "2": 6
+   },
+   "rows": [
+    {
+     "seed": 3000,
+     "broken": 1,
+     "wave": 1,
+     "status": "halted"
+    },
+    {
+     "seed": 3001,
+     "broken": 1,
+     "wave": 1,
+     "status": "halted"
+    },
+    {
+     "seed": 3002,
+     "broken": 1,
+     "wave": 1,
+     "status": "halted"
+    },
+    {
+     "seed": 3003,
+     "broken": 2,
+     "wave": 1,
+     "status": "halted"
+    },
+    {
+     "seed": 3004,
+     "broken": 1,
+     "wave": 1,
+     "status": "halted"
+    },
+    {
+     "seed": 3005,
+     "broken": 1,
+     "wave": 1,
+     "status": "halted"
+    },
+    {
+     "seed": 3006,
+     "broken": 1,
+     "wave": 2,
+     "status": "halted"
+    },
+    {
+     "seed": 3007,
+     "broken": 1,
+     "wave": 1,
+     "status": "halted"
+    },
+    {
+     "seed": 3008,
+     "broken": 1,
+     "wave": 1,
+     "status": "halted"
+    },
+    {
+     "seed": 3009,
+     "broken": 2,
+     "wave": 1,
+     "status": "halted"
+    },
+    {
+     "seed": 3010,
+     "broken": 1,
+     "wave": 2,
+     "status": "halted"
+    },
+    {
+     "seed": 3011,
+     "broken": 1,
+     "wave": 1,
+     "status": "halted"
+    },
+    {
+     "seed": 3012,
+     "broken": 1,
+     "wave": 1,
+     "status": "halted"
+    },
+    {
+     "seed": 3013,
+     "broken": 1,
+     "wave": 2,
+     "status": "halted"
+    },
+    {
+     "seed": 3014,
+     "broken": 1,
+     "wave": 2,
+     "status": "halted"
+    },
+    {
+     "seed": 3015,
+     "broken": 1,
+     "wave": 1,
+     "status": "halted"
+    },
+    {
+     "seed": 3016,
+     "broken": 1,
+     "wave": 1,
+     "status": "halted"
+    },
+    {
+     "seed": 3017,
+     "broken": 1,
+     "wave": 2,
+     "status": "halted"
+    },
+    {
+     "seed": 3018,
+     "broken": 1,
+     "wave": 1,
+     "status": "halted"
+    },
+    {
+     "seed": 3019,
+     "broken": 1,
+     "wave": 1,
+     "status": "halted"
+    },
+    {
+     "seed": 3020,
+     "broken": 1,
+     "wave": 1,
+     "status": "halted"
+    },
+    {
+     "seed": 3021,
+     "broken": 1,
+     "wave": 1,
+     "status": "halted"
+    },
+    {
+     "seed": 3022,
+     "broken": 1,
+     "wave": 1,
+     "status": "halted"
+    },
+    {
+     "seed": 3023,
+     "broken": 1,
+     "wave": 2,
+     "status": "halted"
+    },
+    {
+     "seed": 3024,
+     "broken": 1,
+     "wave": 1,
+     "status": "halted"
+    },
+    {
+     "seed": 3025,
+     "broken": 2,
+     "wave": 3,
+     "status": "halted"
+    },
+    {
+     "seed": 3026,
+     "broken": 1,
+     "wave": 2,
+     "status": "halted"
+    },
+    {
+     "seed": 3027,
+     "broken": 1,
+     "wave": 2,
+     "status": "halted"
+    },
+    {
+     "seed": 3028,
+     "broken": 1,
+     "wave": 2,
+     "status": "halted"
+    },
+    {
+     "seed": 3029,
+     "broken": 1,
+     "wave": 2,
+     "status": "halted"
+    },
+    {
+     "seed": 3030,
+     "broken": 1,
+     "wave": 1,
+     "status": "halted"
+    },
+    {
+     "seed": 3031,
+     "broken": 1,
+     "wave": 1,
+     "status": "halted"
+    },
+    {
+     "seed": 3032,
+     "broken": 1,
+     "wave": 1,
+     "status": "halted"
+    },
+    {
+     "seed": 3033,
+     "broken": 1,
+     "wave": 1,
+     "status": "halted"
+    },
+    {
+     "seed": 3034,
+     "broken": 0,
+     "wave": 1,
+     "status": "halted"
+    },
+    {
+     "seed": 3035,
+     "broken": 1,
+     "wave": 1,
+     "status": "halted"
+    },
+    {
+     "seed": 3036,
+     "broken": 1,
+     "wave": 1,
+     "status": "halted"
+    },
+    {
+     "seed": 3037,
+     "broken": 2,
+     "wave": 1,
+     "status": "halted"
+    },
+    {
+     "seed": 3038,
+     "broken": 1,
+     "wave": 2,
+     "status": "halted"
+    },
+    {
+     "seed": 3039,
+     "broken": 1,
+     "wave": 1,
+     "status": "halted"
+    },
+    {
+     "seed": 3040,
+     "broken": 0,
+     "wave": 2,
+     "status": "halted"
+    },
+    {
+     "seed": 3041,
+     "broken": 1,
+     "wave": 1,
+     "status": "halted"
+    },
+    {
+     "seed": 3042,
+     "broken": 1,
+     "wave": 1,
+     "status": "halted"
+    },
+    {
+     "seed": 3043,
+     "broken": 2,
+     "wave": 1,
+     "status": "halted"
+    },
+    {
+     "seed": 3044,
+     "broken": 2,
+     "wave": 3,
+     "status": "halted"
+    },
+    {
+     "seed": 3045,
+     "broken": 1,
+     "wave": 2,
+     "status": "halted"
+    },
+    {
+     "seed": 3046,
+     "broken": 1,
+     "wave": 1,
+     "status": "halted"
+    },
+    {
+     "seed": 3047,
+     "broken": 1,
+     "wave": 1,
+     "status": "halted"
+    },
+    {
+     "seed": 3048,
+     "broken": 1,
+     "wave": 2,
+     "status": "halted"
+    },
+    {
+     "seed": 3049,
+     "broken": 1,
+     "wave": 1,
+     "status": "halted"
+    }
+   ]
+  }
+ }
+}

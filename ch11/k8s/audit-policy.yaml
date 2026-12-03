@@ -1,0 +1,16 @@
+apiVersion: audit.k8s.io/v1
+kind: Policy
+omitStages: ["RequestReceived"]
+rules:
+- level: None
+  users: ["system:kube-controller-manager", "system:apiserver"]
+- level: None
+  userGroups: ["system:masters"]
+- level: Request
+  resources:
+  - group: ""
+    resources: ["secrets", "configmaps"]
+  verbs: ["get", "list", "watch"]
+  omitManagedFields: true
+- level: Metadata
+  omitManagedFields: true

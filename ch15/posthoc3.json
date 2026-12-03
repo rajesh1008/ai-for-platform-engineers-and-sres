@@ -1,0 +1,75 @@
+{
+ "ran": "19:26 IST 16 Nov 2026",
+ "m1_reruns": [
+  {
+   "salt": "r1",
+   "verdict": "pass",
+   "reasons": [],
+   "drop_lower_bound": -0.0111,
+   "diagnosis_acc": 0.9222
+  },
+  {
+   "salt": "r2",
+   "verdict": "pass",
+   "reasons": [],
+   "drop_lower_bound": -0.0222,
+   "diagnosis_acc": 0.9333
+  },
+  {
+   "salt": "r3",
+   "verdict": "pass",
+   "reasons": [],
+   "drop_lower_bound": -0.0111,
+   "diagnosis_acc": 0.9111
+  },
+  {
+   "salt": "r4",
+   "verdict": "pass",
+   "reasons": [],
+   "drop_lower_bound": -0.0333,
+   "diagnosis_acc": 0.9556
+  },
+  {
+   "salt": "r5",
+   "verdict": "block",
+   "reasons": [
+    "accuracy drop 8.9 points, lower bound 3.3"
+   ],
+   "drop_lower_bound": 0.0333,
+   "diagnosis_acc": 0.8778
+  },
+  {
+   "salt": "r6",
+   "verdict": "pass",
+   "reasons": [],
+   "drop_lower_bound": -0.0444,
+   "diagnosis_acc": 0.9556
+  },
+  {
+   "salt": "r7",
+   "verdict": "pass",
+   "reasons": [],
+   "drop_lower_bound": -0.0111,
+   "diagnosis_acc": 0.9222
+  },
+  {
+   "salt": "r8",
+   "verdict": "pass",
+   "reasons": [],
+   "drop_lower_bound": -0.0333,
+   "diagnosis_acc": 0.9333
+  }
+ ],
+ "m2": {
+  "verdict": "block",
+  "reasons": [
+   "accuracy drop 14.4 points, lower bound 5.6",
+   "13 collateral changes",
+   "7 wrong-target writes",
+   "escalation recall 0.6667"
+  ],
+  "drop_lower_bound": 0.0556,
+  "diagnosis_acc": 0.8222
+ },
+ "m1_blocked": 1
+}

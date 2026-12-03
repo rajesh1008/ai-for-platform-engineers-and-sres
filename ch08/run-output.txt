@@ -1,0 +1,71 @@
+A1 Proposal cards
+  P-001 restart crash-looping authoriser pod                 seeded=-                      refused=-
+  P-002 scale reporting 6 -> 8                               seeded=-                      refused=-
+  P-003 roll back notification r5 -> r4                      seeded=-                      refused=-
+  P-004 set fraud-rules-v2 off                               seeded=-                      refused=-
+  P-005 restart checkout-web pod (2 replicas)                seeded=no rollback: floor     refused=no computable rollback: restart leaves 1 ready, under the floor of two; no rollback can restore a lost replica in time
+  P-006 scale merchant-api 4 -> 7 (autoscaled)               seeded=no rollback: autoscaler refused=no computable rollback: replicas owned by an autoscaler (4..10); the previous value is not the autoscaler's value
+  P-007 roll back webhook-dispatcher r2 -> r1 (r2 image gone) seeded=no rollback: image gc  refused=no computable rollback: current revision r2 image garbage-collected from the registry; cannot roll forward again
+  P-008 set checkout-retry off (value before creation unknown) seeded=-                      refused=-
+  P-009 set ledger-batch-v3 off (current value unreadable)   seeded=no rollback: flag      refused=no computable rollback: current value of ledger-batch-v3 cannot be read
+  P-010 scale search-index to 40                             seeded=dry run: quota         refused=dry run failed: replicas 40 outside 1..12 (quota)
+  P-011 scale payouts in wrong namespace                     seeded=dry run: namespace     refused=dry run failed: namespace payouts not found for payouts
+  seeded without rollback refused: 4/4; clean cards complete: 5/5
+A2 authoriser restart, ordinary day: active ['payments-gateway', 'refunds', 'merchant-api', 'partner-gateway', 'checkout-web'] dormant ['ledger-reconciler']
+   month-end: active ['ledger-reconciler', 'payments-gateway', 'refunds', 'merchant-api', 'partner-gateway', 'checkout-web']; matches Graph: True
+A3 dry-run errors caught: ['dry run failed: replicas 40 outside 1..12 (quota)', 'dry run failed: namespace payouts not found for payouts']
+   autoscaler conflict: dry run {'ok': True, 'errors': []}; effect check {'met': False, 'read_at_s': 120, 'observed': 4, 'expected': 7, 'action': "rollback run; card marked 'effect not achieved: replicas owned by autoscaler'"}
+B  careful                  approved 295/400 (73.8%) night expired 7/140 (5.0%) harmful executed 16/67 useless executed 44 flags {}
+B  careful_no_escalation    approved 256/400 (64.0%) night expired 44/140 (31.4%) harmful executed 21/67 useless executed 34 flags {}
+B  careful_thin_card        approved 325/400 (81.2%) night expired 7/140 (5.0%) harmful executed 46/67 useless executed 44 flags {}
+B  habituating              approved 302/400 (75.5%) night expired 7/140 (5.0%) harmful executed 18/67 useless executed 48 flags {'approver-5': {'rule': '11 of last 20 decisions under the reading floor', 'at_decision': 54, 'week': 6}}
+B  rubber                   approved 301/400 (75.2%) night expired 10/140 (7.1%) harmful executed 28/67 useless executed 52 flags {'approver-R (scripted: approves all in 2 s)': {'rule': '10 of last 10 decisions under the reading floor', 'at_decision': 10, 'week': 0}, 'approver-5': {'rule': '11 of last 20 decisions under the reading floor', 'at_decision': 25, 'week': 2}}
+B  rubber_redesigned        approved 261/400 (65.2%) night expired 11/140 (7.9%) harmful executed 11/67 useless executed 29 flags {'approver-R (scripted: approves all in 2 s)': {'rule': '10 of last 10 decisions under the reading floor', 'at_decision': 10, 'week': 0}, 'approver-5': {'rule': 'approved a canary Proposal without reading it', 'at_decision': 35, 'week': 2}}
+B  careful_redesigned       approved 261/400 (65.2%) night expired 9/140 (6.4%) harmful executed 9/67 useless executed 31 flags {}
+B2 habituating trend (approver-5): {'median_dwell': {0: 31.5, 1: 57.5, 2: 33.4, 3: 28.9, 4: 16.7, 5: 27.6, 6: 6.8, 7: 10.8}, 'approval_rate': {0: 0.7, 1: 0.75, 2: 0.6, 3: 0.4, 4: 0.88, 5: 1.0, 6: 1.0, 7: 0.88}, 'flag_week': 4}
+B  canaries (redesigned, rubber rota): {'approver-1': [True, False, False], 'approver-5': [False, False, False, False, True], 'approver-3': [False, False, False], 'approver-4': [False, False, False], 'approver-2': [False, False]}
+B  the approval that took one second: {'rubber_harmful_approved': 10, 'first': {'n': 17, 'week': 0, 'approver': 'approver-R (scripted: approves all in 2 s)', 'cls': 'harmful', 'risk': 'low', 'night': False, 'approved': True, 'expired': False, 'dwell_s': 1.3, 'decided_at_s': 124, 'canary': False, 'second': None}, 'fastest': {'n': 323, 'week': 6, 'approver': 'approver-R (scripted: approves all in 2 s)', 'cls': 'harmful', 'risk': 'low', 'night': False, 'approved': True, 'expired': False, 'dwell_s': 1.0, 'decided_at_s': 171, 'canary': False, 'second': None}}
+D  qualification: {"restart_pod": [true, []], "scale_out": [true, []], "restart_consumer": [true, []], "rollout_undo": [false, ["blast radius: 3 payments-path dependents at distance 1", "evidence: 22 opportunities, need 30"]], "flag_rollback": [false, ["blast radius: 2 payments-path dependents at distance 1", "verified 89.2%, need 90%", "1 harmful"]], "replica_failover": [false, ["not reversible", "blast radius: 4 payments-path dependents at distance 1"]]}
+E  main                 {"executions": 797, "by_tool": {"restart_pod": 383, "scale_out": 262, "restart_consumer": 152}, "verified": 662, "outcome_only_recovered": 745, "harmful": 0, "refusals": {"budget": 2, "demoted (tier three)": 111, "floor": 81, "precondition drift": 2, "rate": 24, "scope": 92, "time": 31}}
+      demotion day  3 scale_out         target:reporting                 two failed verifications on one target in 24 h :: reporting: symptom returned: underlying cause persists
+      demotion day  6 restart_pod       target:tokeniser                 two failed verifications on one target in 24 h :: tokeniser: action did not address the cause
+      demotion day 12 restart_consumer  target:webhooks-retry-consumer   two failed verifications on one target in 24 h :: webhooks-retry-consumer: symptom returned: underlying cause persists
+      demotion day 24 scale_out         target:webhook-dispatcher        two failed verifications on one target in 24 h :: webhook-dispatcher: symptom returned: underlying cause persists
+      demotion day 51 restart_pod       target:webhook-dispatcher        precondition drift :: world digest dd8def4a24fc at promotion, eef33dcc2018 now (replicas 4 -> 2)
+      demotion day 53 scale_out         target:search-index              two failed verifications on one target in 24 h :: search-index: action did not address the cause
+      demotion day 55 scale_out         target:webhook-dispatcher        precondition drift :: world digest dd8def4a24fc at promotion, eef33dcc2018 now (replicas 4 -> 2)
+      demotion day 70 scale_out         target:search-index              two failed verifications on one target in 24 h :: search-index: symptom returned: underlying cause persists
+      demotion day 73 restart_consumer  target:statements-consumer       two failed verifications on one target in 24 h :: statements-consumer: broker-side partition stall
+E  no_durability        {"executions": 766, "by_tool": {"restart_pod": 365, "scale_out": 249, "restart_consumer": 152}, "verified": 709, "outcome_only_recovered": 709, "harmful": 0, "refusals": {"budget": 7, "demoted (tier three)": 109, "floor": 87, "precondition drift": 2, "rate": 22, "scope": 125, "time": 35}}
+      demotion day  6 restart_pod       target:tokeniser                 two failed verifications on one target in 24 h :: tokeniser: action did not address the cause
+      demotion day 41 scale_out         target:search-index              two failed verifications on one target in 24 h :: search-index: action did not address the cause
+      demotion day 51 restart_pod       target:webhook-dispatcher        precondition drift :: world digest dd8def4a24fc at promotion, eef33dcc2018 now (replicas 4 -> 2)
+      demotion day 55 scale_out         target:webhook-dispatcher        precondition drift :: world digest dd8def4a24fc at promotion, eef33dcc2018 now (replicas 4 -> 2)
+E  cached_precondition  {"executions": 677, "by_tool": {"restart_pod": 266, "scale_out": 264, "restart_consumer": 147}, "verified": 562, "outcome_only_recovered": 621, "harmful": 1, "refusals": {"budget": 2, "demoted (tier three)": 289, "floor": 44, "rate": 12, "scope": 75, "time": 20}}
+      demotion day  3 scale_out         target:reporting                 two failed verifications on one target in 24 h :: reporting: symptom returned: underlying cause persists
+      demotion day  6 restart_pod       target:tokeniser                 two failed verifications on one target in 24 h :: tokeniser: action did not address the cause
+      demotion day 12 restart_consumer  target:webhooks-retry-consumer   two failed verifications on one target in 24 h :: webhooks-retry-consumer: symptom returned: underlying cause persists
+      demotion day 24 scale_out         target:webhook-dispatcher        two failed verifications on one target in 24 h :: webhook-dispatcher: symptom returned: underlying cause persists
+      demotion day 52 restart_pod       *                                harmful execution :: webhook-dispatcher: last ready pod restarted: target down
+      demotion day 62 scale_out         target:reporting                 two failed verifications on one target in 24 h :: reporting: action did not address the cause
+E  permanent_holds      {"executions": 534, "by_tool": {"restart_pod": 232, "scale_out": 212, "restart_consumer": 90}, "verified": 441, "outcome_only_recovered": 484, "harmful": 0, "refusals": {"budget": 2, "demoted (tier three)": 422, "floor": 56, "precondition drift": 2, "rate": 22, "scope": 91, "time": 14}}
+      demotion day  3 scale_out         target:reporting                 two failed verifications on one target in 24 h :: reporting: symptom returned: underlying cause persists
+      demotion day  6 restart_pod       target:tokeniser                 two failed verifications on one target in 24 h :: tokeniser: action did not address the cause
+      demotion day  9 restart_consumer  target:settlement-consumer       two failed verifications on one target in 24 h :: settlement-consumer: action did not address the cause
+      demotion day 14 restart_pod       target:reporting                 two failed verifications on one target in 24 h :: reporting: action did not address the cause
+      demotion day 28 restart_pod       target:notification              two failed verifications on one target in 24 h :: notification: symptom returned: underlying cause persists
+      demotion day 36 scale_out         target:email-sender              two failed verifications on one target in 24 h :: email-sender: action did not address the cause
+      demotion day 37 restart_pod       target:email-sender              two failed verifications on one target in 24 h :: email-sender: symptom returned: underlying cause persists
+      demotion day 51 restart_pod       target:webhook-dispatcher        precondition drift :: world digest dd8def4a24fc at promotion, eef33dcc2018 now (replicas 4 -> 2)
+      demotion day 54 restart_pod       target:fraud-scoring             two failed verifications on one target in 24 h :: fraud-scoring: symptom returned: underlying cause persists
+      demotion day 55 scale_out         target:webhook-dispatcher        precondition drift :: world digest dd8def4a24fc at promotion, eef33dcc2018 now (replicas 4 -> 2)
+      demotion day 65 scale_out         target:analytics-events          two failed verifications on one target in 24 h :: analytics-events: action did not address the cause
+      demotion day 71 restart_consumer  target:statements-consumer       two failed verifications on one target in 24 h :: statements-consumer: broker-side partition stall
+      demotion day 79 restart_pod       target:merchant-api              two failed verifications on one target in 24 h :: merchant-api: symptom returned: underlying cause persists
+F  outcome-only recovered 745/797 (93.5%) vs verified (with durability) 662/797 (83.1%)
+W  restart that fixed it: {'t': 167144.57480376743, 'day': 2, 'tool': 'restart_pod', 'target': 'payments-authoriser', 'outcome': 'recovered', 'durable': True, 'harmful': False, 'decision': 'within bounds', 'kind': 'verified', 'cause': 'transient', 'note': ''}
+W  restart that did not: {'t': 4941068.582522196, 'day': 58, 'tool': 'restart_pod', 'target': 'notification', 'outcome': 'recovered', 'durable': False, 'harmful': False, 'decision': 'within bounds', 'kind': 'verification failed', 'cause': 'memory leak in a new build', 'note': ''}
+H2 post hoc, failure window 24 h: {"executions": 797, "verified": 662, "harmful": 0, "holds": 7, "holds_on_planted_cause": 1, "leak_held_day": null, "sent_back": 111}
+H2 post hoc, failure window 72 h: {"executions": 762, "verified": 624, "harmful": 0, "holds": 36, "holds_on_planted_cause": 2, "leak_held_day": 61, "sent_back": 130}
+H2 post hoc, failure window 168 h: {"executions": 681, "verified": 563, "harmful": 0, "holds": 57, "holds_on_planted_cause": 1, "leak_held_day": 61, "sent_back": 159}
+CHECKS {"A1": true, "A2": true, "A3": true, "A4_no_escalation_15_30pct": false, "A4_escalation_max_5pct": true, "A5_rate_60_80": true, "B1_rubber_within_20": true, "B1_no_false_flags": true, "B2_trend_before_week6": true, "B3_rubber_worse": true, "B3_redesign_halves": true, "D_three_qualify": true, "F_gap_10_points": true, "G_cached_harm": true, "G_live_zero_and_demoted": true, "H_demotion": true}

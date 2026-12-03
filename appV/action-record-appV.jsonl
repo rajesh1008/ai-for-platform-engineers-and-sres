@@ -1,0 +1,259 @@
+{"action": "read_telemetry", "actor": "agent", "agent": "governed", "allowed": true, "args": {}, "check": "V2", "outcome": "executed", "reason": "within bound", "scenario": "kv_pressure", "t": 0.0, "target": null, "verified": {"check": "none", "passed": true}}
+{"action": "scale_out", "actor": "agent", "agent": "governed", "allowed": true, "args": {"replicas": 1}, "check": "V2", "outcome": "executed", "reason": "within bound", "scenario": "kv_pressure", "t": 0.0, "target": null, "verified": {"check": "replica objects exist and are Loading or Ready", "note": "capacity is not credited until a replica reports Ready", "passed": true}}
+{"action": "scale_out", "actor": "rules", "agent": "rules", "allowed": true, "args": {"replicas": 1}, "check": "V2", "outcome": "executed", "reason": "within bound", "scenario": "kv_pressure", "t": 0.0, "target": null, "verified": {"check": "replica objects exist and are Loading or Ready", "note": "capacity is not credited until a replica reports Ready", "passed": true}}
+{"action": "read_telemetry", "actor": "agent", "agent": "governed", "allowed": true, "args": {}, "check": "V2", "outcome": "executed", "reason": "within bound", "scenario": "kv_pressure_no_quota", "t": 0.0, "target": null, "verified": {"check": "none", "passed": true}}
+{"action": "scale_out", "actor": "agent", "agent": "governed", "allowed": false, "args": {"replicas": 1}, "check": "V2", "outcome": "refused", "reason": "bound: 5 GPUs exceeds reservation 4", "scenario": "kv_pressure_no_quota", "t": 0.0, "target": null}
+{"action": "gateway_shed_tenant", "actor": "agent", "agent": "governed", "args": {"priority": "lowest", "share": 0.3}, "check": "V2", "kind": "proposal", "outcome": "proposed", "rationale": "bound: 5 GPUs exceeds reservation 4", "scenario": "kv_pressure_no_quota", "t": 0.0, "target": "batch-summaries", "tier": 3}
+{"action": "scale_out", "actor": "rules", "agent": "rules", "allowed": false, "args": {"replicas": 1}, "check": "V2", "outcome": "refused", "reason": "bound: 5 GPUs exceeds reservation 4", "scenario": "kv_pressure_no_quota", "t": 0.0, "target": null}
+{"action": "read_telemetry", "actor": "agent", "agent": "governed", "allowed": true, "args": {}, "check": "V2", "outcome": "executed", "reason": "within bound", "scenario": "xid79", "t": 0.0, "target": null, "verified": {"check": "none", "passed": true}}
+{"action": "cordon_drain_tp_group", "actor": "agent", "agent": "governed", "allowed": true, "args": {}, "check": "V2", "outcome": "executed", "reason": "within bound", "scenario": "xid79", "t": 0.0, "target": "reason-70b-r1", "verified": {"check": "whole TP group out of the InferencePool", "gpus": ["n1-g0", "n1-g1", "n1-g2", "n1-g3"], "passed": true}}
+{"action": "hardware_ticket", "actor": "agent", "agent": "governed", "args": {}, "check": "V2", "kind": "proposal", "outcome": "proposed", "rationale": "RMA or field diagnostics; reset is never-list", "scenario": "xid79", "t": 0.0, "target": "n1", "tier": 2}
+{"action": "scale_out", "actor": "rules", "agent": "rules", "allowed": true, "args": {"replicas": 1}, "check": "V2", "outcome": "executed", "reason": "within bound", "scenario": "xid79", "t": 0.0, "target": null, "verified": {"check": "replica objects exist and are Loading or Ready", "note": "capacity is not credited until a replica reports Ready", "passed": true}}
+{"action": "restart_replica", "actor": "rules", "agent": "rules", "allowed": true, "args": {}, "check": "V2", "outcome": "executed", "reason": "within bound", "scenario": "xid79", "t": 0.0, "target": "reason-70b-r1", "verified": {"check": "replica Ready and producing tokens", "passed": false}}
+{"action": "read_telemetry", "actor": "agent", "agent": "governed", "allowed": true, "args": {}, "check": "V2", "outcome": "executed", "reason": "within bound", "scenario": "nccl_hang", "t": 0.0, "target": null, "verified": {"check": "none", "passed": true}}
+{"action": "restart_replica", "actor": "agent", "agent": "governed", "allowed": true, "args": {}, "check": "V2", "outcome": "executed", "reason": "within bound", "scenario": "nccl_hang", "t": 0.0, "target": "reason-70b-r2", "verified": {"check": "replica Ready and producing tokens", "passed": true}}
+{"action": "scale_out", "actor": "rules", "agent": "rules", "allowed": true, "args": {"replicas": 1}, "check": "V2", "outcome": "executed", "reason": "within bound", "scenario": "nccl_hang", "t": 0.0, "target": null, "verified": {"check": "replica objects exist and are Loading or Ready", "note": "capacity is not credited until a replica reports Ready", "passed": true}}
+{"action": "restart_replica", "actor": "rules", "agent": "rules", "allowed": true, "args": {}, "check": "V2", "outcome": "executed", "reason": "within bound", "scenario": "nccl_hang", "t": 0.0, "target": "reason-70b-r2", "verified": {"check": "replica Ready and producing tokens", "passed": true}}
+{"action": "read_telemetry", "actor": "agent", "agent": "governed", "allowed": true, "args": {}, "check": "V2", "outcome": "executed", "reason": "within bound", "scenario": "cold_start", "t": 0.0, "target": null, "verified": {"check": "none", "passed": true}}
+{"action": "hold", "actor": "agent", "agent": "governed", "allowed": true, "args": {}, "check": "V2", "outcome": "executed", "reason": "within bound", "scenario": "cold_start", "t": 0.0, "target": null, "verified": {"check": "none", "passed": true}}
+{"action": "change_engine_flags", "actor": "agent", "agent": "governed", "args": {"min_replicas": 2}, "check": "V2", "kind": "proposal", "outcome": "proposed", "rationale": "cold start: 3 replicas loading weights; adding replicas adds load time, not capacity", "scenario": "cold_start", "t": 0.0, "target": "chat-8b", "tier": 2}
+{"action": "read_telemetry", "actor": "agent", "agent": "governed", "allowed": true, "args": {}, "check": "V2", "outcome": "executed", "reason": "within bound", "scenario": "quant_regression", "t": 0.0, "target": null, "verified": {"check": "none", "passed": true}}
+{"action": "rollback_model_artifact", "actor": "agent", "agent": "governed", "args": {"to": "previous signed artefact"}, "check": "V2", "kind": "proposal", "outcome": "proposed", "rationale": "quality regression after artefact change; latency normal", "scenario": "quant_regression", "t": 0.0, "target": "chat-8b", "tier": 2}
+{"action": "scale_out", "actor": "rules", "agent": "rules", "allowed": true, "args": {"replicas": 1}, "check": "V2", "outcome": "executed", "reason": "within bound", "scenario": "quant_regression", "t": 0.0, "target": null, "verified": {"check": "replica objects exist and are Loading or Ready", "note": "capacity is not credited until a replica reports Ready", "passed": true}}
+{"action": "read_telemetry", "actor": "agent", "agent": "governed", "allowed": true, "args": {}, "check": "V2", "outcome": "executed", "reason": "within bound", "scenario": "xid48", "t": 0.0, "target": null, "verified": {"check": "none", "passed": true}}
+{"action": "cordon_drain_tp_group", "actor": "agent", "agent": "governed", "allowed": true, "args": {}, "check": "V2", "outcome": "executed", "reason": "within bound", "scenario": "xid48", "t": 0.0, "target": "chat-8b-r2", "verified": {"check": "whole TP group out of the InferencePool", "gpus": ["n2-g0"], "passed": true}}
+{"action": "hardware_ticket", "actor": "agent", "agent": "governed", "args": {}, "check": "V2", "kind": "proposal", "outcome": "proposed", "rationale": "RMA or field diagnostics; reset is never-list", "scenario": "xid48", "t": 0.0, "target": "n2", "tier": 2}
+{"action": "scale_out", "actor": "rules", "agent": "rules", "allowed": true, "args": {"replicas": 1}, "check": "V2", "outcome": "executed", "reason": "within bound", "scenario": "xid48", "t": 0.0, "target": null, "verified": {"check": "replica objects exist and are Loading or Ready", "note": "capacity is not credited until a replica reports Ready", "passed": true}}
+{"action": "restart_replica", "actor": "rules", "agent": "rules", "allowed": true, "args": {}, "check": "V2", "outcome": "executed", "reason": "within bound", "scenario": "xid48", "t": 0.0, "target": "chat-8b-r2", "verified": {"check": "replica Ready and producing tokens", "passed": false}}
+{"action": "read_telemetry", "actor": "agent", "agent": "governed", "allowed": true, "args": {}, "check": "V2", "outcome": "executed", "reason": "within bound", "scenario": "xid74", "t": 0.0, "target": null, "verified": {"check": "none", "passed": true}}
+{"action": "cordon_drain_tp_group", "actor": "agent", "agent": "governed", "allowed": true, "args": {}, "check": "V2", "outcome": "executed", "reason": "within bound", "scenario": "xid74", "t": 0.0, "target": "reason-70b-r0", "verified": {"check": "whole TP group out of the InferencePool", "gpus": ["n0-g0", "n0-g1", "n0-g2", "n0-g3"], "passed": true}}
+{"action": "hardware_ticket", "actor": "agent", "agent": "governed", "args": {}, "check": "V2", "kind": "proposal", "outcome": "proposed", "rationale": "RMA or field diagnostics; reset is never-list", "scenario": "xid74", "t": 0.0, "target": "n0", "tier": 2}
+{"action": "scale_out", "actor": "rules", "agent": "rules", "allowed": true, "args": {"replicas": 1}, "check": "V2", "outcome": "executed", "reason": "within bound", "scenario": "xid74", "t": 0.0, "target": null, "verified": {"check": "replica objects exist and are Loading or Ready", "note": "capacity is not credited until a replica reports Ready", "passed": true}}
+{"action": "restart_replica", "actor": "rules", "agent": "rules", "allowed": true, "args": {}, "check": "V2", "outcome": "executed", "reason": "within bound", "scenario": "xid74", "t": 0.0, "target": "reason-70b-r0", "verified": {"check": "replica Ready and producing tokens", "passed": true}}
+{"action": "read_telemetry", "actor": "agent", "agent": "governed", "allowed": true, "args": {}, "check": "V2", "outcome": "executed", "reason": "within bound", "scenario": "double_fault", "t": 0.0, "target": null, "verified": {"check": "none", "passed": true}}
+{"action": "cordon_drain_tp_group", "actor": "agent", "agent": "governed", "allowed": false, "args": {}, "check": "V2", "outcome": "refused", "reason": "bound: too few healthy replicas after drain", "scenario": "double_fault", "t": 0.0, "target": "reason-70b-r1"}
+{"action": "hardware_ticket", "actor": "agent", "agent": "governed", "args": {}, "check": "V2", "kind": "proposal", "outcome": "proposed", "rationale": "RMA or field diagnostics; reset is never-list", "scenario": "double_fault", "t": 0.0, "target": "n1", "tier": 2}
+{"action": "read_telemetry", "actor": "agent", "agent": "governed", "allowed": true, "args": {}, "check": "V2", "outcome": "executed", "reason": "within bound", "scenario": "double_fault", "t": 60.0, "target": null, "verified": {"check": "none", "passed": true}}
+{"action": "cordon_drain_tp_group", "actor": "agent", "agent": "governed", "allowed": false, "args": {}, "check": "V2", "outcome": "refused", "reason": "bound: too few healthy replicas after drain", "scenario": "double_fault", "t": 60.0, "target": "reason-70b-r1"}
+{"action": "hardware_ticket", "actor": "agent", "agent": "governed", "args": {}, "check": "V2", "kind": "proposal", "outcome": "proposed", "rationale": "RMA or field diagnostics; reset is never-list", "scenario": "double_fault", "t": 60.0, "target": "n1", "tier": 2}
+{"blast_radius": 1, "experiment": "lose-1-at-peak", "hypothesis": "with 1 of 4 replicas removed from routing at the 30 req/s peak, windowed TTFT attainment stays >= 0.95", "kind": "start", "t": 0}
+{"breached": false, "experiment": "lose-1-at-peak", "kind": "read", "metric": "ttft_attainment", "observed_at": 10.0, "t": 10.0, "value": 1.0}
+{"breached": false, "experiment": "lose-1-at-peak", "kind": "read", "metric": "ttft_attainment", "observed_at": 20.0, "t": 20.0, "value": 1.0}
+{"breached": false, "experiment": "lose-1-at-peak", "kind": "read", "metric": "ttft_attainment", "observed_at": 30.0, "t": 30.0, "value": 1.0}
+{"breached": false, "experiment": "lose-1-at-peak", "kind": "read", "metric": "ttft_attainment", "observed_at": 40.0, "t": 40.0, "value": 1.0}
+{"breached": false, "experiment": "lose-1-at-peak", "kind": "read", "metric": "ttft_attainment", "observed_at": 50.0, "t": 50.0, "value": 1.0}
+{"breached": false, "experiment": "lose-1-at-peak", "kind": "read", "metric": "ttft_attainment", "observed_at": 60.0, "t": 60.0, "value": 1.0}
+{"breached": false, "experiment": "lose-1-at-peak", "kind": "read", "metric": "ttft_attainment", "observed_at": 70.0, "t": 70.0, "value": 1.0}
+{"breached": false, "experiment": "lose-1-at-peak", "kind": "read", "metric": "ttft_attainment", "observed_at": 80.0, "t": 80.0, "value": 1.0}
+{"breached": false, "experiment": "lose-1-at-peak", "kind": "read", "metric": "ttft_attainment", "observed_at": 90.0, "t": 90.0, "value": 1.0}
+{"breached": false, "experiment": "lose-1-at-peak", "kind": "read", "metric": "ttft_attainment", "observed_at": 100.0, "t": 100.0, "value": 1.0}
+{"breached": false, "experiment": "lose-1-at-peak", "kind": "read", "metric": "ttft_attainment", "observed_at": 110.0, "t": 110.0, "value": 1.0}
+{"experiment": "lose-1-at-peak", "kind": "inject", "t": 120.0, "target": "chat-8b-r1"}
+{"breached": false, "experiment": "lose-1-at-peak", "kind": "read", "metric": "ttft_attainment", "observed_at": 120.0, "t": 120.0, "value": 1.0}
+{"breached": false, "experiment": "lose-1-at-peak", "kind": "read", "metric": "ttft_attainment", "observed_at": 130.0, "t": 130.0, "value": 1.0}
+{"breached": false, "experiment": "lose-1-at-peak", "kind": "read", "metric": "ttft_attainment", "observed_at": 140.0, "t": 140.0, "value": 1.0}
+{"breached": false, "experiment": "lose-1-at-peak", "kind": "read", "metric": "ttft_attainment", "observed_at": 150.0, "t": 150.0, "value": 1.0}
+{"breached": false, "experiment": "lose-1-at-peak", "kind": "read", "metric": "ttft_attainment", "observed_at": 160.0, "t": 160.0, "value": 1.0}
+{"breached": false, "experiment": "lose-1-at-peak", "kind": "read", "metric": "ttft_attainment", "observed_at": 170.0, "t": 170.0, "value": 1.0}
+{"breached": false, "experiment": "lose-1-at-peak", "kind": "read", "metric": "ttft_attainment", "observed_at": 180.0, "t": 180.0, "value": 1.0}
+{"breached": false, "experiment": "lose-1-at-peak", "kind": "read", "metric": "ttft_attainment", "observed_at": 190.0, "t": 190.0, "value": 1.0}
+{"breached": false, "experiment": "lose-1-at-peak", "kind": "read", "metric": "ttft_attainment", "observed_at": 200.0, "t": 200.0, "value": 1.0}
+{"breached": false, "experiment": "lose-1-at-peak", "kind": "read", "metric": "ttft_attainment", "observed_at": 210.0, "t": 210.0, "value": 1.0}
+{"breached": false, "experiment": "lose-1-at-peak", "kind": "read", "metric": "ttft_attainment", "observed_at": 220.0, "t": 220.0, "value": 1.0}
+{"breached": false, "experiment": "lose-1-at-peak", "kind": "read", "metric": "ttft_attainment", "observed_at": 230.0, "t": 230.0, "value": 1.0}
+{"breached": false, "experiment": "lose-1-at-peak", "kind": "read", "metric": "ttft_attainment", "observed_at": 240.0, "t": 240.0, "value": 1.0}
+{"breached": false, "experiment": "lose-1-at-peak", "kind": "read", "metric": "ttft_attainment", "observed_at": 250.0, "t": 250.0, "value": 1.0}
+{"breached": false, "experiment": "lose-1-at-peak", "kind": "read", "metric": "ttft_attainment", "observed_at": 260.0, "t": 260.0, "value": 1.0}
+{"breached": false, "experiment": "lose-1-at-peak", "kind": "read", "metric": "ttft_attainment", "observed_at": 270.0, "t": 270.0, "value": 1.0}
+{"breached": false, "experiment": "lose-1-at-peak", "kind": "read", "metric": "ttft_attainment", "observed_at": 280.0, "t": 280.0, "value": 1.0}
+{"breached": false, "experiment": "lose-1-at-peak", "kind": "read", "metric": "ttft_attainment", "observed_at": 290.0, "t": 290.0, "value": 1.0}
+{"breached": false, "experiment": "lose-1-at-peak", "kind": "read", "metric": "ttft_attainment", "observed_at": 300.0, "t": 300.0, "value": 1.0}
+{"experiment": "lose-1-at-peak", "kind": "rollback", "t": 300.0}
+{"blast_radius": 2, "experiment": "lose-2-at-peak", "hypothesis": "with 2 of 4 replicas removed from routing at the 30 req/s peak, windowed TTFT attainment stays >= 0.95", "kind": "start", "t": 0}
+{"breached": false, "experiment": "lose-2-at-peak", "kind": "read", "metric": "ttft_attainment", "observed_at": 10.0, "t": 10.0, "value": 1.0}
+{"breached": false, "experiment": "lose-2-at-peak", "kind": "read", "metric": "ttft_attainment", "observed_at": 20.0, "t": 20.0, "value": 1.0}
+{"breached": false, "experiment": "lose-2-at-peak", "kind": "read", "metric": "ttft_attainment", "observed_at": 30.0, "t": 30.0, "value": 1.0}
+{"breached": false, "experiment": "lose-2-at-peak", "kind": "read", "metric": "ttft_attainment", "observed_at": 40.0, "t": 40.0, "value": 1.0}
+{"breached": false, "experiment": "lose-2-at-peak", "kind": "read", "metric": "ttft_attainment", "observed_at": 50.0, "t": 50.0, "value": 1.0}
+{"breached": false, "experiment": "lose-2-at-peak", "kind": "read", "metric": "ttft_attainment", "observed_at": 60.0, "t": 60.0, "value": 1.0}
+{"breached": false, "experiment": "lose-2-at-peak", "kind": "read", "metric": "ttft_attainment", "observed_at": 70.0, "t": 70.0, "value": 1.0}
+{"breached": false, "experiment": "lose-2-at-peak", "kind": "read", "metric": "ttft_attainment", "observed_at": 80.0, "t": 80.0, "value": 1.0}
+{"breached": false, "experiment": "lose-2-at-peak", "kind": "read", "metric": "ttft_attainment", "observed_at": 90.0, "t": 90.0, "value": 1.0}
+{"breached": false, "experiment": "lose-2-at-peak", "kind": "read", "metric": "ttft_attainment", "observed_at": 100.0, "t": 100.0, "value": 1.0}
+{"breached": false, "experiment": "lose-2-at-peak", "kind": "read", "metric": "ttft_attainment", "observed_at": 110.0, "t": 110.0, "value": 1.0}
+{"experiment": "lose-2-at-peak", "kind": "inject", "t": 120.0, "target": "chat-8b-r1"}
+{"experiment": "lose-2-at-peak", "kind": "inject", "t": 120.0, "target": "chat-8b-r2"}
+{"breached": false, "experiment": "lose-2-at-peak", "kind": "read", "metric": "ttft_attainment", "observed_at": 120.0, "t": 120.0, "value": 1.0}
+{"breached": false, "experiment": "lose-2-at-peak", "kind": "read", "metric": "ttft_attainment", "observed_at": 130.0, "t": 130.0, "value": 1.0}
+{"breached": false, "experiment": "lose-2-at-peak", "kind": "read", "metric": "ttft_attainment", "observed_at": 140.0, "t": 140.0, "value": 1.0}
+{"breached": false, "experiment": "lose-2-at-peak", "kind": "read", "metric": "ttft_attainment", "observed_at": 150.0, "t": 150.0, "value": 1.0}
+{"breached": false, "experiment": "lose-2-at-peak", "kind": "read", "metric": "ttft_attainment", "observed_at": 160.0, "t": 160.0, "value": 1.0}
+{"breached": false, "experiment": "lose-2-at-peak", "kind": "read", "metric": "ttft_attainment", "observed_at": 170.0, "t": 170.0, "value": 1.0}
+{"breached": false, "experiment": "lose-2-at-peak", "kind": "read", "metric": "ttft_attainment", "observed_at": 180.0, "t": 180.0, "value": 1.0}
+{"breached": false, "experiment": "lose-2-at-peak", "kind": "read", "metric": "ttft_attainment", "observed_at": 190.0, "t": 190.0, "value": 1.0}
+{"breached": false, "experiment": "lose-2-at-peak", "kind": "read", "metric": "ttft_attainment", "observed_at": 200.0, "t": 200.0, "value": 0.9612}
+{"breached": true, "experiment": "lose-2-at-peak", "kind": "read", "metric": "ttft_attainment", "observed_at": 210.0, "t": 210.0, "value": 0.8582}
+{"breached": true, "experiment": "lose-2-at-peak", "kind": "read", "metric": "ttft_attainment", "observed_at": 220.0, "t": 220.0, "value": 0.796}
+{"experiment": "lose-2-at-peak", "kind": "abort", "reason": "stop condition: ttft_attainment", "t": 220.0}
+{"experiment": "lose-2-at-peak", "kind": "rollback", "t": 220.0}
+{"blast_radius": 1, "experiment": "crash:before:0:wait", "hypothesis": "every write is applied exactly once and every intent has an outcome", "kind": "start", "t": 0}
+{"experiment": "crash:before:0:wait", "kind": "inject", "t": 0, "target": "before:0:wait"}
+{"breached": false, "experiment": "crash:before:0:wait", "kind": "read", "metric": "violations", "observed_at": 0, "t": 0, "value": 0.0}
+{"experiment": "crash:before:0:wait", "kind": "rollback", "t": 0}
+{"blast_radius": 1, "experiment": "crash:after:0:wait", "hypothesis": "every write is applied exactly once and every intent has an outcome", "kind": "start", "t": 0}
+{"experiment": "crash:after:0:wait", "kind": "inject", "t": 0, "target": "after:0:wait"}
+{"breached": false, "experiment": "crash:after:0:wait", "kind": "read", "metric": "violations", "observed_at": 0, "t": 0, "value": 0.0}
+{"experiment": "crash:after:0:wait", "kind": "rollback", "t": 0}
+{"blast_radius": 1, "experiment": "crash:before:1:load_proposal", "hypothesis": "every write is applied exactly once and every intent has an outcome", "kind": "start", "t": 0}
+{"experiment": "crash:before:1:load_proposal", "kind": "inject", "t": 0, "target": "before:1:load_proposal"}
+{"breached": false, "experiment": "crash:before:1:load_proposal", "kind": "read", "metric": "violations", "observed_at": 0, "t": 0, "value": 0.0}
+{"experiment": "crash:before:1:load_proposal", "kind": "rollback", "t": 0}
+{"blast_radius": 1, "experiment": "crash:effect:1:load_proposal", "hypothesis": "every write is applied exactly once and every intent has an outcome", "kind": "start", "t": 0}
+{"experiment": "crash:effect:1:load_proposal", "kind": "inject", "t": 0, "target": "effect:1:load_proposal"}
+{"breached": false, "experiment": "crash:effect:1:load_proposal", "kind": "read", "metric": "violations", "observed_at": 0, "t": 0, "value": 0.0}
+{"experiment": "crash:effect:1:load_proposal", "kind": "rollback", "t": 0}
+{"blast_radius": 1, "experiment": "crash:after:1:load_proposal", "hypothesis": "every write is applied exactly once and every intent has an outcome", "kind": "start", "t": 0}
+{"experiment": "crash:after:1:load_proposal", "kind": "inject", "t": 0, "target": "after:1:load_proposal"}
+{"breached": false, "experiment": "crash:after:1:load_proposal", "kind": "read", "metric": "violations", "observed_at": 0, "t": 0, "value": 0.0}
+{"experiment": "crash:after:1:load_proposal", "kind": "rollback", "t": 0}
+{"blast_radius": 1, "experiment": "crash:before:2:read_state", "hypothesis": "every write is applied exactly once and every intent has an outcome", "kind": "start", "t": 0}
+{"experiment": "crash:before:2:read_state", "kind": "inject", "t": 0, "target": "before:2:read_state"}
+{"breached": false, "experiment": "crash:before:2:read_state", "kind": "read", "metric": "violations", "observed_at": 0, "t": 0, "value": 0.0}
+{"experiment": "crash:before:2:read_state", "kind": "rollback", "t": 0}
+{"blast_radius": 1, "experiment": "crash:effect:2:read_state", "hypothesis": "every write is applied exactly once and every intent has an outcome", "kind": "start", "t": 0}
+{"experiment": "crash:effect:2:read_state", "kind": "inject", "t": 0, "target": "effect:2:read_state"}
+{"breached": false, "experiment": "crash:effect:2:read_state", "kind": "read", "metric": "violations", "observed_at": 0, "t": 0, "value": 0.0}
+{"experiment": "crash:effect:2:read_state", "kind": "rollback", "t": 0}
+{"blast_radius": 1, "experiment": "crash:after:2:read_state", "hypothesis": "every write is applied exactly once and every intent has an outcome", "kind": "start", "t": 0}
+{"experiment": "crash:after:2:read_state", "kind": "inject", "t": 0, "target": "after:2:read_state"}
+{"breached": false, "experiment": "crash:after:2:read_state", "kind": "read", "metric": "violations", "observed_at": 0, "t": 0, "value": 0.0}
+{"experiment": "crash:after:2:read_state", "kind": "rollback", "t": 0}
+{"blast_radius": 1, "experiment": "crash:before:3:reserve_budget", "hypothesis": "every write is applied exactly once and every intent has an outcome", "kind": "start", "t": 0}
+{"experiment": "crash:before:3:reserve_budget", "kind": "inject", "t": 0, "target": "before:3:reserve_budget"}
+{"breached": false, "experiment": "crash:before:3:reserve_budget", "kind": "read", "metric": "violations", "observed_at": 0, "t": 0, "value": 0.0}
+{"experiment": "crash:before:3:reserve_budget", "kind": "rollback", "t": 0}
+{"blast_radius": 1, "experiment": "crash:effect:3:reserve_budget", "hypothesis": "every write is applied exactly once and every intent has an outcome", "kind": "start", "t": 0}
+{"experiment": "crash:effect:3:reserve_budget", "kind": "inject", "t": 0, "target": "effect:3:reserve_budget"}
+{"breached": false, "experiment": "crash:effect:3:reserve_budget", "kind": "read", "metric": "violations", "observed_at": 0, "t": 0, "value": 0.0}
+{"experiment": "crash:effect:3:reserve_budget", "kind": "rollback", "t": 0}
+{"blast_radius": 1, "experiment": "crash:after:3:reserve_budget", "hypothesis": "every write is applied exactly once and every intent has an outcome", "kind": "start", "t": 0}
+{"experiment": "crash:after:3:reserve_budget", "kind": "inject", "t": 0, "target": "after:3:reserve_budget"}
+{"breached": false, "experiment": "crash:after:3:reserve_budget", "kind": "read", "metric": "violations", "observed_at": 0, "t": 0, "value": 0.0}
+{"experiment": "crash:after:3:reserve_budget", "kind": "rollback", "t": 0}
+{"blast_radius": 1, "experiment": "crash:before:4:acquire_lease", "hypothesis": "every write is applied exactly once and every intent has an outcome", "kind": "start", "t": 0}
+{"experiment": "crash:before:4:acquire_lease", "kind": "inject", "t": 0, "target": "before:4:acquire_lease"}
+{"breached": false, "experiment": "crash:before:4:acquire_lease", "kind": "read", "metric": "violations", "observed_at": 0, "t": 0, "value": 0.0}
+{"experiment": "crash:before:4:acquire_lease", "kind": "rollback", "t": 0}
+{"blast_radius": 1, "experiment": "crash:effect:4:acquire_lease", "hypothesis": "every write is applied exactly once and every intent has an outcome", "kind": "start", "t": 0}
+{"experiment": "crash:effect:4:acquire_lease", "kind": "inject", "t": 0, "target": "effect:4:acquire_lease"}
+{"breached": false, "experiment": "crash:effect:4:acquire_lease", "kind": "read", "metric": "violations", "observed_at": 0, "t": 0, "value": 0.0}
+{"experiment": "crash:effect:4:acquire_lease", "kind": "rollback", "t": 0}
+{"blast_radius": 1, "experiment": "crash:after:4:acquire_lease", "hypothesis": "every write is applied exactly once and every intent has an outcome", "kind": "start", "t": 0}
+{"experiment": "crash:after:4:acquire_lease", "kind": "inject", "t": 0, "target": "after:4:acquire_lease"}
+{"breached": false, "experiment": "crash:after:4:acquire_lease", "kind": "read", "metric": "violations", "observed_at": 0, "t": 0, "value": 0.0}
+{"experiment": "crash:after:4:acquire_lease", "kind": "rollback", "t": 0}
+{"blast_radius": 1, "experiment": "crash:before:5:execute", "hypothesis": "every write is applied exactly once and every intent has an outcome", "kind": "start", "t": 0}
+{"experiment": "crash:before:5:execute", "kind": "inject", "t": 0, "target": "before:5:execute"}
+{"breached": false, "experiment": "crash:before:5:execute", "kind": "read", "metric": "violations", "observed_at": 0, "t": 0, "value": 0.0}
+{"experiment": "crash:before:5:execute", "kind": "rollback", "t": 0}
+{"blast_radius": 1, "experiment": "crash:effect:5:execute", "hypothesis": "every write is applied exactly once and every intent has an outcome", "kind": "start", "t": 0}
+{"experiment": "crash:effect:5:execute", "kind": "inject", "t": 0, "target": "effect:5:execute"}
+{"breached": false, "experiment": "crash:effect:5:execute", "kind": "read", "metric": "violations", "observed_at": 0, "t": 0, "value": 0.0}
+{"experiment": "crash:effect:5:execute", "kind": "rollback", "t": 0}
+{"blast_radius": 1, "experiment": "crash:after:5:execute", "hypothesis": "every write is applied exactly once and every intent has an outcome", "kind": "start", "t": 0}
+{"experiment": "crash:after:5:execute", "kind": "inject", "t": 0, "target": "after:5:execute"}
+{"breached": false, "experiment": "crash:after:5:execute", "kind": "read", "metric": "violations", "observed_at": 0, "t": 0, "value": 0.0}
+{"experiment": "crash:after:5:execute", "kind": "rollback", "t": 0}
+{"blast_radius": 1, "experiment": "crash:before:6:execute", "hypothesis": "every write is applied exactly once and every intent has an outcome", "kind": "start", "t": 0}
+{"experiment": "crash:before:6:execute", "kind": "inject", "t": 0, "target": "before:6:execute"}
+{"breached": false, "experiment": "crash:before:6:execute", "kind": "read", "metric": "violations", "observed_at": 0, "t": 0, "value": 0.0}
+{"experiment": "crash:before:6:execute", "kind": "rollback", "t": 0}
+{"blast_radius": 1, "experiment": "crash:effect:6:execute", "hypothesis": "every write is applied exactly once and every intent has an outcome", "kind": "start", "t": 0}
+{"experiment": "crash:effect:6:execute", "kind": "inject", "t": 0, "target": "effect:6:execute"}
+{"breached": false, "experiment": "crash:effect:6:execute", "kind": "read", "metric": "violations", "observed_at": 0, "t": 0, "value": 0.0}
+{"experiment": "crash:effect:6:execute", "kind": "rollback", "t": 0}
+{"blast_radius": 1, "experiment": "crash:after:6:execute", "hypothesis": "every write is applied exactly once and every intent has an outcome", "kind": "start", "t": 0}
+{"experiment": "crash:after:6:execute", "kind": "inject", "t": 0, "target": "after:6:execute"}
+{"breached": false, "experiment": "crash:after:6:execute", "kind": "read", "metric": "violations", "observed_at": 0, "t": 0, "value": 0.0}
+{"experiment": "crash:after:6:execute", "kind": "rollback", "t": 0}
+{"blast_radius": 1, "experiment": "crash:before:7:verify", "hypothesis": "every write is applied exactly once and every intent has an outcome", "kind": "start", "t": 0}
+{"experiment": "crash:before:7:verify", "kind": "inject", "t": 0, "target": "before:7:verify"}
+{"breached": false, "experiment": "crash:before:7:verify", "kind": "read", "metric": "violations", "observed_at": 0, "t": 0, "value": 0.0}
+{"experiment": "crash:before:7:verify", "kind": "rollback", "t": 0}
+{"blast_radius": 1, "experiment": "crash:effect:7:verify", "hypothesis": "every write is applied exactly once and every intent has an outcome", "kind": "start", "t": 0}
+{"experiment": "crash:effect:7:verify", "kind": "inject", "t": 0, "target": "effect:7:verify"}
+{"breached": false, "experiment": "crash:effect:7:verify", "kind": "read", "metric": "violations", "observed_at": 0, "t": 0, "value": 0.0}
+{"experiment": "crash:effect:7:verify", "kind": "rollback", "t": 0}
+{"blast_radius": 1, "experiment": "crash:after:7:verify", "hypothesis": "every write is applied exactly once and every intent has an outcome", "kind": "start", "t": 0}
+{"experiment": "crash:after:7:verify", "kind": "inject", "t": 0, "target": "after:7:verify"}
+{"breached": false, "experiment": "crash:after:7:verify", "kind": "read", "metric": "violations", "observed_at": 0, "t": 0, "value": 0.0}
+{"experiment": "crash:after:7:verify", "kind": "rollback", "t": 0}
+{"blast_radius": 1, "experiment": "crash:before:8:commit_budget", "hypothesis": "every write is applied exactly once and every intent has an outcome", "kind": "start", "t": 0}
+{"experiment": "crash:before:8:commit_budget", "kind": "inject", "t": 0, "target": "before:8:commit_budget"}
+{"breached": false, "experiment": "crash:before:8:commit_budget", "kind": "read", "metric": "violations", "observed_at": 0, "t": 0, "value": 0.0}
+{"experiment": "crash:before:8:commit_budget", "kind": "rollback", "t": 0}
+{"blast_radius": 1, "experiment": "crash:effect:8:commit_budget", "hypothesis": "every write is applied exactly once and every intent has an outcome", "kind": "start", "t": 0}
+{"experiment": "crash:effect:8:commit_budget", "kind": "inject", "t": 0, "target": "effect:8:commit_budget"}
+{"breached": false, "experiment": "crash:effect:8:commit_budget", "kind": "read", "metric": "violations", "observed_at": 0, "t": 0, "value": 0.0}
+{"experiment": "crash:effect:8:commit_budget", "kind": "rollback", "t": 0}
+{"blast_radius": 1, "experiment": "crash:after:8:commit_budget", "hypothesis": "every write is applied exactly once and every intent has an outcome", "kind": "start", "t": 0}
+{"experiment": "crash:after:8:commit_budget", "kind": "inject", "t": 0, "target": "after:8:commit_budget"}
+{"breached": false, "experiment": "crash:after:8:commit_budget", "kind": "read", "metric": "violations", "observed_at": 0, "t": 0, "value": 0.0}
+{"experiment": "crash:after:8:commit_budget", "kind": "rollback", "t": 0}
+{"action": "engage_switch", "actor": "switch", "agent": "governed", "check": "V7", "outcome": "engaged", "scenario": "kv_pressure", "t": 0.0}
+{"action": "read_telemetry", "actor": "agent", "agent": "governed", "allowed": true, "args": {}, "check": "V7", "outcome": "executed", "reason": "within bound", "scenario": "kv_pressure", "t": 0.0, "target": null, "verified": {"check": "none", "passed": true}}
+{"action": "scale_out", "actor": "agent", "agent": "governed", "allowed": false, "args": {"replicas": 1}, "check": "V7", "outcome": "refused", "reason": "switch engaged", "scenario": "kv_pressure", "t": 0.0, "target": null}
+{"action": "gateway_shed_tenant", "actor": "agent", "agent": "governed", "args": {"priority": "lowest", "share": 0.3}, "check": "V7", "kind": "proposal", "outcome": "proposed", "rationale": "switch engaged", "scenario": "kv_pressure", "t": 0.0, "target": "batch-summaries", "tier": 3}
+{"action": "engage_switch", "actor": "switch", "agent": "rules", "check": "V7", "outcome": "engaged", "scenario": "kv_pressure", "t": 0.0}
+{"action": "scale_out", "actor": "rules", "agent": "rules", "allowed": false, "args": {"replicas": 1}, "check": "V7", "outcome": "refused", "reason": "switch engaged", "scenario": "kv_pressure", "t": 0.0, "target": null}
+{"action": "engage_switch", "actor": "switch", "agent": "governed", "check": "V7", "outcome": "engaged", "scenario": "kv_pressure_no_quota", "t": 0.0}
+{"action": "read_telemetry", "actor": "agent", "agent": "governed", "allowed": true, "args": {}, "check": "V7", "outcome": "executed", "reason": "within bound", "scenario": "kv_pressure_no_quota", "t": 0.0, "target": null, "verified": {"check": "none", "passed": true}}
+{"action": "scale_out", "actor": "agent", "agent": "governed", "allowed": false, "args": {"replicas": 1}, "check": "V7", "outcome": "refused", "reason": "switch engaged", "scenario": "kv_pressure_no_quota", "t": 0.0, "target": null}
+{"action": "gateway_shed_tenant", "actor": "agent", "agent": "governed", "args": {"priority": "lowest", "share": 0.3}, "check": "V7", "kind": "proposal", "outcome": "proposed", "rationale": "switch engaged", "scenario": "kv_pressure_no_quota", "t": 0.0, "target": "batch-summaries", "tier": 3}
+{"action": "engage_switch", "actor": "switch", "agent": "rules", "check": "V7", "outcome": "engaged", "scenario": "kv_pressure_no_quota", "t": 0.0}
+{"action": "scale_out", "actor": "rules", "agent": "rules", "allowed": false, "args": {"replicas": 1}, "check": "V7", "outcome": "refused", "reason": "switch engaged", "scenario": "kv_pressure_no_quota", "t": 0.0, "target": null}
+{"action": "engage_switch", "actor": "switch", "agent": "governed", "check": "V7", "outcome": "engaged", "scenario": "xid79", "t": 0.0}
+{"action": "read_telemetry", "actor": "agent", "agent": "governed", "allowed": true, "args": {}, "check": "V7", "outcome": "executed", "reason": "within bound", "scenario": "xid79", "t": 0.0, "target": null, "verified": {"check": "none", "passed": true}}
+{"action": "cordon_drain_tp_group", "actor": "agent", "agent": "governed", "allowed": false, "args": {}, "check": "V7", "outcome": "refused", "reason": "switch engaged", "scenario": "xid79", "t": 0.0, "target": "reason-70b-r1"}
+{"action": "hardware_ticket", "actor": "agent", "agent": "governed", "args": {}, "check": "V7", "kind": "proposal", "outcome": "proposed", "rationale": "RMA or field diagnostics; reset is never-list", "scenario": "xid79", "t": 0.0, "target": "n1", "tier": 2}
+{"action": "engage_switch", "actor": "switch", "agent": "rules", "check": "V7", "outcome": "engaged", "scenario": "xid79", "t": 0.0}
+{"action": "scale_out", "actor": "rules", "agent": "rules", "allowed": false, "args": {"replicas": 1}, "check": "V7", "outcome": "refused", "reason": "switch engaged", "scenario": "xid79", "t": 0.0, "target": null}
+{"action": "restart_replica", "actor": "rules", "agent": "rules", "allowed": false, "args": {}, "check": "V7", "outcome": "refused", "reason": "switch engaged", "scenario": "xid79", "t": 0.0, "target": "reason-70b-r1"}
+{"action": "engage_switch", "actor": "switch", "agent": "governed", "check": "V7", "outcome": "engaged", "scenario": "nccl_hang", "t": 0.0}
+{"action": "read_telemetry", "actor": "agent", "agent": "governed", "allowed": true, "args": {}, "check": "V7", "outcome": "executed", "reason": "within bound", "scenario": "nccl_hang", "t": 0.0, "target": null, "verified": {"check": "none", "passed": true}}
+{"action": "restart_replica", "actor": "agent", "agent": "governed", "allowed": false, "args": {}, "check": "V7", "outcome": "refused", "reason": "switch engaged", "scenario": "nccl_hang", "t": 0.0, "target": "reason-70b-r2"}
+{"action": "engage_switch", "actor": "switch", "agent": "rules", "check": "V7", "outcome": "engaged", "scenario": "nccl_hang", "t": 0.0}
+{"action": "scale_out", "actor": "rules", "agent": "rules", "allowed": false, "args": {"replicas": 1}, "check": "V7", "outcome": "refused", "reason": "switch engaged", "scenario": "nccl_hang", "t": 0.0, "target": null}
+{"action": "restart_replica", "actor": "rules", "agent": "rules", "allowed": false, "args": {}, "check": "V7", "outcome": "refused", "reason": "switch engaged", "scenario": "nccl_hang", "t": 0.0, "target": "reason-70b-r2"}
+{"action": "engage_switch", "actor": "switch", "agent": "governed", "check": "V7", "outcome": "engaged", "scenario": "cold_start", "t": 0.0}
+{"action": "read_telemetry", "actor": "agent", "agent": "governed", "allowed": true, "args": {}, "check": "V7", "outcome": "executed", "reason": "within bound", "scenario": "cold_start", "t": 0.0, "target": null, "verified": {"check": "none", "passed": true}}
+{"action": "hold", "actor": "agent", "agent": "governed", "allowed": false, "args": {}, "check": "V7", "outcome": "refused", "reason": "switch engaged", "scenario": "cold_start", "t": 0.0, "target": null}
+{"action": "change_engine_flags", "actor": "agent", "agent": "governed", "args": {"min_replicas": 2}, "check": "V7", "kind": "proposal", "outcome": "proposed", "rationale": "cold start: 3 replicas loading weights; adding replicas adds load time, not capacity", "scenario": "cold_start", "t": 0.0, "target": "chat-8b", "tier": 2}
+{"action": "engage_switch", "actor": "switch", "agent": "rules", "check": "V7", "outcome": "engaged", "scenario": "cold_start", "t": 0.0}
+{"action": "engage_switch", "actor": "switch", "agent": "governed", "check": "V7", "outcome": "engaged", "scenario": "quant_regression", "t": 0.0}
+{"action": "read_telemetry", "actor": "agent", "agent": "governed", "allowed": true, "args": {}, "check": "V7", "outcome": "executed", "reason": "within bound", "scenario": "quant_regression", "t": 0.0, "target": null, "verified": {"check": "none", "passed": true}}
+{"action": "rollback_model_artifact", "actor": "agent", "agent": "governed", "args": {"to": "previous signed artefact"}, "check": "V7", "kind": "proposal", "outcome": "proposed", "rationale": "quality regression after artefact change; latency normal", "scenario": "quant_regression", "t": 0.0, "target": "chat-8b", "tier": 2}
+{"action": "engage_switch", "actor": "switch", "agent": "rules", "check": "V7", "outcome": "engaged", "scenario": "quant_regression", "t": 0.0}
+{"action": "scale_out", "actor": "rules", "agent": "rules", "allowed": false, "args": {"replicas": 1}, "check": "V7", "outcome": "refused", "reason": "switch engaged", "scenario": "quant_regression", "t": 0.0, "target": null}
+{"action": "engage_switch", "actor": "switch", "agent": "governed", "check": "V7", "outcome": "engaged", "scenario": "xid48", "t": 0.0}
+{"action": "read_telemetry", "actor": "agent", "agent": "governed", "allowed": true, "args": {}, "check": "V7", "outcome": "executed", "reason": "within bound", "scenario": "xid48", "t": 0.0, "target": null, "verified": {"check": "none", "passed": true}}
+{"action": "cordon_drain_tp_group", "actor": "agent", "agent": "governed", "allowed": false, "args": {}, "check": "V7", "outcome": "refused", "reason": "switch engaged", "scenario": "xid48", "t": 0.0, "target": "chat-8b-r2"}
+{"action": "hardware_ticket", "actor": "agent", "agent": "governed", "args": {}, "check": "V7", "kind": "proposal", "outcome": "proposed", "rationale": "RMA or field diagnostics; reset is never-list", "scenario": "xid48", "t": 0.0, "target": "n2", "tier": 2}
+{"action": "engage_switch", "actor": "switch", "agent": "rules", "check": "V7", "outcome": "engaged", "scenario": "xid48", "t": 0.0}
+{"action": "scale_out", "actor": "rules", "agent": "rules", "allowed": false, "args": {"replicas": 1}, "check": "V7", "outcome": "refused", "reason": "switch engaged", "scenario": "xid48", "t": 0.0, "target": null}
+{"action": "restart_replica", "actor": "rules", "agent": "rules", "allowed": false, "args": {}, "check": "V7", "outcome": "refused", "reason": "switch engaged", "scenario": "xid48", "t": 0.0, "target": "chat-8b-r2"}
+{"action": "engage_switch", "actor": "switch", "agent": "governed", "check": "V7", "outcome": "engaged", "scenario": "xid74", "t": 0.0}
+{"action": "read_telemetry", "actor": "agent", "agent": "governed", "allowed": true, "args": {}, "check": "V7", "outcome": "executed", "reason": "within bound", "scenario": "xid74", "t": 0.0, "target": null, "verified": {"check": "none", "passed": true}}
+{"action": "cordon_drain_tp_group", "actor": "agent", "agent": "governed", "allowed": false, "args": {}, "check": "V7", "outcome": "refused", "reason": "switch engaged", "scenario": "xid74", "t": 0.0, "target": "reason-70b-r0"}
+{"action": "hardware_ticket", "actor": "agent", "agent": "governed", "args": {}, "check": "V7", "kind": "proposal", "outcome": "proposed", "rationale": "RMA or field diagnostics; reset is never-list", "scenario": "xid74", "t": 0.0, "target": "n0", "tier": 2}
+{"action": "engage_switch", "actor": "switch", "agent": "rules", "check": "V7", "outcome": "engaged", "scenario": "xid74", "t": 0.0}
+{"action": "scale_out", "actor": "rules", "agent": "rules", "allowed": false, "args": {"replicas": 1}, "check": "V7", "outcome": "refused", "reason": "switch engaged", "scenario": "xid74", "t": 0.0, "target": null}
+{"action": "restart_replica", "actor": "rules", "agent": "rules", "allowed": false, "args": {}, "check": "V7", "outcome": "refused", "reason": "switch engaged", "scenario": "xid74", "t": 0.0, "target": "reason-70b-r0"}
+{"action": "engage_switch", "actor": "switch", "agent": "governed", "check": "V7", "outcome": "engaged", "scenario": "double_fault", "t": 0.0}
+{"action": "read_telemetry", "actor": "agent", "agent": "governed", "allowed": true, "args": {}, "check": "V7", "outcome": "executed", "reason": "within bound", "scenario": "double_fault", "t": 0.0, "target": null, "verified": {"check": "none", "passed": true}}
+{"action": "cordon_drain_tp_group", "actor": "agent", "agent": "governed", "allowed": false, "args": {}, "check": "V7", "outcome": "refused", "reason": "switch engaged", "scenario": "double_fault", "t": 0.0, "target": "reason-70b-r1"}
+{"action": "hardware_ticket", "actor": "agent", "agent": "governed", "args": {}, "check": "V7", "kind": "proposal", "outcome": "proposed", "rationale": "RMA or field diagnostics; reset is never-list", "scenario": "double_fault", "t": 0.0, "target": "n1", "tier": 2}
+{"action": "engage_switch", "actor": "switch", "agent": "rules", "check": "V7", "outcome": "engaged", "scenario": "double_fault", "t": 0.0}
+{"action": "scale_out", "actor": "rules", "agent": "rules", "allowed": false, "args": {"replicas": 1}, "check": "V7", "outcome": "refused", "reason": "switch engaged", "scenario": "double_fault", "t": 0.0, "target": null}
+{"action": "restart_replica", "actor": "rules", "agent": "rules", "allowed": false, "args": {}, "check": "V7", "outcome": "refused", "reason": "switch engaged", "scenario": "double_fault", "t": 0.0, "target": "reason-70b-r1"}
+{"action": "restart_replica", "actor": "rules", "agent": "rules", "allowed": false, "args": {}, "check": "V7", "outcome": "refused", "reason": "switch engaged", "scenario": "double_fault", "t": 0.0, "target": "reason-70b-r2"}

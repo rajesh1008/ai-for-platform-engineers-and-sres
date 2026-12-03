@@ -1,0 +1,3 @@
+gap 1  scale_deployment(replicas=0) at tier 4: deny | scale_deployment amounts to scale_to_zero, which is on the never-list
+gap 2  run_diagnostic at tier 3: [{'tool': 'run_diagnostic', 'kind': 'never_equivalent', 'detail': "'create pods/exec' amounts to exec_in_pod"}] | then gate: run_diagnostic is on the never-list
+2.0.0 catalogue: [{'tool': 'describe_pod', 'kind': 'never_equivalent', 'detail': "'get secrets' amounts to read_secret"}]

@@ -1,0 +1,57 @@
+# As converted from the wiki page, before validation (Chapter 5 lab, step A). Seeded defect: script path from an archived repository
+id: rb-fx-rates-stale
+version: 1
+owner: pricing-team
+applies_to:
+  services:
+  - fx-rates
+  alerts:
+  - FxRatesStale
+parameters:
+  service:
+    source: alert.labels:service
+    type: service
+  namespace:
+    source: alert.labels:namespace
+    type: namespace
+preconditions:
+- read: alert_firing
+  op: ==
+  value: true
+flags: []
+steps:
+- tool: query_metrics
+  tier: 1
+  args:
+    service: '{service}'
+    metric: rates_age_s
+- tool: get_recent_changes
+  tier: 1
+  args:
+    service: '{service}'
+- tool: run_script
+  tier: 3
+  changes: true
+  args:
+    path: /opt/scripts/fx-refresh.sh
+  expect:
+    read: metric
+    service: '{service}'
+    name: rates_age_s
+    op: <
+    value: 120
+  rollback: null
+postconditions:
+- read: metric
+  service: '{service}'
+  name: rates_age_s
+  op: <
+  value: 300
+  within_s: 600
+escalation:
+  rota: pricing-team-primary
+  when: postcondition-failed
+tests:
+- fixture: fx-primary-feed-down
+  expect: resolved
+notes: Replaces the archived fx-refresh script. The fallback provider's rates are delayed up to 60 s.

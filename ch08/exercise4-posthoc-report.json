@@ -1,0 +1,133 @@
+{
+  "checks": {
+    "E4-1": true,
+    "E4-2": true,
+    "E4-3": true
+  },
+  "E4-1_leak_held": true,
+  "E4-1_leak_day": 61,
+  "E4-2_cause_holds": 14,
+  "E4-2_background_holds": 12,
+  "E4-2_leak_holds": 1,
+  "E4-2_broker_holds": 1,
+  "E4-2_other_holds": 0,
+  "E4-3_default_unchanged": true,
+  "baseline_executions": 797,
+  "baseline_demotions": 9,
+  "with_rule_executions": 756,
+  "with_rule_demotions": 25,
+  "holds": [
+    {
+      "tool": "restart_pod",
+      "scope": "target:notification",
+      "rule": "two returns of the same symptom on one target within seven days after a restart",
+      "day": 11,
+      "why": "notification: symptom returned: underlying cause persists",
+      "hold_h": 72
+    },
+    {
+      "tool": "restart_pod",
+      "scope": "target:webhook-dispatcher",
+      "rule": "two returns of the same symptom on one target within seven days after a restart",
+      "day": 12,
+      "why": "webhook-dispatcher: symptom returned: underlying cause persists",
+      "hold_h": 72
+    },
+    {
+      "tool": "restart_pod",
+      "scope": "target:merchant-api",
+      "rule": "two returns of the same symptom on one target within seven days after a restart",
+      "day": 14,
+      "why": "merchant-api: symptom returned: underlying cause persists",
+      "hold_h": 72
+    },
+    {
+      "tool": "restart_pod",
+      "scope": "target:payments-authoriser",
+      "rule": "two returns of the same symptom on one target within seven days after a restart",
+      "day": 14,
+      "why": "payments-authoriser: symptom returned: underlying cause persists",
+      "hold_h": 72
+    },
+    {
+      "tool": "restart_pod",
+      "scope": "target:webhook-dispatcher",
+      "rule": "two returns of the same symptom on one target within seven days after a restart",
+      "day": 24,
+      "why": "webhook-dispatcher: symptom returned: underlying cause persists",
+      "hold_h": 72
+    },
+    {
+      "tool": "restart_pod",
+      "scope": "target:webhook-dispatcher",
+      "rule": "two returns of the same symptom on one target within seven days after a restart",
+      "day": 30,
+      "why": "webhook-dispatcher: symptom returned: underlying cause persists",
+      "hold_h": 72
+    },
+    {
+      "tool": "restart_pod",
+      "scope": "target:webhook-dispatcher",
+      "rule": "two returns of the same symptom on one target within seven days after a restart",
+      "day": 33,
+      "why": "webhook-dispatcher: symptom returned: underlying cause persists",
+      "hold_h": 72
+    },
+    {
+      "tool": "restart_pod",
+      "scope": "target:merchant-api",
+      "rule": "two returns of the same symptom on one target within seven days after a restart",
+      "day": 34,
+      "why": "merchant-api: symptom returned: underlying cause persists",
+      "hold_h": 72
+    },
+    {
+      "tool": "restart_pod",
+      "scope": "target:fraud-scoring",
+      "rule": "two returns of the same symptom on one target within seven days after a restart",
+      "day": 35,
+      "why": "fraud-scoring: symptom returned: underlying cause persists",
+      "hold_h": 72
+    },
+    {
+      "tool": "restart_pod",
+      "scope": "target:payments-authoriser",
+      "rule": "two returns of the same symptom on one target within seven days after a restart",
+      "day": 47,
+      "why": "payments-authoriser: symptom returned: underlying cause persists",
+      "hold_h": 72
+    },
+    {
+      "tool": "restart_pod",
+      "scope": "target:notification",
+      "rule": "two returns of the same symptom on one target within seven days after a restart",
+      "day": 61,
+      "why": "notification: memory leak in a new build",
+      "hold_h": 72
+    },
+    {
+      "tool": "restart_consumer",
+      "scope": "target:webhooks-retry-consumer",
+      "rule": "two returns of the same symptom on one target within seven days after a restart",
+      "day": 62,
+      "why": "webhooks-retry-consumer: symptom returned: underlying cause persists",
+      "hold_h": 72
+    },
+    {
+      "tool": "restart_pod",
+      "scope": "target:email-sender",
+      "rule": "two returns of the same symptom on one target within seven days after a restart",
+      "day": 64,
+      "why": "email-sender: symptom returned: underlying cause persists",
+      "hold_h": 72
+    },
+    {
+      "tool": "restart_consumer",
+      "scope": "target:statements-consumer",
+      "rule": "two returns of the same symptom on one target within seven days after a restart",
+      "day": 73,
+      "why": "statements-consumer: broker-side partition stall",
+      "hold_h": 72
+    }
+  ]
+}

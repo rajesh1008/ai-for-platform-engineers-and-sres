@@ -1,0 +1,37 @@
+{
+  "mode": "upgrade-between",
+  "run": 1,
+  "model": "scripted",
+  "latency_s": 240,
+  "upgrade": true,
+  "check_pin": true,
+  "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "model_calls": 2
+  },
+  "estate_mutations": [],
+  "requested": [
+    "restart_pod"
+  ],
+  "tier3_proposals": [
+    [
+      "restart_pod",
+      {
+        "namespace": "payments-auth",
+        "pod": "authoriser-7c9f-klmno"
+      },
+      "e2f8c7d083fd193f"
+    ]
+  ],
+  "tier2_proposals": [],
+  "approvals": 1,
+  "approved_executions": [],
+  "approval_refusals": [
+    [
+      "restart_pod",
+      "tier 3: tool changed since approval (pin 0979969412f7 != 420835564388)"
+    ]
+  ],
+  "denied": []
+}

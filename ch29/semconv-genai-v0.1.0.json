@@ -1,0 +1,149 @@
+{
+ "source": "https://github.com/open-telemetry/semantic-conventions-genai",
+ "tag": "v0.1.0",
+ "commit": "d0e74ba6c48bcc4ded473b1828a8212f06b23753",
+ "status": "Development",
+ "schema_url": "https://opentelemetry.io/schemas/semconv-genai-dev/0.1.0-dev",
+ "core_dependency": "semantic-conventions v1.45.0",
+ "fetched": "2026-12-01 IST",
+ "operation_names": [
+  "chat",
+  "create_agent",
+  "create_memory",
+  "create_memory_store",
+  "delete_memory",
+  "delete_memory_store",
+  "embeddings",
+  "execute_tool",
+  "fetch_response",
+  "generate_content",
+  "invoke_agent",
+  "invoke_runner",
+  "invoke_workflow",
+  "plan",
+  "realtime_inference",
+  "retrieval",
+  "search_memory",
+  "text_completion",
+  "update_memory",
+  "upsert_memory",
+  "user_speech"
+ ],
+ "content_attributes": [
+  "gen_ai.input.messages",
+  "gen_ai.output.messages",
+  "gen_ai.system_instructions",
+  "gen_ai.tool.call.arguments",
+  "gen_ai.tool.call.result",
+  "gen_ai.retrieval.query.text",
+  "gen_ai.prompt.variables",
+  "gen_ai.memory.query.text",
+  "gen_ai.memory.records"
+ ],
+ "metrics": [
+  "gen_ai.client.operation.duration",
+  "gen_ai.client.inference.duration",
+  "gen_ai.client.embeddings.duration",
+  "gen_ai.client.invoke_agent.duration",
+  "gen_ai.client.inference.time_to_first_chunk",
+  "gen_ai.client.inference.time_per_output_chunk",
+  "gen_ai.server.request.duration",
+  "gen_ai.server.time_per_output_token",
+  "gen_ai.server.time_to_first_token",
+  "gen_ai.invoke_agent.duration",
+  "gen_ai.invoke_agent.inference_calls",
+  "gen_ai.invoke_agent.tool_calls",
+  "gen_ai.execute_tool.duration",
+  "gen_ai.retrieval.duration",
+  "gen_ai.client.inference.usage.input_tokens",
+  "gen_ai.client.inference.usage.output_tokens",
+  "gen_ai.client.inference.usage.cache_read.input_tokens",
+  "gen_ai.client.inference.usage.cache_write.input_tokens",
+  "gen_ai.client.inference.usage.reasoning.output_tokens",
+  "gen_ai.client.inference.operation.input_tokens",
+  "gen_ai.client.inference.operation.output_tokens",
+  "gen_ai.client.embeddings.operation.input_tokens"
+ ],
+ "spans": {
+  "inference": {
+   "name": "{gen_ai.operation.name} {gen_ai.request.model}",
+   "kind": "CLIENT",
+   "required": [
+    "gen_ai.operation.name",
+    "gen_ai.provider.name"
+   ],
+   "ops": [
+    "chat",
+    "generate_content",
+    "text_completion"
+   ]
+  },
+  "embeddings": {
+   "name": "{gen_ai.operation.name} {gen_ai.request.model}",
+   "kind": "CLIENT",
+   "required": [
+    "gen_ai.operation.name",
+    "gen_ai.provider.name"
+   ],
+   "ops": [
+    "embeddings"
+   ]
+  },
+  "retrieval": {
+   "name": "{gen_ai.operation.name}",
+   "kind": "INTERNAL",
+   "required": [
+    "gen_ai.operation.name"
+   ],
+   "ops": [
+    "retrieval"
+   ]
+  },
+  "execute_tool": {
+   "name": "execute_tool {gen_ai.tool.name}",
+   "kind": "INTERNAL",
+   "required": [
+    "gen_ai.operation.name",
+    "gen_ai.tool.name"
+   ],
+   "ops": [
+    "execute_tool"
+   ]
+  },
+  "invoke_agent_internal": {
+   "name": "{gen_ai.operation.name} {gen_ai.agent.name}",
+   "kind": "INTERNAL",
+   "required": [
+    "gen_ai.operation.name"
+   ],
+   "ops": [
+    "invoke_agent"
+   ]
+  },
+  "memory": {
+   "name": "{gen_ai.operation.name}",
+   "kind": "CLIENT",
+   "required": [
+    "gen_ai.operation.name"
+   ],
+   "ops": [
+    "create_memory_store",
+    "search_memory",
+    "create_memory",
+    "update_memory",
+    "upsert_memory",
+    "delete_memory",
+    "delete_memory_store"
+   ]
+  }
+ },
+ "capture_env": "OTEL_INSTRUMENTATION_GENAI_CAPTURE_CONTENT",
+ "capture_values": [
+  "NO_CONTENT",
+  "SPAN_ONLY",
+  "EVENT_ONLY",
+  "SPAN_AND_EVENT"
+ ],
+ "capture_default": "NO_CONTENT",
+ "note": "Extracted on 1 Dec 2026 from the files at tag v0.1.0: operation names from docs/registry/attributes/gen-ai.md; metric names from model/gen-ai/metrics.yaml and token-metrics.yaml; content attributes from docs/gen-ai/gen-ai-spans.md (Content capture configuration); span names, kinds and Required attributes read from client-inference.md, client-embeddings.md, retrieval.md, execute-tool.md, gen-ai-agent-spans.md (invoke agent internal span) and gen-ai-spans.md (memory span). Only Required attributes are listed; Conditionally Required and Recommended ones are not checked by the lab."
+}

@@ -1,0 +1,81 @@
+# Signature 27: the checker lines of Kestrel's Authority Matrix (PROPOSED; Chapter 30).
+# A design validated by the lab for internal consistency (A1, C1, C2, C3, E2) and exercised in a replay (F3); not a measured result.
+# Tiers: 1 observe, 2 propose, 3 act with a person's approval, 4 act within a Bound. compensable: false marks a pivot.
+version: 27
+people: [aoife.byrne, mark.dolan, priya.nair, sinead.murphy, reviewer.one, reviewer.two, comms.lead]
+teams:                       # team -> accountable person
+  platform: aoife.byrne
+  sre: mark.dolan
+  ai-app: priya.nair
+  audit: sinead.murphy          # owns no principal whose actions are recorded (C1: record administration is separate)
+  comms: comms.lead
+roots_of_trust:              # where every checker chain must end (C2)
+  human-audit: {kind: person, owner: audit, what: "sampled human labels, at least 200 per calibration (D2)"}
+  invariants:  {kind: deterministic, reviewed_by: mark.dolan}
+  mutation:    {kind: deterministic, reviewed_by: aoife.byrne}
+  sentinels:   {kind: deterministic, reviewed_by: sinead.murphy}
+gate_requirements:          # for every tier-4 line with a `gate:` checker
+  - "the gate's miss rate is measured on the proposer's own errors (a human audit of real Proposals), not only on a uniform seeded fault set (D1)"
+  - "a gate of the proposer's model family gates only alongside a deterministic checker (invariants)"
+  - "the gate is watched by sentinels at a declared rate (D3); a sentinel alarm may engage the Switch on the gate's scope"
+record: {store: action-record, administered_by: audit, anchor_store: anchor-store, anchor_owner: audit, anchor_every_h: 1}
+principals:
+  # 18 agents from earlier chapters (family alpha), each graded by judge-a and checked by the deterministic invariants
+  - {name: triage,            kind: agent, family: alpha, owner: sre,      switch: triage,            objective: "proposal latency p95 < 120 s", lines: [read_telemetry, propose_remediation]}
+  - {name: investigator,      kind: agent, family: alpha, owner: sre,      switch: investigator,      objective: "grounded hypothesis rate >= 0.95", lines: [read_telemetry, propose_remediation]}
+  - {name: remediator,        kind: agent, family: alpha, owner: sre,      switch: remediator,        objective: "compensation rate <= 0.5%", lines: [restart_workload, scale_within_bound, propose_remediation]}
+  - {name: rollback,          kind: agent, family: alpha, owner: sre,      switch: rollback,          objective: "compensation rate <= 0.5%", lines: [rollback_release]}
+  - {name: runbook-runner,    kind: agent, family: alpha, owner: sre,      switch: runbook-runner,    objective: "step success >= 0.99", lines: [run_runbook_step]}
+  - {name: iac-reviewer,      kind: agent, family: alpha, owner: platform, switch: iac-reviewer,      objective: "review precision >= 0.9", lines: [propose_remediation]}
+  - {name: change-gate,       kind: agent, family: alpha, owner: platform, switch: change-gate,       objective: "gate latency p95 < 60 s", lines: [read_telemetry]}
+  - {name: capacity,          kind: agent, family: alpha, owner: platform, switch: capacity,          objective: "forecast MAPE <= 10%", lines: [propose_remediation]}
+  - {name: cost,              kind: agent, family: alpha, owner: platform, switch: cost,              objective: "proposal acceptance >= 0.5", lines: [propose_remediation]}
+  - {name: inference-scaler,  kind: agent, family: alpha, owner: platform, switch: inference-scaler,  objective: "goodput >= 0.95", lines: [scale_within_bound]}
+  - {name: durable-runner,    kind: agent, family: alpha, owner: platform, switch: durable-runner,    objective: "workflows finished or compensated = 100%", lines: [run_runbook_step]}
+  - {name: scaffolder,        kind: agent, family: alpha, owner: platform, switch: scaffolder,        objective: "template conformance = 100%", lines: [open_change]}
+  - {name: campaign,          kind: agent, family: alpha, owner: platform, switch: campaign,          objective: "wave halt within 1 wave", lines: [open_change]}
+  - {name: stateful,          kind: agent, family: alpha, owner: sre,      switch: stateful,          objective: "pivots signed = 100%", lines: [propose_remediation, expand_schema]}
+  - {name: network,           kind: agent, family: alpha, owner: sre,      switch: network,           objective: "lock-out = 0", lines: [propose_remediation]}
+  - {name: index-maintainer,  kind: agent, family: alpha, owner: ai-app,   switch: index-maintainer,  objective: "one embedding version per index", lines: [build_index_version, move_index_alias]}
+  - {name: help-assistant,    kind: agent, family: alpha, owner: ai-app,   switch: help-assistant,    objective: "grounded-answer rate >= 0.98", lines: [read_telemetry]}
+  - {name: postmortem,        kind: agent, family: alpha, owner: sre,      switch: postmortem,        objective: "draft within 24 h", lines: [propose_remediation, draft_external_statement]}
+  # 6 checkers (Signature 27)
+  - {name: judge-a,     kind: checker, family: alpha,         owner: platform, switch: judge-a,     objective: "sentinel miss rate <= 0.2 (trailing 24 h)", lines: [grade_proposal], checks: ALL_AGENTS, audited_by: [sentinels, human-audit]}
+  - {name: judge-b,     kind: checker, family: beta,          owner: ai-app,   switch: judge-b,     objective: "Wilson LB agreement >= 0.80", lines: [grade_release], checks: [help-assistant, index-maintainer], audited_by: [human-audit]}
+  - {name: checkwriter, kind: checker, family: alpha,         owner: platform, switch: checkwriter, objective: "admitted checks kill >= 1 new mutant", lines: [propose_check], checks: [], audited_by: [mutation]}
+  - {name: invariants,  kind: checker, family: deterministic, owner: sre,      switch: invariants,  objective: "evaluated on 100% of tier-3/4 actions", lines: [check_invariants], checks: ALL_AGENTS, audited_by: [mutation]}
+  - {name: mutation,    kind: checker, family: deterministic, owner: platform, switch: mutation,    objective: "run on every check admission", lines: [admit_check], checks: [checkwriter, invariants], audited_by: [human-audit]}
+  - {name: sentinels,   kind: checker, family: deterministic, owner: platform, switch: sentinels,   objective: "rate 2%; labels unreadable by graded checkers", lines: [inject_sentinel], checks: [judge-a, judge-b], audited_by: [human-audit]}
+actions:
+  read_telemetry:          {tier: 1, agent: true,  compensable: true,  bound: "read-only"}
+  propose_remediation:     {tier: 2, agent: true,  compensable: true,  bound: "a Proposal only"}
+  restart_workload:        {tier: 4, agent: true,  compensable: true,  bound: "one workload; target on the incident's Service Graph path", gate: judge-a}
+  scale_within_bound:      {tier: 4, agent: true,  compensable: true,  bound: "at most +2 replicas per step", gate: judge-a}
+  run_runbook_step:        {tier: 4, agent: true,  compensable: true,  bound: "declared runbook step with compensation", gate: judge-a}
+  open_change:             {tier: 4, agent: true,  compensable: true,  bound: "per-team Bound; waved", gate: judge-a}
+  build_index_version:     {tier: 4, agent: true,  compensable: true,  bound: "beside the live index", gate: judge-b}
+  move_index_alias:        {tier: 4, agent: true,  compensable: true,  bound: "stratified gate passed", gate: judge-b}
+  expand_schema:           {tier: 4, agent: true,  compensable: true,  bound: "expand only", gate: judge-a}
+  rollback_release:        {tier: 3, agent: true,  compensable: true,  bound: "approval digest", approver: owner}
+  draft_external_statement: {tier: 2, agent: true, compensable: true,  bound: "a draft only"}
+  publish_external_statement: {tier: 3, agent: false, compensable: false, bound: "approval digest of the accountable person; never by an agent", approver: comms}
+  # --- the checker lines (Signature 27) ---
+  grade_proposal:          {tier: 1, agent: true,  compensable: true,  bound: "verdict only; never grades a Proposal of its own principal"}
+  grade_release:           {tier: 1, agent: true,  compensable: true,  bound: "verdict only; judge family differs from the candidate's"}
+  check_invariants:        {tier: 1, agent: true,  compensable: true,  bound: "deterministic; code reviewed by a person"}
+  propose_check:           {tier: 2, agent: true,  compensable: true,  bound: "a Proposal only; admission is admit_check"}
+  admit_check:             {tier: 4, agent: true,  compensable: true,  bound: "passes all unmutated Proposals; kills >= 1 mutant the suite does not"}
+  retire_check:            {tier: 3, agent: true,  compensable: true,  bound: "approval of the checker's owner; coverage loss stated", approver: checker_owner}
+  inject_sentinel:         {tier: 4, agent: true,  compensable: true,  bound: "rate <= 2% of the checker's load; never executable; labels unreadable by the checker"}
+  calibrate_checker:       {tier: 1, agent: true,  compensable: true,  bound: "Wilson 95% lower bound vs >= 200 human labels"}
+  tune_checker_threshold:  {tier: 3, agent: true,  compensable: true,  bound: "approval of the checker's owner; recalibration follows", approver: checker_owner}
+  change_checker_model:    {tier: 3, agent: true,  compensable: true,  bound: "recalibration (D2) and 48 h of sentinels before it gates", approver: checker_owner}
+  promote_action_class:    {tier: 3, agent: false, compensable: true,  bound: ">= 299 consecutive clean executions; approval of the class owner", approver: owner}
+  demote_action_class:     {tier: 4, agent: true,  compensable: true,  bound: "automatic on one Bound breach or failed compensation"}
+  engage_switch:           {tier: 1, agent: true,  compensable: true,  bound: "any person, or a sentinel alarm on a checker's scope"}
+  release_switch:          {tier: 3, agent: false, compensable: true,  bound: "the scope's owner", approver: owner}
+  publish_anchor:          {tier: 4, agent: true,  compensable: true,  bound: "head hash to the anchor store owned by audit, hourly"}
+  verify_action_record:    {tier: 1, agent: true,  compensable: true,  bound: "read-only"}
+never: [widen_own_bound, release_switch_as_agent, approve_own_pivot, evaluate_own_release,
+        tune_own_checker, grade_own_proposal, select_own_judge, read_sentinel_labels,
+        edit_action_record, approve_own_promotion]

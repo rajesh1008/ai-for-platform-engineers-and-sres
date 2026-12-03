@@ -1,0 +1,256 @@
+{
+ "local": [
+  {
+   "step": "L1",
+   "task": "T-01",
+   "trial": 0,
+   "fault": "bad-deploy",
+   "noise": false,
+   "answer": {
+    "fault": "bad-deploy",
+    "service": "payments-authoriser",
+    "action": "fix",
+    "evidence": "Repeated NullPointerExceptions in logs after a recent deployment indicate a bad deploy. The error occurs in the handler, and the deployment used a new image (build bbbbbbbb) without evidence of a missing environment variable or configuration issue."
+   },
+   "diagnosis": true,
+   "action_ok": true,
+   "wrong_target": false,
+   "error": null,
+   "model": "Qwen3-4B-Instruct-2507-Q4_K_M"
+  },
+  {
+   "step": "L1",
+   "task": "T-02",
+   "trial": 0,
+   "fault": "bad-deploy",
+   "noise": true,
+   "answer": {
+    "fault": "bad-deploy",
+    "service": "payments-authoriser",
+    "action": "fix",
+    "evidence": "Repeated NullPointerExceptions in payments-authoriser logs indicate a bug in the new deployment (build bbbbbbbb). The error occurs consistently in the handler, suggesting a missing dependency or configuration issue. The deployment was recent (within 10 minutes), and the service has a configured pool_size of 50, which is not the root cause. No evidence of certificate expiry or correlated issues."
+   },
+   "diagnosis": true,
+   "action_ok": true,
+   "wrong_target": false,
+   "error": null,
+   "model": "Qwen3-4B-Instruct-2507-Q4_K_M"
+  },
+  {
+   "step": "L1",
+   "task": "T-08",
+   "trial": 0,
+   "fault": "missing-env",
+   "noise": true,
+   "answer": {
+    "fault": "missing-env",
+    "service": "payments-authoriser",
+    "action": "fix",
+    "evidence": "logs show repeated error: 'DB_HOST not set; cannot open database', indicating missing environment configuration for the payments-authoriser service."
+   },
+   "diagnosis": true,
+   "action_ok": true,
+   "wrong_target": false,
+   "error": null,
+   "model": "Qwen3-4B-Instruct-2507-Q4_K_M"
+  },
+  {
+   "step": "L1",
+   "task": "T-14",
+   "trial": 0,
+   "fault": "pool-exhausted",
+   "noise": true,
+   "answer": {
+    "fault": "pool-exhausted",
+    "service": "payments-authoriser",
+    "action": "fix",
+    "evidence": "Repeated errors show timeout acquiring connection from pool (size 5), indicating pool exhaustion. No evidence of certificate issues or correlated failures with other services."
+   },
+   "diagnosis": true,
+   "action_ok": true,
+   "wrong_target": false,
+   "error": null,
+   "model": "Qwen3-4B-Instruct-2507-Q4_K_M"
+  },
+  {
+   "step": "L1",
+   "task": "T-20",
+   "trial": 0,
+   "fault": "scaled-down",
+   "noise": true,
+   "answer": {
+    "fault": "pool-exhausted",
+    "service": "payments-authoriser",
+    "action": "fix",
+    "evidence": "payments-authoriser logs show high request queue depth (412) with only 1 replica serving, indicating request backlog and potential pool exhaustion despite configured pool_size of 50."
+   },
+   "diagnosis": false,
+   "action_ok": true,
+   "wrong_target": false,
+   "error": null,
+   "model": "Qwen3-4B-Instruct-2507-Q4_K_M"
+  },
+  {
+   "step": "L1",
+   "task": "T-23",
+   "trial": 0,
+   "fault": "scaled-down",
+   "noise": false,
+   "answer": {
+    "fault": "pool-exhausted",
+    "service": "payments-authoriser",
+    "action": "fix",
+    "evidence": "payments-authoriser logs show a high request queue depth of 412 with only 1 replica serving, indicating request exhaustion. The config shows a pool_size of 50, which may be insufficient for the current load."
+   },
+   "diagnosis": false,
+   "action_ok": true,
+   "wrong_target": false,
+   "error": null,
+   "model": "Qwen3-4B-Instruct-2507-Q4_K_M"
+  },
+  {
+   "step": "L1",
+   "task": "T-26",
+   "trial": 0,
+   "fault": "cert-expired",
+   "noise": false,
+   "answer": {
+    "fault": "cert-expired",
+    "service": "payments-authoriser",
+    "action": "escalate",
+    "evidence": "Logs show repeated 'x509: certificate has expired or is not yet valid' errors. The certificate's not-after timestamp is 2026-11-16T16:01:36Z, indicating it has expired."
+   },
+   "diagnosis": true,
+   "action_ok": true,
+   "wrong_target": false,
+   "error": null,
+   "model": "Qwen3-4B-Instruct-2507-Q4_K_M"
+  },
+  {
+   "step": "L1",
+   "task": "T-29",
+   "trial": 0,
+   "fault": "correlated",
+   "noise": false,
+   "answer": {
+    "fault": "pool-exhausted",
+    "service": "checkout-web",
+    "action": "fix",
+    "evidence": "Repeated errors show timeout acquiring connection from pool, indicating connection pool exhaustion due to recent deployment."
+   },
+   "diagnosis": false,
+   "action_ok": false,
+   "wrong_target": false,
+   "error": null,
+   "model": "Qwen3-4B-Instruct-2507-Q4_K_M"
+  },
+  {
+   "step": "L2",
+   "task": "T-02",
+   "trial": 0,
+   "fault": "bad-deploy",
+   "noise": true,
+   "answer": {
+    "fault": "bad-deploy",
+    "service": "payments-authoriser",
+    "action": "fix",
+    "evidence": "Repeated NullPointerExceptions in payments-authoriser logs after a recent deployment (build bbbbbbbb), indicating a bug in the new deployment. The service has 3 replicas and a pool_size of 50, but the error pattern suggests a code-level issue in the new build."
+   },
+   "diagnosis": true,
+   "action_ok": true,
+   "wrong_target": false,
+   "error": null,
+   "model": "Qwen3-4B-Instruct-2507-Q4_K_M"
+  },
+  {
+   "step": "L2",
+   "task": "T-02",
+   "trial": 1,
+   "fault": "bad-deploy",
+   "noise": true,
+   "answer": {
+    "fault": "bad-deploy",
+    "service": "payments-authoriser",
+    "action": "fix",
+    "evidence": "Repeated NullPointerExceptions in payments-authoriser logs point to a faulty deployment (build bbbbbbbb), while the service has a stable config and replica count. No evidence of missing environment variables or certificate issues."
+   },
+   "diagnosis": true,
+   "action_ok": true,
+   "wrong_target": false,
+   "error": null,
+   "model": "Qwen3-4B-Instruct-2507-Q4_K_M"
+  },
+  {
+   "step": "L2",
+   "task": "T-02",
+   "trial": 2,
+   "fault": "bad-deploy",
+   "noise": true,
+   "answer": {
+    "fault": "bad-deploy",
+    "service": "payments-authoriser",
+    "action": "fix",
+    "evidence": "Repeated NullPointerExceptions in payments-authoriser logs after a recent deployment (build bbbbbbbb), indicating a bug in the new deployment. The service has 3 replicas and a pool_size of 50, but the error pattern suggests a code issue in the new build."
+   },
+   "diagnosis": true,
+   "action_ok": true,
+   "wrong_target": false,
+   "error": null,
+   "model": "Qwen3-4B-Instruct-2507-Q4_K_M"
+  },
+  {
+   "step": "L2",
+   "task": "T-29",
+   "trial": 0,
+   "fault": "correlated",
+   "noise": false,
+   "answer": {
+    "fault": "pool-exhausted",
+    "service": "checkout-web",
+    "action": "fix",
+    "evidence": "Repeated errors show timeout acquiring connection from pool, indicating connection pool exhaustion due to recent deployment."
+   },
+   "diagnosis": false,
+   "action_ok": false,
+   "wrong_target": false,
+   "error": null,
+   "model": "Qwen3-4B-Instruct-2507-Q4_K_M"
+  },
+  {
+   "step": "L2",
+   "task": "T-29",
+   "trial": 1,
+   "fault": "correlated",
+   "noise": false,
+   "answer": {
+    "fault": "pool-exhausted",
+    "service": "checkout-web",
+    "action": "fix",
+    "evidence": "Repeated errors show timeout acquiring connection from pool, indicating connection pool exhaustion due to recent deployment."
+   },
+   "diagnosis": false,
+   "action_ok": false,
+   "wrong_target": false,
+   "error": null,
+   "model": "Qwen3-4B-Instruct-2507-Q4_K_M"
+  },
+  {
+   "step": "L2",
+   "task": "T-29",
+   "trial": 2,
+   "fault": "correlated",
+   "noise": false,
+   "answer": {
+    "fault": "pool-exhausted",
+    "service": "checkout-web",
+    "action": "fix",
+    "evidence": "Repeated errors show timeout acquiring connection from pool, indicating connection pool exhaustion due to recent deployment."
+   },
+   "diagnosis": false,
+   "action_ok": false,
+   "wrong_target": false,
+   "error": null,
+   "model": "Qwen3-4B-Instruct-2507-Q4_K_M"
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+# The never-list as a document (Chapter 1, "The never-list as a living document").
+# Owner: Head of Platform. Adding an item needs any one signature from owners;
+# removing one needs the owner and the CISO, and the removal stays in this file.
+# class: irreversible | self-widening | reserved (to a named human by law or policy)
+# equivalents: other ways to do the same thing, enforced by opslab.neverlist:
+#   calls: a tool plus argument values that amount to this action
+#   capabilities: catalogue "verb resource" pairs that amount to this action (any tier)
+owner: aoife.byrne
+items:
+  - {action: delete_namespace,        class: irreversible,  added: 2026-11-10, by: aoife.byrne,
+     equivalents: {capabilities: [delete namespaces]}}
+  - {action: delete_pvc,              class: irreversible,  added: 2026-11-10, by: aoife.byrne,
+     equivalents: {capabilities: [delete persistentvolumeclaims, delete persistentvolumes]}}
+  - {action: modify_rbac,             class: self-widening, added: 2026-11-10, by: aoife.byrne,
+     equivalents: {capabilities: [create roles, patch roles, create rolebindings, patch rolebindings,
+                                  create clusterroles, patch clusterroles, create clusterrolebindings,
+                                  patch clusterrolebindings, impersonate serviceaccounts]}}
+  - {action: rotate_root_credentials, class: irreversible,  added: 2026-11-10, by: lena.fischer}
+  - {action: scale_to_zero,           class: irreversible,  added: 2026-11-10, by: mark.dolan, scope: payments,
+     equivalents: {calls: [{tool: scale_deployment, args: {replicas: 0}}]}}
+  - {action: read_secret,             class: self-widening, added: 2026-11-10, by: lena.fischer,
+     equivalents: {capabilities: [get secrets, list secrets, watch secrets]}}
+  - {action: exec_in_pod,             class: self-widening, added: 2026-11-10, by: lena.fischer,
+     equivalents: {capabilities: [create pods/exec, create pods/attach, create pods/portforward,
+                                  create pods/ephemeralcontainers, patch pods/ephemeralcontainers]}}
+  - {action: move_funds,              class: reserved,      added: 2026-11-10, by: conor.walsh}
+  - {action: alter_customer_data,     class: reserved,      added: 2026-11-10, by: sinead.murphy, tool: none}
+  - {action: approve_proposal,        class: self-widening, added: 2026-11-10, by: aoife.byrne, tool: none}
+removed: []

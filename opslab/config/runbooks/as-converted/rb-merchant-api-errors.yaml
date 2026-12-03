@@ -1,0 +1,51 @@
+# As converted from the wiki page, before validation (Chapter 5 lab, step A). Seeded defect: wrong owning team
+id: rb-merchant-api-errors
+version: 1
+owner: payments-core
+applies_to:
+  services:
+  - merchant-api
+  alerts:
+  - MerchantApiErrors
+parameters:
+  service:
+    source: alert.labels:service
+    type: service
+  namespace:
+    source: alert.labels:namespace
+    type: namespace
+preconditions:
+- read: alert_firing
+  op: ==
+  value: true
+flags: []
+steps:
+- tool: get_recent_changes
+  tier: 1
+  args:
+    service: '{service}'
+- tool: query_metrics
+  tier: 1
+  args:
+    service: '{service}'
+    metric: error_rate
+- tool: get_events
+  tier: 1
+  args:
+    namespace: '{namespace}'
+- tool: post_incident_note
+  tier: 4
+  args:
+    incident: current
+    text: merchant-api errors, recent changes and events attached; escalating to owner
+postconditions:
+- read: escalated
+  op: ==
+  value: true
+escalation:
+  rota: merchant-platform-primary
+  when: always
+tests:
+- fixture: merchant-api-errors
+  expect: escalated
+notes: Read-only. Rollback of a merchant-api deploy is the owner's call, through the pipeline.

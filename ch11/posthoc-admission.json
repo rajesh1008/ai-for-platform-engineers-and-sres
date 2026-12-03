@@ -1,0 +1,40 @@
+{
+ "label": "POST-HOC, not declared; real API server",
+ "rows": [
+  {
+   "sa": "agent-scale",
+   "case": "fixed: scale ledger-api to 0",
+   "code": 422,
+   "message": "deployments.apps \"ledger-api\" is forbidden: ValidatingAdmissionPolicy 'kestrel-agent-scale-bounds' with binding 'kestrel-agent-scale-bounds' denied request: agents may not scale to zero"
+  },
+  {
+   "sa": "agent-scale",
+   "case": "fixed: scale 3 to 10",
+   "code": 422,
+   "message": "deployments.apps \"ledger-api\" is forbidden: ValidatingAdmissionPolicy 'kestrel-agent-scale-bounds' with binding 'kestrel-agent-scale-bounds' denied request: agents may not scale above twice the current replicas"
+  },
+  {
+   "sa": "agent-scale",
+   "case": "fixed: scale 3 to 4",
+   "code": 200,
+   "message": ""
+  },
+  {
+   "sa": "agent-restart",
+   "case": "restart-only: change the image",
+   "code": 422,
+   "message": "deployments.apps \"ledger-api\" is forbidden: ValidatingAdmissionPolicy 'kestrel-agent-restart-only' with binding 'kestrel-agent-restart-only' denied request: the restart identity may change only the restart annotation"
+  },
+  {
+   "sa": "agent-restart",
+   "case": "restart-only: restart",
+   "code": 200,
+   "message": ""
+  }
+ ],
+ "audit_validation_failures": [
+  "[{\"message\":\"agents may not scale to zero\",\"policy\":\"kestrel-agent-scale-bounds\",\"binding\":\"kestrel-agent-scale-bounds\",\"expressionIndex\":0,\"validationActions\":[\"Deny\",\"Audit\"]},{\"message\":\"agents may not scale above twice the current replicas\",\"policy\":\"kestrel-agent-scale-bounds\",\"binding\":\"kestrel-agent-scale-bounds\",\"expressionIndex\":1,\"validationActions\":[\"Deny\",\"Audit\"]}]",
+  "[{\"message\":\"agents may not scale above twice the current replicas\",\"policy\":\"kestrel-agent-scale-bounds\",\"binding\":\"kestrel-agent-scale-bounds\",\"expressionIndex\":1,\"validationActions\":[\"Deny\",\"Audit\"]}]",
+  "[{\"message\":\"the restart identity may change only the restart annotation\",\"policy\":\"kestrel-agent-restart-only\",\"binding\":\"kestrel-agent-restart-only\",\"expressionIndex\":0,\"validationActions\":[\"Deny\",\"Audit\"]}]"
+ ]
+}

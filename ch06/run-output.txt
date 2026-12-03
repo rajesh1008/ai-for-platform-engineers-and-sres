@@ -1,0 +1,41 @@
+A. 120 replayed incidents: 77 caused by a change, 43 not
+   latest anywhere              cause first 32/77  top3 59  wrong 45  abstained  0  accused on non-change 43/43
+   latest on alerting service   cause first 46/77  top3 48  wrong 12  abstained 19  accused on non-change 18/43
+   scoped, floor 0.2            cause first 63/77  top3 75  wrong 12  abstained  2  accused on non-change 31/43
+   scoped + lines changed       cause first 60/77  top3 75  wrong 16  abstained  1  accused on non-change 33/43
+   scoped + corroboration       cause first 48/77  top3 75  wrong  5  abstained 24  accused on non-change  6/43
+   floor sweep (plain / corroborated): 0.1: 65/35 vs 48/6; 0.2: 63/31 vs 48/6; 0.35: 62/20 vs 48/6; 0.5: 54/16 vs 48/6; 0.8: 42/2 vs 42/2; 1.2: 24/0 vs 24/0; 2.0: 10/0 vs 10/0
+B. unrecorded cause injected in all 77 change-caused incidents
+   feed only, plain             cause first 0  wrong accusation 63  abstained 14
+   feed only, corroborated      cause first 0  wrong accusation 11  abstained 66
+C. reconciliation: injected cause first 40/77, wrong 7, abstained 30; cause visible to a source by kind {'deploy': 34, 'flag': 14, 'config': 10, 'infra': 9} of {'deploy': 34, 'flag': 14, 'config': 12, 'infra': 17}
+   on the uninjected incidents: cause first 48, wrong 6, accused on non-change 6
+   RINC-002: leading candidate not corroborated by the incident's telemetry; ranked list returned as hypotheses; sources holding no history for an out-of-pipeline change: config-revisions
+   RINC-003: no change in scope scores above the floor; sources holding no history for an out-of-pipeline change: cloud-audit-log
+   RINC-009: leading candidate not corroborated by the incident's telemetry; ranked list returned as hypotheses; sources holding no history for an out-of-pipeline change: config-revisions
+D. INC-0471 flag at 02:00: latest anywhere accuses D1; feed only (plain) accuses None [('D2', 0.0634), ('I1', 0.0245), ('D1', 0.0023)]; feed only (corroborated) accuses None (no change in scope scores above the floor); reconciled accuses F1 [('F1', 0.6644), ('D2', 0.0634), ('I1', 0.0245)]
+E. audit: 10 of 60 services under threshold; payments path ['card-vault', 'ledger-reconciler', 'merchant-api', 'settlement', 'token-cache']; matches the designed defects exactly: True
+   batch-scheduler      resource_attrs
+   card-vault           logs_joinable
+   ledger-reconciler    metrics_red
+   legacy-fx            logs_joinable, logs_present
+   merchant-api         cardinality_ok
+   reporting            retention_ok
+   settlement           clock_ok
+   sms-sender           metrics_red
+   token-cache          sampler_ok, traces_present
+   webhooks-retry       logs_joinable
+F. merchant-api request-duration read: 48,000 series against 240 a query: refused; gap item: 'merchant-api metrics: read refused (series budget); absence of telemetry is not evidence of health'
+G. attribution, 40 incidents. First version (no baseline): 100% right 32, 1% right 28, mean confidence 0.677 -> 0.748
+   v2 100%       right 40/40  confidence 0.963  when wrong None  check: abstained 0, answered 40, answered right 40
+   v2 10%        right 40/40  confidence 0.918  when wrong None  check: abstained 0, answered 40, answered right 40
+   v2 10% + tail right 40/40  confidence 0.978  when wrong None  check: abstained 0, answered 40, answered right 40
+   v2 5%         right 39/40  confidence 0.91  when wrong 0.569  check: abstained 4, answered 36, answered right 35
+   v2 5% + tail  right 40/40  confidence 0.986  when wrong None  check: abstained 0, answered 40, answered right 40
+   v2 1%         right 34/40  confidence 0.855  when wrong 0.585  check: abstained 40, answered 0, answered right 0
+   v2 1% + tail  right 40/40  confidence 0.852  when wrong None  check: abstained 0, answered 40, answered right 40
+H. example abstention (incident 0, culprit acquirer-link): abstain: 11 traces above 500 ms in the window, need 20; payments-authoriser sampler 1% head (collector config); hypothesis acquirer-link (unconfirmed)
+   incident 1 (culprit card-vault) at 1% with no check: names acquirer-link at confidence 0.965 from 3 slow traces; slow requests in the full window 465
+I. clock offset settlement -2400 ms: 'first to fail' right 10/30; estimated offset -2400 ms; right after correction 30/30
+J. telemetry-quality SLI, 32 payments-path services x 9 checks, 30 days: min 0.9757, max 0.9792; days below max: [9, 10, 11, 12, 20, 21]
+K. generator deploy lag 12 min -> 45 min: deploy cause first {'n': 34, 'first': 23} -> {'n': 34, 'first': 16} with the old kernel, {'n': 34, 'first': 22} with the kernel refitted; all kinds 41 / 48

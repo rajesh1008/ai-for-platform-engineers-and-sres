@@ -1,0 +1,9 @@
+Live run attempted 10 November 2026 02:14 IST (Asia/Calcutta), model claude-sonnet-4-5, mode approve, run 1.
+The Messages API returned HTTP 400 on the first model call:
+  invalid_request_error: "Your credit balance is too low to access the Anthropic API.
+  Please go to Plans & Billing to upgrade or purchase credits."
+No model call succeeded in this session, so no live tier-three results exist yet.
+Re-run with: make run-ch01c   (needs credit on the account behind 00-plan/.anthropic.env; key never echoed)
+
+Update 10 November 2026 14:13 IST: resolved. The live run completed on claude-sonnet-5-5 (claude-sonnet-4-5 returns 404).
+See README.md and live-run-console.txt. The model made no Proposal in 8 of 8 runs.

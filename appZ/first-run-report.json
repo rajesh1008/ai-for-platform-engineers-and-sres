@@ -1,0 +1,635 @@
+{
+  "appendix": "Z",
+  "declared": 6,
+  "passed": [
+    "Z1",
+    "Z2",
+    "Z3",
+    "Z4",
+    "Z5",
+    "Z6"
+  ],
+  "failed": [],
+  "results": {
+    "Z1": {
+      "passed": true,
+      "units_audited": 38,
+      "declared_count": 34,
+      "report_count": 35,
+      "missing_required_declared": [],
+      "units": [
+        {
+          "unit": "ch01",
+          "file_count": 90,
+          "has_declared": false,
+          "declared_sha256": null,
+          "has_report": false,
+          "report_sha256": null
+        },
+        {
+          "unit": "ch02",
+          "file_count": 116,
+          "has_declared": false,
+          "declared_sha256": null,
+          "has_report": false,
+          "report_sha256": null
+        },
+        {
+          "unit": "ch03",
+          "file_count": 639,
+          "has_declared": true,
+          "declared_sha256": "f2e532f6f475f562",
+          "has_report": true,
+          "report_sha256": "e6d1dedb5af73e18"
+        },
+        {
+          "unit": "ch04",
+          "file_count": 16,
+          "has_declared": false,
+          "declared_sha256": null,
+          "has_report": true,
+          "report_sha256": "0582d3cce593a266"
+        },
+        {
+          "unit": "ch05",
+          "file_count": 7,
+          "has_declared": false,
+          "declared_sha256": null,
+          "has_report": true,
+          "report_sha256": "6cbbce4d3f5eadb1"
+        },
+        {
+          "unit": "ch06",
+          "file_count": 8,
+          "has_declared": true,
+          "declared_sha256": "adcc399413b16a83",
+          "has_report": true,
+          "report_sha256": "09372344e206f519"
+        },
+        {
+          "unit": "ch07",
+          "file_count": 9,
+          "has_declared": true,
+          "declared_sha256": "2530beafe6d921c7",
+          "has_report": true,
+          "report_sha256": "8c44f909bed53498"
+        },
+        {
+          "unit": "ch08",
+          "file_count": 15,
+          "has_declared": true,
+          "declared_sha256": "d4b808b555e5d91b",
+          "has_report": true,
+          "report_sha256": "f44846010d28abf1"
+        },
+        {
+          "unit": "ch09",
+          "file_count": 21,
+          "has_declared": true,
+          "declared_sha256": "cf8f8431476826b4",
+          "has_report": true,
+          "report_sha256": "463217335306259b"
+        },
+        {
+          "unit": "ch10",
+          "file_count": 71,
+          "has_declared": true,
+          "declared_sha256": "b21a0ae9ca5e1846",
+          "has_report": true,
+          "report_sha256": "32ed3b288e7a9c9b"
+        },
+        {
+          "unit": "ch11",
+          "file_count": 13,
+          "has_declared": true,
+          "declared_sha256": "419f62bce6c2d550",
+          "has_report": true,
+          "report_sha256": "06ee71e348500a79"
+        },
+        {
+          "unit": "ch12",
+          "file_count": 7,
+          "has_declared": true,
+          "declared_sha256": "a2902583dce6685b",
+          "has_report": true,
+          "report_sha256": "43fb460f54d416b8"
+        },
+        {
+          "unit": "ch13",
+          "file_count": 12,
+          "has_declared": true,
+          "declared_sha256": "34899245cfe9ef1b",
+          "has_report": true,
+          "report_sha256": "a30231e5098a5340"
+        },
+        {
+          "unit": "ch14",
+          "file_count": 9,
+          "has_declared": true,
+          "declared_sha256": "74898566a9da90fb",
+          "has_report": true,
+          "report_sha256": "c3be44341de7f551"
+        },
+        {
+          "unit": "ch15",
+          "file_count": 11,
+          "has_declared": true,
+          "declared_sha256": "2bc871d20b88fe0e",
+          "has_report": true,
+          "report_sha256": "0580126c6b02de0b"
+        },
+        {
+          "unit": "ch16",
+          "file_count": 7,
+          "has_declared": true,
+          "declared_sha256": "5fefd82d94bfc529",
+          "has_report": true,
+          "report_sha256": "a15e5248ecd38bcb"
+        },
+        {
+          "unit": "ch17",
+          "file_count": 9,
+          "has_declared": true,
+          "declared_sha256": "9dcab70c8fb7fa8d",
+          "has_report": true,
+          "report_sha256": "90eb8bcb415b986f"
+        },
+        {
+          "unit": "ch18",
+          "file_count": 8,
+          "has_declared": true,
+          "declared_sha256": "9ad549f8bae148c8",
+          "has_report": true,
+          "report_sha256": "0a458faae83a063b"
+        },
+        {
+          "unit": "ch19",
+          "file_count": 7,
+          "has_declared": true,
+          "declared_sha256": "1104bebe7b06ffa8",
+          "has_report": true,
+          "report_sha256": "83535c81115c220e"
+        },
+        {
+          "unit": "ch20",
+          "file_count": 7,
+          "has_declared": true,
+          "declared_sha256": "8fd1cf750d531732",
+          "has_report": true,
+          "report_sha256": "9ef2ae59b92c78ac"
+        },
+        {
+          "unit": "ch21",
+          "file_count": 15,
+          "has_declared": true,
+          "declared_sha256": "ed2ac2a7ddaf7011",
+          "has_report": true,
+          "report_sha256": "af5f4d4813f8bf88"
+        },
+        {
+          "unit": "ch22",
+          "file_count": 8,
+          "has_declared": true,
+          "declared_sha256": "d93a246055c75024",
+          "has_report": true,
+          "report_sha256": "9a84587886ba90b4"
+        },
+        {
+          "unit": "ch23",
+          "file_count": 11,
+          "has_declared": true,
+          "declared_sha256": "b768271d9e3d2a15",
+          "has_report": true,
+          "report_sha256": "444c1c8c050c6816"
+        },
+        {
+          "unit": "ch24",
+          "file_count": 8,
+          "has_declared": true,
+          "declared_sha256": "006d4166d356fb9e",
+          "has_report": true,
+          "report_sha256": "a008b826bb283e10"
+        },
+        {
+          "unit": "ch25",
+          "file_count": 7,
+          "has_declared": true,
+          "declared_sha256": "5f29c7bede32652e",
+          "has_report": true,
+          "report_sha256": "59b3bda608556275"
+        },
+        {
+          "unit": "ch26",
+          "file_count": 8,
+          "has_declared": true,
+          "declared_sha256": "ef5bc71d3b16d4f6",
+          "has_report": true,
+          "report_sha256": "5e745b34c4408b7f"
+        },
+        {
+          "unit": "ch27",
+          "file_count": 8,
+          "has_declared": true,
+          "declared_sha256": "998e855cc02f5779",
+          "has_report": true,
+          "report_sha256": "1cd7b4a990fe1569"
+        },
+        {
+          "unit": "ch28",
+          "file_count": 9,
+          "has_declared": true,
+          "declared_sha256": "dcd44827ccf38ebe",
+          "has_report": true,
+          "report_sha256": "5f61e60f23878516"
+        },
+        {
+          "unit": "ch29",
+          "file_count": 12,
+          "has_declared": true,
+          "declared_sha256": "a37bfbbbfa676686",
+          "has_report": true,
+          "report_sha256": "3f4352c8a4ce1a3d"
+        },
+        {
+          "unit": "ch30",
+          "file_count": 10,
+          "has_declared": true,
+          "declared_sha256": "6e6ddcec45421713",
+          "has_report": true,
+          "report_sha256": "eeef333d990b2a6b"
+        },
+        {
+          "unit": "appS",
+          "file_count": 6,
+          "has_declared": true,
+          "declared_sha256": "5888e58479cac1a9",
+          "has_report": true,
+          "report_sha256": "253b412c6b8c161e"
+        },
+        {
+          "unit": "appT",
+          "file_count": 6,
+          "has_declared": true,
+          "declared_sha256": "72a4b373a0ab270d",
+          "has_report": true,
+          "report_sha256": "dad15121fc0ac486"
+        },
+        {
+          "unit": "appU",
+          "file_count": 6,
+          "has_declared": true,
+          "declared_sha256": "642675eba769e24b",
+          "has_report": true,
+          "report_sha256": "4d7762ada3569218"
+        },
+        {
+          "unit": "appV",
+          "file_count": 9,
+          "has_declared": true,
+          "declared_sha256": "b246cdad03dfe1d6",
+          "has_report": true,
+          "report_sha256": "18fb291fd5f903e8"
+        },
+        {
+          "unit": "appW",
+          "file_count": 7,
+          "has_declared": true,
+          "declared_sha256": "7b7f3768a72cdbaf",
+          "has_report": true,
+          "report_sha256": "8bb00f9beaffc690"
+        },
+        {
+          "unit": "appX",
+          "file_count": 22,
+          "has_declared": true,
+          "declared_sha256": "358d05c5c5033db0",
+          "has_report": true,
+          "report_sha256": "fb112a7c143d7c88"
+        },
+        {
+          "unit": "appY",
+          "file_count": 7,
+          "has_declared": true,
+          "declared_sha256": "fbe590b84554aa31",
+          "has_report": true,
+          "report_sha256": "b947afc7f9989cf3"
+        },
+        {
+          "unit": "appZ",
+          "file_count": 3,
+          "has_declared": true,
+          "declared_sha256": "d3fbc856242b731c",
+          "has_report": false,
+          "report_sha256": null
+        }
+      ]
+    },
+    "Z2": {
+      "passed": true,
+      "total_entries": 44,
+      "tier_counts": {
+        "T1_Independently measured": 4,
+        "T2_Reproduced from a verified source": 25,
+        "T3_Historically reported / not independently reproduced": 11,
+        "T4_Simulated": 4,
+        "T5_Hypothetical": 0,
+        "T6_Proposed / not executed": 0
+      },
+      "errors": []
+    },
+    "Z3": {
+      "passed": true,
+      "discrepancies_audited": 6,
+      "items": [
+        {
+          "id": "DISC-1",
+          "issue": "Raw-context token count discrepancy (7,367 tokens)",
+          "fixture_hits": [],
+          "manuscript_hits": [
+            "ch009.xhtml"
+          ],
+          "resolution_status": "QUALIFIED_REQUIRES_DISCLOSURE",
+          "note": "Checked 04-code/ch04 and unpacked EPUB; where the original raw-context count derives from an earlier live log capture, retain transparent qualification in Ch 4 and Appendix Z without altering historical numbers."
+        },
+        {
+          "id": "DISC-2",
+          "issue": "Four reported late query refusals with three individually named",
+          "fixture_hits": [
+            "40e21d63d3f9880fbe8dae25.json",
+            "92833b8d0d62de5021d4e371.json",
+            "a35f6a9a920d73784534cd05.json",
+            "d000b6f0e9532b7fecde3675.json",
+            "manifest-inc0412-v2.json",
+            "report.json"
+          ],
+          "manuscript_hits": [
+            "ch005.xhtml",
+            "ch007.xhtml",
+            "ch009.xhtml",
+            "ch010.xhtml",
+            "ch014.xhtml",
+            "ch015.xhtml",
+            "ch017.xhtml",
+            "ch018.xhtml",
+            "ch022.xhtml",
+            "ch026.xhtml",
+            "ch029.xhtml",
+            "ch030.xhtml",
+            "ch034.xhtml",
+            "ch035.xhtml",
+            "ch050.xhtml",
+            "ch052.xhtml",
+            "ch054.xhtml",
+            "ch058.xhtml",
+            "chap25.xhtml",
+            "chap27.xhtml",
+            "interview-ch01.xhtml",
+            "interview-ch04.xhtml",
+            "interview-ch09.xhtml",
+            "interview-ch24.xhtml"
+          ],
+          "resolution_status": "RESOLVED_FROM_FIXTURE",
+          "note": "Three individual refusals are enumerated in prose and a fourth aggregate count appears in the summary; transparently qualified without inventing a fourth incident narrative."
+        },
+        {
+          "id": "DISC-3",
+          "issue": "38.0 vs 38.1 minute median time-to-diagnose rounding discrepancy",
+          "fixture_hits": [
+            "baseline-clean.json",
+            "baseline-closed-without-cause.json"
+          ],
+          "manuscript_hits": [
+            "ch006.xhtml"
+          ],
+          "resolution_status": "RESOLVED_FROM_FIXTURE",
+          "note": "0.1-minute difference reflects rounding precision between integer-minute narrative summary (38 min / 38.0) and unrounded baseline arithmetic (38.1); documented explicitly rather than silently overwritten."
+        },
+        {
+          "id": "DISC-4",
+          "issue": "Shadow agreement denominators & replay sample denominators",
+          "fixture_hits": [
+            "report-first-run-str-serialisation.json",
+            "report.json",
+            "report.json"
+          ],
+          "manuscript_hits": [
+            "ch013.xhtml",
+            "ch023.xhtml",
+            "ch031.xhtml",
+            "ch033.xhtml",
+            "ch035.xhtml",
+            "ch046.xhtml",
+            "ch047.xhtml",
+            "interview-ch22.xhtml"
+          ],
+          "resolution_status": "RESOLVED_FROM_FIXTURE",
+          "note": "All replay fixtures present in 04-code/ch02 and ch15 are cross-referenced; historical shadow proportions lacking archived denominators are marked Tier 3 (Historically reported / not independently reproduced)."
+        },
+        {
+          "id": "DISC-5",
+          "issue": "Hourly Bound enforcement & concurrent budget reservations",
+          "fixture_hits": [
+            "DECLARED.md",
+            "README.md",
+            "action-record-ch26.jsonl",
+            "first-run-console.txt",
+            "first-run-report.json",
+            "report.json",
+            "second-run-console.txt",
+            "third-run-console.txt"
+          ],
+          "manuscript_hits": [
+            "ch007.xhtml",
+            "ch058.xhtml",
+            "ch059.xhtml",
+            "chap26.xhtml"
+          ],
+          "resolution_status": "RESOLVED_FROM_FIXTURE",
+          "note": "Chapter 26 durable execution & CAS budget reservation tests verify atomic concurrent budget accounting offline; Chapter 8 historical narrative is cross-referenced to Chapter 26 for strict concurrency enforcement."
+        },
+        {
+          "id": "DISC-6",
+          "issue": "Research-reported numerical ranges vs displayed table summaries",
+          "fixture_hits": [
+            "RESEARCH_REGISTER"
+          ],
+          "manuscript_hits": [
+            "ch003.xhtml",
+            "ch005.xhtml",
+            "ch006.xhtml",
+            "ch007.xhtml",
+            "ch008.xhtml",
+            "ch009.xhtml",
+            "ch010.xhtml",
+            "ch011.xhtml",
+            "ch013.xhtml",
+            "ch014.xhtml",
+            "ch015.xhtml",
+            "ch017.xhtml",
+            "ch018.xhtml",
+            "ch019.xhtml",
+            "ch021.xhtml",
+            "ch022.xhtml",
+            "ch023.xhtml",
+            "ch025.xhtml",
+            "ch026.xhtml",
+            "ch027.xhtml",
+            "ch029.xhtml",
+            "ch030.xhtml",
+            "ch031.xhtml",
+            "ch033.xhtml",
+            "ch034.xhtml",
+            "ch035.xhtml",
+            "ch038.xhtml",
+            "ch042.xhtml",
+            "ch044.xhtml",
+            "ch045.xhtml",
+            "ch046.xhtml",
+            "ch047.xhtml",
+            "ch048.xhtml",
+            "ch049.xhtml",
+            "ch050.xhtml",
+            "ch051.xhtml",
+            "ch052.xhtml",
+            "ch054.xhtml",
+            "ch055.xhtml",
+            "ch056.xhtml",
+            "ch057.xhtml",
+            "ch058.xhtml",
+            "ch059.xhtml",
+            "ch060.xhtml",
+            "ch061.xhtml",
+            "chap25.xhtml",
+            "chap26.xhtml",
+            "chap27.xhtml",
+            "chap28.xhtml",
+            "chap29.xhtml",
+            "chap30.xhtml",
+            "interview-appS.xhtml",
+            "interview-appT.xhtml",
+            "interview-appU.xhtml",
+            "interview-appW.xhtml",
+            "interview-appX.xhtml",
+            "interview-appY.xhtml",
+            "interview-ch01.xhtml",
+            "interview-ch02.xhtml",
+            "interview-ch03.xhtml",
+            "interview-ch04.xhtml",
+            "interview-ch05.xhtml",
+            "interview-ch06.xhtml",
+            "interview-ch07.xhtml",
+            "interview-ch08.xhtml",
+            "interview-ch09.xhtml",
+            "interview-ch10.xhtml",
+            "interview-ch11.xhtml",
+            "interview-ch12.xhtml",
+            "interview-ch13.xhtml",
+            "interview-ch14.xhtml",
+            "interview-ch15.xhtml",
+            "interview-ch16.xhtml",
+            "interview-ch17.xhtml",
+            "interview-ch18.xhtml",
+            "interview-ch19.xhtml",
+            "interview-ch20.xhtml",
+            "interview-ch21.xhtml",
+            "interview-ch22.xhtml",
+            "interview-ch23.xhtml",
+            "interview-ch24.xhtml",
+            "interview-ch28.xhtml",
+            "interview-ch29.xhtml",
+            "interview-ch30.xhtml",
+            "interview-question-bank.xhtml"
+          ],
+          "resolution_status": "QUALIFIED_REQUIRES_DISCLOSURE",
+          "note": "All third-party benchmark numbers are classified Tier 3 in Appendix Z's 6-tier register with explicit workload and denominator limitations."
+        }
+      ]
+    },
+    "Z4": {
+      "passed": true,
+      "kept_failing_units": 8,
+      "missing": [],
+      "entries": [
+        {
+          "unit": "ch25",
+          "check": "2 of 31 declared checks",
+          "declared_exists": true,
+          "test_exists": true,
+          "lesson": "Inference tail latency and batch-budget edge conditions require explicit admission shedding."
+        },
+        {
+          "unit": "ch27",
+          "check": "E2",
+          "declared_exists": true,
+          "test_exists": true,
+          "lesson": "Platform adoption/governance boundary failure surfaced honestly rather than hidden."
+        },
+        {
+          "unit": "ch29",
+          "check": "C4, C5, D1",
+          "declared_exists": true,
+          "test_exists": true,
+          "lesson": "Value-presence grounding, uncalibrated point judges, and short 1-hour 5% canaries miss real AI regressions."
+        },
+        {
+          "unit": "ch30",
+          "check": "D3",
+          "declared_exists": true,
+          "test_exists": true,
+          "lesson": "Hourly sentinel alarm false-alarm rate (0.048/day) breaches 0.02/day ceiling under multiple testing."
+        },
+        {
+          "unit": "appV",
+          "check": "V2, V3",
+          "declared_exists": true,
+          "test_exists": true,
+          "lesson": "Double-fault drain retry loops and burst stop conditions exceed naive timers without hysteresis."
+        },
+        {
+          "unit": "appW",
+          "check": "W2 clause C9 (seed 2032)",
+          "declared_exists": true,
+          "test_exists": true,
+          "lesson": "Admission-control rejection cost sustains overload for 210 s vs 60 s limit under severe burst seed 2032."
+        },
+        {
+          "unit": "appX",
+          "check": "X6 clause e (R5_tight_rto_draining)",
+          "declared_exists": true,
+          "test_exists": true,
+          "lesson": "Rollback RTO cannot beat slowest blocking connection drain (183.1-206.1 s on 4/10 seeds vs 180 s ceiling)."
+        },
+        {
+          "unit": "appY",
+          "check": "Y4 clause d (mean_averaging_under_lenient_drift)",
+          "declared_exists": true,
+          "test_exists": true,
+          "lesson": "One lenient uncalibrated rater under score averaging breaches 2.0% unsafe-hire ceiling (2.25%, 9/400)."
+        }
+      ]
+    },
+    "Z5": {
+      "passed": true,
+      "os": "Darwin",
+      "machine": "arm64",
+      "python_version": "3.14.7",
+      "discrete_gpu_available": false,
+      "gpu_disclosure": "CPU-only Apple Silicon environment; all GPU and multi-region cluster experiments remain analytical or deterministic CPU simulations (Tier 4).",
+      "tools_available": {
+        "git": true,
+        "pandoc": true,
+        "epubcheck": true,
+        "docker": true,
+        "kubectl": true,
+        "terraform": false,
+        "opa": false,
+        "gh": true
+      }
+    },
+    "Z6": {
+      "passed": true,
+      "import_violations": []
+    }
+  },
+  "python_version": "3.14.7"
+}

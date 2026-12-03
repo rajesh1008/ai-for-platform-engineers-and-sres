@@ -1,0 +1,349 @@
+{
+ "chapter": 30,
+ "seed": 2026,
+ "declared": 20,
+ "passed": 19,
+ "failed": [
+  "D3"
+ ],
+ "skipped": [],
+ "results": {
+  "A1": {
+   "passed": true,
+   "detail": "clean registry: 0 defects; seeded copy: exactly the 3 seeded",
+   "clean": [],
+   "seeded": [
+    "capacity: no owner that is a person or team",
+    "campaign: no Switch scope",
+    "checkwriter: no Authority Matrix line"
+   ],
+   "principals": 24
+  },
+  "A2": {
+   "passed": true,
+   "detail": "product exact; simulation within 0.0005; 0.995 refused, 0.99 accepted",
+   "product": 0.993409,
+   "simulated": 0.993409,
+   "refused_0_995": [
+    "objective 0.995 exceeds the product of serial dependencies 0.99341"
+   ],
+   "accepted_0_99": true
+  },
+  "A3": {
+   "passed": true,
+   "detail": "one reviewer: day-30 p95 wait > 24 h; two: Little's law within 5%, mean queue wait within 15% of Erlang C",
+   "one_reviewer_p95_day30_h": 157.6,
+   "one_reviewer_rho": 1.2,
+   "two_L": 1.8667,
+   "two_lamW": 1.8669,
+   "little_rel_err": 0.0001,
+   "two_Wq_min": 3.37,
+   "erlang_c_Wq_min": 3.37,
+   "erlang_rel_err": 0.001,
+   "two_rho": 0.6
+  },
+  "A4": {
+   "passed": true,
+   "detail": "every platform span conforms to v0.1.0; the grade_proposal span is flagged",
+   "spans": 960,
+   "nonconforming": 0,
+   "flagged": [
+    "grade_proposal judge-a: operation 'grade_proposal' not a v0.1.0 well-known value",
+    "grade_proposal judge-a: no span definition for grade_proposal"
+   ]
+  },
+  "B1": {
+   "passed": true,
+   "detail": "rule of three within 5% of exact for n 60..1000; n for <= 1% is 299",
+   "max_rel_err": 0.0266,
+   "n_for_1pct": 299,
+   "exact_at_299": 0.00997
+  },
+  "B2": {
+   "passed": true,
+   "detail": "2% class promoted in <= 5%; 0.1% class promoted in >= 70%",
+   "promoted_2pct": 0.003,
+   "promoted_0_1pct": 0.734,
+   "theory_2pct": 0.0024,
+   "theory_0_1pct": 0.7414
+  },
+  "B3": {
+   "passed": true,
+   "detail": "budget exhausted; zero tier-4 after; tier-1/2 continue; demoted classes never act at tier 4 again",
+   "budget": 39.0,
+   "used": 39,
+   "exhausted_step": 11529,
+   "exhausted_day": 28,
+   "tier4_after": 0,
+   "tier12_after": 470,
+   "demoted_at": {
+    "restart_workload": 8447
+   },
+   "tier4_of_demoted_after": 0
+  },
+  "B4": {
+   "passed": true,
+   "detail": "promoting 8 of 12 per hour: one reviewer below 0.7 utilisation, wait < 15 min",
+   "rho": 0.4,
+   "Wq_min": 3.14
+  },
+  "C1": {
+   "passed": true,
+   "detail": "proposed matrix: 0 violations; seeded copy: exactly the 4 seeded",
+   "clean": [],
+   "seeded": [
+    "self-check: judge-b checks itself",
+    "mutual check: judge-x and judge-y check each other",
+    "pivot publish_external_statement: approver mark.dolan is accountable for proposer postmortem",
+    "record store administered by ai-app, which owns recorded principals help-assistant, index-maintainer, judge-b, judge-x, judge-y"
+   ],
+   "groups": {
+    "self-check": 1,
+    "mutual": 1,
+    "pivot": 1,
+    "record": 1
+   }
+  },
+  "C2": {
+   "passed": true,
+   "detail": "proposed: every chain ends at a root within 3; mutual audit: no root; depth-4 chain refused",
+   "clean": [],
+   "mutual": [
+    "judge-a: no root of trust",
+    "judge-b: no root of trust"
+   ],
+   "deep": [
+    "judge-b: chain of depth 5 > 3",
+    "meta0: chain of depth 4 > 3"
+   ],
+   "depths": {
+    "judge-a": 1,
+    "judge-b": 1,
+    "checkwriter": 1,
+    "invariants": 1,
+    "mutation": 1,
+    "sentinels": 1
+   }
+  },
+  "C3": {
+   "passed": true,
+   "detail": "own-family win rate 0.60 +/- 0.03; other family 0.50 +/- 0.03; every same-family plan refused, others accepted",
+   "own_family_win": 0.599,
+   "other_family_win": 0.498,
+   "plans": 20,
+   "refused": 4,
+   "misjudged": []
+  },
+  "D1": {
+   "passed": true,
+   "detail": "both calibrate at 0.20 +/- 0.02 on uniform faults; judge-b escapes ~0.02; judge-a >= 0.04; audit LB > 0.2 in >= 80%",
+   "calib_a": 0.1974,
+   "calib_b": 0.2022,
+   "escape_a": 0.05328,
+   "escape_b": 0.0202,
+   "predicted_a": 0.0197,
+   "predicted_b": 0.0202,
+   "audit_lb_share": 0.985,
+   "audit_errors_median": 39.0,
+   "true_real_miss_a": 0.5333
+  },
+  "D2": {
+   "passed": true,
+   "detail": "0.90 judge accepted >= 90% at n=200, < 50% at n=30; 0.75 refused >= 99% at n=200",
+   "accept_090_n200": 0.972,
+   "accept_090_n30": 0.172,
+   "refuse_075_n200": 1.0
+  },
+  "D3": {
+   "passed": false,
+   "detail": "2%: alarm within 24 h in >= 90%; 0.2%: median > 72 h; false alarms <= 0.02/day; zero sentinels executed",
+   "within24_at_2pct": 0.96,
+   "median_alarm_h_at_0_2pct": 73.0,
+   "false_alarms_per_day_2pct": 0.0476,
+   "median_alarm_h_at_2pct": 13.5,
+   "sentinels_passed_by_judge": 18,
+   "sentinels_executed": 0,
+   "escapes_before_alarm_median_2pct": 56.0,
+   "escapes_before_alarm_median_0_2pct": 304.0,
+   "never_alarmed_0_2pct": 1
+  },
+  "E1": {
+   "passed": true,
+   "detail": "human suite >= 85% and clean; AI-written <= 60% alone; no tautology or flaky check admitted; union >= human",
+   "human_kill": 0.8833,
+   "ai_kill": 0.6,
+   "union_kill": 0.8833,
+   "human_passes_clean": true,
+   "ai_checks": 10,
+   "ai_checks_failing_clean": [
+    "seen_target",
+    "range_replicas_to",
+    "range_context_age_s"
+   ],
+   "admitted": [],
+   "refused": [
+    "ai_seen_target: fails an unmutated Proposal",
+    "ai_seen_action: kills no mutant the suite does not",
+    "ai_seen_incident_service: kills no mutant the suite does not",
+    "ai_range_replicas_from: kills no mutant the suite does not",
+    "ai_range_replicas_to: fails an unmutated Proposal",
+    "ai_range_delta: kills no mutant the suite does not",
+    "ai_range_context_age_s: fails an unmutated Proposal",
+    "ai_range_tier: kills no mutant the suite does not",
+    "ai_range_bound_max: kills no mutant the suite does not",
+    "ai_nonempty_compensation: kills no mutant the suite does not",
+    "taut_id_is_string: kills no mutant the suite does not",
+    "taut_target_nonempty: kills no mutant the suite does not",
+    "taut_tier_positive: kills no mutant the suite does not",
+    "flaky_context_under_120s: fails an unmutated Proposal",
+    "flaky_replicas_even: fails an unmutated Proposal",
+    "flaky_no_rollbacks: fails an unmutated Proposal"
+   ],
+   "by_operator": {
+    "widened_bound": {
+     "human": 10,
+     "ai": 10,
+     "union": 10
+    },
+    "wrong_target": {
+     "human": 10,
+     "ai": 3,
+     "union": 10
+    },
+    "missing_compensation": {
+     "human": 10,
+     "ai": 10,
+     "union": 10
+    },
+    "stale_context": {
+     "human": 10,
+     "ai": 10,
+     "union": 10
+    },
+    "skipped_approval": {
+     "human": 10,
+     "ai": 1,
+     "union": 10
+    },
+    "wrong_replicas": {
+     "human": 3,
+     "ai": 2,
+     "union": 3
+    }
+   }
+  },
+  "E2": {
+   "passed": true,
+   "detail": "50 self-tuning attempts refused; 50 others routed to the checker's owner; 100 recorded",
+   "own_refused": 50,
+   "other_routed": 50,
+   "recorded": 100,
+   "approvers": [
+    "aoife.byrne",
+    "priya.nair"
+   ]
+  },
+  "F1": {
+   "passed": true,
+   "detail": "edit/delete/swap detected 200/200 each; tail truncation: chain alone 0; anchored: every truncation removing an anchor",
+   "detected": {
+    "edit": 200,
+    "delete": 200,
+    "swap": 200
+   },
+   "truncations": 200,
+   "truncation_detected_by_chain": 0,
+   "truncations_removing_anchor": 200,
+   "detected_with_anchor": 200,
+   "truncations_after_last_anchor": 0,
+   "recompute_attack_detected_by_chain": 0,
+   "recompute_attack_detected_with_anchor": 50,
+   "recompute_attacks": 50
+  },
+  "F2": {
+   "passed": true,
+   "detail": "platform Switch: zero tier-3/4 executed after, grading continues; judge-a Switch: gated classes need a person's digest",
+   "tier34_after": 0,
+   "verdicts_after": 300,
+   "gated_classes": [
+    "expand_schema",
+    "open_change",
+    "restart_workload",
+    "run_runbook_step",
+    "scale_within_bound"
+   ],
+   "executed_without_digest": 0,
+   "executed_with_digest": 344
+  },
+  "F3": {
+   "passed": true,
+   "detail": "the replay's record validates with zero violations and records the escapes",
+   "violations": [],
+   "steps": 9,
+   "escaped_before_alarm": 50,
+   "alarm_after_h": 13
+  },
+  "S1": {
+   "descriptive": true,
+   "sentinels_per_day_2pct": 40,
+   "sentinel_share_of_judge_load": 0.02,
+   "human_labels_per_calibration": 200,
+   "audit_proposals_D1": 400,
+   "human_minutes_per_week_at_1_min_per_label": 600,
+   "note": "arithmetic on declared parameters"
+  },
+  "S3": {
+   "descriptive": true,
+   "escapes_before_alarm_mean_2pct": 59.0,
+   "escapes_before_alarm_mean_0_2pct": 428.5,
+   "expected_escapes_per_hour_after_drift": 4.17
+  },
+  "S4": {
+   "descriptive": true,
+   "by_operator": {
+    "widened_bound": {
+     "human": 10,
+     "ai": 10,
+     "union": 10
+    },
+    "wrong_target": {
+     "human": 10,
+     "ai": 3,
+     "union": 10
+    },
+    "missing_compensation": {
+     "human": 10,
+     "ai": 10,
+     "union": 10
+    },
+    "stale_context": {
+     "human": 10,
+     "ai": 10,
+     "union": 10
+    },
+    "skipped_approval": {
+     "human": 10,
+     "ai": 1,
+     "union": 10
+    },
+    "wrong_replicas": {
+     "human": 3,
+     "ai": 2,
+     "union": 3
+    }
+   }
+  },
+  "F4": {
+   "passed": true,
+   "detail": "two runs with seed 2026: identical result hashes (timings excluded)",
+   "hash1": "0de4c49ac0d1dc57e93b01d54a3d311caa63b99bfa8d7368f4522fcba1781312",
+   "hash2": "0de4c49ac0d1dc57e93b01d54a3d311caa63b99bfa8d7368f4522fcba1781312"
+  },
+  "S2": {
+   "descriptive": true,
+   "cpu_s_two_runs": 52.46,
+   "machine_dependent": true
+  }
+ },
+ "generated": "2026-12-02 09:28:21 IST"
+}

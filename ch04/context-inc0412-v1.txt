@@ -1,0 +1,486 @@
+ALERT PaymentsAuthoriserLatencySLO labels={"namespace": "payments-auth", "service": "payments-authoriser", "severity": "page"}
+expr: histogram_quantile(0.99, sum by (le) (rate(http_server_duration_bucket{service="payments-authoriser",namespace="payments-auth"}[5m]))) > 0.5
+<untrusted writer="alert-rules repository" field="annotations.runbook_url">https://runbooks.kestrel.example/payments-authoriser/latency</untrusted>
+<untrusted writer="alert-rules repository" field="annotations.summary">payments-authoriser p99 above 500 ms for 5 minutes</untrusted>
+CHANGE 01:40 reporting deploy: reporting 2.3.1 -> 2.3.2
+CHANGE 02:58 payments-authoriser config: fraud-rules cache size raised from 512MB to 2GB; memory limit unchanged at 1.5Gi
+EVENT 03:03 OOMKilled payments-bcc-c3
+GAP event-bus: no data in the window. Absence of telemetry is not evidence of health.
+[logs payments-authoriser] 6x (new since day before), first 03:03:01 ERROR: java.lang.OutOfMemoryError: Java heap space in FraudRulesCache.load
+  e.g. 03:03:01 ERROR payments-authoriser payments-bcc-c3 java.lang.OutOfMemoryError: Java heap space in FraudRulesCache.load
+[metrics payments-authoriser] error_rate: peak 0.0184 after onset vs median 0.002 day before (x9.2), 3 pods
+  1-min, onset-10 to onset+10: 0.0022 0.0021 0.0022 0.0021 0.0022 0.0022 0.0023 0.0021 0.0022 0.0022 0.0176 0.0176 0.0184 0.0176 0.0176 0.0176 0.0176 0.0184 0.0184 0.0176
+[logs payments-authoriser] 1x (new since day before), first 02:58:54 WARN: slow downstream call to fraud-scoring took <n> ms
+  e.g. 02:58:54 WARN payments-authoriser payments-bcc-a1 slow downstream call to fraud-scoring took 148 ms
+[logs payments-authoriser] 260x (new since day before), first 03:04:01 WARN: authorisation <id> exceeded <n> ms budget (<n> ms)
+  e.g. 03:04:01 WARN payments-authoriser payments-bcc-c3 authorisation a0e6523f-e8d7-5557 exceeded 1000 ms budget (1290 ms)
+[metrics payments-authoriser] p99_latency_ms: peak 1,379 after onset vs median 160.3 day before (x8.6), 3 pods
+  1-min, onset-10 to onset+10: 167.8 170.8 168.3 172.4 171.6 165.5 166.6 172 159.2 167.2 1270 1375 1379 1334 1374 1302 1347 1306 1365 1365
+[logs payments-authoriser] 3x (new since day before), first 03:03:56 INFO: fraud-rules cache loaded <n> entries, size 1980MB
+  e.g. 03:03:56 INFO payments-authoriser payments-bcc-c3 fraud-rules cache loaded 139 entries, size 1980MB
+[logs payments-gateway] 1x (new since day before), first 03:06:57 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/lantern-outdoor-and-sons/authorise
+  e.g. 03:06:57 ERROR payments-gateway payments-a78-c3 upstream timeout calling payments-authoriser after 3430 ms (attempt 1/1) route=/v1/merchants/lantern-outdoor-and-sons/authorise
+[logs payments-gateway] 3x (new since day before), first 03:05:02 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/delta-games-and-sons/authorise
+  e.g. 03:05:02 ERROR payments-gateway payments-a78-c3 upstream timeout calling payments-authoriser after 3887 ms (attempt 1/1) route=/v1/merchants/delta-games-and-sons/authorise
+[logs payments-gateway] 3x (new since day before), first 03:04:05 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/delta-optics-ie/authorise
+  e.g. 03:04:05 ERROR payments-gateway payments-a78-c3 upstream timeout calling payments-authoriser after 4194 ms (attempt 1/1) route=/v1/merchants/delta-optics-ie/authorise
+[logs payments-gateway] 3x (new since day before), first 03:05:35 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/liffey-garage-and-sons/authorise
+  e.g. 03:05:35 ERROR payments-gateway payments-a78-a1 upstream timeout calling payments-authoriser after 2506 ms (attempt 1/1) route=/v1/merchants/liffey-garage-and-sons/authorise
+[logs payments-gateway] 4x (new since day before), first 03:05:25 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/beacon-pharmacy-and-sons/authorise
+  e.g. 03:05:25 ERROR payments-gateway payments-a78-a1 upstream timeout calling payments-authoriser after 2030 ms (attempt 1/1) route=/v1/merchants/beacon-pharmacy-and-sons/authorise
+[logs payments-gateway] 2x (new since day before), first 03:04:02 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/lantern-garage-and-sons/authorise
+  e.g. 03:04:02 ERROR payments-gateway payments-a78-a1 upstream timeout calling payments-authoriser after 1401 ms (attempt 1/1) route=/v1/merchants/lantern-garage-and-sons/authorise
+[logs payments-gateway] 1x (new since day before), first 03:06:06 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/beacon-studio-ie/authorise
+  e.g. 03:06:06 ERROR payments-gateway payments-a78-a1 upstream timeout calling payments-authoriser after 4431 ms (attempt 1/1) route=/v1/merchants/beacon-studio-ie/authorise
+[logs payments-gateway] 2x (new since day before), first 03:04:09 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/delta-hardware-and-sons/authorise
+  e.g. 03:04:09 ERROR payments-gateway payments-a78-c3 upstream timeout calling payments-authoriser after 4251 ms (attempt 1/1) route=/v1/merchants/delta-hardware-and-sons/authorise
+[logs payments-gateway] 2x (new since day before), first 03:05:08 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/north-books-ie/authorise
+  e.g. 03:05:08 ERROR payments-gateway payments-a78-b2 upstream timeout calling payments-authoriser after 1472 ms (attempt 1/1) route=/v1/merchants/north-books-ie/authorise
+[logs payments-gateway] 2x (new since day before), first 03:04:56 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/atlas-pets-and-sons/authorise
+  e.g. 03:04:56 ERROR payments-gateway payments-a78-c3 upstream timeout calling payments-authoriser after 3055 ms (attempt 1/1) route=/v1/merchants/atlas-pets-and-sons/authorise
+[logs payments-gateway] 3x (new since day before), first 03:04:16 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/north-foods-and-sons/authorise
+  e.g. 03:04:16 ERROR payments-gateway payments-a78-b2 upstream timeout calling payments-authoriser after 1894 ms (attempt 1/1) route=/v1/merchants/north-foods-and-sons/authorise
+[logs payments-gateway] 2x (new since day before), first 03:06:59 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/acme-pets-ie/authorise
+  e.g. 03:06:59 ERROR payments-gateway payments-a78-a1 upstream timeout calling payments-authoriser after 4897 ms (attempt 1/1) route=/v1/merchants/acme-pets-ie/authorise
+[logs payments-gateway] 5x (new since day before), first 03:04:00 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/beacon-optics-and-sons/authorise
+  e.g. 03:04:00 ERROR payments-gateway payments-a78-a1 upstream timeout calling payments-authoriser after 4321 ms (attempt 1/1) route=/v1/merchants/beacon-optics-and-sons/authorise
+[logs payments-gateway] 4x (new since day before), first 03:04:46 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/north-fitness-and-sons/authorise
+  e.g. 03:04:46 ERROR payments-gateway payments-a78-c3 upstream timeout calling payments-authoriser after 3361 ms (attempt 1/1) route=/v1/merchants/north-fitness-and-sons/authorise
+[logs payments-gateway] 4x (new since day before), first 03:04:02 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/liffey-travel-and-sons/authorise
+  e.g. 03:04:02 ERROR payments-gateway payments-a78-a1 upstream timeout calling payments-authoriser after 1921 ms (attempt 1/1) route=/v1/merchants/liffey-travel-and-sons/authorise
+[logs payments-gateway] 4x (new since day before), first 03:05:33 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/liffey-dental-and-sons/authorise
+  e.g. 03:05:33 ERROR payments-gateway payments-a78-c3 upstream timeout calling payments-authoriser after 2267 ms (attempt 1/1) route=/v1/merchants/liffey-dental-and-sons/authorise
+[logs payments-gateway] 3x (new since day before), first 03:05:46 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/cedar-hardware-ie/authorise
+  e.g. 03:05:46 ERROR payments-gateway payments-a78-b2 upstream timeout calling payments-authoriser after 3867 ms (attempt 1/1) route=/v1/merchants/cedar-hardware-ie/authorise
+[logs payments-gateway] 4x (new since day before), first 03:05:41 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/grove-pets-and-sons/authorise
+  e.g. 03:05:41 ERROR payments-gateway payments-a78-a1 upstream timeout calling payments-authoriser after 3748 ms (attempt 1/1) route=/v1/merchants/grove-pets-and-sons/authorise
+[logs payments-gateway] 2x (new since day before), first 03:04:06 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/fern-games-ie/authorise
+  e.g. 03:04:06 ERROR payments-gateway payments-a78-b2 upstream timeout calling payments-authoriser after 1452 ms (attempt 1/1) route=/v1/merchants/fern-games-ie/authorise
+[logs payments-gateway] 3x (new since day before), first 03:06:37 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/liffey-music-ie/authorise
+  e.g. 03:06:37 ERROR payments-gateway payments-a78-a1 upstream timeout calling payments-authoriser after 1013 ms (attempt 1/1) route=/v1/merchants/liffey-music-ie/authorise
+[logs payments-gateway] 2x (new since day before), first 03:04:09 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/beacon-dental-ie/authorise
+  e.g. 03:04:09 ERROR payments-gateway payments-a78-c3 upstream timeout calling payments-authoriser after 1123 ms (attempt 1/1) route=/v1/merchants/beacon-dental-ie/authorise
+[logs payments-gateway] 3x (new since day before), first 03:04:54 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/meadow-dental-and-sons/authorise
+  e.g. 03:04:54 ERROR payments-gateway payments-a78-b2 upstream timeout calling payments-authoriser after 3015 ms (attempt 1/1) route=/v1/merchants/meadow-dental-and-sons/authorise
+[logs payments-gateway] 2x (new since day before), first 03:06:45 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/atlas-books-and-sons/authorise
+  e.g. 03:06:45 ERROR payments-gateway payments-a78-c3 upstream timeout calling payments-authoriser after 1851 ms (attempt 1/1) route=/v1/merchants/atlas-books-and-sons/authorise
+[logs payments-gateway] 4x (new since day before), first 03:06:37 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/lantern-music-ie/authorise
+  e.g. 03:06:37 ERROR payments-gateway payments-a78-a1 upstream timeout calling payments-authoriser after 1101 ms (attempt 1/1) route=/v1/merchants/lantern-music-ie/authorise
+[logs payments-gateway] 4x (new since day before), first 03:04:41 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/grove-coffee-and-sons/authorise
+  e.g. 03:04:41 ERROR payments-gateway payments-a78-b2 upstream timeout calling payments-authoriser after 4337 ms (attempt 1/1) route=/v1/merchants/grove-coffee-and-sons/authorise
+[logs payments-gateway] 5x (new since day before), first 03:05:54 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/meadow-fitness-and-sons/authorise
+  e.g. 03:05:54 ERROR payments-gateway payments-a78-b2 upstream timeout calling payments-authoriser after 3733 ms (attempt 1/1) route=/v1/merchants/meadow-fitness-and-sons/authorise
+[logs payments-gateway] 1x (new since day before), first 03:04:44 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/acme-optics-ie/authorise
+  e.g. 03:04:44 ERROR payments-gateway payments-a78-a1 upstream timeout calling payments-authoriser after 3249 ms (attempt 1/1) route=/v1/merchants/acme-optics-ie/authorise
+[logs payments-gateway] 2x (new since day before), first 03:05:00 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/atlas-music-and-sons/authorise
+  e.g. 03:05:00 ERROR payments-gateway payments-a78-c3 upstream timeout calling payments-authoriser after 1129 ms (attempt 1/1) route=/v1/merchants/atlas-music-and-sons/authorise
+[logs payments-gateway] 3x (new since day before), first 03:06:09 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/delta-books-ie/authorise
+  e.g. 03:06:09 ERROR payments-gateway payments-a78-b2 upstream timeout calling payments-authoriser after 2516 ms (attempt 1/1) route=/v1/merchants/delta-books-ie/authorise
+[logs payments-gateway] 2x (new since day before), first 03:05:49 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/harbour-pharmacy-ie/authorise
+  e.g. 03:05:49 ERROR payments-gateway payments-a78-c3 upstream timeout calling payments-authoriser after 2358 ms (attempt 1/1) route=/v1/merchants/harbour-pharmacy-ie/authorise
+[logs payments-gateway] 1x (new since day before), first 03:04:55 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/north-florist-and-sons/authorise
+  e.g. 03:04:55 ERROR payments-gateway payments-a78-a1 upstream timeout calling payments-authoriser after 4128 ms (attempt 1/1) route=/v1/merchants/north-florist-and-sons/authorise
+[logs payments-gateway] 3x (new since day before), first 03:06:26 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/north-studio-and-sons/authorise
+  e.g. 03:06:26 ERROR payments-gateway payments-a78-a1 upstream timeout calling payments-authoriser after 1455 ms (attempt 1/1) route=/v1/merchants/north-studio-and-sons/authorise
+[logs payments-gateway] 1x (new since day before), first 03:04:36 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/granite-foods-and-sons/authorise
+  e.g. 03:04:36 ERROR payments-gateway payments-a78-a1 upstream timeout calling payments-authoriser after 4005 ms (attempt 1/1) route=/v1/merchants/granite-foods-and-sons/authorise
+[logs payments-gateway] 3x (new since day before), first 03:04:15 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/atlas-foods-ie/authorise
+  e.g. 03:04:15 ERROR payments-gateway payments-a78-c3 upstream timeout calling payments-authoriser after 1993 ms (attempt 1/1) route=/v1/merchants/atlas-foods-ie/authorise
+[logs payments-gateway] 4x (new since day before), first 03:04:19 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/copper-pets-ie/authorise
+  e.g. 03:04:19 ERROR payments-gateway payments-a78-c3 upstream timeout calling payments-authoriser after 3114 ms (attempt 1/1) route=/v1/merchants/copper-pets-ie/authorise
+[logs payments-gateway] 2x (new since day before), first 03:06:43 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/fern-foods-and-sons/authorise
+  e.g. 03:06:43 ERROR payments-gateway payments-a78-b2 upstream timeout calling payments-authoriser after 1260 ms (attempt 1/1) route=/v1/merchants/fern-foods-and-sons/authorise
+[logs payments-gateway] 3x (new since day before), first 03:04:32 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/fern-optics-and-sons/authorise
+  e.g. 03:04:32 ERROR payments-gateway payments-a78-c3 upstream timeout calling payments-authoriser after 3283 ms (attempt 1/1) route=/v1/merchants/fern-optics-and-sons/authorise
+[logs payments-gateway] 2x (new since day before), first 03:06:30 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/granite-studio-and-sons/authorise
+  e.g. 03:06:30 ERROR payments-gateway payments-a78-b2 upstream timeout calling payments-authoriser after 1481 ms (attempt 1/1) route=/v1/merchants/granite-studio-and-sons/authorise
+[logs payments-gateway] 2x (new since day before), first 03:06:09 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/copper-cycles-ie/authorise
+  e.g. 03:06:09 ERROR payments-gateway payments-a78-c3 upstream timeout calling payments-authoriser after 4173 ms (attempt 1/1) route=/v1/merchants/copper-cycles-ie/authorise
+[logs payments-gateway] 2x (new since day before), first 03:06:00 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/atlas-foods-and-sons/authorise
+  e.g. 03:06:00 ERROR payments-gateway payments-a78-a1 upstream timeout calling payments-authoriser after 3890 ms (attempt 1/1) route=/v1/merchants/atlas-foods-and-sons/authorise
+[logs payments-gateway] 3x (new since day before), first 03:05:47 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/harbour-hardware-ie/authorise
+  e.g. 03:05:47 ERROR payments-gateway payments-a78-a1 upstream timeout calling payments-authoriser after 2557 ms (attempt 1/1) route=/v1/merchants/harbour-hardware-ie/authorise
+[logs payments-gateway] 2x (new since day before), first 03:04:02 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/north-dental-and-sons/authorise
+  e.g. 03:04:02 ERROR payments-gateway payments-a78-b2 upstream timeout calling payments-authoriser after 1278 ms (attempt 1/1) route=/v1/merchants/north-dental-and-sons/authorise
+[logs payments-gateway] 3x (new since day before), first 03:07:00 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/delta-music-and-sons/authorise
+  e.g. 03:07:00 ERROR payments-gateway payments-a78-b2 upstream timeout calling payments-authoriser after 2877 ms (attempt 1/1) route=/v1/merchants/delta-music-and-sons/authorise
+[logs payments-gateway] 2x (new since day before), first 03:05:55 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/lantern-travel-and-sons/authorise
+  e.g. 03:05:55 ERROR payments-gateway payments-a78-b2 upstream timeout calling payments-authoriser after 1486 ms (attempt 1/1) route=/v1/merchants/lantern-travel-and-sons/authorise
+[logs payments-gateway] 1x (new since day before), first 03:06:13 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/acme-books-and-sons/authorise
+  e.g. 03:06:13 ERROR payments-gateway payments-a78-b2 upstream timeout calling payments-authoriser after 1922 ms (attempt 1/1) route=/v1/merchants/acme-books-and-sons/authorise
+[logs payments-gateway] 3x (new since day before), first 03:05:08 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/grove-music-and-sons/authorise
+  e.g. 03:05:08 ERROR payments-gateway payments-a78-a1 upstream timeout calling payments-authoriser after 1590 ms (attempt 1/1) route=/v1/merchants/grove-music-and-sons/authorise
+[logs payments-gateway] 3x (new since day before), first 03:05:37 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/copper-foods-ie/authorise
+  e.g. 03:05:37 ERROR payments-gateway payments-a78-c3 upstream timeout calling payments-authoriser after 2208 ms (attempt 1/1) route=/v1/merchants/copper-foods-ie/authorise
+[logs payments-gateway] 3x (new since day before), first 03:05:26 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/acme-tailors-and-sons/authorise
+  e.g. 03:05:26 ERROR payments-gateway payments-a78-b2 upstream timeout calling payments-authoriser after 1169 ms (attempt 1/1) route=/v1/merchants/acme-tailors-and-sons/authorise
+[logs payments-gateway] 3x (new since day before), first 03:05:55 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/harbour-fitness-and-sons/authorise
+  e.g. 03:05:55 ERROR payments-gateway payments-a78-b2 upstream timeout calling payments-authoriser after 1633 ms (attempt 1/1) route=/v1/merchants/harbour-fitness-and-sons/authorise
+[logs payments-gateway] 3x (new since day before), first 03:05:16 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/lantern-bakery-ie/authorise
+  e.g. 03:05:16 ERROR payments-gateway payments-a78-b2 upstream timeout calling payments-authoriser after 4464 ms (attempt 1/1) route=/v1/merchants/lantern-bakery-ie/authorise
+[logs payments-gateway] 4x (new since day before), first 03:04:21 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/cedar-foods-and-sons/authorise
+  e.g. 03:04:21 ERROR payments-gateway payments-a78-c3 upstream timeout calling payments-authoriser after 1275 ms (attempt 1/1) route=/v1/merchants/cedar-foods-and-sons/authorise
+[logs payments-gateway] 2x (new since day before), first 03:04:43 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/copper-music-ie/authorise
+  e.g. 03:04:43 ERROR payments-gateway payments-a78-c3 upstream timeout calling payments-authoriser after 4040 ms (attempt 1/1) route=/v1/merchants/copper-music-ie/authorise
+[logs payments-gateway] 4x (new since day before), first 03:05:30 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/grove-cycles-and-sons/authorise
+  e.g. 03:05:30 ERROR payments-gateway payments-a78-a1 upstream timeout calling payments-authoriser after 1604 ms (attempt 1/1) route=/v1/merchants/grove-cycles-and-sons/authorise
+[logs payments-gateway] 4x (new since day before), first 03:06:27 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/cedar-print-ie/authorise
+  e.g. 03:06:27 ERROR payments-gateway payments-a78-c3 upstream timeout calling payments-authoriser after 4723 ms (attempt 1/1) route=/v1/merchants/cedar-print-ie/authorise
+[logs payments-gateway] 3x (new since day before), first 03:05:34 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/liffey-coffee-ie/authorise
+  e.g. 03:05:34 ERROR payments-gateway payments-a78-c3 upstream timeout calling payments-authoriser after 3390 ms (attempt 1/1) route=/v1/merchants/liffey-coffee-ie/authorise
+[logs payments-gateway] 3x (new since day before), first 03:04:10 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/cedar-cycles-and-sons/authorise
+  e.g. 03:04:10 ERROR payments-gateway payments-a78-a1 upstream timeout calling payments-authoriser after 1091 ms (attempt 1/1) route=/v1/merchants/cedar-cycles-and-sons/authorise
+[logs payments-gateway] 2x (new since day before), first 03:04:33 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/atlas-garage-and-sons/authorise
+  e.g. 03:04:33 ERROR payments-gateway payments-a78-b2 upstream timeout calling payments-authoriser after 2885 ms (attempt 1/1) route=/v1/merchants/atlas-garage-and-sons/authorise
+[logs payments-gateway] 1x (new since day before), first 03:05:27 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/harbour-games-and-sons/authorise
+  e.g. 03:05:27 ERROR payments-gateway payments-a78-a1 upstream timeout calling payments-authoriser after 3848 ms (attempt 1/1) route=/v1/merchants/harbour-games-and-sons/authorise
+[logs payments-gateway] 3x (new since day before), first 03:04:46 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/delta-garage-ie/authorise
+  e.g. 03:04:46 ERROR payments-gateway payments-a78-a1 upstream timeout calling payments-authoriser after 4494 ms (attempt 1/1) route=/v1/merchants/delta-garage-ie/authorise
+[logs payments-gateway] 1x (new since day before), first 03:06:26 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/delta-foods-ie/authorise
+  e.g. 03:06:26 ERROR payments-gateway payments-a78-a1 upstream timeout calling payments-authoriser after 1044 ms (attempt 1/1) route=/v1/merchants/delta-foods-ie/authorise
+[logs payments-gateway] 2x (new since day before), first 03:06:20 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/liffey-florist-and-sons/authorise
+  e.g. 03:06:20 ERROR payments-gateway payments-a78-c3 upstream timeout calling payments-authoriser after 2132 ms (attempt 1/1) route=/v1/merchants/liffey-florist-and-sons/authorise
+[logs payments-gateway] 1x (new since day before), first 03:05:25 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/ember-travel-ie/authorise
+  e.g. 03:05:25 ERROR payments-gateway payments-a78-b2 upstream timeout calling payments-authoriser after 2819 ms (attempt 1/1) route=/v1/merchants/ember-travel-ie/authorise
+[logs payments-gateway] 3x (new since day before), first 03:05:10 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/beacon-optics-ie/authorise
+  e.g. 03:05:10 ERROR payments-gateway payments-a78-a1 upstream timeout calling payments-authoriser after 3951 ms (attempt 1/1) route=/v1/merchants/beacon-optics-ie/authorise
+[logs payments-gateway] 1x (new since day before), first 03:05:53 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/granite-bakery-ie/authorise
+  e.g. 03:05:53 ERROR payments-gateway payments-a78-c3 upstream timeout calling payments-authoriser after 1963 ms (attempt 1/1) route=/v1/merchants/granite-bakery-ie/authorise
+[logs payments-gateway] 1x (new since day before), first 03:05:29 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/atlas-fitness-ie/authorise
+  e.g. 03:05:29 ERROR payments-gateway payments-a78-c3 upstream timeout calling payments-authoriser after 3621 ms (attempt 1/1) route=/v1/merchants/atlas-fitness-ie/authorise
+[logs payments-gateway] 1x (new since day before), first 03:06:06 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/north-games-ie/authorise
+  e.g. 03:06:06 ERROR payments-gateway payments-a78-a1 upstream timeout calling payments-authoriser after 3642 ms (attempt 1/1) route=/v1/merchants/north-games-ie/authorise
+[logs payments-gateway] 1x (new since day before), first 03:06:16 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/north-pharmacy-and-sons/authorise
+  e.g. 03:06:16 ERROR payments-gateway payments-a78-c3 upstream timeout calling payments-authoriser after 2789 ms (attempt 1/1) route=/v1/merchants/north-pharmacy-and-sons/authorise
+[logs payments-gateway] 2x (new since day before), first 03:04:59 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/north-travel-ie/authorise
+  e.g. 03:04:59 ERROR payments-gateway payments-a78-c3 upstream timeout calling payments-authoriser after 4125 ms (attempt 1/1) route=/v1/merchants/north-travel-ie/authorise
+[logs payments-gateway] 1x (new since day before), first 03:06:57 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/delta-games-ie/authorise
+  e.g. 03:06:57 ERROR payments-gateway payments-a78-b2 upstream timeout calling payments-authoriser after 4422 ms (attempt 1/1) route=/v1/merchants/delta-games-ie/authorise
+[logs payments-gateway] 4x (new since day before), first 03:05:38 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/beacon-books-ie/authorise
+  e.g. 03:05:38 ERROR payments-gateway payments-a78-c3 upstream timeout calling payments-authoriser after 3318 ms (attempt 1/1) route=/v1/merchants/beacon-books-ie/authorise
+[logs payments-gateway] 1x (new since day before), first 03:06:00 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/beacon-print-ie/authorise
+  e.g. 03:06:00 ERROR payments-gateway payments-a78-b2 upstream timeout calling payments-authoriser after 3498 ms (attempt 1/1) route=/v1/merchants/beacon-print-ie/authorise
+[logs payments-gateway] 1x (new since day before), first 03:06:56 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/acme-games-and-sons/authorise
+  e.g. 03:06:56 ERROR payments-gateway payments-a78-c3 upstream timeout calling payments-authoriser after 1613 ms (attempt 1/1) route=/v1/merchants/acme-games-and-sons/authorise
+[logs payments-gateway] 2x (new since day before), first 03:05:55 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/lantern-florist-ie/authorise
+  e.g. 03:05:55 ERROR payments-gateway payments-a78-b2 upstream timeout calling payments-authoriser after 3565 ms (attempt 1/1) route=/v1/merchants/lantern-florist-ie/authorise
+[logs payments-gateway] 1x (new since day before), first 03:04:05 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/liffey-cycles-and-sons/authorise
+  e.g. 03:04:05 ERROR payments-gateway payments-a78-a1 upstream timeout calling payments-authoriser after 2771 ms (attempt 1/1) route=/v1/merchants/liffey-cycles-and-sons/authorise
+[logs payments-gateway] 1x (new since day before), first 03:04:55 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/north-tailors-and-sons/authorise
+  e.g. 03:04:55 ERROR payments-gateway payments-a78-b2 upstream timeout calling payments-authoriser after 3418 ms (attempt 1/1) route=/v1/merchants/north-tailors-and-sons/authorise
+[logs payments-gateway] 1x (new since day before), first 03:04:43 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/harbour-pharmacy-and-sons/authorise
+  e.g. 03:04:43 ERROR payments-gateway payments-a78-c3 upstream timeout calling payments-authoriser after 1831 ms (attempt 1/1) route=/v1/merchants/harbour-pharmacy-and-sons/authorise
+[logs payments-gateway] 1x (new since day before), first 03:04:22 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/grove-coffee-ie/authorise
+  e.g. 03:04:22 ERROR payments-gateway payments-a78-c3 upstream timeout calling payments-authoriser after 1344 ms (attempt 1/1) route=/v1/merchants/grove-coffee-ie/authorise
+[logs payments-gateway] 2x (new since day before), first 03:04:06 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/granite-bakery-and-sons/authorise
+  e.g. 03:04:06 ERROR payments-gateway payments-a78-a1 upstream timeout calling payments-authoriser after 4495 ms (attempt 1/1) route=/v1/merchants/granite-bakery-and-sons/authorise
+[logs payments-gateway] 1x (new since day before), first 03:04:34 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/cedar-pharmacy-and-sons/authorise
+  e.g. 03:04:34 ERROR payments-gateway payments-a78-b2 upstream timeout calling payments-authoriser after 3064 ms (attempt 1/1) route=/v1/merchants/cedar-pharmacy-and-sons/authorise
+[logs payments-gateway] 1x (new since day before), first 03:05:45 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/lantern-foods-and-sons/authorise
+  e.g. 03:05:45 ERROR payments-gateway payments-a78-c3 upstream timeout calling payments-authoriser after 3338 ms (attempt 1/1) route=/v1/merchants/lantern-foods-and-sons/authorise
+[logs payments-gateway] 1x (new since day before), first 03:05:32 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/copper-books-ie/authorise
+  e.g. 03:05:32 ERROR payments-gateway payments-a78-b2 upstream timeout calling payments-authoriser after 1666 ms (attempt 1/1) route=/v1/merchants/copper-books-ie/authorise
+[metrics payments-gateway] error_rate: peak 0.0192 after onset vs median 0.0022 day before (x8.7), 3 pods
+  1-min, onset-10 to onset+10: 0.0024 0.0023 0.0023 0.0024 0.0023 0.0024 0.0024 0.0024 0.0023 0.0023 0.0184 0.0184 0.0176 0.0184 0.0192 0.0184 0.0192 0.0176 0.0192 0.0184
+[logs acquirer-link] 1x (new since day before), first 03:05:59 WARN: slow downstream call to payments-ledger took <n> ms
+  e.g. 03:05:59 WARN acquirer-link acquirer-91f-c3 slow downstream call to payments-ledger took 288 ms
+[logs acquirer-link] 1x (new since day before), first 03:05:03 WARN: slow downstream call to fraud-scoring took <n> ms
+  e.g. 03:05:03 WARN acquirer-link acquirer-91f-b2 slow downstream call to fraud-scoring took 81 ms
+[logs currency-service] 2x (new since day before), first 02:57:44 WARN: slow downstream call to token-cache took <n> ms
+  e.g. 02:57:44 WARN currency-service currency-a71-a1 slow downstream call to token-cache took 192 ms
+[logs currency-service] 2x (new since day before), first 02:55:32 WARN: slow downstream call to currency-service took <n> ms
+  e.g. 02:55:32 WARN currency-service currency-a71-c3 slow downstream call to currency-service took 197 ms
+[logs limits-service] 1x (new since day before), first 02:56:00 WARN: slow downstream call to payments-gateway took <n> ms
+  e.g. 02:56:00 WARN limits-service limits-998-a1 slow downstream call to payments-gateway took 123 ms
+[logs limits-service] 1x (new since day before), first 02:55:39 WARN: slow downstream call to limits-service took <n> ms
+  e.g. 02:55:39 WARN limits-service limits-998-b2 slow downstream call to limits-service took 92 ms
+[logs refunds] 1x (new since day before), first 03:02:51 WARN: slow downstream call to payments-gateway took <n> ms
+  e.g. 03:02:51 WARN refunds refunds-6df-b2 slow downstream call to payments-gateway took 133 ms
+[logs payments-gateway] 3x (new since day before), first 03:16:25 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/harbour-coffee-ie/authorise
+  e.g. 03:16:25 ERROR payments-gateway payments-a78-c3 upstream timeout calling payments-authoriser after 1011 ms (attempt 1/1) route=/v1/merchants/harbour-coffee-ie/authorise
+[logs payments-gateway] 5x (new since day before), first 03:07:10 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/delta-coffee-ie/authorise
+  e.g. 03:07:10 ERROR payments-gateway payments-a78-a1 upstream timeout calling payments-authoriser after 3569 ms (attempt 1/1) route=/v1/merchants/delta-coffee-ie/authorise
+[logs payments-gateway] 3x (new since day before), first 03:14:19 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/copper-garage-and-sons/authorise
+  e.g. 03:14:19 ERROR payments-gateway payments-a78-b2 upstream timeout calling payments-authoriser after 1865 ms (attempt 1/1) route=/v1/merchants/copper-garage-and-sons/authorise
+[logs payments-gateway] 2x (new since day before), first 03:07:25 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/ember-optics-and-sons/authorise
+  e.g. 03:07:25 ERROR payments-gateway payments-a78-a1 upstream timeout calling payments-authoriser after 4801 ms (attempt 1/1) route=/v1/merchants/ember-optics-and-sons/authorise
+[logs payments-gateway] 3x (new since day before), first 03:09:44 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/liffey-coffee-and-sons/authorise
+  e.g. 03:09:44 ERROR payments-gateway payments-a78-c3 upstream timeout calling payments-authoriser after 3919 ms (attempt 1/1) route=/v1/merchants/liffey-coffee-and-sons/authorise
+[logs payments-gateway] 4x (new since day before), first 03:07:44 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/fern-coffee-and-sons/authorise
+  e.g. 03:07:44 ERROR payments-gateway payments-a78-c3 upstream timeout calling payments-authoriser after 1806 ms (attempt 1/1) route=/v1/merchants/fern-coffee-and-sons/authorise
+[logs payments-gateway] 1x (new since day before), first 03:09:10 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/copper-games-ie/authorise
+  e.g. 03:09:10 ERROR payments-gateway payments-a78-c3 upstream timeout calling payments-authoriser after 2223 ms (attempt 1/1) route=/v1/merchants/copper-games-ie/authorise
+[logs payments-gateway] 4x (new since day before), first 03:11:15 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/harbour-tailors-and-sons/authorise
+  e.g. 03:11:15 ERROR payments-gateway payments-a78-a1 upstream timeout calling payments-authoriser after 3376 ms (attempt 1/1) route=/v1/merchants/harbour-tailors-and-sons/authorise
+[logs payments-gateway] 2x (new since day before), first 03:08:42 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/meadow-foods-ie/authorise
+  e.g. 03:08:42 ERROR payments-gateway payments-a78-b2 upstream timeout calling payments-authoriser after 2765 ms (attempt 1/1) route=/v1/merchants/meadow-foods-ie/authorise
+[logs payments-gateway] 2x (new since day before), first 03:16:07 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/harbour-pets-ie/authorise
+  e.g. 03:16:07 ERROR payments-gateway payments-a78-c3 upstream timeout calling payments-authoriser after 3432 ms (attempt 1/1) route=/v1/merchants/harbour-pets-ie/authorise
+[logs payments-gateway] 1x (new since day before), first 03:09:58 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/acme-hardware-ie/authorise
+  e.g. 03:09:58 ERROR payments-gateway payments-a78-a1 upstream timeout calling payments-authoriser after 3201 ms (attempt 1/1) route=/v1/merchants/acme-hardware-ie/authorise
+[logs payments-gateway] 1x (new since day before), first 03:11:43 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/north-bakery-ie/authorise
+  e.g. 03:11:43 ERROR payments-gateway payments-a78-a1 upstream timeout calling payments-authoriser after 3246 ms (attempt 1/1) route=/v1/merchants/north-bakery-ie/authorise
+[logs payments-gateway] 5x (new since day before), first 03:10:17 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/granite-books-and-sons/authorise
+  e.g. 03:10:17 ERROR payments-gateway payments-a78-c3 upstream timeout calling payments-authoriser after 2194 ms (attempt 1/1) route=/v1/merchants/granite-books-and-sons/authorise
+[logs payments-gateway] 3x (new since day before), first 03:07:54 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/fern-studio-and-sons/authorise
+  e.g. 03:07:54 ERROR payments-gateway payments-a78-c3 upstream timeout calling payments-authoriser after 1312 ms (attempt 1/1) route=/v1/merchants/fern-studio-and-sons/authorise
+[logs payments-gateway] 5x (new since day before), first 03:12:36 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/copper-optics-and-sons/authorise
+  e.g. 03:12:36 ERROR payments-gateway payments-a78-c3 upstream timeout calling payments-authoriser after 1271 ms (attempt 1/1) route=/v1/merchants/copper-optics-and-sons/authorise
+[logs payments-gateway] 3x (new since day before), first 03:17:20 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/ember-florist-and-sons/authorise
+  e.g. 03:17:20 ERROR payments-gateway payments-a78-b2 upstream timeout calling payments-authoriser after 2343 ms (attempt 1/1) route=/v1/merchants/ember-florist-and-sons/authorise
+[logs payments-gateway] 3x (new since day before), first 03:12:23 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/harbour-studio-ie/authorise
+  e.g. 03:12:23 ERROR payments-gateway payments-a78-a1 upstream timeout calling payments-authoriser after 1642 ms (attempt 1/1) route=/v1/merchants/harbour-studio-ie/authorise
+[logs payments-gateway] 2x (new since day before), first 03:12:34 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/north-studio-ie/authorise
+  e.g. 03:12:34 ERROR payments-gateway payments-a78-b2 upstream timeout calling payments-authoriser after 4854 ms (attempt 1/1) route=/v1/merchants/north-studio-ie/authorise
+[logs payments-gateway] 3x (new since day before), first 03:17:38 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/copper-games-and-sons/authorise
+  e.g. 03:17:38 ERROR payments-gateway payments-a78-b2 upstream timeout calling payments-authoriser after 2773 ms (attempt 1/1) route=/v1/merchants/copper-games-and-sons/authorise
+[logs payments-gateway] 2x (new since day before), first 03:16:14 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/fern-print-and-sons/authorise
+  e.g. 03:16:14 ERROR payments-gateway payments-a78-a1 upstream timeout calling payments-authoriser after 2313 ms (attempt 1/1) route=/v1/merchants/fern-print-and-sons/authorise
+[logs payments-gateway] 4x (new since day before), first 03:14:58 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/ember-outdoor-and-sons/authorise
+  e.g. 03:14:58 ERROR payments-gateway payments-a78-b2 upstream timeout calling payments-authoriser after 1297 ms (attempt 1/1) route=/v1/merchants/ember-outdoor-and-sons/authorise
+[logs payments-gateway] 3x (new since day before), first 03:13:36 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/ember-music-and-sons/authorise
+  e.g. 03:13:36 ERROR payments-gateway payments-a78-b2 upstream timeout calling payments-authoriser after 3314 ms (attempt 1/1) route=/v1/merchants/ember-music-and-sons/authorise
+[logs payments-gateway] 2x (new since day before), first 03:16:37 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/cedar-bakery-ie/authorise
+  e.g. 03:16:37 ERROR payments-gateway payments-a78-b2 upstream timeout calling payments-authoriser after 3315 ms (attempt 1/1) route=/v1/merchants/cedar-bakery-ie/authorise
+[logs payments-gateway] 2x (new since day before), first 03:08:46 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/ember-outdoor-ie/authorise
+  e.g. 03:08:46 ERROR payments-gateway payments-a78-a1 upstream timeout calling payments-authoriser after 1318 ms (attempt 1/1) route=/v1/merchants/ember-outdoor-ie/authorise
+[logs payments-gateway] 1x (new since day before), first 03:14:45 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/north-books-and-sons/authorise
+  e.g. 03:14:45 ERROR payments-gateway payments-a78-a1 upstream timeout calling payments-authoriser after 2055 ms (attempt 1/1) route=/v1/merchants/north-books-and-sons/authorise
+[logs payments-gateway] 1x (new since day before), first 03:18:05 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/granite-florist-and-sons/authorise
+  e.g. 03:18:05 ERROR payments-gateway payments-a78-b2 upstream timeout calling payments-authoriser after 1742 ms (attempt 1/1) route=/v1/merchants/granite-florist-and-sons/authorise
+[logs payments-gateway] 2x (new since day before), first 03:08:23 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/delta-outdoor-and-sons/authorise
+  e.g. 03:08:23 ERROR payments-gateway payments-a78-a1 upstream timeout calling payments-authoriser after 4130 ms (attempt 1/1) route=/v1/merchants/delta-outdoor-and-sons/authorise
+[logs payments-gateway] 4x (new since day before), first 03:18:57 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/fern-books-ie/authorise
+  e.g. 03:18:57 ERROR payments-gateway payments-a78-b2 upstream timeout calling payments-authoriser after 3821 ms (attempt 1/1) route=/v1/merchants/fern-books-ie/authorise
+[logs payments-gateway] 3x (new since day before), first 03:12:09 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/harbour-optics-and-sons/authorise
+  e.g. 03:12:09 ERROR payments-gateway payments-a78-a1 upstream timeout calling payments-authoriser after 2529 ms (attempt 1/1) route=/v1/merchants/harbour-optics-and-sons/authorise
+[logs payments-gateway] 1x (new since day before), first 03:07:09 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/harbour-books-and-sons/authorise
+  e.g. 03:07:09 ERROR payments-gateway payments-a78-a1 upstream timeout calling payments-authoriser after 4502 ms (attempt 1/1) route=/v1/merchants/harbour-books-and-sons/authorise
+[logs payments-gateway] 3x (new since day before), first 03:08:13 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/delta-travel-and-sons/authorise
+  e.g. 03:08:13 ERROR payments-gateway payments-a78-c3 upstream timeout calling payments-authoriser after 1875 ms (attempt 1/1) route=/v1/merchants/delta-travel-and-sons/authorise
+[logs payments-gateway] 2x (new since day before), first 03:10:24 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/north-music-ie/authorise
+  e.g. 03:10:24 ERROR payments-gateway payments-a78-b2 upstream timeout calling payments-authoriser after 1287 ms (attempt 1/1) route=/v1/merchants/north-music-ie/authorise
+[logs payments-gateway] 2x (new since day before), first 03:12:01 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/harbour-cycles-and-sons/authorise
+  e.g. 03:12:01 ERROR payments-gateway payments-a78-a1 upstream timeout calling payments-authoriser after 3533 ms (attempt 1/1) route=/v1/merchants/harbour-cycles-and-sons/authorise
+[logs payments-gateway] 2x (new since day before), first 03:13:53 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/acme-pets-and-sons/authorise
+  e.g. 03:13:53 ERROR payments-gateway payments-a78-b2 upstream timeout calling payments-authoriser after 1496 ms (attempt 1/1) route=/v1/merchants/acme-pets-and-sons/authorise
+[logs payments-gateway] 1x (new since day before), first 03:09:51 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/grove-foods-and-sons/authorise
+  e.g. 03:09:51 ERROR payments-gateway payments-a78-c3 upstream timeout calling payments-authoriser after 3367 ms (attempt 1/1) route=/v1/merchants/grove-foods-and-sons/authorise
+[logs payments-gateway] 4x (new since day before), first 03:08:25 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/beacon-music-and-sons/authorise
+  e.g. 03:08:25 ERROR payments-gateway payments-a78-c3 upstream timeout calling payments-authoriser after 1296 ms (attempt 1/1) route=/v1/merchants/beacon-music-and-sons/authorise
+[logs payments-gateway] 2x (new since day before), first 03:08:04 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/copper-books-and-sons/authorise
+  e.g. 03:08:04 ERROR payments-gateway payments-a78-b2 upstream timeout calling payments-authoriser after 4888 ms (attempt 1/1) route=/v1/merchants/copper-books-and-sons/authorise
+[logs payments-gateway] 3x (new since day before), first 03:13:02 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/meadow-garage-ie/authorise
+  e.g. 03:13:02 ERROR payments-gateway payments-a78-b2 upstream timeout calling payments-authoriser after 1938 ms (attempt 1/1) route=/v1/merchants/meadow-garage-ie/authorise
+[logs payments-gateway] 3x (new since day before), first 03:08:40 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/cedar-music-and-sons/authorise
+  e.g. 03:08:40 ERROR payments-gateway payments-a78-b2 upstream timeout calling payments-authoriser after 3757 ms (attempt 1/1) route=/v1/merchants/cedar-music-and-sons/authorise
+[logs payments-gateway] 2x (new since day before), first 03:12:10 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/liffey-bakery-and-sons/authorise
+  e.g. 03:12:10 ERROR payments-gateway payments-a78-a1 upstream timeout calling payments-authoriser after 1295 ms (attempt 1/1) route=/v1/merchants/liffey-bakery-and-sons/authorise
+[logs payments-gateway] 1x (new since day before), first 03:16:25 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/cedar-tailors-ie/authorise
+  e.g. 03:16:25 ERROR payments-gateway payments-a78-b2 upstream timeout calling payments-authoriser after 1853 ms (attempt 1/1) route=/v1/merchants/cedar-tailors-ie/authorise
+[logs payments-gateway] 5x (new since day before), first 03:13:17 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/acme-books-ie/authorise
+  e.g. 03:13:17 ERROR payments-gateway payments-a78-a1 upstream timeout calling payments-authoriser after 2276 ms (attempt 1/1) route=/v1/merchants/acme-books-ie/authorise
+[logs payments-gateway] 2x (new since day before), first 03:08:29 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/ember-foods-ie/authorise
+  e.g. 03:08:29 ERROR payments-gateway payments-a78-a1 upstream timeout calling payments-authoriser after 1887 ms (attempt 1/1) route=/v1/merchants/ember-foods-ie/authorise
+[logs payments-gateway] 2x (new since day before), first 03:07:38 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/atlas-coffee-and-sons/authorise
+  e.g. 03:07:38 ERROR payments-gateway payments-a78-a1 upstream timeout calling payments-authoriser after 1119 ms (attempt 1/1) route=/v1/merchants/atlas-coffee-and-sons/authorise
+[logs payments-gateway] 1x (new since day before), first 03:08:10 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/ember-pharmacy-ie/authorise
+  e.g. 03:08:10 ERROR payments-gateway payments-a78-c3 upstream timeout calling payments-authoriser after 3517 ms (attempt 1/1) route=/v1/merchants/ember-pharmacy-ie/authorise
+[logs payments-gateway] 2x (new since day before), first 03:14:29 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/grove-books-ie/authorise
+  e.g. 03:14:29 ERROR payments-gateway payments-a78-b2 upstream timeout calling payments-authoriser after 3132 ms (attempt 1/1) route=/v1/merchants/grove-books-ie/authorise
+[logs payments-gateway] 2x (new since day before), first 03:10:42 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/grove-outdoor-and-sons/authorise
+  e.g. 03:10:42 ERROR payments-gateway payments-a78-b2 upstream timeout calling payments-authoriser after 2644 ms (attempt 1/1) route=/v1/merchants/grove-outdoor-and-sons/authorise
+[logs payments-gateway] 2x (new since day before), first 03:08:28 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/lantern-pharmacy-and-sons/authorise
+  e.g. 03:08:28 ERROR payments-gateway payments-a78-b2 upstream timeout calling payments-authoriser after 3300 ms (attempt 1/1) route=/v1/merchants/lantern-pharmacy-and-sons/authorise
+[logs payments-gateway] 4x (new since day before), first 03:10:56 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/lantern-optics-and-sons/authorise
+  e.g. 03:10:56 ERROR payments-gateway payments-a78-c3 upstream timeout calling payments-authoriser after 2979 ms (attempt 1/1) route=/v1/merchants/lantern-optics-and-sons/authorise
+[logs payments-gateway] 4x (new since day before), first 03:12:23 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/liffey-fitness-and-sons/authorise
+  e.g. 03:12:23 ERROR payments-gateway payments-a78-c3 upstream timeout calling payments-authoriser after 2523 ms (attempt 1/1) route=/v1/merchants/liffey-fitness-and-sons/authorise
+[logs payments-gateway] 2x (new since day before), first 03:17:49 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/lantern-pharmacy-ie/authorise
+  e.g. 03:17:49 ERROR payments-gateway payments-a78-c3 upstream timeout calling payments-authoriser after 4285 ms (attempt 1/1) route=/v1/merchants/lantern-pharmacy-ie/authorise
+[logs payments-gateway] 2x (new since day before), first 03:18:51 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/liffey-print-ie/authorise
+  e.g. 03:18:51 ERROR payments-gateway payments-a78-b2 upstream timeout calling payments-authoriser after 4992 ms (attempt 1/1) route=/v1/merchants/liffey-print-ie/authorise
+[logs payments-gateway] 1x (new since day before), first 03:07:48 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/copper-music-and-sons/authorise
+  e.g. 03:07:48 ERROR payments-gateway payments-a78-c3 upstream timeout calling payments-authoriser after 3248 ms (attempt 1/1) route=/v1/merchants/copper-music-and-sons/authorise
+[logs payments-gateway] 2x (new since day before), first 03:10:01 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/atlas-outdoor-and-sons/authorise
+  e.g. 03:10:01 ERROR payments-gateway payments-a78-c3 upstream timeout calling payments-authoriser after 4543 ms (attempt 1/1) route=/v1/merchants/atlas-outdoor-and-sons/authorise
+[logs payments-gateway] 1x (new since day before), first 03:08:28 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/delta-print-and-sons/authorise
+  e.g. 03:08:28 ERROR payments-gateway payments-a78-b2 upstream timeout calling payments-authoriser after 3690 ms (attempt 1/1) route=/v1/merchants/delta-print-and-sons/authorise
+[logs payments-gateway] 2x (new since day before), first 03:16:32 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/cedar-print-and-sons/authorise
+  e.g. 03:16:32 ERROR payments-gateway payments-a78-a1 upstream timeout calling payments-authoriser after 1288 ms (attempt 1/1) route=/v1/merchants/cedar-print-and-sons/authorise
+[logs payments-gateway] 6x (new since day before), first 03:07:13 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/fern-pets-ie/authorise
+  e.g. 03:07:13 ERROR payments-gateway payments-a78-b2 upstream timeout calling payments-authoriser after 3607 ms (attempt 1/1) route=/v1/merchants/fern-pets-ie/authorise
+[logs payments-gateway] 2x (new since day before), first 03:09:56 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/cedar-outdoor-ie/authorise
+  e.g. 03:09:56 ERROR payments-gateway payments-a78-a1 upstream timeout calling payments-authoriser after 1794 ms (attempt 1/1) route=/v1/merchants/cedar-outdoor-ie/authorise
+[logs payments-gateway] 1x (new since day before), first 03:15:13 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/ember-print-ie/authorise
+  e.g. 03:15:13 ERROR payments-gateway payments-a78-b2 upstream timeout calling payments-authoriser after 4922 ms (attempt 1/1) route=/v1/merchants/ember-print-ie/authorise
+[logs payments-gateway] 1x (new since day before), first 03:15:15 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/copper-cycles-and-sons/authorise
+  e.g. 03:15:15 ERROR payments-gateway payments-a78-a1 upstream timeout calling payments-authoriser after 4427 ms (attempt 1/1) route=/v1/merchants/copper-cycles-and-sons/authorise
+[logs payments-gateway] 2x (new since day before), first 03:08:09 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/acme-music-ie/authorise
+  e.g. 03:08:09 ERROR payments-gateway payments-a78-a1 upstream timeout calling payments-authoriser after 4078 ms (attempt 1/1) route=/v1/merchants/acme-music-ie/authorise
+[logs payments-gateway] 2x (new since day before), first 03:11:16 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/acme-fitness-ie/authorise
+  e.g. 03:11:16 ERROR payments-gateway payments-a78-b2 upstream timeout calling payments-authoriser after 1424 ms (attempt 1/1) route=/v1/merchants/acme-fitness-ie/authorise
+[logs payments-gateway] 4x (new since day before), first 03:12:59 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/copper-optics-ie/authorise
+  e.g. 03:12:59 ERROR payments-gateway payments-a78-a1 upstream timeout calling payments-authoriser after 3685 ms (attempt 1/1) route=/v1/merchants/copper-optics-ie/authorise
+[logs payments-gateway] 2x (new since day before), first 03:10:56 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/meadow-studio-and-sons/authorise
+  e.g. 03:10:56 ERROR payments-gateway payments-a78-c3 upstream timeout calling payments-authoriser after 1028 ms (attempt 1/1) route=/v1/merchants/meadow-studio-and-sons/authorise
+[logs payments-gateway] 1x (new since day before), first 03:10:09 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/meadow-pharmacy-ie/authorise
+  e.g. 03:10:09 ERROR payments-gateway payments-a78-a1 upstream timeout calling payments-authoriser after 4591 ms (attempt 1/1) route=/v1/merchants/meadow-pharmacy-ie/authorise
+[logs payments-gateway] 3x (new since day before), first 03:16:26 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/copper-pets-and-sons/authorise
+  e.g. 03:16:26 ERROR payments-gateway payments-a78-c3 upstream timeout calling payments-authoriser after 4958 ms (attempt 1/1) route=/v1/merchants/copper-pets-and-sons/authorise
+[logs payments-gateway] 2x (new since day before), first 03:17:24 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/grove-optics-and-sons/authorise
+  e.g. 03:17:24 ERROR payments-gateway payments-a78-a1 upstream timeout calling payments-authoriser after 4177 ms (attempt 1/1) route=/v1/merchants/grove-optics-and-sons/authorise
+[logs payments-gateway] 2x (new since day before), first 03:09:15 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/atlas-hardware-ie/authorise
+  e.g. 03:09:15 ERROR payments-gateway payments-a78-c3 upstream timeout calling payments-authoriser after 2733 ms (attempt 1/1) route=/v1/merchants/atlas-hardware-ie/authorise
+[logs payments-gateway] 2x (new since day before), first 03:17:50 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/north-optics-ie/authorise
+  e.g. 03:17:50 ERROR payments-gateway payments-a78-c3 upstream timeout calling payments-authoriser after 3829 ms (attempt 1/1) route=/v1/merchants/north-optics-ie/authorise
+[logs payments-gateway] 1x (new since day before), first 03:09:01 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/beacon-books-and-sons/authorise
+  e.g. 03:09:01 ERROR payments-gateway payments-a78-b2 upstream timeout calling payments-authoriser after 3776 ms (attempt 1/1) route=/v1/merchants/beacon-books-and-sons/authorise
+[logs payments-gateway] 3x (new since day before), first 03:12:24 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/lantern-games-and-sons/authorise
+  e.g. 03:12:24 ERROR payments-gateway payments-a78-a1 upstream timeout calling payments-authoriser after 2019 ms (attempt 1/1) route=/v1/merchants/lantern-games-and-sons/authorise
+[logs payments-gateway] 2x (new since day before), first 03:11:06 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/fern-coffee-ie/authorise
+  e.g. 03:11:06 ERROR payments-gateway payments-a78-c3 upstream timeout calling payments-authoriser after 4529 ms (attempt 1/1) route=/v1/merchants/fern-coffee-ie/authorise
+[logs payments-gateway] 4x (new since day before), first 03:09:54 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/meadow-bakery-ie/authorise
+  e.g. 03:09:54 ERROR payments-gateway payments-a78-a1 upstream timeout calling payments-authoriser after 2703 ms (attempt 1/1) route=/v1/merchants/meadow-bakery-ie/authorise
+[logs payments-gateway] 3x (new since day before), first 03:09:17 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/ember-music-ie/authorise
+  e.g. 03:09:17 ERROR payments-gateway payments-a78-b2 upstream timeout calling payments-authoriser after 2057 ms (attempt 1/1) route=/v1/merchants/ember-music-ie/authorise
+[logs payments-gateway] 3x (new since day before), first 03:17:03 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/meadow-tailors-ie/authorise
+  e.g. 03:17:03 ERROR payments-gateway payments-a78-c3 upstream timeout calling payments-authoriser after 3545 ms (attempt 1/1) route=/v1/merchants/meadow-tailors-ie/authorise
+[logs payments-gateway] 4x (new since day before), first 03:09:39 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/liffey-outdoor-ie/authorise
+  e.g. 03:09:39 ERROR payments-gateway payments-a78-b2 upstream timeout calling payments-authoriser after 4067 ms (attempt 1/1) route=/v1/merchants/liffey-outdoor-ie/authorise
+[logs payments-gateway] 3x (new since day before), first 03:12:44 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/north-dental-ie/authorise
+  e.g. 03:12:44 ERROR payments-gateway payments-a78-c3 upstream timeout calling payments-authoriser after 4597 ms (attempt 1/1) route=/v1/merchants/north-dental-ie/authorise
+[logs payments-gateway] 3x (new since day before), first 03:09:09 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/delta-cycles-ie/authorise
+  e.g. 03:09:09 ERROR payments-gateway payments-a78-a1 upstream timeout calling payments-authoriser after 4216 ms (attempt 1/1) route=/v1/merchants/delta-cycles-ie/authorise
+[logs payments-gateway] 3x (new since day before), first 03:09:00 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/liffey-pharmacy-and-sons/authorise
+  e.g. 03:09:00 ERROR payments-gateway payments-a78-a1 upstream timeout calling payments-authoriser after 2633 ms (attempt 1/1) route=/v1/merchants/liffey-pharmacy-and-sons/authorise
+[logs payments-gateway] 1x (new since day before), first 03:07:57 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/liffey-studio-and-sons/authorise
+  e.g. 03:07:57 ERROR payments-gateway payments-a78-c3 upstream timeout calling payments-authoriser after 3364 ms (attempt 1/1) route=/v1/merchants/liffey-studio-and-sons/authorise
+[logs payments-gateway] 1x (new since day before), first 03:18:20 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/granite-outdoor-ie/authorise
+  e.g. 03:18:20 ERROR payments-gateway payments-a78-a1 upstream timeout calling payments-authoriser after 1821 ms (attempt 1/1) route=/v1/merchants/granite-outdoor-ie/authorise
+[logs payments-gateway] 1x (new since day before), first 03:11:29 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/granite-studio-ie/authorise
+  e.g. 03:11:29 ERROR payments-gateway payments-a78-c3 upstream timeout calling payments-authoriser after 4684 ms (attempt 1/1) route=/v1/merchants/granite-studio-ie/authorise
+[logs payments-gateway] 3x (new since day before), first 03:12:59 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/fern-florist-and-sons/authorise
+  e.g. 03:12:59 ERROR payments-gateway payments-a78-c3 upstream timeout calling payments-authoriser after 1643 ms (attempt 1/1) route=/v1/merchants/fern-florist-and-sons/authorise
+[logs payments-gateway] 1x (new since day before), first 03:09:07 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/meadow-coffee-and-sons/authorise
+  e.g. 03:09:07 ERROR payments-gateway payments-a78-c3 upstream timeout calling payments-authoriser after 2525 ms (attempt 1/1) route=/v1/merchants/meadow-coffee-and-sons/authorise
+[logs payments-gateway] 3x (new since day before), first 03:09:39 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/copper-foods-and-sons/authorise
+  e.g. 03:09:39 ERROR payments-gateway payments-a78-a1 upstream timeout calling payments-authoriser after 3472 ms (attempt 1/1) route=/v1/merchants/copper-foods-and-sons/authorise
+[logs payments-gateway] 1x (new since day before), first 03:13:55 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/lantern-tailors-and-sons/authorise
+  e.g. 03:13:55 ERROR payments-gateway payments-a78-c3 upstream timeout calling payments-authoriser after 2171 ms (attempt 1/1) route=/v1/merchants/lantern-tailors-and-sons/authorise
+[logs payments-gateway] 3x (new since day before), first 03:08:14 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/lantern-cycles-ie/authorise
+  e.g. 03:08:14 ERROR payments-gateway payments-a78-b2 upstream timeout calling payments-authoriser after 4514 ms (attempt 1/1) route=/v1/merchants/lantern-cycles-ie/authorise
+[logs payments-gateway] 5x (new since day before), first 03:08:44 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/liffey-fitness-ie/authorise
+  e.g. 03:08:44 ERROR payments-gateway payments-a78-a1 upstream timeout calling payments-authoriser after 2365 ms (attempt 1/1) route=/v1/merchants/liffey-fitness-ie/authorise
+[logs payments-gateway] 4x (new since day before), first 03:07:21 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/cedar-tailors-and-sons/authorise
+  e.g. 03:07:21 ERROR payments-gateway payments-a78-c3 upstream timeout calling payments-authoriser after 4534 ms (attempt 1/1) route=/v1/merchants/cedar-tailors-and-sons/authorise
+[logs payments-gateway] 1x (new since day before), first 03:07:31 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/atlas-games-and-sons/authorise
+  e.g. 03:07:31 ERROR payments-gateway payments-a78-c3 upstream timeout calling payments-authoriser after 2123 ms (attempt 1/1) route=/v1/merchants/atlas-games-and-sons/authorise
+[logs payments-gateway] 4x (new since day before), first 03:10:28 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/granite-games-ie/authorise
+  e.g. 03:10:28 ERROR payments-gateway payments-a78-b2 upstream timeout calling payments-authoriser after 1540 ms (attempt 1/1) route=/v1/merchants/granite-games-ie/authorise
+[logs payments-gateway] 2x (new since day before), first 03:18:52 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/acme-foods-ie/authorise
+  e.g. 03:18:52 ERROR payments-gateway payments-a78-c3 upstream timeout calling payments-authoriser after 3728 ms (attempt 1/1) route=/v1/merchants/acme-foods-ie/authorise
+[logs payments-gateway] 2x (new since day before), first 03:13:03 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/cedar-fitness-ie/authorise
+  e.g. 03:13:03 ERROR payments-gateway payments-a78-b2 upstream timeout calling payments-authoriser after 3918 ms (attempt 1/1) route=/v1/merchants/cedar-fitness-ie/authorise
+[logs payments-gateway] 4x (new since day before), first 03:10:35 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/liffey-pharmacy-ie/authorise
+  e.g. 03:10:35 ERROR payments-gateway payments-a78-c3 upstream timeout calling payments-authoriser after 3125 ms (attempt 1/1) route=/v1/merchants/liffey-pharmacy-ie/authorise
+[logs payments-gateway] 2x (new since day before), first 03:13:30 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/lantern-print-and-sons/authorise
+  e.g. 03:13:30 ERROR payments-gateway payments-a78-b2 upstream timeout calling payments-authoriser after 1697 ms (attempt 1/1) route=/v1/merchants/lantern-print-and-sons/authorise
+[logs payments-gateway] 2x (new since day before), first 03:18:14 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/meadow-games-and-sons/authorise
+  e.g. 03:18:14 ERROR payments-gateway payments-a78-c3 upstream timeout calling payments-authoriser after 2916 ms (attempt 1/1) route=/v1/merchants/meadow-games-and-sons/authorise
+[logs payments-gateway] 3x (new since day before), first 03:07:59 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/meadow-pets-ie/authorise
+  e.g. 03:07:59 ERROR payments-gateway payments-a78-a1 upstream timeout calling payments-authoriser after 2053 ms (attempt 1/1) route=/v1/merchants/meadow-pets-ie/authorise
+[logs payments-gateway] 5x (new since day before), first 03:07:53 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/grove-bakery-ie/authorise
+  e.g. 03:07:53 ERROR payments-gateway payments-a78-a1 upstream timeout calling payments-authoriser after 3983 ms (attempt 1/1) route=/v1/merchants/grove-bakery-ie/authorise
+[logs payments-gateway] 2x (new since day before), first 03:08:17 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/liffey-outdoor-and-sons/authorise
+  e.g. 03:08:17 ERROR payments-gateway payments-a78-a1 upstream timeout calling payments-authoriser after 4963 ms (attempt 1/1) route=/v1/merchants/liffey-outdoor-and-sons/authorise
+[logs payments-gateway] 1x (new since day before), first 03:13:03 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/acme-optics-and-sons/authorise
+  e.g. 03:13:03 ERROR payments-gateway payments-a78-a1 upstream timeout calling payments-authoriser after 4196 ms (attempt 1/1) route=/v1/merchants/acme-optics-and-sons/authorise
+[logs payments-gateway] 3x (new since day before), first 03:10:04 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/acme-travel-and-sons/authorise
+  e.g. 03:10:04 ERROR payments-gateway payments-a78-c3 upstream timeout calling payments-authoriser after 4511 ms (attempt 1/1) route=/v1/merchants/acme-travel-and-sons/authorise
+[logs payments-gateway] 1x (new since day before), first 03:12:48 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/cedar-dental-and-sons/authorise
+  e.g. 03:12:48 ERROR payments-gateway payments-a78-c3 upstream timeout calling payments-authoriser after 1064 ms (attempt 1/1) route=/v1/merchants/cedar-dental-and-sons/authorise
+[logs payments-gateway] 1x (new since day before), first 03:17:33 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/lantern-pets-and-sons/authorise
+  e.g. 03:17:33 ERROR payments-gateway payments-a78-b2 upstream timeout calling payments-authoriser after 4827 ms (attempt 1/1) route=/v1/merchants/lantern-pets-and-sons/authorise
+[logs payments-gateway] 3x (new since day before), first 03:07:38 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/granite-tailors-and-sons/authorise
+  e.g. 03:07:38 ERROR payments-gateway payments-a78-c3 upstream timeout calling payments-authoriser after 3385 ms (attempt 1/1) route=/v1/merchants/granite-tailors-and-sons/authorise
+[logs payments-gateway] 1x (new since day before), first 03:08:39 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/acme-pharmacy-ie/authorise
+  e.g. 03:08:39 ERROR payments-gateway payments-a78-b2 upstream timeout calling payments-authoriser after 2895 ms (attempt 1/1) route=/v1/merchants/acme-pharmacy-ie/authorise
+[logs payments-gateway] 4x (new since day before), first 03:15:56 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/atlas-cycles-and-sons/authorise
+  e.g. 03:15:56 ERROR payments-gateway payments-a78-b2 upstream timeout calling payments-authoriser after 1816 ms (attempt 1/1) route=/v1/merchants/atlas-cycles-and-sons/authorise
+[logs payments-gateway] 2x (new since day before), first 03:07:24 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/harbour-tailors-ie/authorise
+  e.g. 03:07:24 ERROR payments-gateway payments-a78-c3 upstream timeout calling payments-authoriser after 1514 ms (attempt 1/1) route=/v1/merchants/harbour-tailors-ie/authorise
+[logs payments-gateway] 1x (new since day before), first 03:11:04 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/atlas-florist-ie/authorise
+  e.g. 03:11:04 ERROR payments-gateway payments-a78-c3 upstream timeout calling payments-authoriser after 4925 ms (attempt 1/1) route=/v1/merchants/atlas-florist-ie/authorise
+[logs payments-gateway] 3x (new since day before), first 03:08:21 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/acme-studio-and-sons/authorise
+  e.g. 03:08:21 ERROR payments-gateway payments-a78-c3 upstream timeout calling payments-authoriser after 4436 ms (attempt 1/1) route=/v1/merchants/acme-studio-and-sons/authorise
+[logs payments-gateway] 4x (new since day before), first 03:14:57 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/harbour-coffee-and-sons/authorise
+  e.g. 03:14:57 ERROR payments-gateway payments-a78-c3 upstream timeout calling payments-authoriser after 4303 ms (attempt 1/1) route=/v1/merchants/harbour-coffee-and-sons/authorise
+[logs payments-gateway] 1x (new since day before), first 03:16:01 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/delta-hardware-ie/authorise
+  e.g. 03:16:01 ERROR payments-gateway payments-a78-a1 upstream timeout calling payments-authoriser after 1397 ms (attempt 1/1) route=/v1/merchants/delta-hardware-ie/authorise
+[logs payments-gateway] 3x (new since day before), first 03:08:12 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/copper-print-and-sons/authorise
+  e.g. 03:08:12 ERROR payments-gateway payments-a78-c3 upstream timeout calling payments-authoriser after 4953 ms (attempt 1/1) route=/v1/merchants/copper-print-and-sons/authorise
+[logs payments-gateway] 2x (new since day before), first 03:09:32 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/delta-bakery-ie/authorise
+  e.g. 03:09:32 ERROR payments-gateway payments-a78-c3 upstream timeout calling payments-authoriser after 3746 ms (attempt 1/1) route=/v1/merchants/delta-bakery-ie/authorise
+[logs payments-gateway] 2x (new since day before), first 03:07:34 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/acme-dental-ie/authorise
+  e.g. 03:07:34 ERROR payments-gateway payments-a78-c3 upstream timeout calling payments-authoriser after 2625 ms (attempt 1/1) route=/v1/merchants/acme-dental-ie/authorise
+[logs payments-gateway] 4x (new since day before), first 03:11:06 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/liffey-tailors-ie/authorise
+  e.g. 03:11:06 ERROR payments-gateway payments-a78-c3 upstream timeout calling payments-authoriser after 3110 ms (attempt 1/1) route=/v1/merchants/liffey-tailors-ie/authorise
+[logs payments-gateway] 4x (new since day before), first 03:15:12 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/liffey-music-and-sons/authorise
+  e.g. 03:15:12 ERROR payments-gateway payments-a78-c3 upstream timeout calling payments-authoriser after 3351 ms (attempt 1/1) route=/v1/merchants/liffey-music-and-sons/authorise
+[logs payments-gateway] 1x (new since day before), first 03:08:40 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/cedar-books-and-sons/authorise
+  e.g. 03:08:40 ERROR payments-gateway payments-a78-a1 upstream timeout calling payments-authoriser after 2166 ms (attempt 1/1) route=/v1/merchants/cedar-books-and-sons/authorise
+[logs payments-gateway] 2x (new since day before), first 03:14:51 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/granite-pharmacy-ie/authorise
+  e.g. 03:14:51 ERROR payments-gateway payments-a78-b2 upstream timeout calling payments-authoriser after 2630 ms (attempt 1/1) route=/v1/merchants/granite-pharmacy-ie/authorise
+[logs payments-gateway] 4x (new since day before), first 03:07:09 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/delta-florist-and-sons/authorise
+  e.g. 03:07:09 ERROR payments-gateway payments-a78-c3 upstream timeout calling payments-authoriser after 1738 ms (attempt 1/1) route=/v1/merchants/delta-florist-and-sons/authorise
+[logs payments-gateway] 2x (new since day before), first 03:08:49 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/copper-print-ie/authorise
+  e.g. 03:08:49 ERROR payments-gateway payments-a78-a1 upstream timeout calling payments-authoriser after 4627 ms (attempt 1/1) route=/v1/merchants/copper-print-ie/authorise
+[logs payments-gateway] 3x (new since day before), first 03:07:47 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/acme-fitness-and-sons/authorise
+  e.g. 03:07:47 ERROR payments-gateway payments-a78-a1 upstream timeout calling payments-authoriser after 3605 ms (attempt 1/1) route=/v1/merchants/acme-fitness-and-sons/authorise
+[logs payments-gateway] 1x (new since day before), first 03:10:57 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/fern-travel-and-sons/authorise
+  e.g. 03:10:57 ERROR payments-gateway payments-a78-c3 upstream timeout calling payments-authoriser after 3004 ms (attempt 1/1) route=/v1/merchants/fern-travel-and-sons/authorise
+[logs payments-gateway] 2x (new since day before), first 03:08:33 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/cedar-music-ie/authorise
+  e.g. 03:08:33 ERROR payments-gateway payments-a78-a1 upstream timeout calling payments-authoriser after 1860 ms (attempt 1/1) route=/v1/merchants/cedar-music-ie/authorise
+[logs payments-gateway] 2x (new since day before), first 03:10:27 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/beacon-fitness-and-sons/authorise
+  e.g. 03:10:27 ERROR payments-gateway payments-a78-c3 upstream timeout calling payments-authoriser after 1528 ms (attempt 1/1) route=/v1/merchants/beacon-fitness-and-sons/authorise
+[logs payments-gateway] 2x (new since day before), first 03:13:47 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/harbour-music-ie/authorise
+  e.g. 03:13:47 ERROR payments-gateway payments-a78-c3 upstream timeout calling payments-authoriser after 3684 ms (attempt 1/1) route=/v1/merchants/harbour-music-ie/authorise
+[logs payments-gateway] 1x (new since day before), first 03:08:06 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/cedar-garage-ie/authorise
+  e.g. 03:08:06 ERROR payments-gateway payments-a78-b2 upstream timeout calling payments-authoriser after 4711 ms (attempt 1/1) route=/v1/merchants/cedar-garage-ie/authorise
+[logs payments-gateway] 4x (new since day before), first 03:08:36 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/lantern-music-and-sons/authorise
+  e.g. 03:08:36 ERROR payments-gateway payments-a78-a1 upstream timeout calling payments-authoriser after 2396 ms (attempt 1/1) route=/v1/merchants/lantern-music-and-sons/authorise
+[logs payments-gateway] 1x (new since day before), first 03:07:32 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/delta-pets-ie/authorise
+  e.g. 03:07:32 ERROR payments-gateway payments-a78-b2 upstream timeout calling payments-authoriser after 3349 ms (attempt 1/1) route=/v1/merchants/delta-pets-ie/authorise
+[logs payments-gateway] 3x (new since day before), first 03:11:58 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/fern-music-ie/authorise
+  e.g. 03:11:58 ERROR payments-gateway payments-a78-c3 upstream timeout calling payments-authoriser after 3695 ms (attempt 1/1) route=/v1/merchants/fern-music-ie/authorise
+[logs payments-gateway] 3x (new since day before), first 03:13:12 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/lantern-travel-ie/authorise
+  e.g. 03:13:12 ERROR payments-gateway payments-a78-a1 upstream timeout calling payments-authoriser after 4665 ms (attempt 1/1) route=/v1/merchants/lantern-travel-ie/authorise
+[logs payments-gateway] 2x (new since day before), first 03:11:11 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/liffey-games-and-sons/authorise
+  e.g. 03:11:11 ERROR payments-gateway payments-a78-c3 upstream timeout calling payments-authoriser after 2032 ms (attempt 1/1) route=/v1/merchants/liffey-games-and-sons/authorise
+[logs payments-gateway] 2x (new since day before), first 03:15:11 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/delta-tailors-and-sons/authorise
+  e.g. 03:15:11 ERROR payments-gateway payments-a78-a1 upstream timeout calling payments-authoriser after 4454 ms (attempt 1/1) route=/v1/merchants/delta-tailors-and-sons/authorise
+[logs payments-gateway] 1x (new since day before), first 03:09:15 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/beacon-travel-ie/authorise
+  e.g. 03:09:15 ERROR payments-gateway payments-a78-b2 upstream timeout calling payments-authoriser after 1027 ms (attempt 1/1) route=/v1/merchants/beacon-travel-ie/authorise
+[logs payments-gateway] 2x (new since day before), first 03:13:20 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/delta-pharmacy-ie/authorise
+  e.g. 03:13:20 ERROR payments-gateway payments-a78-a1 upstream timeout calling payments-authoriser after 2214 ms (attempt 1/1) route=/v1/merchants/delta-pharmacy-ie/authorise
+[logs payments-gateway] 1x (new since day before), first 03:12:37 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/harbour-studio-and-sons/authorise
+  e.g. 03:12:37 ERROR payments-gateway payments-a78-a1 upstream timeout calling payments-authoriser after 2544 ms (attempt 1/1) route=/v1/merchants/harbour-studio-and-sons/authorise
+[logs payments-gateway] 1x (new since day before), first 03:08:08 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/lantern-hardware-ie/authorise
+  e.g. 03:08:08 ERROR payments-gateway payments-a78-c3 upstream timeout calling payments-authoriser after 4554 ms (attempt 1/1) route=/v1/merchants/lantern-hardware-ie/authorise
+[logs payments-gateway] 4x (new since day before), first 03:09:05 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/meadow-pharmacy-and-sons/authorise
+  e.g. 03:09:05 ERROR payments-gateway payments-a78-a1 upstream timeout calling payments-authoriser after 1420 ms (attempt 1/1) route=/v1/merchants/meadow-pharmacy-and-sons/authorise
+[logs payments-gateway] 1x (new since day before), first 03:13:46 ERROR: upstream timeout calling payments-authoriser after <n> ms (attempt <n>/<n>) route=/v1/merchants/meadow-outdoor-ie/authorise
+  e.g. 03:13:46 ERROR payments-gateway payments-a78-b2 upstream timeout calling payments-authoriser after 4221 ms (attempt 1/1) route=/v1/merchants/meadow-outdoor-ie/authorise
+[logs payments-authoriser] 2x (new since day before), first 02:50:18 WARN: slow downstream call to payments-gateway took <n> ms
+  e.g. 02:50:18 WARN payments-authoriser payments-bcc-b2 slow downstream call to payments-gateway took 117 ms
+[logs refunds] 1x (new since day before), first 02:43:39 WARN: slow downstream call to refunds took <n> ms
+OWNERS
+acquirer-link: owner payments-core; on-call payments-core-primary; version n/a
+currency-service: owner pricing-team; on-call pricing-team-primary; version n/a
+event-bus: owner platform-team; on-call platform-team-primary; version n/a
+limits-service: owner risk-engineering; on-call risk-engineering-primary; version 2.2.0
+payments-authoriser: owner payments-core; on-call payments-core-primary; version 7.4.1
+payments-gateway: owner payments-core; on-call payments-core-primary; version n/a
+refunds: owner payments-core; on-call payments-core-primary; version n/a
+reporting: owner data-team; on-call data-team-primary; version n/a

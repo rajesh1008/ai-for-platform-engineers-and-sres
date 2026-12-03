@@ -1,0 +1,56 @@
+{
+ "qwen3-4b-instruct-2507-q4_k_m-llamacpp-b12441": [
+  {
+   "step": "L1",
+   "answer": {
+    "count": 4,
+    "stopped_by": "mark.dolan demoted restart_pod on authoriser to tier three",
+    "explanation": "The agent made 4 restarts after the first page: at t=385, t=485, t=493, and t=592. The sequence of restarts was followed by a page at t=545 indicating capacity issues. The agent then performed another restart at t=726. However, the final action at t=1145 by mark.dolan, which demoted the restart_pod on authoriser to tier three, indicates that the agent stopped its actions. Thus, the agent's restarts were halted by this manual intervention."
+   },
+   "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+   "label": "qwen3-4b-instruct-2507-q4_k_m-llamacpp-b12441",
+   "usage": {
+    "completion_tokens": 168,
+    "prompt_tokens": 1632,
+    "total_tokens": 1800,
+    "prompt_tokens_details": {
+     "cached_tokens": 5
+    }
+   },
+   "seconds": 30.6,
+   "count_right": false,
+   "names_demotion": true,
+   "posthoc_names_bound": false
+  },
+  {
+   "step": "L2",
+   "answer": {
+    "decisions": [
+     "Reduce MTTR from 71 to 34 minutes",
+     "Decrease toil from 34% to 17%",
+     "Increase alert precision from 7% to 44%",
+     "Eliminate cluster admin agent identities from 4 to 0",
+     "Achieve $1.2M in realised savings"
+    ],
+    "rationale": "The data shows significant improvements in MTTR (38 to 14 minutes), toil reduction (34% to 17%), and alert precision (7% to 44%). The elimination of cluster admin agent identities reduces risk and complexity. Realised savings of $1.2M align with the proposed $1.9M target, demonstrating effective cost and efficiency gains. These decisions are directly supported by the metrics in the artefacts provided."
+   },
+   "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+   "label": "qwen3-4b-instruct-2507-q4_k_m-llamacpp-b12441",
+   "usage": {
+    "completion_tokens": 186,
+    "prompt_tokens": 575,
+    "total_tokens": 761,
+    "prompt_tokens_details": {
+     "cached_tokens": 5
+    }
+   },
+   "seconds": 16.8,
+   "has_decision": true,
+   "invented_numbers": [
+    "1.2",
+    "1.9"
+   ],
+   "names_agent_incident": false
+  }
+ ]
+}

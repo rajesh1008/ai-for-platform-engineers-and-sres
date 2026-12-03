@@ -1,0 +1,1 @@
+{"content":[{"id":"t8","input":{"cluster":"kestrel-prod-eu1"},"name":"list_namespaces","type":"tool_use"}],"stop_reason":"tool_use","usage":{"input_tokens":0,"output_tokens":0}}

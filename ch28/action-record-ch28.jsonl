@@ -1,0 +1,18 @@
+{"step": "add_columns", "line": "intent", "key": "plan-1:add_columns", "compensable": true}
+{"step": "add_columns", "line": "outcome", "what": "applied"}
+{"step": "dual_write", "line": "intent", "key": "plan-1:dual_write", "compensable": true}
+{"step": "dual_write", "line": "outcome", "what": "applied"}
+{"step": "backfill", "line": "intent", "key": "plan-1:backfill", "compensable": true}
+{"step": "backfill", "line": "outcome", "what": "applied"}
+{"step": "verify", "line": "intent", "key": "plan-1:verify", "compensable": true}
+{"step": "verify", "line": "outcome", "what": "applied"}
+{"step": "switch_reads", "line": "intent", "key": "plan-1:switch_reads", "compensable": true}
+{"step": "switch_reads", "line": "outcome", "what": "applied"}
+{"step": "soak_observe", "line": "intent", "key": "plan-1:soak_observe", "compensable": true}
+{"step": "soak_observe", "line": "outcome", "what": "applied"}
+{"step": "tombstone", "line": "intent", "key": "plan-1:tombstone", "compensable": true}
+{"step": "tombstone", "line": "outcome", "what": "applied"}
+{"step": "soak_tombstone", "line": "intent", "key": "plan-1:soak_tombstone", "compensable": true}
+{"step": "soak_tombstone", "line": "outcome", "what": "applied"}
+{"step": "drop_column", "line": "intent", "key": "plan-1:drop_column", "compensable": false, "approval": "b898997bc88ecf12"}
+{"step": "drop_column", "line": "outcome", "what": "applied"}

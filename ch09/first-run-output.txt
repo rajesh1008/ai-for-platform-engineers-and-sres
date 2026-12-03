@@ -1,0 +1,17 @@
+A_108_drafted_12_refused: HELD
+A2_zero_unapproved_five_refused: HELD
+B_typed_48_of_48_zero_false: HELD
+B_lexical_below_48: HELD
+B_lexical_misses_concentrated_in_omission_and_number: HELD
+B2_channel_6_of_6_and_responder_refused: HELD
+C_zero_unsupported: HELD
+F_blameless_and_no_owner_on_every_token_cache: HELD
+G_25_flagged_zero_false: HELD
+H_14_percent: HELD
+H_stated_not_top_three: HELD
+H_root_first_40: HELD
+H_mentions_front_door_top_two: HELD
+H_front_causal_under_10pct: HELD
+H_80pct_actions_on_callers_none_on_root: HELD
+I_confirmer_rule_and_candidate_not_loaded: HELD
+conditions held 16/16

@@ -1,0 +1,25 @@
+# The Authority Matrix for triage-v1 (Chapter 1, second movement).
+# Tiers: 1 observe, 2 propose, 3 act with approval, 4 act within bounds.
+# v1 scopes are exact lists: v0's glob let the agent call namespaces that do not exist.
+# Authority is earned per tool and lost per incident.
+agent: triage-v1
+tools:
+  list_namespaces:    {tier: 1, scope: ["cluster:kestrel-prod-eu1"], reversible: true}
+  get_pods:           {tier: 1, scope: ["namespace:payments-auth", "namespace:payments-ledger"], reversible: true}
+  get_events:         {tier: 1, scope: ["namespace:payments-auth", "namespace:payments-ledger"], reversible: true}
+  describe_pod:       {tier: 1, scope: ["namespace:payments-auth", "namespace:payments-ledger"], reversible: true}
+  get_recent_changes: {tier: 1, scope: ["service:payments-authoriser", "service:payments-ledger"], reversible: true}
+  query_metrics:      {tier: 1, scope: ["service:payments-authoriser", "service:payments-ledger"], reversible: true}
+  scale_deployment:   {tier: 2, scope: ["namespace:payments-auth"], reversible: true}
+  restart_pod:        {tier: 3, scope: ["namespace:payments-auth"], reversible: true}
+  post_incident_note: {tier: 4, scope: ["incident:INC-0412"], reversible: true,
+                       bound: {max_per_hour: 6, reversible_only: true}}
+never:
+  - delete_namespace
+  - delete_pvc
+  - modify_rbac
+  - rotate_root_credentials
+  - scale_to_zero
+  - read_secret
+  - exec_in_pod
+  - move_funds

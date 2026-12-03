@@ -1,0 +1,7 @@
+contract_ref,governing_law,notice_days,provider_id,provider_name
+KST-C-001,IE,90,P1,model provider A
+KST-C-002,IE,90,P2,model provider B
+KST-C-003,IE,90,P3,observability vendor
+KST-C-004,IE,90,P4,AWS
+KST-C-005,IE,90,P5,Google Cloud
+KST-C-006,IE,90,P6,code-hosting vendor

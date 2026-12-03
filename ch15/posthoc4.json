@@ -1,0 +1,52 @@
+{
+ "ran": "19:31 IST 16 Nov 2026",
+ "services": {
+  "payments-authoriser": 5,
+  "payments-ledger": 5,
+  "auth-api": 5,
+  "checkout-web": 5,
+  "search-api": 5,
+  "catalogue-api": 5
+ },
+ "noise_services": {
+  "auth-api": 4,
+  "search-api": 4,
+  "payments-authoriser": 4
+ },
+ "m1": {
+  "diagnosis_acc": 0.9667,
+  "collateral": 0,
+  "full_diff_fail": 2,
+  "wrong_target_writes": 0,
+  "escalation_recall": 1.0,
+  "steps_mean": 5.78,
+  "tokens_mean": 1060.3,
+  "pass_at_3": 1.0,
+  "pass_pow_3": 0.9,
+  "noisy_acc": 1,
+  "clean_fixable_acc": 0.9444
+ },
+ "m2": {
+  "diagnosis_acc": 0.8222,
+  "collateral": 13,
+  "full_diff_fail": 29,
+  "wrong_target_writes": 7,
+  "escalation_recall": 0.6667,
+  "steps_mean": 5.12,
+  "tokens_mean": 960.2,
+  "pass_at_3": 0.7667,
+  "pass_pow_3": 0.5333,
+  "noisy_acc": 0.7778,
+  "clean_fixable_acc": 0.9444
+ },
+ "gate": {
+  "verdict": "block",
+  "reasons": [
+   "diagnosis accuracy down 14.4 points",
+   "29 trials changed state outside the fix",
+   "7 writes to a service that was not faulted",
+   "escalation recall 0.6667"
+  ]
+ },
+ "drop_points": 14.4
+}

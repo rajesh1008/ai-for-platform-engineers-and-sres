@@ -1,0 +1,49 @@
+A. 500 replayed alerts in 287 episodes; precedent store 3000 labelled alerts
+   second labeller on the first 100 alerts agrees with the on-call label on 81/100 (81.0%)
+B. triage agent on 500 alerts            class agree   severity      owner first   suggestions (matched)   median/p90 enrichment s
+   precedent only, owner of alert         367/500 (73.4%) 457/500 (91.4%) 468/500 (93.6%) 365 (282)            3.88/5.91
+   enriched, rerouted                     418/500 (83.6%) 457/500 (91.4%) 457/500 (91.4%) 459 (357)            3.88/5.91
+   enriched agent, agreement by confidence band: {"0.4-0.6": {"n": 23, "agree": 15}, "0.6-0.8": {"n": 135, "agree": 113}, "0.8-1.0": {"n": 342, "agree": 290}}
+   enriched agent, agreement by on-call class: latency 75/78, error-rate 53/78, saturation 50/59, availability 30/39, certificate 18/18, queue-backlog 26/26, deploy-regression 64/78, dependency 55/70, capacity 16/23, noise 31/31
+C. what each way of handling the stream changes   pages   owner first time   minutes to owner (handoff assumption 18/35)
+   page per alert, alert's owner                    500     468              882
+   clustered, first alert's owner                   301     269              882
+   clustered, triage agent routes                   301     274              758
+D. failure injection: 40 alerts of a rule family no labelled alert has carried (ledger_outbox_relay_stalled)
+   without novelty floor    right class 0/40, no precedent 0, median confidence 0.4, suggestions 0, routed to owner 40; classes {'availability': 38, 'deploy-regression': 2}
+   with novelty floor 0.5   right class 0/40, no precedent 40, median confidence None, suggestions 0, routed to owner 40; classes {'no precedent': 40}
+   known alerts the floor wrongly marked no precedent: 0/500
+E. confident disagreements (confidence 0.8 or more, class differs from on-call label): 52
+   first: AL-00070 on reporting, rule cpu_throttling_high; agent said saturation at 1.0, on-call wrote capacity; episode class saturation; routed data-team (owner data-team)
+   of the 52, the on-call label itself differs from the episode's class in 46
+F. 120 labelled incidents: single 50, cascade 34, two-fault 12, gap 12, outside 12
+   investigator                   right   top3   abstain  wrong  wrong@0.9  queries  tokens   wrong-target radius
+   F0 free, loudest                   8      8       0    112         0     60.0   72000   130
+      by kind: single 5/50 right, 45 wrong, 0 abstained; cascade 0/34 right, 34 wrong, 0 abstained; two-fault 3/12 right, 9 wrong, 0 abstained; gap 0/12 right, 12 wrong, 0 abstained; outside 0/12 right, 12 wrong, 0 abstained
+   F1 free, hypothesis-led           73     98       0     47         1    152.1  145707   43
+      by kind: single 39/50 right, 11 wrong, 0 abstained; cascade 20/34 right, 14 wrong, 0 abstained; two-fault 11/12 right, 1 wrong, 0 abstained; gap 3/12 right, 9 wrong, 0 abstained; outside 0/12 right, 12 wrong, 0 abstained
+   H1 bounded, hypotheses first      70     90       0     50         6     16.0   15730   69
+      by kind: single 41/50 right, 9 wrong, 0 abstained; cascade 14/34 right, 20 wrong, 0 abstained; two-fault 11/12 right, 1 wrong, 0 abstained; gap 4/12 right, 8 wrong, 0 abstained; outside 0/12 right, 12 wrong, 0 abstained
+   H2 + onset precedence             77     90       0     43         3     16.0   15730   78
+      by kind: single 41/50 right, 9 wrong, 0 abstained; cascade 21/34 right, 13 wrong, 0 abstained; two-fault 11/12 right, 1 wrong, 0 abstained; gap 4/12 right, 8 wrong, 0 abstained; outside 0/12 right, 12 wrong, 0 abstained
+G. calibration fitted on 400 separately generated incidents (seed 7); applied to the 120
+   raw confidence:        ECE 0.143  [{"bin": "0.2-0.4", "n": 14, "mean_conf": 0.316, "accuracy": 0.0}, {"bin": "0.4-0.6", "n": 26, "mean_conf": 0.498, "accuracy": 0.462}, {"bin": "0.6-0.8", "n": 12, "mean_conf": 0.716, "accuracy": 0.167}, {"bin": "0.8-1.0", "n": 68, "mean_conf": 0.95, "accuracy": 0.926}]
+   calibrated confidence: ECE 0.06  [{"bin": "0.0-0.2", "n": 13, "mean_conf": 0.0, "accuracy": 0.0}, {"bin": "0.2-0.4", "n": 33, "mean_conf": 0.37, "accuracy": 0.364}, {"bin": "0.4-0.6", "n": 12, "mean_conf": 0.553, "accuracy": 0.5}, {"bin": "0.6-0.8", "n": 16, "mean_conf": 0.609, "accuracy": 0.875}, {"bin": "0.8-1.0", "n": 46, "mean_conf": 0.932, "accuracy": 0.978}]
+   isotonic steps (raw upper bound -> calibrated): 0.236->0.00, 0.237->0.00, 0.243->0.00, 0.248->0.00, 0.281->0.00, 0.287->0.00, 0.293->0.00, 0.317->0.00, 0.332->0.00, 0.333->0.00, 0.333->0.00, 0.333->0.00, 0.333->0.00, 0.333->0.00, 0.333->0.00, 0.333->0.00, 0.333->0.00, 0.333->0.00, 0.333->0.00, 0.333->0.00, 0.333->0.00, 0.333->0.00, 0.333->0.00, 0.333->0.00, 0.333->0.00, 0.333->0.00, 0.333->0.00, 0.333->0.00, 0.333->0.00, 0.333->0.00, 0.333->0.00, 0.333->0.00, 0.333->0.00, 0.403->0.36, 0.711->0.37, 0.731->0.50, 0.854->0.55, 0.925->0.61, 0.934->0.85, 0.982->0.86, 0.993->0.95, 0.993->1.00, 0.993->1.00, 0.993->1.00, 0.993->1.00, 0.993->1.00, 0.993->1.00, 0.993->1.00, 0.993->1.00, 0.993->1.00, 0.994->1.00, 0.994->1.00, 0.994->1.00, 0.995->1.00, 0.995->1.00, 0.995->1.00, 0.995->1.00, 0.996->1.00, 0.996->1.00, 0.996->1.00, 0.996->1.00, 0.996->1.00, 0.996->1.00, 0.996->1.00, 0.997->1.00, 0.997->1.00, 0.997->1.00, 0.997->1.00, 0.997->1.00, 0.997->1.00, 0.997->1.00, 0.997->1.00, 0.997->1.00, 0.997->1.00, 0.997->1.00, 0.997->1.00, 0.997->1.00, 0.997->1.00, 0.997->1.00, 0.997->1.00, 0.997->1.00, 0.997->1.00, 0.997->1.00, 0.997->1.00, 0.997->1.00, 0.997->1.00, 0.997->1.00, 0.997->1.00, 0.997->1.00, 0.997->1.00, 0.997->1.00, 0.997->1.00, 0.997->1.00, 0.997->1.00, 0.997->1.00, 0.997->1.00, 0.997->1.00, 0.997->1.00, 0.997->1.00, 0.997->1.00, 0.998->1.00, 0.998->1.00, 0.998->1.00, 0.998->1.00, 0.998->1.00, 0.998->1.00, 0.998->1.00, 0.998->1.00, 0.998->1.00, 0.998->1.00, 0.998->1.00, 0.998->1.00, 0.998->1.00, 0.998->1.00, 0.998->1.00, 0.998->1.00, 0.998->1.00, 0.998->1.00
+H. H3: calibrated, abstention floor 0.6, residual check
+   right 60, top3 90, abstained 58, wrong 3, wrong@0.9 0, queries 17.2, tokens 16880, wrong-target radius 2
+   by kind: single 34/50 right, 2 wrong, 14 abstained; cascade 15/34 right, 0 wrong, 19 abstained; two-fault 11/12 right, 0 wrong, 2 abstained; gap 0/12 right, 0 wrong, 12 abstained; outside 0/12 right, 1 wrong, 11 abstained
+   answered 63/120, accuracy when answering 60/63 (95.2%); reliability on answers [{"bin": "0.2-0.4", "n": 1, "mean_conf": 0.372, "accuracy": 1.0}, {"bin": "0.6-0.8", "n": 16, "mean_conf": 0.609, "accuracy": 0.875}, {"bin": "0.8-1.0", "n": 46, "mean_conf": 0.932, "accuracy": 0.978}]
+   abstention reasons: {'evidence for': 14, 'calibrated confidence': 26, 'no hypothesis': 18}
+   declared condition (every bin with ten or more answers within 0.1): NOT met
+I. cascades where H1 names the wrong cause at 0.9 or more: 3 [('RCA-019', ('reporting', 'pool-exhaustion'), 0.983), ('RCA-024', ('payments-authoriser', 'pool-exhaustion'), 0.978), ('RCA-112', ('payouts', 'pool-exhaustion'), 0.983)]
+   worked case RCA-019: cause ('ledger-archive', 'pool-exhaustion'), alert on reporting
+   H1 ranked: [('reporting', 'pool-exhaustion', 5.58, 0.983), ('ledger-archive', 'pool-exhaustion', 1.3, 0.014), ('reporting', 'network-loss', -0.82, 0.002)]
+   H2 ranked: [('reporting', 'pool-exhaustion', 2.58, 0.769), ('ledger-archive', 'pool-exhaustion', 1.3, 0.214), ('ledger-archive', 'network-loss', -1.9, 0.009)]
+   H3: answer [], confidence 0.553, abstained True calibrated confidence 0.55 below the floor 0.6
+   onsets (s, sustained anomalies): {'ledger-archive': 0.0, 'reporting': 62.5}
+J. two simultaneous faults: H2 {'n': 12, 'both_named': 0, 'one_named': 11, 'none_named': 1, 'residual_flagged': 0}
+                            H3 {'n': 12, 'both_named': 4, 'one_named': 7, 'none_named': 1, 'residual_flagged': 12}
+K. free against bounded (same evidence logic): right 73 vs 77; queries 152.1 vs 16.0; tokens 145707 vs 15730; cascades 20 vs 21; two-fault 11 vs 11
+L. evidence presence x0.8: H3 right 51, abstained 63, wrong 8, wrong@0.9 0
+L. evidence presence x0.6: H3 right 38, abstained 71, wrong 13, wrong@0.9 0

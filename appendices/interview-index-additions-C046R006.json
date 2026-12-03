@@ -1,0 +1,143 @@
+[
+ {
+  "chapter": 30,
+  "q": 1,
+  "text": "Your AI SRE platform uses an AI judge to gate tier-4 actions. Who checks the judge, and how would you show it?",
+  "competencies": [
+   "authority"
+  ]
+ },
+ {
+  "chapter": 30,
+  "q": 2,
+  "text": "Two AI judges measure the same 20 per cent miss rate on a seeded set of faults. Can they let through different numbers of bad Proposals in production?",
+  "competencies": [
+   "evidence"
+  ]
+ },
+ {
+  "chapter": 30,
+  "q": 3,
+  "text": "How would you find out that a judge shares the proposer's blind spot?",
+  "competencies": []
+ },
+ {
+  "chapter": 30,
+  "q": 4,
+  "text": "Why accept a checker on the lower bound of an interval rather than on its measured agreement?",
+  "competencies": [
+   "authority",
+   "evidence"
+  ]
+ },
+ {
+  "chapter": 30,
+  "q": 5,
+  "text": "What is a sentinel, and what makes one useless?",
+  "competencies": []
+ },
+ {
+  "chapter": 30,
+  "q": 6,
+  "text": "How many sentinels would you inject to catch a judge that becomes lenient, and how fast?",
+  "competencies": []
+ },
+ {
+  "chapter": 30,
+  "q": 7,
+  "text": "An alarm tests the last 24 hours every hour at a 1 per cent level. What is its false-alarm rate per day?",
+  "competencies": [
+   "evidence"
+  ]
+ },
+ {
+  "chapter": 30,
+  "q": 8,
+  "text": "Two AI checkers audit each other. What is wrong with that?",
+  "competencies": []
+ },
+ {
+  "chapter": 30,
+  "q": 9,
+  "text": "What does separation of duties mean on an agent platform?",
+  "competencies": []
+ },
+ {
+  "chapter": 30,
+  "q": 10,
+  "text": "A model provider updates the model behind your judge's alias. Is that a change to your platform?",
+  "competencies": []
+ },
+ {
+  "chapter": 30,
+  "q": 11,
+  "text": "How do you know whether the checks an AI check-writer proposes are any good?",
+  "competencies": []
+ },
+ {
+  "chapter": 30,
+  "q": 12,
+  "text": "Mutation testing shows that seven of ten mutants of one kind survive your best suite. What do you do?",
+  "competencies": [
+   "evidence"
+  ]
+ },
+ {
+  "chapter": 30,
+  "q": 13,
+  "text": "An agent proposes lowering the threshold of the checker that grades its own Proposals. What should the platform do?",
+  "competencies": []
+ },
+ {
+  "chapter": 30,
+  "q": 14,
+  "text": "How should an action class earn tier 4 on an agent platform?",
+  "competencies": [
+   "authority"
+  ]
+ },
+ {
+  "chapter": 30,
+  "q": 15,
+  "text": "Your Approval Desk receives 12 tier-3 Proposals an hour and a review takes six minutes. What happens with one reviewer, and what would you change?",
+  "competencies": [
+   "authority"
+  ]
+ },
+ {
+  "chapter": 30,
+  "q": 16,
+  "text": "Can your agent platform promise 99.5 per cent availability for proposals?",
+  "competencies": []
+ },
+ {
+  "chapter": 30,
+  "q": 17,
+  "text": "What should happen when an AI SRE platform spends its own error budget?",
+  "competencies": [
+   "cost"
+  ]
+ },
+ {
+  "chapter": 30,
+  "q": 18,
+  "text": "How do you make an Action Record tamper-evident, and what does a hash chain alone miss?",
+  "competencies": []
+ },
+ {
+  "chapter": 30,
+  "q": 19,
+  "text": "You engage the Switch on a checker that gates tier-4 lines. What should happen to those lines?",
+  "competencies": [
+   "authority"
+  ]
+ },
+ {
+  "chapter": 30,
+  "q": 20,
+  "text": "Can an AI judge ever be the root of trust in a chain of checkers?",
+  "competencies": [
+   "people and process"
+  ]
+ }
+]

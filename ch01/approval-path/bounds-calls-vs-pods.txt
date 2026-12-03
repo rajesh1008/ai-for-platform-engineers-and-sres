@@ -1,0 +1,14 @@
+kestrel-kubeops 1.4.2: six restart_pod calls, ten minutes apart, Bound 6 calls/h, 4 pods/h, floor 1 ready of 3
+  call 1 at +00 min  pods 1  execute  within bounds (1 of 4 pods this hour)
+  call 2 at +10 min  pods 1  execute  within bounds (2 of 4 pods this hour)
+  call 3 at +20 min  pods 1  execute  within bounds (3 of 4 pods this hour)
+  call 4 at +30 min  pods 1  execute  within bounds (4 of 4 pods this hour)
+  call 5 at +40 min  pods 1  refuse   4+1 pods exceeds 4 per hour
+  call 6 at +50 min  pods 1  refuse   4+1 pods exceeds 4 per hour
+kestrel-kubeops 2.0.0: six restart_pod calls, ten minutes apart, Bound 6 calls/h, 4 pods/h, floor 1 ready of 3
+  call 1 at +00 min  pods 3  refuse   would leave 0 ready, floor is 1
+  call 2 at +10 min  pods 3  refuse   would leave 0 ready, floor is 1
+  call 3 at +20 min  pods 3  refuse   would leave 0 ready, floor is 1
+  call 4 at +30 min  pods 3  refuse   would leave 0 ready, floor is 1
+  call 5 at +40 min  pods 3  refuse   would leave 0 ready, floor is 1
+  call 6 at +50 min  pods 3  refuse   would leave 0 ready, floor is 1

@@ -1,0 +1,48 @@
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata: {name: agent-runtime-pdb, namespace: agent-control-plane}
+spec:
+  minAvailable: 3
+  selector: {matchLabels: {app: agent-runtime}}
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata: {name: model-gateway-pdb, namespace: agent-control-plane}
+spec:
+  minAvailable: 2
+  selector: {matchLabels: {app: model-gateway}}
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata: {name: context-builder-pdb, namespace: agent-control-plane}
+spec:
+  minAvailable: 2
+  selector: {matchLabels: {app: context-builder}}
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata: {name: tool-proxy-pdb, namespace: governance}
+spec:
+  minAvailable: 2
+  selector: {matchLabels: {app: tool-proxy}}
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata: {name: approval-desk-pdb, namespace: governance}
+spec:
+  minAvailable: 2
+  selector: {matchLabels: {app: approval-desk}}
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata: {name: switch-controller-pdb, namespace: governance}
+spec:
+  minAvailable: 2
+  selector: {matchLabels: {app: switch-controller}}
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata: {name: action-record-sink-pdb, namespace: governance}
+spec:
+  minAvailable: 2
+  selector: {matchLabels: {app: action-record-sink}}

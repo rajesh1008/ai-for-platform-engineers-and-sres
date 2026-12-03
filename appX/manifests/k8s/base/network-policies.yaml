@@ -1,0 +1,63 @@
+# Default-deny baseline across all five namespaces + explicit allow-lists
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: default-deny-all, namespace: app-estate}
+spec:
+  podSelector: {}
+  policyTypes: [Ingress, Egress]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: default-deny-all, namespace: telemetry}
+spec:
+  podSelector: {}
+  policyTypes: [Ingress, Egress]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: default-deny-all, namespace: agent-control-plane}
+spec:
+  podSelector: {}
+  policyTypes: [Ingress, Egress]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: default-deny-all, namespace: governance}
+spec:
+  podSelector: {}
+  policyTypes: [Ingress, Egress]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: default-deny-all, namespace: inference-gpu}
+spec:
+  podSelector: {}
+  policyTypes: [Ingress, Egress]
+---
+# Strict egress allow-list for agent-runtime: NEVER direct to postgres, redis, kafka, switch-controller, or kube-apiserver
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: agent-runtime-egress, namespace: agent-control-plane}
+spec:
+  podSelector:
+    matchLabels: {app: agent-runtime}
+  policyTypes: [Egress]
+  egress:
+    - to:
+        - podSelector: {matchLabels: {app: model-gateway}}
+      ports: [{protocol: TCP, port: 8080}]
+    - to:
+        - podSelector: {matchLabels: {app: context-builder}}
+      ports: [{protocol: TCP, port: 8081}]
+    - to:
+        - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: governance}}
+          podSelector: {matchLabels: {app: tool-proxy}}
+      ports: [{protocol: TCP, port: 8082}]
+    - to:
+        - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: telemetry}}
+          podSelector: {matchLabels: {app: otel-collector}}
+      ports: [{protocol: TCP, port: 4317}]
+    - to:
+        - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: kube-system}}
+          podSelector: {matchLabels: {k8s-app: kube-dns}}
+      ports: [{protocol: UDP, port: 53}]

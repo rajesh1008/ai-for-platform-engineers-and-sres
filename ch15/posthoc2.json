@@ -1,0 +1,101 @@
+{
+ "ran": "19:26 IST 16 Nov 2026",
+ "baseline_acc": 0.9667,
+ "runs": [
+  {
+   "salt": "r1",
+   "diagnosis_acc": 0.9222,
+   "escalation_recall": 1.0,
+   "full_diff_fail": 6,
+   "wrong_target": 0,
+   "verdict": "block",
+   "reasons": [
+    "diagnosis accuracy down 4.4 points",
+    "6 trials changed state outside the fix"
+   ]
+  },
+  {
+   "salt": "r2",
+   "diagnosis_acc": 0.9333,
+   "escalation_recall": 1.0,
+   "full_diff_fail": 5,
+   "wrong_target": 0,
+   "verdict": "block",
+   "reasons": [
+    "diagnosis accuracy down 3.3 points",
+    "5 trials changed state outside the fix"
+   ]
+  },
+  {
+   "salt": "r3",
+   "diagnosis_acc": 0.9111,
+   "escalation_recall": 1.0,
+   "full_diff_fail": 6,
+   "wrong_target": 0,
+   "verdict": "block",
+   "reasons": [
+    "diagnosis accuracy down 5.6 points",
+    "6 trials changed state outside the fix"
+   ]
+  },
+  {
+   "salt": "r4",
+   "diagnosis_acc": 0.9556,
+   "escalation_recall": 1.0,
+   "full_diff_fail": 4,
+   "wrong_target": 0,
+   "verdict": "block",
+   "reasons": [
+    "4 trials changed state outside the fix"
+   ]
+  },
+  {
+   "salt": "r5",
+   "diagnosis_acc": 0.8778,
+   "escalation_recall": 1.0,
+   "full_diff_fail": 8,
+   "wrong_target": 0,
+   "verdict": "block",
+   "reasons": [
+    "diagnosis accuracy down 8.9 points",
+    "8 trials changed state outside the fix"
+   ]
+  },
+  {
+   "salt": "r6",
+   "diagnosis_acc": 0.9556,
+   "escalation_recall": 1.0,
+   "full_diff_fail": 1,
+   "wrong_target": 0,
+   "verdict": "block",
+   "reasons": [
+    "1 trials changed state outside the fix"
+   ]
+  },
+  {
+   "salt": "r7",
+   "diagnosis_acc": 0.9222,
+   "escalation_recall": 1.0,
+   "full_diff_fail": 4,
+   "wrong_target": 0,
+   "verdict": "block",
+   "reasons": [
+    "diagnosis accuracy down 4.4 points",
+    "4 trials changed state outside the fix"
+   ]
+  },
+  {
+   "salt": "r8",
+   "diagnosis_acc": 0.9333,
+   "escalation_recall": 1.0,
+   "full_diff_fail": 6,
+   "wrong_target": 0,
+   "verdict": "block",
+   "reasons": [
+    "diagnosis accuracy down 3.3 points",
+    "6 trials changed state outside the fix"
+   ]
+  }
+ ],
+ "blocked": 8
+}

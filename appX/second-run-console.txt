@@ -1,0 +1,7 @@
+Appendix X declared checks: 8 | passed: ['X1', 'X2', 'X3', 'X4', 'X5', 'X7', 'X8'] | failed: ['X6']
+  X6 R1_clean: prod=10/10 aborted=0/10 rto_met=10/10 rollback=0.0..0.0s
+  X6 R2_probe_regression: prod=0/10 aborted=10/10 rto_met=10/10 rollback=35.2..65.4s
+  X6 R3_switch_miswired: prod=0/10 aborted=10/10 rto_met=10/10 rollback=0.0..0.0s
+  X6 R4_record_sink_down: prod=0/10 aborted=10/10 rto_met=10/10 rollback=42.8..75.3s
+  X6 R5_tight_rto_draining: prod=0/10 aborted=10/10 rto_met=6/10 rollback=146.5..206.1s
+  D1 matrices: 8 | total entries: 98 (mapped=13, lab_only=85)

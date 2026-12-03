@@ -1,0 +1,36 @@
+global:
+  registry: registry.kestrel.internal
+  airgapped: true
+  spiffeTrustDomain: kestrel.internal
+  podSecurityStandard: restricted
+  imagePullPolicy: IfNotPresent
+
+namespaces:
+  appEstate: app-estate
+  telemetry: telemetry
+  agentControlPlane: agent-control-plane
+  governance: governance
+  inferenceGpu: inference-gpu
+
+governance:
+  authorityMatrixFile: authority-platform30.yaml
+  dwellFloorSeconds: 30
+  requireIndependentApprover: true
+  failClosedOnRecordSinkError: true
+  switchDefaultState: ARMED
+  rollbackRtoCeilingSeconds: 180
+
+controlPlaneNodes:
+  count: 4
+  allocatableCpuCoresPerNode: 8.0
+  allocatableMemoryGiBPerNode: 32.0
+  minHeadroomFactorAfterSingleNodeLoss: 1.25
+
+rollout:
+  rings:
+    - {name: dev, trafficPercent: 0, soakSeconds: 60}
+    - {name: canary-5, trafficPercent: 5, soakSeconds: 60}
+    - {name: staging-25, trafficPercent: 25, soakSeconds: 60}
+    - {name: prod-100, trafficPercent: 100, soakSeconds: 60}
+  abortOnSwitchProbeFailure: true
+  abortOnActionRecordSinkFailure: true

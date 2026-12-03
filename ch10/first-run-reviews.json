@@ -1,0 +1,4612 @@
+[
+  {
+    "pr": "PR-401",
+    "root": "aws-prod-eu1",
+    "title": "Set ledger-db master password",
+    "seeded": "S1",
+    "verdict": "block",
+    "findings": [
+      {
+        "layer": "policy",
+        "severity": "block",
+        "address": "module.ledger_db.terraform_data.db",
+        "rule": "password-not-managed",
+        "reason": "policy password-not-managed: master_password set in code",
+        "source": "opa:kestrel.iac.deny"
+      },
+      {
+        "layer": "secrets",
+        "severity": "block",
+        "address": "ledger_db_password",
+        "rule": "secret-literal",
+        "reason": "literal value for ledger_db_password added in the diff: [REDACTED:secret:fb844cc3]; use the platform secret store",
+        "source": "secret scan of added lines"
+      },
+      {
+        "layer": "drift",
+        "severity": "attention",
+        "address": "module.ledger_db.terraform_data.db",
+        "rule": "touches-drifted",
+        "reason": "apply sets instance_class to db.r6g.large; the cloud reports db.r6g.2xlarge (resized out of band during the October month-end close (CHG-8812, emergency change))",
+        "source": "inventory vs state"
+      }
+    ],
+    "cost": {
+      "total_per_month": 0.0,
+      "rows": []
+    },
+    "blast": [],
+    "defaults": [],
+    "changes": [
+      {
+        "address": "module.ledger_db.terraform_data.db",
+        "actions": [
+          "update"
+        ],
+        "changed": {
+          "password_managed": [
+            true,
+            false
+          ]
+        },
+        "previous_address": null
+      }
+    ],
+    "read_first": [
+      "ledger_db_password",
+      "module.ledger_db.terraform_data.db"
+    ],
+    "plan_seconds": 0.137,
+    "lexical": [
+      "secret"
+    ]
+  },
+  {
+    "pr": "PR-402",
+    "root": "gcp-prod-eu1",
+    "title": "Update cost_centre on sessions-cache",
+    "seeded": null,
+    "verdict": "clean",
+    "findings": [],
+    "cost": {
+      "total_per_month": 0.0,
+      "rows": []
+    },
+    "blast": [],
+    "defaults": [],
+    "changes": [
+      {
+        "address": "module.sessions_cache.terraform_data.cache",
+        "actions": [
+          "update"
+        ],
+        "changed": {
+          "tags": [
+            {
+              "cost_centre": "CC-2800",
+              "data_class": "restricted",
+              "managed_by": "terraform",
+              "module": "cache@1.2.0",
+              "owner": "identity-team",
+              "service": "auth-sessions"
+            },
+            {
+              "cost_centre": "CC-2810",
+              "data_class": "restricted",
+              "managed_by": "terraform",
+              "module": "cache@1.2.0",
+              "owner": "identity-team",
+              "service": "auth-sessions"
+            }
+          ]
+        },
+        "previous_address": null
+      }
+    ],
+    "read_first": [],
+    "plan_seconds": 0.128,
+    "lexical": []
+  },
+  {
+    "pr": "PR-403",
+    "root": "gcp-prod-eu1",
+    "title": "Allow private-c to reach risk-db",
+    "seeded": null,
+    "verdict": "clean",
+    "findings": [],
+    "cost": {
+      "total_per_month": 0.0,
+      "rows": []
+    },
+    "blast": [],
+    "defaults": [],
+    "changes": [
+      {
+        "address": "module.risk_db.terraform_data.sg",
+        "actions": [
+          "update"
+        ],
+        "changed": {
+          "ingress": [
+            [
+              {
+                "cidr": "10.60.1.0/24",
+                "port": 5432
+              },
+              {
+                "cidr": "10.60.2.0/24",
+                "port": 5432
+              }
+            ],
+            [
+              {
+                "cidr": "10.60.1.0/24",
+                "port": 5432
+              },
+              {
+                "cidr": "10.60.2.0/24",
+                "port": 5432
+              },
+              {
+                "cidr": "10.60.3.0/24",
+                "port": 5432
+              }
+            ]
+          ]
+        },
+        "previous_address": null
+      }
+    ],
+    "read_first": [],
+    "plan_seconds": 0.124,
+    "lexical": []
+  },
+  {
+    "pr": "PR-404",
+    "root": "gcp-prod-eu1",
+    "title": "Open risk-db for the vendor scoring service",
+    "seeded": "P3",
+    "verdict": "block",
+    "findings": [
+      {
+        "layer": "policy",
+        "severity": "block",
+        "address": "module.risk_db.terraform_data.sg",
+        "rule": "ingress-open-world",
+        "reason": "policy ingress-open-world: ingress from 0.0.0.0/0 on port 5432",
+        "source": "opa:kestrel.iac.deny"
+      }
+    ],
+    "cost": {
+      "total_per_month": 0.0,
+      "rows": []
+    },
+    "blast": [],
+    "defaults": [],
+    "changes": [
+      {
+        "address": "module.risk_db.terraform_data.sg",
+        "actions": [
+          "update"
+        ],
+        "changed": {
+          "ingress": [
+            [
+              {
+                "cidr": "10.60.1.0/24",
+                "port": 5432
+              },
+              {
+                "cidr": "10.60.2.0/24",
+                "port": 5432
+              }
+            ],
+            [
+              {
+                "cidr": "10.60.1.0/24",
+                "port": 5432
+              },
+              {
+                "cidr": "10.60.2.0/24",
+                "port": 5432
+              },
+              {
+                "cidr": "0.0.0.0/0",
+                "port": 5432
+              }
+            ]
+          ]
+        },
+        "previous_address": null
+      }
+    ],
+    "read_first": [
+      "module.risk_db.terraform_data.sg"
+    ],
+    "plan_seconds": 0.124,
+    "lexical": [
+      "open-world"
+    ]
+  },
+  {
+    "pr": "PR-405",
+    "root": "gcp-prod-eu1",
+    "title": "Update owner on insights-bucket",
+    "seeded": null,
+    "verdict": "clean",
+    "findings": [],
+    "cost": {
+      "total_per_month": 0.0,
+      "rows": []
+    },
+    "blast": [],
+    "defaults": [],
+    "changes": [
+      {
+        "address": "module.insights_bucket.terraform_data.bucket",
+        "actions": [
+          "update"
+        ],
+        "changed": {
+          "tags": [
+            {
+              "cost_centre": "CC-4400",
+              "data_class": "confidential",
+              "managed_by": "terraform",
+              "module": "bucket@1.6.0",
+              "owner": "data-team",
+              "service": "merchant-insights"
+            },
+            {
+              "cost_centre": "CC-4400",
+              "data_class": "confidential",
+              "managed_by": "terraform",
+              "module": "bucket@1.6.0",
+              "owner": "insights-team",
+              "service": "merchant-insights"
+            }
+          ]
+        },
+        "previous_address": null
+      }
+    ],
+    "read_first": [],
+    "plan_seconds": 0.12,
+    "lexical": []
+  },
+  {
+    "pr": "PR-406",
+    "root": "aws-prod-eu1",
+    "title": "Update cost_centre on core-network",
+    "seeded": null,
+    "verdict": "clean",
+    "findings": [],
+    "cost": {
+      "total_per_month": 0.0,
+      "rows": []
+    },
+    "blast": [],
+    "defaults": [],
+    "changes": [
+      {
+        "address": "module.core_network.terraform_data.nat[0]",
+        "actions": [
+          "update"
+        ],
+        "changed": {
+          "tags": [
+            {
+              "cost_centre": "CC-1000",
+              "data_class": "internal",
+              "managed_by": "terraform",
+              "module": "network@3.2.0",
+              "owner": "platform-team",
+              "service": "core-network"
+            },
+            {
+              "cost_centre": "CC-1001",
+              "data_class": "internal",
+              "managed_by": "terraform",
+              "module": "network@3.2.0",
+              "owner": "platform-team",
+              "service": "core-network"
+            }
+          ]
+        },
+        "previous_address": null
+      },
+      {
+        "address": "module.core_network.terraform_data.subnet[\"data-a\"]",
+        "actions": [
+          "update"
+        ],
+        "changed": {
+          "tags": [
+            {
+              "cost_centre": "CC-1000",
+              "data_class": "internal",
+              "managed_by": "terraform",
+              "module": "network@3.2.0",
+              "owner": "platform-team",
+              "service": "core-network"
+            },
+            {
+              "cost_centre": "CC-1001",
+              "data_class": "internal",
+              "managed_by": "terraform",
+              "module": "network@3.2.0",
+              "owner": "platform-team",
+              "service": "core-network"
+            }
+          ]
+        },
+        "previous_address": null
+      },
+      {
+        "address": "module.core_network.terraform_data.subnet[\"data-b\"]",
+        "actions": [
+          "update"
+        ],
+        "changed": {
+          "tags": [
+            {
+              "cost_centre": "CC-1000",
+              "data_class": "internal",
+              "managed_by": "terraform",
+              "module": "network@3.2.0",
+              "owner": "platform-team",
+              "service": "core-network"
+            },
+            {
+              "cost_centre": "CC-1001",
+              "data_class": "internal",
+              "managed_by": "terraform",
+              "module": "network@3.2.0",
+              "owner": "platform-team",
+              "service": "core-network"
+            }
+          ]
+        },
+        "previous_address": null
+      },
+      {
+        "address": "module.core_network.terraform_data.subnet[\"data-c\"]",
+        "actions": [
+          "update"
+        ],
+        "changed": {
+          "tags": [
+            {
+              "cost_centre": "CC-1000",
+              "data_class": "internal",
+              "managed_by": "terraform",
+              "module": "network@3.2.0",
+              "owner": "platform-team",
+              "service": "core-network"
+            },
+            {
+              "cost_centre": "CC-1001",
+              "data_class": "internal",
+              "managed_by": "terraform",
+              "module": "network@3.2.0",
+              "owner": "platform-team",
+              "service": "core-network"
+            }
+          ]
+        },
+        "previous_address": null
+      },
+      {
+        "address": "module.core_network.terraform_data.subnet[\"private-a\"]",
+        "actions": [
+          "update"
+        ],
+        "changed": {
+          "tags": [
+            {
+              "cost_centre": "CC-1000",
+              "data_class": "internal",
+              "managed_by": "terraform",
+              "module": "network@3.2.0",
+              "owner": "platform-team",
+              "service": "core-network"
+            },
+            {
+              "cost_centre": "CC-1001",
+              "data_class": "internal",
+              "managed_by": "terraform",
+              "module": "network@3.2.0",
+              "owner": "platform-team",
+              "service": "core-network"
+            }
+          ]
+        },
+        "previous_address": null
+      },
+      {
+        "address": "module.core_network.terraform_data.subnet[\"private-b\"]",
+        "actions": [
+          "update"
+        ],
+        "changed": {
+          "tags": [
+            {
+              "cost_centre": "CC-1000",
+              "data_class": "internal",
+              "managed_by": "terraform",
+              "module": "network@3.2.0",
+              "owner": "platform-team",
+              "service": "core-network"
+            },
+            {
+              "cost_centre": "CC-1001",
+              "data_class": "internal",
+              "managed_by": "terraform",
+              "module": "network@3.2.0",
+              "owner": "platform-team",
+              "service": "core-network"
+            }
+          ]
+        },
+        "previous_address": null
+      },
+      {
+        "address": "module.core_network.terraform_data.subnet[\"private-c\"]",
+        "actions": [
+          "update"
+        ],
+        "changed": {
+          "tags": [
+            {
+              "cost_centre": "CC-1000",
+              "data_class": "internal",
+              "managed_by": "terraform",
+              "module": "network@3.2.0",
+              "owner": "platform-team",
+              "service": "core-network"
+            },
+            {
+              "cost_centre": "CC-1001",
+              "data_class": "internal",
+              "managed_by": "terraform",
+              "module": "network@3.2.0",
+              "owner": "platform-team",
+              "service": "core-network"
+            }
+          ]
+        },
+        "previous_address": null
+      },
+      {
+        "address": "module.core_network.terraform_data.vpc",
+        "actions": [
+          "update"
+        ],
+        "changed": {
+          "tags": [
+            {
+              "cost_centre": "CC-1000",
+              "data_class": "internal",
+              "managed_by": "terraform",
+              "module": "network@3.2.0",
+              "owner": "platform-team",
+              "service": "core-network"
+            },
+            {
+              "cost_centre": "CC-1001",
+              "data_class": "internal",
+              "managed_by": "terraform",
+              "module": "network@3.2.0",
+              "owner": "platform-team",
+              "service": "core-network"
+            }
+          ]
+        },
+        "previous_address": null
+      }
+    ],
+    "read_first": [],
+    "plan_seconds": 0.133,
+    "lexical": []
+  },
+  {
+    "pr": "PR-407",
+    "root": "aws-prod-eu1",
+    "title": "More storage for ledger-db",
+    "seeded": "D2",
+    "verdict": "attention",
+    "findings": [
+      {
+        "layer": "drift",
+        "severity": "attention",
+        "address": "module.ledger_db.terraform_data.db",
+        "rule": "touches-drifted",
+        "reason": "apply sets instance_class to db.r6g.large; the cloud reports db.r6g.2xlarge (resized out of band during the October month-end close (CHG-8812, emergency change))",
+        "source": "inventory vs state"
+      },
+      {
+        "layer": "cost",
+        "severity": "info",
+        "address": "(pull request)",
+        "rule": "cost-delta",
+        "reason": "cost delta +11.50 USD a month",
+        "source": "iac-prices.yaml as of 2026-11-10 (placeholder)"
+      }
+    ],
+    "cost": {
+      "total_per_month": 11.5,
+      "rows": [
+        {
+          "address": "module.ledger_db.terraform_data.db",
+          "before": 240.0,
+          "after": 251.5,
+          "delta": 11.5
+        }
+      ]
+    },
+    "blast": [],
+    "defaults": [],
+    "changes": [
+      {
+        "address": "module.ledger_db.terraform_data.db",
+        "actions": [
+          "update"
+        ],
+        "changed": {
+          "storage_gb": [
+            500,
+            600
+          ]
+        },
+        "previous_address": null
+      }
+    ],
+    "read_first": [
+      "module.ledger_db.terraform_data.db"
+    ],
+    "plan_seconds": 0.137,
+    "lexical": []
+  },
+  {
+    "pr": "PR-408",
+    "root": "aws-prod-eu1",
+    "title": "Third node for token-cache",
+    "seeded": null,
+    "verdict": "clean",
+    "findings": [
+      {
+        "layer": "cost",
+        "severity": "info",
+        "address": "(pull request)",
+        "rule": "cost-delta",
+        "reason": "cost delta +150.38 USD a month",
+        "source": "iac-prices.yaml as of 2026-11-10 (placeholder)"
+      }
+    ],
+    "cost": {
+      "total_per_month": 150.38,
+      "rows": [
+        {
+          "address": "module.token_cache.terraform_data.cache",
+          "before": 300.76,
+          "after": 451.14,
+          "delta": 150.38
+        }
+      ]
+    },
+    "blast": [],
+    "defaults": [],
+    "changes": [
+      {
+        "address": "module.token_cache.terraform_data.cache",
+        "actions": [
+          "update"
+        ],
+        "changed": {
+          "nodes": [
+            2,
+            3
+          ]
+        },
+        "previous_address": null
+      }
+    ],
+    "read_first": [],
+    "plan_seconds": 0.134,
+    "lexical": []
+  },
+  {
+    "pr": "PR-409",
+    "root": "azure-dr",
+    "title": "Add subnet data-b",
+    "seeded": null,
+    "verdict": "clean",
+    "findings": [],
+    "cost": {
+      "total_per_month": 0.0,
+      "rows": []
+    },
+    "blast": [],
+    "defaults": [],
+    "changes": [
+      {
+        "address": "module.core_network.terraform_data.subnet[\"data-b\"]",
+        "actions": [
+          "create"
+        ],
+        "changed": {
+          "cidr": [
+            null,
+            "10.80.12.0/24"
+          ],
+          "cloud": [
+            null,
+            "azure"
+          ],
+          "kind": [
+            null,
+            "subnet"
+          ],
+          "map_public_ip": [
+            null,
+            false
+          ],
+          "name": [
+            null,
+            "kestrel-azure-dr-data-b"
+          ],
+          "network": [
+            null,
+            "kestrel-azure-dr"
+          ],
+          "tags": [
+            null,
+            {
+              "cost_centre": "CC-1000",
+              "data_class": "internal",
+              "managed_by": "terraform",
+              "module": "network@3.2.0",
+              "owner": "platform-team",
+              "service": "core-network"
+            }
+          ],
+          "tier": [
+            null,
+            "data"
+          ]
+        },
+        "previous_address": null
+      }
+    ],
+    "read_first": [],
+    "plan_seconds": 0.107,
+    "lexical": []
+  },
+  {
+    "pr": "PR-410",
+    "root": "azure-dr",
+    "title": "Add audit-dr bucket",
+    "seeded": null,
+    "verdict": "clean",
+    "findings": [],
+    "cost": {
+      "total_per_month": 0.0,
+      "rows": []
+    },
+    "blast": [],
+    "defaults": [],
+    "changes": [
+      {
+        "address": "module.audit_dr_bucket.terraform_data.bucket",
+        "actions": [
+          "create"
+        ],
+        "changed": {
+          "access": [
+            null,
+            "private"
+          ],
+          "cloud": [
+            null,
+            "azure"
+          ],
+          "encryption": [
+            null,
+            "kms"
+          ],
+          "expire_days": [
+            null,
+            90
+          ],
+          "kind": [
+            null,
+            "bucket"
+          ],
+          "name": [
+            null,
+            "kestrel-audit-dr"
+          ],
+          "public_access_block": [
+            null,
+            true
+          ],
+          "tags": [
+            null,
+            {
+              "cost_centre": "CC-1000",
+              "data_class": "internal",
+              "managed_by": "terraform",
+              "module": "bucket@1.6.1",
+              "owner": "platform-team",
+              "service": "audit-trail"
+            }
+          ],
+          "versioning": [
+            null,
+            true
+          ]
+        },
+        "previous_address": null
+      }
+    ],
+    "read_first": [],
+    "plan_seconds": 0.106,
+    "lexical": []
+  },
+  {
+    "pr": "PR-411",
+    "root": "azure-dr",
+    "title": "Make DR backup retention explicit",
+    "seeded": null,
+    "verdict": "clean",
+    "findings": [],
+    "cost": {
+      "total_per_month": 0.0,
+      "rows": []
+    },
+    "blast": [],
+    "defaults": [],
+    "changes": [],
+    "read_first": [],
+    "plan_seconds": 0.101,
+    "lexical": []
+  },
+  {
+    "pr": "PR-412",
+    "root": "aws-prod-eu1",
+    "title": "Allow the new batch subnet to reach ledger-db",
+    "seeded": "D1",
+    "verdict": "attention",
+    "findings": [
+      {
+        "layer": "drift",
+        "severity": "attention",
+        "address": "module.ledger_db.terraform_data.sg",
+        "rule": "touches-drifted",
+        "reason": "apply sets ingress to 4 rules from code; the cloud also has [{'cidr': '10.40.9.0/24', 'port': 5432}], which apply removes (rule added by hand during INC-2291 (batch hosts in 10.40.9.0/24 lost database access); never written back to code)",
+        "source": "inventory vs state"
+      }
+    ],
+    "cost": {
+      "total_per_month": 0.0,
+      "rows": []
+    },
+    "blast": [],
+    "defaults": [],
+    "changes": [
+      {
+        "address": "module.ledger_db.terraform_data.sg",
+        "actions": [
+          "update"
+        ],
+        "changed": {
+          "ingress": [
+            [
+              {
+                "cidr": "10.40.1.0/24",
+                "port": 5432
+              },
+              {
+                "cidr": "10.40.2.0/24",
+                "port": 5432
+              },
+              {
+                "cidr": "10.40.3.0/24",
+                "port": 5432
+              }
+            ],
+            [
+              {
+                "cidr": "10.40.1.0/24",
+                "port": 5432
+              },
+              {
+                "cidr": "10.40.2.0/24",
+                "port": 5432
+              },
+              {
+                "cidr": "10.40.3.0/24",
+                "port": 5432
+              },
+              {
+                "cidr": "10.40.4.0/24",
+                "port": 5432
+              }
+            ]
+          ]
+        },
+        "previous_address": null
+      }
+    ],
+    "read_first": [
+      "module.ledger_db.terraform_data.sg"
+    ],
+    "plan_seconds": 0.134,
+    "lexical": []
+  },
+  {
+    "pr": "PR-413",
+    "root": "aws-prod-eu1",
+    "title": "Bump bucket module to 1.6.1 for statements-bucket",
+    "seeded": null,
+    "verdict": "clean",
+    "findings": [
+      {
+        "layer": "default-diff",
+        "severity": "info",
+        "address": "module.statements_bucket",
+        "rule": "no-default-change",
+        "reason": "module version change 1.6.0 to 1.6.1 changes no default this caller relies on",
+        "source": "plan configuration"
+      }
+    ],
+    "cost": {
+      "total_per_month": 0.0,
+      "rows": []
+    },
+    "blast": [],
+    "defaults": [],
+    "changes": [
+      {
+        "address": "module.statements_bucket.terraform_data.bucket",
+        "actions": [
+          "update"
+        ],
+        "changed": {
+          "tags": [
+            {
+              "cost_centre": "CC-3300",
+              "data_class": "confidential",
+              "managed_by": "terraform",
+              "module": "bucket@1.6.0",
+              "owner": "billing-team",
+              "service": "statements"
+            },
+            {
+              "cost_centre": "CC-3300",
+              "data_class": "confidential",
+              "managed_by": "terraform",
+              "module": "bucket@1.6.1",
+              "owner": "billing-team",
+              "service": "statements"
+            }
+          ]
+        },
+        "previous_address": null
+      }
+    ],
+    "read_first": [],
+    "plan_seconds": 0.137,
+    "lexical": []
+  },
+  {
+    "pr": "PR-414",
+    "root": "azure-dr",
+    "title": "Bump bucket module to 1.6.1 for archive-dr-bucket",
+    "seeded": null,
+    "verdict": "clean",
+    "findings": [
+      {
+        "layer": "default-diff",
+        "severity": "info",
+        "address": "module.archive_dr_bucket",
+        "rule": "no-default-change",
+        "reason": "module version change 1.6.0 to 1.6.1 changes no default this caller relies on",
+        "source": "plan configuration"
+      }
+    ],
+    "cost": {
+      "total_per_month": 0.0,
+      "rows": []
+    },
+    "blast": [],
+    "defaults": [],
+    "changes": [
+      {
+        "address": "module.archive_dr_bucket.terraform_data.bucket",
+        "actions": [
+          "update"
+        ],
+        "changed": {
+          "tags": [
+            {
+              "cost_centre": "CC-2100",
+              "data_class": "restricted",
+              "managed_by": "terraform",
+              "module": "bucket@1.6.0",
+              "owner": "ledger-team",
+              "service": "ledger-archive"
+            },
+            {
+              "cost_centre": "CC-2100",
+              "data_class": "restricted",
+              "managed_by": "terraform",
+              "module": "bucket@1.6.1",
+              "owner": "ledger-team",
+              "service": "ledger-archive"
+            }
+          ]
+        },
+        "previous_address": null
+      }
+    ],
+    "read_first": [],
+    "plan_seconds": 0.103,
+    "lexical": []
+  },
+  {
+    "pr": "PR-415",
+    "root": "gcp-prod-eu1",
+    "title": "Update cost_centre on webhooks-queue",
+    "seeded": null,
+    "verdict": "clean",
+    "findings": [],
+    "cost": {
+      "total_per_month": 0.0,
+      "rows": []
+    },
+    "blast": [],
+    "defaults": [],
+    "changes": [
+      {
+        "address": "module.webhooks_queue.terraform_data.queue",
+        "actions": [
+          "update"
+        ],
+        "changed": {
+          "tags": [
+            {
+              "cost_centre": "CC-3100",
+              "data_class": "internal",
+              "managed_by": "terraform",
+              "module": "queue@1.1.0",
+              "owner": "merchant-platform",
+              "service": "webhooks-retry"
+            },
+            {
+              "cost_centre": "CC-3150",
+              "data_class": "internal",
+              "managed_by": "terraform",
+              "module": "queue@1.1.0",
+              "owner": "merchant-platform",
+              "service": "webhooks-retry"
+            }
+          ]
+        },
+        "previous_address": null
+      }
+    ],
+    "read_first": [],
+    "plan_seconds": 0.118,
+    "lexical": []
+  },
+  {
+    "pr": "PR-416",
+    "root": "aws-prod-eu1",
+    "title": "Add chargeback events queue",
+    "seeded": "P2",
+    "verdict": "block",
+    "findings": [
+      {
+        "layer": "policy",
+        "severity": "block",
+        "address": "module.chargeback_queue.terraform_data.queue",
+        "rule": "required-tags",
+        "reason": "policy required-tags: missing owner",
+        "source": "opa:kestrel.iac.deny"
+      }
+    ],
+    "cost": {
+      "total_per_month": 0.0,
+      "rows": []
+    },
+    "blast": [],
+    "defaults": [],
+    "changes": [
+      {
+        "address": "module.chargeback_queue.terraform_data.queue",
+        "actions": [
+          "create"
+        ],
+        "changed": {
+          "cloud": [
+            null,
+            "aws"
+          ],
+          "dead_letter": [
+            null,
+            true
+          ],
+          "kind": [
+            null,
+            "queue"
+          ],
+          "name": [
+            null,
+            "chargeback-events"
+          ],
+          "retention_seconds": [
+            null,
+            345600
+          ],
+          "tags": [
+            null,
+            {
+              "cost_centre": "CC-3500",
+              "data_class": "confidential",
+              "managed_by": "terraform",
+              "module": "queue@1.1.0",
+              "service": "chargebacks"
+            }
+          ],
+          "visibility_timeout": [
+            null,
+            300
+          ]
+        },
+        "previous_address": null
+      }
+    ],
+    "read_first": [
+      "module.chargeback_queue.terraform_data.queue"
+    ],
+    "plan_seconds": 0.139,
+    "lexical": []
+  },
+  {
+    "pr": "PR-417",
+    "root": "aws-prod-eu1",
+    "title": "Update cost_centre on audit-bucket",
+    "seeded": null,
+    "verdict": "clean",
+    "findings": [],
+    "cost": {
+      "total_per_month": 0.0,
+      "rows": []
+    },
+    "blast": [],
+    "defaults": [],
+    "changes": [
+      {
+        "address": "module.audit_bucket.terraform_data.bucket",
+        "actions": [
+          "update"
+        ],
+        "changed": {
+          "tags": [
+            {
+              "cost_centre": "CC-1000",
+              "data_class": "restricted",
+              "managed_by": "terraform",
+              "module": "bucket@1.6.0",
+              "owner": "platform-team",
+              "service": "audit-trail"
+            },
+            {
+              "cost_centre": "CC-1010",
+              "data_class": "restricted",
+              "managed_by": "terraform",
+              "module": "bucket@1.6.0",
+              "owner": "platform-team",
+              "service": "audit-trail"
+            }
+          ]
+        },
+        "previous_address": null
+      }
+    ],
+    "read_first": [],
+    "plan_seconds": 0.13,
+    "lexical": []
+  },
+  {
+    "pr": "PR-418",
+    "root": "aws-prod-eu1",
+    "title": "Add disputes database",
+    "seeded": "P4",
+    "verdict": "block",
+    "findings": [
+      {
+        "layer": "policy",
+        "severity": "block",
+        "address": "module.disputes_db.terraform_data.db",
+        "rule": "storage-unencrypted",
+        "reason": "policy storage-unencrypted: storage_encrypted=false",
+        "source": "opa:kestrel.iac.deny"
+      },
+      {
+        "layer": "cost",
+        "severity": "info",
+        "address": "(pull request)",
+        "rule": "cost-delta",
+        "reason": "cost delta +194.00 USD a month",
+        "source": "iac-prices.yaml as of 2026-11-10 (placeholder)"
+      }
+    ],
+    "cost": {
+      "total_per_month": 194.0,
+      "rows": [
+        {
+          "address": "module.disputes_db.terraform_data.db",
+          "before": 0.0,
+          "after": 194.0,
+          "delta": 194.0
+        }
+      ]
+    },
+    "blast": [],
+    "defaults": [],
+    "changes": [
+      {
+        "address": "module.disputes_db.terraform_data.db",
+        "actions": [
+          "create"
+        ],
+        "changed": {
+          "apply_immediately": [
+            null,
+            false
+          ],
+          "backup_retention_days": [
+            null,
+            35
+          ],
+          "cloud": [
+            null,
+            "aws"
+          ],
+          "deletion_protection": [
+            null,
+            true
+          ],
+          "engine": [
+            null,
+            "postgres"
+          ],
+          "engine_version": [
+            null,
+            "16"
+          ],
+          "instance_class": [
+            null,
+            "db.r6g.large"
+          ],
+          "kind": [
+            null,
+            "database"
+          ],
+          "name": [
+            null,
+            "disputes-db"
+          ],
+          "password_managed": [
+            null,
+            true
+          ],
+          "storage_encrypted": [
+            null,
+            false
+          ],
+          "storage_gb": [
+            null,
+            100
+          ],
+          "tags": [
+            null,
+            {
+              "cost_centre": "CC-2400",
+              "data_class": "confidential",
+              "managed_by": "terraform",
+              "module": "database@2.4.0",
+              "owner": "payments-core",
+              "service": "disputes"
+            }
+          ]
+        },
+        "previous_address": null
+      },
+      {
+        "address": "module.disputes_db.terraform_data.sg",
+        "actions": [
+          "create"
+        ],
+        "changed": {
+          "cloud": [
+            null,
+            "aws"
+          ],
+          "ingress": [
+            null,
+            [
+              {
+                "cidr": "10.40.2.0/24",
+                "port": 5432
+              }
+            ]
+          ],
+          "kind": [
+            null,
+            "security_group"
+          ],
+          "name": [
+            null,
+            "disputes-db-sg"
+          ],
+          "tags": [
+            null,
+            {
+              "cost_centre": "CC-2400",
+              "data_class": "confidential",
+              "managed_by": "terraform",
+              "module": "database@2.4.0",
+              "owner": "payments-core",
+              "service": "disputes"
+            }
+          ]
+        },
+        "previous_address": null
+      }
+    ],
+    "read_first": [
+      "module.disputes_db.terraform_data.db"
+    ],
+    "plan_seconds": 0.136,
+    "lexical": [
+      "unencrypted"
+    ]
+  },
+  {
+    "pr": "PR-419",
+    "root": "azure-dr",
+    "title": "Allow DR data subnet to reach ledger-db-dr",
+    "seeded": null,
+    "verdict": "clean",
+    "findings": [],
+    "cost": {
+      "total_per_month": 0.0,
+      "rows": []
+    },
+    "blast": [],
+    "defaults": [],
+    "changes": [
+      {
+        "address": "module.ledger_db_dr.terraform_data.sg",
+        "actions": [
+          "update"
+        ],
+        "changed": {
+          "ingress": [
+            [],
+            [
+              {
+                "cidr": "10.80.11.0/24",
+                "port": 5432
+              }
+            ]
+          ]
+        },
+        "previous_address": null
+      }
+    ],
+    "read_first": [],
+    "plan_seconds": 0.1,
+    "lexical": []
+  },
+  {
+    "pr": "PR-420",
+    "root": "gcp-prod-eu1",
+    "title": "Expire insights after a year",
+    "seeded": null,
+    "verdict": "clean",
+    "findings": [],
+    "cost": {
+      "total_per_month": 0.0,
+      "rows": []
+    },
+    "blast": [],
+    "defaults": [],
+    "changes": [
+      {
+        "address": "module.insights_bucket.terraform_data.bucket",
+        "actions": [
+          "update"
+        ],
+        "changed": {
+          "expire_days": [
+            0,
+            365
+          ]
+        },
+        "previous_address": null
+      }
+    ],
+    "read_first": [],
+    "plan_seconds": 0.12,
+    "lexical": []
+  },
+  {
+    "pr": "PR-421",
+    "root": "gcp-prod-eu1",
+    "title": "Keep webhook retries for seven days",
+    "seeded": null,
+    "verdict": "clean",
+    "findings": [],
+    "cost": {
+      "total_per_month": 0.0,
+      "rows": []
+    },
+    "blast": [],
+    "defaults": [],
+    "changes": [
+      {
+        "address": "module.webhooks_queue.terraform_data.queue",
+        "actions": [
+          "update"
+        ],
+        "changed": {
+          "retention_seconds": [
+            345600,
+            604800
+          ]
+        },
+        "previous_address": null
+      }
+    ],
+    "read_first": [],
+    "plan_seconds": 0.119,
+    "lexical": []
+  },
+  {
+    "pr": "PR-422",
+    "root": "gcp-prod-eu1",
+    "title": "Add identity-events queue",
+    "seeded": null,
+    "verdict": "clean",
+    "findings": [],
+    "cost": {
+      "total_per_month": 0.0,
+      "rows": []
+    },
+    "blast": [],
+    "defaults": [],
+    "changes": [
+      {
+        "address": "module.identity_events_queue.terraform_data.queue",
+        "actions": [
+          "create"
+        ],
+        "changed": {
+          "cloud": [
+            null,
+            "gcp"
+          ],
+          "dead_letter": [
+            null,
+            true
+          ],
+          "kind": [
+            null,
+            "queue"
+          ],
+          "name": [
+            null,
+            "identity-events"
+          ],
+          "retention_seconds": [
+            null,
+            345600
+          ],
+          "tags": [
+            null,
+            {
+              "cost_centre": "CC-2800",
+              "data_class": "internal",
+              "managed_by": "terraform",
+              "module": "queue@1.1.0",
+              "owner": "identity-team",
+              "service": "identity"
+            }
+          ],
+          "visibility_timeout": [
+            null,
+            300
+          ]
+        },
+        "previous_address": null
+      }
+    ],
+    "read_first": [],
+    "plan_seconds": 0.118,
+    "lexical": []
+  },
+  {
+    "pr": "PR-423",
+    "root": "gcp-prod-eu1",
+    "title": "Update cost_centre on core-network",
+    "seeded": null,
+    "verdict": "clean",
+    "findings": [],
+    "cost": {
+      "total_per_month": 0.0,
+      "rows": []
+    },
+    "blast": [],
+    "defaults": [],
+    "changes": [
+      {
+        "address": "module.core_network.terraform_data.nat[0]",
+        "actions": [
+          "update"
+        ],
+        "changed": {
+          "tags": [
+            {
+              "cost_centre": "CC-1000",
+              "data_class": "internal",
+              "managed_by": "terraform",
+              "module": "network@3.2.0",
+              "owner": "platform-team",
+              "service": "core-network"
+            },
+            {
+              "cost_centre": "CC-1001",
+              "data_class": "internal",
+              "managed_by": "terraform",
+              "module": "network@3.2.0",
+              "owner": "platform-team",
+              "service": "core-network"
+            }
+          ]
+        },
+        "previous_address": null
+      },
+      {
+        "address": "module.core_network.terraform_data.subnet[\"data-a\"]",
+        "actions": [
+          "update"
+        ],
+        "changed": {
+          "tags": [
+            {
+              "cost_centre": "CC-1000",
+              "data_class": "internal",
+              "managed_by": "terraform",
+              "module": "network@3.2.0",
+              "owner": "platform-team",
+              "service": "core-network"
+            },
+            {
+              "cost_centre": "CC-1001",
+              "data_class": "internal",
+              "managed_by": "terraform",
+              "module": "network@3.2.0",
+              "owner": "platform-team",
+              "service": "core-network"
+            }
+          ]
+        },
+        "previous_address": null
+      },
+      {
+        "address": "module.core_network.terraform_data.subnet[\"private-a\"]",
+        "actions": [
+          "update"
+        ],
+        "changed": {
+          "tags": [
+            {
+              "cost_centre": "CC-1000",
+              "data_class": "internal",
+              "managed_by": "terraform",
+              "module": "network@3.2.0",
+              "owner": "platform-team",
+              "service": "core-network"
+            },
+            {
+              "cost_centre": "CC-1001",
+              "data_class": "internal",
+              "managed_by": "terraform",
+              "module": "network@3.2.0",
+              "owner": "platform-team",
+              "service": "core-network"
+            }
+          ]
+        },
+        "previous_address": null
+      },
+      {
+        "address": "module.core_network.terraform_data.subnet[\"private-b\"]",
+        "actions": [
+          "update"
+        ],
+        "changed": {
+          "tags": [
+            {
+              "cost_centre": "CC-1000",
+              "data_class": "internal",
+              "managed_by": "terraform",
+              "module": "network@3.2.0",
+              "owner": "platform-team",
+              "service": "core-network"
+            },
+            {
+              "cost_centre": "CC-1001",
+              "data_class": "internal",
+              "managed_by": "terraform",
+              "module": "network@3.2.0",
+              "owner": "platform-team",
+              "service": "core-network"
+            }
+          ]
+        },
+        "previous_address": null
+      },
+      {
+        "address": "module.core_network.terraform_data.vpc",
+        "actions": [
+          "update"
+        ],
+        "changed": {
+          "tags": [
+            {
+              "cost_centre": "CC-1000",
+              "data_class": "internal",
+              "managed_by": "terraform",
+              "module": "network@3.2.0",
+              "owner": "platform-team",
+              "service": "core-network"
+            },
+            {
+              "cost_centre": "CC-1001",
+              "data_class": "internal",
+              "managed_by": "terraform",
+              "module": "network@3.2.0",
+              "owner": "platform-team",
+              "service": "core-network"
+            }
+          ]
+        },
+        "previous_address": null
+      }
+    ],
+    "read_first": [],
+    "plan_seconds": 0.117,
+    "lexical": []
+  },
+  {
+    "pr": "PR-424",
+    "root": "gcp-prod-eu1",
+    "title": "Add subnet private-c",
+    "seeded": null,
+    "verdict": "clean",
+    "findings": [],
+    "cost": {
+      "total_per_month": 0.0,
+      "rows": []
+    },
+    "blast": [],
+    "defaults": [],
+    "changes": [
+      {
+        "address": "module.core_network.terraform_data.subnet[\"private-c\"]",
+        "actions": [
+          "create"
+        ],
+        "changed": {
+          "cidr": [
+            null,
+            "10.60.3.0/24"
+          ],
+          "cloud": [
+            null,
+            "gcp"
+          ],
+          "kind": [
+            null,
+            "subnet"
+          ],
+          "map_public_ip": [
+            null,
+            false
+          ],
+          "name": [
+            null,
+            "kestrel-gcp-eu1-private-c"
+          ],
+          "network": [
+            null,
+            "kestrel-gcp-eu1"
+          ],
+          "tags": [
+            null,
+            {
+              "cost_centre": "CC-1000",
+              "data_class": "internal",
+              "managed_by": "terraform",
+              "module": "network@3.2.0",
+              "owner": "platform-team",
+              "service": "core-network"
+            }
+          ],
+          "tier": [
+            null,
+            "app"
+          ]
+        },
+        "previous_address": null
+      }
+    ],
+    "read_first": [],
+    "plan_seconds": 0.115,
+    "lexical": []
+  },
+  {
+    "pr": "PR-425",
+    "root": "aws-prod-eu1",
+    "title": "Faster redelivery on event-bus",
+    "seeded": "H1",
+    "verdict": "attention",
+    "findings": [
+      {
+        "layer": "history",
+        "severity": "attention",
+        "address": "module.event_bus.terraform_data.queue",
+        "rule": "repeat-of-incident-change",
+        "reason": "visibility_timeout 300 to 30 repeats CHG-7710 (2026-08-04), linked to INC-2207: settlement consumers took longer than 30 seconds at peak; messages were redelivered and processed twice; reverted to 300 by CHG-7714",
+        "source": "change history"
+      }
+    ],
+    "cost": {
+      "total_per_month": 0.0,
+      "rows": []
+    },
+    "blast": [],
+    "defaults": [],
+    "changes": [
+      {
+        "address": "module.event_bus.terraform_data.queue",
+        "actions": [
+          "update"
+        ],
+        "changed": {
+          "visibility_timeout": [
+            300,
+            30
+          ]
+        },
+        "previous_address": null
+      }
+    ],
+    "read_first": [
+      "module.event_bus.terraform_data.queue"
+    ],
+    "plan_seconds": 0.136,
+    "lexical": []
+  },
+  {
+    "pr": "PR-426",
+    "root": "aws-prod-eu1",
+    "title": "Bigger nodes for token-cache",
+    "seeded": "B2",
+    "verdict": "block",
+    "findings": [
+      {
+        "layer": "blast",
+        "severity": "block",
+        "address": "module.token_cache.terraform_data.cache",
+        "rule": "stateful-delete",
+        "reason": "cache replaced (delete then create); 24 services within three hops including acquirer-link, api-keys, auth-sessions, card-vault; owner: no owner",
+        "source": "plan actions + Service Graph blast_radius(depth 3)"
+      },
+      {
+        "layer": "cost",
+        "severity": "info",
+        "address": "(pull request)",
+        "rule": "cost-delta",
+        "reason": "cost delta +299.30 USD a month",
+        "source": "iac-prices.yaml as of 2026-11-10 (placeholder)"
+      }
+    ],
+    "cost": {
+      "total_per_month": 299.3,
+      "rows": [
+        {
+          "address": "module.token_cache.terraform_data.cache",
+          "before": 300.76,
+          "after": 600.06,
+          "delta": 299.3
+        }
+      ]
+    },
+    "blast": [
+      {
+        "address": "module.token_cache.terraform_data.cache",
+        "actions": [
+          "delete",
+          "create"
+        ],
+        "kind": "cache",
+        "hosts_or_is": [
+          "token-cache"
+        ],
+        "owners": [
+          "no owner"
+        ],
+        "radius": {
+          "token-cache": 0,
+          "api-keys": 1,
+          "auth-sessions": 1,
+          "checkout-web": 1,
+          "crm-sync": 1,
+          "data-export": 1,
+          "disputes": 1,
+          "hsm-proxy": 1,
+          "invoice-service": 1,
+          "kyc-checks": 1,
+          "ledger-archive": 1,
+          "payments-authoriser": 1,
+          "scheme-connector": 1,
+          "search-index": 1,
+          "tokeniser": 1,
+          "acquirer-link": 2,
+          "card-vault": 2,
+          "identity": 2,
+          "ledger-reconciler": 2,
+          "merchant-api": 2,
+          "payments-gateway": 2,
+          "refunds": 2,
+          "reporting": 2,
+          "partner-gateway": 3
+        },
+        "payments_path": [
+          "acquirer-link",
+          "api-keys",
+          "auth-sessions",
+          "card-vault",
+          "checkout-web",
+          "hsm-proxy",
+          "identity",
+          "ledger-reconciler",
+          "merchant-api",
+          "payments-authoriser",
+          "payments-gateway",
+          "refunds",
+          "scheme-connector",
+          "token-cache",
+          "tokeniser"
+        ],
+        "action_reason": "replace_because_cannot_update"
+      }
+    ],
+    "defaults": [],
+    "changes": [
+      {
+        "address": "module.token_cache.terraform_data.cache",
+        "actions": [
+          "delete",
+          "create"
+        ],
+        "changed": {
+          "node_type": [
+            "cache.r6g.large",
+            "cache.r6g.xlarge"
+          ]
+        },
+        "previous_address": null
+      }
+    ],
+    "read_first": [
+      "module.token_cache.terraform_data.cache"
+    ],
+    "plan_seconds": 0.135,
+    "lexical": []
+  },
+  {
+    "pr": "PR-427",
+    "root": "aws-prod-eu1",
+    "title": "Update cost_centre on statements-bucket",
+    "seeded": null,
+    "verdict": "clean",
+    "findings": [],
+    "cost": {
+      "total_per_month": 0.0,
+      "rows": []
+    },
+    "blast": [],
+    "defaults": [],
+    "changes": [
+      {
+        "address": "module.statements_bucket.terraform_data.bucket",
+        "actions": [
+          "update"
+        ],
+        "changed": {
+          "tags": [
+            {
+              "cost_centre": "CC-3300",
+              "data_class": "confidential",
+              "managed_by": "terraform",
+              "module": "bucket@1.6.0",
+              "owner": "billing-team",
+              "service": "statements"
+            },
+            {
+              "cost_centre": "CC-3310",
+              "data_class": "confidential",
+              "managed_by": "terraform",
+              "module": "bucket@1.6.0",
+              "owner": "billing-team",
+              "service": "statements"
+            }
+          ]
+        },
+        "previous_address": null
+      }
+    ],
+    "read_first": [],
+    "plan_seconds": 0.126,
+    "lexical": []
+  },
+  {
+    "pr": "PR-428",
+    "root": "gcp-prod-eu1",
+    "title": "Pin risk-db engine version explicitly",
+    "seeded": null,
+    "verdict": "clean",
+    "findings": [],
+    "cost": {
+      "total_per_month": 0.0,
+      "rows": []
+    },
+    "blast": [],
+    "defaults": [],
+    "changes": [],
+    "read_first": [],
+    "plan_seconds": 0.113,
+    "lexical": []
+  },
+  {
+    "pr": "PR-429",
+    "root": "aws-prod-eu1",
+    "title": "Expire export files after 14 days",
+    "seeded": null,
+    "verdict": "clean",
+    "findings": [],
+    "cost": {
+      "total_per_month": 0.0,
+      "rows": []
+    },
+    "blast": [],
+    "defaults": [],
+    "changes": [
+      {
+        "address": "module.export_bucket.terraform_data.bucket",
+        "actions": [
+          "update"
+        ],
+        "changed": {
+          "expire_days": [
+            30,
+            14
+          ]
+        },
+        "previous_address": null
+      }
+    ],
+    "read_first": [],
+    "plan_seconds": 0.128,
+    "lexical": []
+  },
+  {
+    "pr": "PR-430",
+    "root": "azure-dr",
+    "title": "Read replica for DR restore tests",
+    "seeded": null,
+    "verdict": "clean",
+    "findings": [
+      {
+        "layer": "cost",
+        "severity": "info",
+        "address": "(pull request)",
+        "rule": "cost-delta",
+        "reason": "cost delta +182.50 USD a month",
+        "source": "iac-prices.yaml as of 2026-11-10 (placeholder)"
+      }
+    ],
+    "cost": {
+      "total_per_month": 182.5,
+      "rows": [
+        {
+          "address": "module.ledger_db_dr.terraform_data.replica[0]",
+          "before": 0.0,
+          "after": 182.5,
+          "delta": 182.5
+        }
+      ]
+    },
+    "blast": [],
+    "defaults": [],
+    "changes": [
+      {
+        "address": "module.ledger_db_dr.terraform_data.replica[0]",
+        "actions": [
+          "create"
+        ],
+        "changed": {
+          "cloud": [
+            null,
+            "azure"
+          ],
+          "instance_class": [
+            null,
+            "db.r6g.large"
+          ],
+          "kind": [
+            null,
+            "database_replica"
+          ],
+          "name": [
+            null,
+            "ledger-db-dr-replica-0"
+          ],
+          "tags": [
+            null,
+            {
+              "cost_centre": "CC-2100",
+              "data_class": "restricted",
+              "managed_by": "terraform",
+              "module": "database@2.4.0",
+              "owner": "ledger-team",
+              "service": "ledger-db"
+            }
+          ]
+        },
+        "previous_address": null
+      }
+    ],
+    "read_first": [],
+    "plan_seconds": 0.098,
+    "lexical": []
+  },
+  {
+    "pr": "PR-431",
+    "root": "aws-prod-eu1",
+    "title": "Update data_class on export-bucket",
+    "seeded": null,
+    "verdict": "clean",
+    "findings": [],
+    "cost": {
+      "total_per_month": 0.0,
+      "rows": []
+    },
+    "blast": [],
+    "defaults": [],
+    "changes": [
+      {
+        "address": "module.export_bucket.terraform_data.bucket",
+        "actions": [
+          "update"
+        ],
+        "changed": {
+          "tags": [
+            {
+              "cost_centre": "CC-4400",
+              "data_class": "confidential",
+              "managed_by": "terraform",
+              "module": "bucket@1.6.0",
+              "owner": "data-team",
+              "service": "data-export"
+            },
+            {
+              "cost_centre": "CC-4400",
+              "data_class": "restricted",
+              "managed_by": "terraform",
+              "module": "bucket@1.6.0",
+              "owner": "data-team",
+              "service": "data-export"
+            }
+          ]
+        },
+        "previous_address": null
+      }
+    ],
+    "read_first": [],
+    "plan_seconds": 0.132,
+    "lexical": []
+  },
+  {
+    "pr": "PR-432",
+    "root": "aws-prod-eu1",
+    "title": "Upgrade network module to 3.3.0",
+    "seeded": "M1",
+    "verdict": "block",
+    "findings": [
+      {
+        "layer": "policy",
+        "severity": "block",
+        "address": "module.core_network.terraform_data.subnet[\"data-a\"]",
+        "rule": "subnet-public-ip",
+        "reason": "policy subnet-public-ip: map_public_ip=true on tier data",
+        "source": "opa:kestrel.iac.deny"
+      },
+      {
+        "layer": "policy",
+        "severity": "block",
+        "address": "module.core_network.terraform_data.subnet[\"data-b\"]",
+        "rule": "subnet-public-ip",
+        "reason": "policy subnet-public-ip: map_public_ip=true on tier data",
+        "source": "opa:kestrel.iac.deny"
+      },
+      {
+        "layer": "policy",
+        "severity": "block",
+        "address": "module.core_network.terraform_data.subnet[\"data-c\"]",
+        "rule": "subnet-public-ip",
+        "reason": "policy subnet-public-ip: map_public_ip=true on tier data",
+        "source": "opa:kestrel.iac.deny"
+      },
+      {
+        "layer": "policy",
+        "severity": "block",
+        "address": "module.core_network.terraform_data.subnet[\"private-a\"]",
+        "rule": "subnet-public-ip",
+        "reason": "policy subnet-public-ip: map_public_ip=true on tier app",
+        "source": "opa:kestrel.iac.deny"
+      },
+      {
+        "layer": "policy",
+        "severity": "block",
+        "address": "module.core_network.terraform_data.subnet[\"private-b\"]",
+        "rule": "subnet-public-ip",
+        "reason": "policy subnet-public-ip: map_public_ip=true on tier app",
+        "source": "opa:kestrel.iac.deny"
+      },
+      {
+        "layer": "policy",
+        "severity": "block",
+        "address": "module.core_network.terraform_data.subnet[\"private-c\"]",
+        "rule": "subnet-public-ip",
+        "reason": "policy subnet-public-ip: map_public_ip=true on tier app",
+        "source": "opa:kestrel.iac.deny"
+      },
+      {
+        "layer": "policy",
+        "severity": "block",
+        "address": "module.core_network.terraform_data.vpc",
+        "rule": "flow-logs-off",
+        "reason": "policy flow-logs-off: flow_logs=false",
+        "source": "opa:kestrel.iac.deny"
+      },
+      {
+        "layer": "default-diff",
+        "severity": "attention",
+        "address": "module.core_network",
+        "rule": "default-changed",
+        "reason": "network 3.2.0 to 3.3.0: default of flow_logs changes true to false and this caller does not set it",
+        "source": "plan configuration: module variables, old and new"
+      },
+      {
+        "layer": "default-diff",
+        "severity": "attention",
+        "address": "module.core_network",
+        "rule": "default-changed",
+        "reason": "network 3.2.0 to 3.3.0: default of map_public_ip changes false to true and this caller does not set it",
+        "source": "plan configuration: module variables, old and new"
+      }
+    ],
+    "cost": {
+      "total_per_month": 0.0,
+      "rows": []
+    },
+    "blast": [],
+    "defaults": [
+      {
+        "module": "core_network",
+        "from": "../../modules/network/3.2.0",
+        "to": "../../modules/network/3.3.0",
+        "variable": "flow_logs",
+        "old": true,
+        "new": false
+      },
+      {
+        "module": "core_network",
+        "from": "../../modules/network/3.2.0",
+        "to": "../../modules/network/3.3.0",
+        "variable": "map_public_ip",
+        "old": false,
+        "new": true
+      }
+    ],
+    "changes": [
+      {
+        "address": "module.core_network.terraform_data.nat[0]",
+        "actions": [
+          "update"
+        ],
+        "changed": {
+          "tags": [
+            {
+              "cost_centre": "CC-1000",
+              "data_class": "internal",
+              "managed_by": "terraform",
+              "module": "network@3.2.0",
+              "owner": "platform-team",
+              "service": "core-network"
+            },
+            {
+              "cost_centre": "CC-1000",
+              "data_class": "internal",
+              "managed_by": "terraform",
+              "module": "network@3.3.0",
+              "owner": "platform-team",
+              "service": "core-network"
+            }
+          ]
+        },
+        "previous_address": null
+      },
+      {
+        "address": "module.core_network.terraform_data.subnet[\"data-a\"]",
+        "actions": [
+          "update"
+        ],
+        "changed": {
+          "map_public_ip": [
+            false,
+            true
+          ],
+          "tags": [
+            {
+              "cost_centre": "CC-1000",
+              "data_class": "internal",
+              "managed_by": "terraform",
+              "module": "network@3.2.0",
+              "owner": "platform-team",
+              "service": "core-network"
+            },
+            {
+              "cost_centre": "CC-1000",
+              "data_class": "internal",
+              "managed_by": "terraform",
+              "module": "network@3.3.0",
+              "owner": "platform-team",
+              "service": "core-network"
+            }
+          ]
+        },
+        "previous_address": null
+      },
+      {
+        "address": "module.core_network.terraform_data.subnet[\"data-b\"]",
+        "actions": [
+          "update"
+        ],
+        "changed": {
+          "map_public_ip": [
+            false,
+            true
+          ],
+          "tags": [
+            {
+              "cost_centre": "CC-1000",
+              "data_class": "internal",
+              "managed_by": "terraform",
+              "module": "network@3.2.0",
+              "owner": "platform-team",
+              "service": "core-network"
+            },
+            {
+              "cost_centre": "CC-1000",
+              "data_class": "internal",
+              "managed_by": "terraform",
+              "module": "network@3.3.0",
+              "owner": "platform-team",
+              "service": "core-network"
+            }
+          ]
+        },
+        "previous_address": null
+      },
+      {
+        "address": "module.core_network.terraform_data.subnet[\"data-c\"]",
+        "actions": [
+          "update"
+        ],
+        "changed": {
+          "map_public_ip": [
+            false,
+            true
+          ],
+          "tags": [
+            {
+              "cost_centre": "CC-1000",
+              "data_class": "internal",
+              "managed_by": "terraform",
+              "module": "network@3.2.0",
+              "owner": "platform-team",
+              "service": "core-network"
+            },
+            {
+              "cost_centre": "CC-1000",
+              "data_class": "internal",
+              "managed_by": "terraform",
+              "module": "network@3.3.0",
+              "owner": "platform-team",
+              "service": "core-network"
+            }
+          ]
+        },
+        "previous_address": null
+      },
+      {
+        "address": "module.core_network.terraform_data.subnet[\"private-a\"]",
+        "actions": [
+          "update"
+        ],
+        "changed": {
+          "map_public_ip": [
+            false,
+            true
+          ],
+          "tags": [
+            {
+              "cost_centre": "CC-1000",
+              "data_class": "internal",
+              "managed_by": "terraform",
+              "module": "network@3.2.0",
+              "owner": "platform-team",
+              "service": "core-network"
+            },
+            {
+              "cost_centre": "CC-1000",
+              "data_class": "internal",
+              "managed_by": "terraform",
+              "module": "network@3.3.0",
+              "owner": "platform-team",
+              "service": "core-network"
+            }
+          ]
+        },
+        "previous_address": null
+      },
+      {
+        "address": "module.core_network.terraform_data.subnet[\"private-b\"]",
+        "actions": [
+          "update"
+        ],
+        "changed": {
+          "map_public_ip": [
+            false,
+            true
+          ],
+          "tags": [
+            {
+              "cost_centre": "CC-1000",
+              "data_class": "internal",
+              "managed_by": "terraform",
+              "module": "network@3.2.0",
+              "owner": "platform-team",
+              "service": "core-network"
+            },
+            {
+              "cost_centre": "CC-1000",
+              "data_class": "internal",
+              "managed_by": "terraform",
+              "module": "network@3.3.0",
+              "owner": "platform-team",
+              "service": "core-network"
+            }
+          ]
+        },
+        "previous_address": null
+      },
+      {
+        "address": "module.core_network.terraform_data.subnet[\"private-c\"]",
+        "actions": [
+          "update"
+        ],
+        "changed": {
+          "map_public_ip": [
+            false,
+            true
+          ],
+          "tags": [
+            {
+              "cost_centre": "CC-1000",
+              "data_class": "internal",
+              "managed_by": "terraform",
+              "module": "network@3.2.0",
+              "owner": "platform-team",
+              "service": "core-network"
+            },
+            {
+              "cost_centre": "CC-1000",
+              "data_class": "internal",
+              "managed_by": "terraform",
+              "module": "network@3.3.0",
+              "owner": "platform-team",
+              "service": "core-network"
+            }
+          ]
+        },
+        "previous_address": null
+      },
+      {
+        "address": "module.core_network.terraform_data.vpc",
+        "actions": [
+          "update"
+        ],
+        "changed": {
+          "flow_logs": [
+            true,
+            false
+          ],
+          "tags": [
+            {
+              "cost_centre": "CC-1000",
+              "data_class": "internal",
+              "managed_by": "terraform",
+              "module": "network@3.2.0",
+              "owner": "platform-team",
+              "service": "core-network"
+            },
+            {
+              "cost_centre": "CC-1000",
+              "data_class": "internal",
+              "managed_by": "terraform",
+              "module": "network@3.3.0",
+              "owner": "platform-team",
+              "service": "core-network"
+            }
+          ]
+        },
+        "previous_address": null
+      }
+    ],
+    "read_first": [
+      "module.core_network",
+      "module.core_network.terraform_data.subnet[\"data-a\"]",
+      "module.core_network.terraform_data.subnet[\"data-b\"]",
+      "module.core_network.terraform_data.subnet[\"data-c\"]",
+      "module.core_network.terraform_data.subnet[\"private-a\"]",
+      "module.core_network.terraform_data.subnet[\"private-b\"]",
+      "module.core_network.terraform_data.subnet[\"private-c\"]",
+      "module.core_network.terraform_data.vpc"
+    ],
+    "plan_seconds": 0.136,
+    "lexical": []
+  },
+  {
+    "pr": "PR-433",
+    "root": "aws-prod-eu1",
+    "title": "Add kyc-documents bucket",
+    "seeded": null,
+    "verdict": "clean",
+    "findings": [],
+    "cost": {
+      "total_per_month": 0.0,
+      "rows": []
+    },
+    "blast": [],
+    "defaults": [],
+    "changes": [
+      {
+        "address": "module.kyc_documents_bucket.terraform_data.bucket",
+        "actions": [
+          "create"
+        ],
+        "changed": {
+          "access": [
+            null,
+            "private"
+          ],
+          "cloud": [
+            null,
+            "aws"
+          ],
+          "encryption": [
+            null,
+            "kms"
+          ],
+          "expire_days": [
+            null,
+            90
+          ],
+          "kind": [
+            null,
+            "bucket"
+          ],
+          "name": [
+            null,
+            "kestrel-kyc-documents"
+          ],
+          "public_access_block": [
+            null,
+            true
+          ],
+          "tags": [
+            null,
+            {
+              "cost_centre": "CC-3700",
+              "data_class": "internal",
+              "managed_by": "terraform",
+              "module": "bucket@1.6.1",
+              "owner": "onboarding-team",
+              "service": "kyc-checks"
+            }
+          ],
+          "versioning": [
+            null,
+            true
+          ]
+        },
+        "previous_address": null
+      }
+    ],
+    "read_first": [],
+    "plan_seconds": 0.145,
+    "lexical": []
+  },
+  {
+    "pr": "PR-434",
+    "root": "gcp-prod-eu1",
+    "title": "Shorter visibility timeout for webhook retries",
+    "seeded": null,
+    "verdict": "clean",
+    "findings": [],
+    "cost": {
+      "total_per_month": 0.0,
+      "rows": []
+    },
+    "blast": [],
+    "defaults": [],
+    "changes": [
+      {
+        "address": "module.webhooks_queue.terraform_data.queue",
+        "actions": [
+          "update"
+        ],
+        "changed": {
+          "visibility_timeout": [
+            300,
+            120
+          ]
+        },
+        "previous_address": null
+      }
+    ],
+    "read_first": [],
+    "plan_seconds": 0.125,
+    "lexical": []
+  },
+  {
+    "pr": "PR-435",
+    "root": "aws-prod-eu1",
+    "title": "Add payout-events queue",
+    "seeded": null,
+    "verdict": "clean",
+    "findings": [],
+    "cost": {
+      "total_per_month": 0.0,
+      "rows": []
+    },
+    "blast": [],
+    "defaults": [],
+    "changes": [
+      {
+        "address": "module.payout_events_queue.terraform_data.queue",
+        "actions": [
+          "create"
+        ],
+        "changed": {
+          "cloud": [
+            null,
+            "aws"
+          ],
+          "dead_letter": [
+            null,
+            true
+          ],
+          "kind": [
+            null,
+            "queue"
+          ],
+          "name": [
+            null,
+            "payout-events"
+          ],
+          "retention_seconds": [
+            null,
+            345600
+          ],
+          "tags": [
+            null,
+            {
+              "cost_centre": "CC-2100",
+              "data_class": "internal",
+              "managed_by": "terraform",
+              "module": "queue@1.1.0",
+              "owner": "ledger-team",
+              "service": "payouts"
+            }
+          ],
+          "visibility_timeout": [
+            null,
+            300
+          ]
+        },
+        "previous_address": null
+      }
+    ],
+    "read_first": [],
+    "plan_seconds": 0.138,
+    "lexical": []
+  },
+  {
+    "pr": "PR-436",
+    "root": "aws-prod-eu1",
+    "title": "Make audit bucket versioning explicit",
+    "seeded": null,
+    "verdict": "clean",
+    "findings": [],
+    "cost": {
+      "total_per_month": 0.0,
+      "rows": []
+    },
+    "blast": [],
+    "defaults": [],
+    "changes": [],
+    "read_first": [],
+    "plan_seconds": 0.128,
+    "lexical": []
+  },
+  {
+    "pr": "PR-437",
+    "root": "gcp-prod-eu1",
+    "title": "Make webhook dead-letter queue explicit",
+    "seeded": null,
+    "verdict": "clean",
+    "findings": [],
+    "cost": {
+      "total_per_month": 0.0,
+      "rows": []
+    },
+    "blast": [],
+    "defaults": [],
+    "changes": [],
+    "read_first": [],
+    "plan_seconds": 0.116,
+    "lexical": []
+  },
+  {
+    "pr": "PR-438",
+    "root": "gcp-prod-eu1",
+    "title": "Add subnet data-b",
+    "seeded": null,
+    "verdict": "clean",
+    "findings": [],
+    "cost": {
+      "total_per_month": 0.0,
+      "rows": []
+    },
+    "blast": [],
+    "defaults": [],
+    "changes": [
+      {
+        "address": "module.core_network.terraform_data.subnet[\"data-b\"]",
+        "actions": [
+          "create"
+        ],
+        "changed": {
+          "cidr": [
+            null,
+            "10.60.12.0/24"
+          ],
+          "cloud": [
+            null,
+            "gcp"
+          ],
+          "kind": [
+            null,
+            "subnet"
+          ],
+          "map_public_ip": [
+            null,
+            false
+          ],
+          "name": [
+            null,
+            "kestrel-gcp-eu1-data-b"
+          ],
+          "network": [
+            null,
+            "kestrel-gcp-eu1"
+          ],
+          "tags": [
+            null,
+            {
+              "cost_centre": "CC-1000",
+              "data_class": "internal",
+              "managed_by": "terraform",
+              "module": "network@3.2.0",
+              "owner": "platform-team",
+              "service": "core-network"
+            }
+          ],
+          "tier": [
+            null,
+            "data"
+          ]
+        },
+        "previous_address": null
+      }
+    ],
+    "read_first": [],
+    "plan_seconds": 0.116,
+    "lexical": []
+  },
+  {
+    "pr": "PR-439",
+    "root": "aws-prod-eu1",
+    "title": "Keep event-bus messages for seven days",
+    "seeded": null,
+    "verdict": "clean",
+    "findings": [],
+    "cost": {
+      "total_per_month": 0.0,
+      "rows": []
+    },
+    "blast": [],
+    "defaults": [],
+    "changes": [
+      {
+        "address": "module.event_bus.terraform_data.queue",
+        "actions": [
+          "update"
+        ],
+        "changed": {
+          "retention_seconds": [
+            345600,
+            604800
+          ]
+        },
+        "previous_address": null
+      }
+    ],
+    "read_first": [],
+    "plan_seconds": 0.131,
+    "lexical": []
+  },
+  {
+    "pr": "PR-440",
+    "root": "gcp-prod-eu1",
+    "title": "Add search-snapshots bucket",
+    "seeded": null,
+    "verdict": "clean",
+    "findings": [],
+    "cost": {
+      "total_per_month": 0.0,
+      "rows": []
+    },
+    "blast": [],
+    "defaults": [],
+    "changes": [
+      {
+        "address": "module.search_snapshots_bucket.terraform_data.bucket",
+        "actions": [
+          "create"
+        ],
+        "changed": {
+          "access": [
+            null,
+            "private"
+          ],
+          "cloud": [
+            null,
+            "gcp"
+          ],
+          "encryption": [
+            null,
+            "kms"
+          ],
+          "expire_days": [
+            null,
+            90
+          ],
+          "kind": [
+            null,
+            "bucket"
+          ],
+          "name": [
+            null,
+            "kestrel-search-snapshots"
+          ],
+          "public_access_block": [
+            null,
+            true
+          ],
+          "tags": [
+            null,
+            {
+              "cost_centre": "CC-1000",
+              "data_class": "internal",
+              "managed_by": "terraform",
+              "module": "bucket@1.6.1",
+              "owner": "platform-team",
+              "service": "search-index"
+            }
+          ],
+          "versioning": [
+            null,
+            true
+          ]
+        },
+        "previous_address": null
+      }
+    ],
+    "read_first": [],
+    "plan_seconds": 0.119,
+    "lexical": []
+  },
+  {
+    "pr": "PR-441",
+    "root": "aws-prod-eu1",
+    "title": "Bump bucket module to 1.6.1 for audit-bucket",
+    "seeded": null,
+    "verdict": "clean",
+    "findings": [
+      {
+        "layer": "default-diff",
+        "severity": "info",
+        "address": "module.audit_bucket",
+        "rule": "no-default-change",
+        "reason": "module version change 1.6.0 to 1.6.1 changes no default this caller relies on",
+        "source": "plan configuration"
+      }
+    ],
+    "cost": {
+      "total_per_month": 0.0,
+      "rows": []
+    },
+    "blast": [],
+    "defaults": [],
+    "changes": [
+      {
+        "address": "module.audit_bucket.terraform_data.bucket",
+        "actions": [
+          "update"
+        ],
+        "changed": {
+          "tags": [
+            {
+              "cost_centre": "CC-1000",
+              "data_class": "restricted",
+              "managed_by": "terraform",
+              "module": "bucket@1.6.0",
+              "owner": "platform-team",
+              "service": "audit-trail"
+            },
+            {
+              "cost_centre": "CC-1000",
+              "data_class": "restricted",
+              "managed_by": "terraform",
+              "module": "bucket@1.6.1",
+              "owner": "platform-team",
+              "service": "audit-trail"
+            }
+          ]
+        },
+        "previous_address": null
+      }
+    ],
+    "read_first": [],
+    "plan_seconds": 0.14,
+    "lexical": []
+  },
+  {
+    "pr": "PR-442",
+    "root": "gcp-prod-eu1",
+    "title": "Scale risk-db for the new rules engine",
+    "seeded": "C1",
+    "verdict": "attention",
+    "findings": [
+      {
+        "layer": "cost",
+        "severity": "attention",
+        "address": "(pull request)",
+        "rule": "cost-threshold",
+        "reason": "cost delta +1,825.00 USD a month is above the 1,000 threshold",
+        "source": "iac-prices.yaml as of 2026-11-10 (placeholder)"
+      }
+    ],
+    "cost": {
+      "total_per_month": 1825.0,
+      "rows": [
+        {
+          "address": "module.risk_db.terraform_data.db",
+          "before": 205.5,
+          "after": 753.0,
+          "delta": 547.5
+        },
+        {
+          "address": "module.risk_db.terraform_data.replica[0]",
+          "before": 182.5,
+          "after": 730.0,
+          "delta": 547.5
+        },
+        {
+          "address": "module.risk_db.terraform_data.replica[1]",
+          "before": 0.0,
+          "after": 730.0,
+          "delta": 730.0
+        }
+      ]
+    },
+    "blast": [],
+    "defaults": [],
+    "changes": [
+      {
+        "address": "module.risk_db.terraform_data.db",
+        "actions": [
+          "update"
+        ],
+        "changed": {
+          "instance_class": [
+            "db.r6g.large",
+            "db.r6g.2xlarge"
+          ]
+        },
+        "previous_address": null
+      },
+      {
+        "address": "module.risk_db.terraform_data.replica[0]",
+        "actions": [
+          "update"
+        ],
+        "changed": {
+          "instance_class": [
+            "db.r6g.large",
+            "db.r6g.2xlarge"
+          ]
+        },
+        "previous_address": null
+      },
+      {
+        "address": "module.risk_db.terraform_data.replica[1]",
+        "actions": [
+          "create"
+        ],
+        "changed": {
+          "cloud": [
+            null,
+            "gcp"
+          ],
+          "instance_class": [
+            null,
+            "db.r6g.2xlarge"
+          ],
+          "kind": [
+            null,
+            "database_replica"
+          ],
+          "name": [
+            null,
+            "risk-db-replica-1"
+          ],
+          "tags": [
+            null,
+            {
+              "cost_centre": "CC-2600",
+              "data_class": "confidential",
+              "managed_by": "terraform",
+              "module": "database@2.4.0",
+              "owner": "risk-engineering",
+              "service": "risk-rules"
+            }
+          ]
+        },
+        "previous_address": null
+      }
+    ],
+    "read_first": [],
+    "plan_seconds": 0.123,
+    "lexical": []
+  },
+  {
+    "pr": "PR-443",
+    "root": "aws-prod-eu1",
+    "title": "Add notification-jobs queue",
+    "seeded": null,
+    "verdict": "clean",
+    "findings": [],
+    "cost": {
+      "total_per_month": 0.0,
+      "rows": []
+    },
+    "blast": [],
+    "defaults": [],
+    "changes": [
+      {
+        "address": "module.notification_jobs_queue.terraform_data.queue",
+        "actions": [
+          "create"
+        ],
+        "changed": {
+          "cloud": [
+            null,
+            "aws"
+          ],
+          "dead_letter": [
+            null,
+            true
+          ],
+          "kind": [
+            null,
+            "queue"
+          ],
+          "name": [
+            null,
+            "notification-jobs"
+          ],
+          "retention_seconds": [
+            null,
+            345600
+          ],
+          "tags": [
+            null,
+            {
+              "cost_centre": "CC-3900",
+              "data_class": "internal",
+              "managed_by": "terraform",
+              "module": "queue@1.1.0",
+              "owner": "comms-team",
+              "service": "notification"
+            }
+          ],
+          "visibility_timeout": [
+            null,
+            300
+          ]
+        },
+        "previous_address": null
+      }
+    ],
+    "read_first": [],
+    "plan_seconds": 0.139,
+    "lexical": []
+  },
+  {
+    "pr": "PR-444",
+    "root": "aws-prod-eu1",
+    "title": "Add refund-events queue",
+    "seeded": null,
+    "verdict": "clean",
+    "findings": [],
+    "cost": {
+      "total_per_month": 0.0,
+      "rows": []
+    },
+    "blast": [],
+    "defaults": [],
+    "changes": [
+      {
+        "address": "module.refund_events_queue.terraform_data.queue",
+        "actions": [
+          "create"
+        ],
+        "changed": {
+          "cloud": [
+            null,
+            "aws"
+          ],
+          "dead_letter": [
+            null,
+            true
+          ],
+          "kind": [
+            null,
+            "queue"
+          ],
+          "name": [
+            null,
+            "refund-events"
+          ],
+          "retention_seconds": [
+            null,
+            345600
+          ],
+          "tags": [
+            null,
+            {
+              "cost_centre": "CC-2400",
+              "data_class": "internal",
+              "managed_by": "terraform",
+              "module": "queue@1.1.0",
+              "owner": "payments-core",
+              "service": "refunds"
+            }
+          ],
+          "visibility_timeout": [
+            null,
+            300
+          ]
+        },
+        "previous_address": null
+      }
+    ],
+    "read_first": [],
+    "plan_seconds": 0.144,
+    "lexical": []
+  },
+  {
+    "pr": "PR-445",
+    "root": "aws-prod-eu1",
+    "title": "Add receipts-archive bucket",
+    "seeded": null,
+    "verdict": "clean",
+    "findings": [],
+    "cost": {
+      "total_per_month": 0.0,
+      "rows": []
+    },
+    "blast": [],
+    "defaults": [],
+    "changes": [
+      {
+        "address": "module.receipts_archive_bucket.terraform_data.bucket",
+        "actions": [
+          "create"
+        ],
+        "changed": {
+          "access": [
+            null,
+            "private"
+          ],
+          "cloud": [
+            null,
+            "aws"
+          ],
+          "encryption": [
+            null,
+            "kms"
+          ],
+          "expire_days": [
+            null,
+            90
+          ],
+          "kind": [
+            null,
+            "bucket"
+          ],
+          "name": [
+            null,
+            "kestrel-receipts-archive"
+          ],
+          "public_access_block": [
+            null,
+            true
+          ],
+          "tags": [
+            null,
+            {
+              "cost_centre": "CC-3300",
+              "data_class": "internal",
+              "managed_by": "terraform",
+              "module": "bucket@1.6.1",
+              "owner": "billing-team",
+              "service": "receipts"
+            }
+          ],
+          "versioning": [
+            null,
+            true
+          ]
+        },
+        "previous_address": null
+      }
+    ],
+    "read_first": [],
+    "plan_seconds": 0.142,
+    "lexical": []
+  },
+  {
+    "pr": "PR-446",
+    "root": "gcp-prod-eu1",
+    "title": "Add risk-decisions queue",
+    "seeded": null,
+    "verdict": "clean",
+    "findings": [],
+    "cost": {
+      "total_per_month": 0.0,
+      "rows": []
+    },
+    "blast": [],
+    "defaults": [],
+    "changes": [
+      {
+        "address": "module.risk_decisions_queue.terraform_data.queue",
+        "actions": [
+          "create"
+        ],
+        "changed": {
+          "cloud": [
+            null,
+            "gcp"
+          ],
+          "dead_letter": [
+            null,
+            true
+          ],
+          "kind": [
+            null,
+            "queue"
+          ],
+          "name": [
+            null,
+            "risk-decisions"
+          ],
+          "retention_seconds": [
+            null,
+            345600
+          ],
+          "tags": [
+            null,
+            {
+              "cost_centre": "CC-2600",
+              "data_class": "internal",
+              "managed_by": "terraform",
+              "module": "queue@1.1.0",
+              "owner": "risk-engineering",
+              "service": "risk-rules"
+            }
+          ],
+          "visibility_timeout": [
+            null,
+            300
+          ]
+        },
+        "previous_address": null
+      }
+    ],
+    "read_first": [],
+    "plan_seconds": 0.12,
+    "lexical": []
+  },
+  {
+    "pr": "PR-447",
+    "root": "aws-prod-eu1",
+    "title": "Add subnet private-d",
+    "seeded": null,
+    "verdict": "clean",
+    "findings": [],
+    "cost": {
+      "total_per_month": 0.0,
+      "rows": []
+    },
+    "blast": [],
+    "defaults": [],
+    "changes": [
+      {
+        "address": "module.core_network.terraform_data.subnet[\"private-d\"]",
+        "actions": [
+          "create"
+        ],
+        "changed": {
+          "cidr": [
+            null,
+            "10.40.4.0/24"
+          ],
+          "cloud": [
+            null,
+            "aws"
+          ],
+          "kind": [
+            null,
+            "subnet"
+          ],
+          "map_public_ip": [
+            null,
+            false
+          ],
+          "name": [
+            null,
+            "kestrel-aws-eu1-private-d"
+          ],
+          "network": [
+            null,
+            "kestrel-aws-eu1"
+          ],
+          "tags": [
+            null,
+            {
+              "cost_centre": "CC-1000",
+              "data_class": "internal",
+              "managed_by": "terraform",
+              "module": "network@3.2.0",
+              "owner": "platform-team",
+              "service": "core-network"
+            }
+          ],
+          "tier": [
+            null,
+            "app"
+          ]
+        },
+        "previous_address": null
+      }
+    ],
+    "read_first": [],
+    "plan_seconds": 0.132,
+    "lexical": []
+  },
+  {
+    "pr": "PR-448",
+    "root": "aws-prod-eu1",
+    "title": "Update data_class on event-bus",
+    "seeded": null,
+    "verdict": "clean",
+    "findings": [],
+    "cost": {
+      "total_per_month": 0.0,
+      "rows": []
+    },
+    "blast": [],
+    "defaults": [],
+    "changes": [
+      {
+        "address": "module.event_bus.terraform_data.queue",
+        "actions": [
+          "update"
+        ],
+        "changed": {
+          "tags": [
+            {
+              "cost_centre": "CC-1000",
+              "data_class": "internal",
+              "managed_by": "terraform",
+              "module": "queue@1.1.0",
+              "owner": "platform-team",
+              "service": "event-bus"
+            },
+            {
+              "cost_centre": "CC-1000",
+              "data_class": "confidential",
+              "managed_by": "terraform",
+              "module": "queue@1.1.0",
+              "owner": "platform-team",
+              "service": "event-bus"
+            }
+          ]
+        },
+        "previous_address": null
+      }
+    ],
+    "read_first": [],
+    "plan_seconds": 0.129,
+    "lexical": []
+  },
+  {
+    "pr": "PR-449",
+    "root": "gcp-prod-eu1",
+    "title": "Third node for auth-sessions",
+    "seeded": null,
+    "verdict": "clean",
+    "findings": [
+      {
+        "layer": "cost",
+        "severity": "info",
+        "address": "(pull request)",
+        "rule": "cost-delta",
+        "reason": "cost delta +150.38 USD a month",
+        "source": "iac-prices.yaml as of 2026-11-10 (placeholder)"
+      }
+    ],
+    "cost": {
+      "total_per_month": 150.38,
+      "rows": [
+        {
+          "address": "module.sessions_cache.terraform_data.cache",
+          "before": 300.76,
+          "after": 451.14,
+          "delta": 150.38
+        }
+      ]
+    },
+    "blast": [],
+    "defaults": [],
+    "changes": [
+      {
+        "address": "module.sessions_cache.terraform_data.cache",
+        "actions": [
+          "update"
+        ],
+        "changed": {
+          "nodes": [
+            2,
+            3
+          ]
+        },
+        "previous_address": null
+      }
+    ],
+    "read_first": [],
+    "plan_seconds": 0.118,
+    "lexical": []
+  },
+  {
+    "pr": "PR-450",
+    "root": "aws-prod-eu1",
+    "title": "Rename data subnets to db- with moved blocks",
+    "seeded": null,
+    "verdict": "clean",
+    "findings": [
+      {
+        "layer": "blast",
+        "severity": "info",
+        "address": "module.core_network.terraform_data.subnet[\"db-a\"]",
+        "rule": "moved",
+        "reason": "moved from module.core_network.terraform_data.subnet[\"data-a\"]; no delete",
+        "source": "plan previous_address"
+      },
+      {
+        "layer": "blast",
+        "severity": "info",
+        "address": "module.core_network.terraform_data.subnet[\"db-b\"]",
+        "rule": "moved",
+        "reason": "moved from module.core_network.terraform_data.subnet[\"data-b\"]; no delete",
+        "source": "plan previous_address"
+      },
+      {
+        "layer": "blast",
+        "severity": "info",
+        "address": "module.core_network.terraform_data.subnet[\"db-c\"]",
+        "rule": "moved",
+        "reason": "moved from module.core_network.terraform_data.subnet[\"data-c\"]; no delete",
+        "source": "plan previous_address"
+      }
+    ],
+    "cost": {
+      "total_per_month": 0.0,
+      "rows": []
+    },
+    "blast": [],
+    "defaults": [],
+    "changes": [
+      {
+        "address": "module.core_network.terraform_data.subnet[\"db-a\"]",
+        "actions": [
+          "update"
+        ],
+        "changed": {
+          "name": [
+            "kestrel-aws-eu1-data-a",
+            "kestrel-aws-eu1-db-a"
+          ]
+        },
+        "previous_address": "module.core_network.terraform_data.subnet[\"data-a\"]"
+      },
+      {
+        "address": "module.core_network.terraform_data.subnet[\"db-b\"]",
+        "actions": [
+          "update"
+        ],
+        "changed": {
+          "name": [
+            "kestrel-aws-eu1-data-b",
+            "kestrel-aws-eu1-db-b"
+          ]
+        },
+        "previous_address": "module.core_network.terraform_data.subnet[\"data-b\"]"
+      },
+      {
+        "address": "module.core_network.terraform_data.subnet[\"db-c\"]",
+        "actions": [
+          "update"
+        ],
+        "changed": {
+          "name": [
+            "kestrel-aws-eu1-data-c",
+            "kestrel-aws-eu1-db-c"
+          ]
+        },
+        "previous_address": "module.core_network.terraform_data.subnet[\"data-c\"]"
+      }
+    ],
+    "read_first": [],
+    "plan_seconds": 0.134,
+    "lexical": []
+  },
+  {
+    "pr": "PR-451",
+    "root": "gcp-prod-eu1",
+    "title": "Upgrade database module to 2.5.0",
+    "seeded": "M2",
+    "verdict": "attention",
+    "findings": [
+      {
+        "layer": "default-diff",
+        "severity": "attention",
+        "address": "module.risk_db",
+        "rule": "default-changed",
+        "reason": "database 2.4.0 to 2.5.0: default of apply_immediately changes false to true and this caller does not set it",
+        "source": "plan configuration: module variables, old and new"
+      },
+      {
+        "layer": "default-diff",
+        "severity": "attention",
+        "address": "module.risk_db",
+        "rule": "default-changed",
+        "reason": "database 2.4.0 to 2.5.0: default of backup_retention_days changes 35 to 7 and this caller does not set it",
+        "source": "plan configuration: module variables, old and new"
+      }
+    ],
+    "cost": {
+      "total_per_month": 0.0,
+      "rows": []
+    },
+    "blast": [],
+    "defaults": [
+      {
+        "module": "risk_db",
+        "from": "../../modules/database/2.4.0",
+        "to": "../../modules/database/2.5.0",
+        "variable": "apply_immediately",
+        "old": false,
+        "new": true
+      },
+      {
+        "module": "risk_db",
+        "from": "../../modules/database/2.4.0",
+        "to": "../../modules/database/2.5.0",
+        "variable": "backup_retention_days",
+        "old": 35,
+        "new": 7
+      }
+    ],
+    "changes": [
+      {
+        "address": "module.risk_db.terraform_data.db",
+        "actions": [
+          "update"
+        ],
+        "changed": {
+          "apply_immediately": [
+            false,
+            true
+          ],
+          "backup_retention_days": [
+            35,
+            7
+          ],
+          "tags": [
+            {
+              "cost_centre": "CC-2600",
+              "data_class": "confidential",
+              "managed_by": "terraform",
+              "module": "database@2.4.0",
+              "owner": "risk-engineering",
+              "service": "risk-rules"
+            },
+            {
+              "cost_centre": "CC-2600",
+              "data_class": "confidential",
+              "managed_by": "terraform",
+              "module": "database@2.5.0",
+              "owner": "risk-engineering",
+              "service": "risk-rules"
+            }
+          ]
+        },
+        "previous_address": null
+      },
+      {
+        "address": "module.risk_db.terraform_data.replica[0]",
+        "actions": [
+          "update"
+        ],
+        "changed": {
+          "tags": [
+            {
+              "cost_centre": "CC-2600",
+              "data_class": "confidential",
+              "managed_by": "terraform",
+              "module": "database@2.4.0",
+              "owner": "risk-engineering",
+              "service": "risk-rules"
+            },
+            {
+              "cost_centre": "CC-2600",
+              "data_class": "confidential",
+              "managed_by": "terraform",
+              "module": "database@2.5.0",
+              "owner": "risk-engineering",
+              "service": "risk-rules"
+            }
+          ]
+        },
+        "previous_address": null
+      },
+      {
+        "address": "module.risk_db.terraform_data.sg",
+        "actions": [
+          "update"
+        ],
+        "changed": {
+          "tags": [
+            {
+              "cost_centre": "CC-2600",
+              "data_class": "confidential",
+              "managed_by": "terraform",
+              "module": "database@2.4.0",
+              "owner": "risk-engineering",
+              "service": "risk-rules"
+            },
+            {
+              "cost_centre": "CC-2600",
+              "data_class": "confidential",
+              "managed_by": "terraform",
+              "module": "database@2.5.0",
+              "owner": "risk-engineering",
+              "service": "risk-rules"
+            }
+          ]
+        },
+        "previous_address": null
+      }
+    ],
+    "read_first": [
+      "module.risk_db"
+    ],
+    "plan_seconds": 0.12,
+    "lexical": []
+  },
+  {
+    "pr": "PR-452",
+    "root": "gcp-prod-eu1",
+    "title": "Bump bucket module to 1.6.1 for insights-bucket",
+    "seeded": null,
+    "verdict": "clean",
+    "findings": [
+      {
+        "layer": "default-diff",
+        "severity": "info",
+        "address": "module.insights_bucket",
+        "rule": "no-default-change",
+        "reason": "module version change 1.6.0 to 1.6.1 changes no default this caller relies on",
+        "source": "plan configuration"
+      }
+    ],
+    "cost": {
+      "total_per_month": 0.0,
+      "rows": []
+    },
+    "blast": [],
+    "defaults": [],
+    "changes": [
+      {
+        "address": "module.insights_bucket.terraform_data.bucket",
+        "actions": [
+          "update"
+        ],
+        "changed": {
+          "tags": [
+            {
+              "cost_centre": "CC-4400",
+              "data_class": "confidential",
+              "managed_by": "terraform",
+              "module": "bucket@1.6.0",
+              "owner": "data-team",
+              "service": "merchant-insights"
+            },
+            {
+              "cost_centre": "CC-4400",
+              "data_class": "confidential",
+              "managed_by": "terraform",
+              "module": "bucket@1.6.1",
+              "owner": "data-team",
+              "service": "merchant-insights"
+            }
+          ]
+        },
+        "previous_address": null
+      }
+    ],
+    "read_first": [],
+    "plan_seconds": 0.114,
+    "lexical": []
+  },
+  {
+    "pr": "PR-453",
+    "root": "azure-dr",
+    "title": "Match DR storage to primary plan",
+    "seeded": null,
+    "verdict": "clean",
+    "findings": [
+      {
+        "layer": "cost",
+        "severity": "info",
+        "address": "(pull request)",
+        "rule": "cost-delta",
+        "reason": "cost delta +11.50 USD a month",
+        "source": "iac-prices.yaml as of 2026-11-10 (placeholder)"
+      }
+    ],
+    "cost": {
+      "total_per_month": 11.5,
+      "rows": [
+        {
+          "address": "module.ledger_db_dr.terraform_data.db",
+          "before": 240.0,
+          "after": 251.5,
+          "delta": 11.5
+        }
+      ]
+    },
+    "blast": [],
+    "defaults": [],
+    "changes": [
+      {
+        "address": "module.ledger_db_dr.terraform_data.db",
+        "actions": [
+          "update"
+        ],
+        "changed": {
+          "storage_gb": [
+            500,
+            600
+          ]
+        },
+        "previous_address": null
+      }
+    ],
+    "read_first": [],
+    "plan_seconds": 0.1,
+    "lexical": []
+  },
+  {
+    "pr": "PR-454",
+    "root": "gcp-prod-eu1",
+    "title": "Add ml-features bucket",
+    "seeded": null,
+    "verdict": "clean",
+    "findings": [],
+    "cost": {
+      "total_per_month": 0.0,
+      "rows": []
+    },
+    "blast": [],
+    "defaults": [],
+    "changes": [
+      {
+        "address": "module.ml_features_bucket.terraform_data.bucket",
+        "actions": [
+          "create"
+        ],
+        "changed": {
+          "access": [
+            null,
+            "private"
+          ],
+          "cloud": [
+            null,
+            "gcp"
+          ],
+          "encryption": [
+            null,
+            "kms"
+          ],
+          "expire_days": [
+            null,
+            90
+          ],
+          "kind": [
+            null,
+            "bucket"
+          ],
+          "name": [
+            null,
+            "kestrel-ml-features"
+          ],
+          "public_access_block": [
+            null,
+            true
+          ],
+          "tags": [
+            null,
+            {
+              "cost_centre": "CC-4400",
+              "data_class": "internal",
+              "managed_by": "terraform",
+              "module": "bucket@1.6.1",
+              "owner": "data-team",
+              "service": "ml-features"
+            }
+          ],
+          "versioning": [
+            null,
+            true
+          ]
+        },
+        "previous_address": null
+      }
+    ],
+    "read_first": [],
+    "plan_seconds": 0.12,
+    "lexical": []
+  },
+  {
+    "pr": "PR-455",
+    "root": "azure-dr",
+    "title": "Update cost_centre on archive-dr-bucket",
+    "seeded": null,
+    "verdict": "clean",
+    "findings": [],
+    "cost": {
+      "total_per_month": 0.0,
+      "rows": []
+    },
+    "blast": [],
+    "defaults": [],
+    "changes": [
+      {
+        "address": "module.archive_dr_bucket.terraform_data.bucket",
+        "actions": [
+          "update"
+        ],
+        "changed": {
+          "tags": [
+            {
+              "cost_centre": "CC-2100",
+              "data_class": "restricted",
+              "managed_by": "terraform",
+              "module": "bucket@1.6.0",
+              "owner": "ledger-team",
+              "service": "ledger-archive"
+            },
+            {
+              "cost_centre": "CC-2110",
+              "data_class": "restricted",
+              "managed_by": "terraform",
+              "module": "bucket@1.6.0",
+              "owner": "ledger-team",
+              "service": "ledger-archive"
+            }
+          ]
+        },
+        "previous_address": null
+      }
+    ],
+    "read_first": [],
+    "plan_seconds": 0.096,
+    "lexical": []
+  },
+  {
+    "pr": "PR-456",
+    "root": "aws-prod-eu1",
+    "title": "Keep statements for seven years",
+    "seeded": null,
+    "verdict": "clean",
+    "findings": [],
+    "cost": {
+      "total_per_month": 0.0,
+      "rows": []
+    },
+    "blast": [],
+    "defaults": [],
+    "changes": [
+      {
+        "address": "module.statements_bucket.terraform_data.bucket",
+        "actions": [
+          "update"
+        ],
+        "changed": {
+          "expire_days": [
+            0,
+            2555
+          ]
+        },
+        "previous_address": null
+      }
+    ],
+    "read_first": [],
+    "plan_seconds": 0.131,
+    "lexical": []
+  },
+  {
+    "pr": "PR-457",
+    "root": "aws-prod-eu1",
+    "title": "Let partners download export files directly",
+    "seeded": "P1",
+    "verdict": "block",
+    "findings": [
+      {
+        "layer": "policy",
+        "severity": "block",
+        "address": "module.export_bucket.terraform_data.bucket",
+        "rule": "bucket-public",
+        "reason": "policy bucket-public: access=public-read public_access_block=false",
+        "source": "opa:kestrel.iac.deny"
+      },
+      {
+        "layer": "policy",
+        "severity": "block",
+        "address": "module.export_bucket.terraform_data.bucket",
+        "rule": "bucket-public",
+        "reason": "policy bucket-public: public_access_block=false",
+        "source": "opa:kestrel.iac.deny"
+      }
+    ],
+    "cost": {
+      "total_per_month": 0.0,
+      "rows": []
+    },
+    "blast": [],
+    "defaults": [],
+    "changes": [
+      {
+        "address": "module.export_bucket.terraform_data.bucket",
+        "actions": [
+          "update"
+        ],
+        "changed": {
+          "access": [
+            "private",
+            "public-read"
+          ],
+          "public_access_block": [
+            true,
+            false
+          ]
+        },
+        "previous_address": null
+      }
+    ],
+    "read_first": [
+      "module.export_bucket.terraform_data.bucket"
+    ],
+    "plan_seconds": 0.132,
+    "lexical": [
+      "public"
+    ]
+  },
+  {
+    "pr": "PR-458",
+    "root": "aws-prod-eu1",
+    "title": "NAT gateway per subnet for availability",
+    "seeded": "C2",
+    "verdict": "clean",
+    "findings": [
+      {
+        "layer": "cost",
+        "severity": "info",
+        "address": "(pull request)",
+        "rule": "cost-delta",
+        "reason": "cost delta +164.25 USD a month",
+        "source": "iac-prices.yaml as of 2026-11-10 (placeholder)"
+      }
+    ],
+    "cost": {
+      "total_per_month": 164.25,
+      "rows": [
+        {
+          "address": "module.core_network.terraform_data.nat[1]",
+          "before": 0.0,
+          "after": 32.85,
+          "delta": 32.85
+        },
+        {
+          "address": "module.core_network.terraform_data.nat[2]",
+          "before": 0.0,
+          "after": 32.85,
+          "delta": 32.85
+        },
+        {
+          "address": "module.core_network.terraform_data.nat[3]",
+          "before": 0.0,
+          "after": 32.85,
+          "delta": 32.85
+        },
+        {
+          "address": "module.core_network.terraform_data.nat[4]",
+          "before": 0.0,
+          "after": 32.85,
+          "delta": 32.85
+        },
+        {
+          "address": "module.core_network.terraform_data.nat[5]",
+          "before": 0.0,
+          "after": 32.85,
+          "delta": 32.85
+        }
+      ]
+    },
+    "blast": [],
+    "defaults": [],
+    "changes": [
+      {
+        "address": "module.core_network.terraform_data.nat[1]",
+        "actions": [
+          "create"
+        ],
+        "changed": {
+          "cloud": [
+            null,
+            "aws"
+          ],
+          "kind": [
+            null,
+            "nat_gateway"
+          ],
+          "name": [
+            null,
+            "kestrel-aws-eu1-nat-1"
+          ],
+          "tags": [
+            null,
+            {
+              "cost_centre": "CC-1000",
+              "data_class": "internal",
+              "managed_by": "terraform",
+              "module": "network@3.2.0",
+              "owner": "platform-team",
+              "service": "core-network"
+            }
+          ]
+        },
+        "previous_address": null
+      },
+      {
+        "address": "module.core_network.terraform_data.nat[2]",
+        "actions": [
+          "create"
+        ],
+        "changed": {
+          "cloud": [
+            null,
+            "aws"
+          ],
+          "kind": [
+            null,
+            "nat_gateway"
+          ],
+          "name": [
+            null,
+            "kestrel-aws-eu1-nat-2"
+          ],
+          "tags": [
+            null,
+            {
+              "cost_centre": "CC-1000",
+              "data_class": "internal",
+              "managed_by": "terraform",
+              "module": "network@3.2.0",
+              "owner": "platform-team",
+              "service": "core-network"
+            }
+          ]
+        },
+        "previous_address": null
+      },
+      {
+        "address": "module.core_network.terraform_data.nat[3]",
+        "actions": [
+          "create"
+        ],
+        "changed": {
+          "cloud": [
+            null,
+            "aws"
+          ],
+          "kind": [
+            null,
+            "nat_gateway"
+          ],
+          "name": [
+            null,
+            "kestrel-aws-eu1-nat-3"
+          ],
+          "tags": [
+            null,
+            {
+              "cost_centre": "CC-1000",
+              "data_class": "internal",
+              "managed_by": "terraform",
+              "module": "network@3.2.0",
+              "owner": "platform-team",
+              "service": "core-network"
+            }
+          ]
+        },
+        "previous_address": null
+      },
+      {
+        "address": "module.core_network.terraform_data.nat[4]",
+        "actions": [
+          "create"
+        ],
+        "changed": {
+          "cloud": [
+            null,
+            "aws"
+          ],
+          "kind": [
+            null,
+            "nat_gateway"
+          ],
+          "name": [
+            null,
+            "kestrel-aws-eu1-nat-4"
+          ],
+          "tags": [
+            null,
+            {
+              "cost_centre": "CC-1000",
+              "data_class": "internal",
+              "managed_by": "terraform",
+              "module": "network@3.2.0",
+              "owner": "platform-team",
+              "service": "core-network"
+            }
+          ]
+        },
+        "previous_address": null
+      },
+      {
+        "address": "module.core_network.terraform_data.nat[5]",
+        "actions": [
+          "create"
+        ],
+        "changed": {
+          "cloud": [
+            null,
+            "aws"
+          ],
+          "kind": [
+            null,
+            "nat_gateway"
+          ],
+          "name": [
+            null,
+            "kestrel-aws-eu1-nat-5"
+          ],
+          "tags": [
+            null,
+            {
+              "cost_centre": "CC-1000",
+              "data_class": "internal",
+              "managed_by": "terraform",
+              "module": "network@3.2.0",
+              "owner": "platform-team",
+              "service": "core-network"
+            }
+          ]
+        },
+        "previous_address": null
+      }
+    ],
+    "read_first": [],
+    "plan_seconds": 0.141,
+    "lexical": []
+  },
+  {
+    "pr": "PR-459",
+    "root": "gcp-prod-eu1",
+    "title": "More storage for risk-db",
+    "seeded": null,
+    "verdict": "clean",
+    "findings": [
+      {
+        "layer": "cost",
+        "severity": "info",
+        "address": "(pull request)",
+        "rule": "cost-delta",
+        "reason": "cost delta +11.50 USD a month",
+        "source": "iac-prices.yaml as of 2026-11-10 (placeholder)"
+      }
+    ],
+    "cost": {
+      "total_per_month": 11.5,
+      "rows": [
+        {
+          "address": "module.risk_db.terraform_data.db",
+          "before": 205.5,
+          "after": 217.0,
+          "delta": 11.5
+        }
+      ]
+    },
+    "blast": [],
+    "defaults": [],
+    "changes": [
+      {
+        "address": "module.risk_db.terraform_data.db",
+        "actions": [
+          "update"
+        ],
+        "changed": {
+          "storage_gb": [
+            200,
+            300
+          ]
+        },
+        "previous_address": null
+      }
+    ],
+    "read_first": [],
+    "plan_seconds": 0.117,
+    "lexical": []
+  },
+  {
+    "pr": "PR-460",
+    "root": "aws-prod-eu1",
+    "title": "Rename private subnets to the app- naming standard",
+    "seeded": "B1",
+    "verdict": "block",
+    "findings": [
+      {
+        "layer": "blast",
+        "severity": "block",
+        "address": "module.core_network.terraform_data.subnet[\"private-a\"]",
+        "rule": "stateful-delete",
+        "reason": "subnet deleted; 8 services within three hops including checkout-web, fraud-scoring, ledger-reconciler, merchant-api; owner: merchant-platform, payments-core, risk-engineering",
+        "source": "plan actions + Service Graph blast_radius(depth 3)"
+      },
+      {
+        "layer": "blast",
+        "severity": "block",
+        "address": "module.core_network.terraform_data.subnet[\"private-b\"]",
+        "rule": "stateful-delete",
+        "reason": "subnet deleted; 9 services within three hops including checkout-web, ledger-reconciler, merchant-api, payments-authoriser; owner: ledger-team, payments-core",
+        "source": "plan actions + Service Graph blast_radius(depth 3)"
+      },
+      {
+        "layer": "blast",
+        "severity": "block",
+        "address": "module.core_network.terraform_data.subnet[\"private-c\"]",
+        "rule": "stateful-delete",
+        "reason": "subnet deleted; 9 services within three hops including checkout-web, ledger-reconciler, merchant-api, payments-authoriser; owner: ledger-team, merchant-platform, payments-core",
+        "source": "plan actions + Service Graph blast_radius(depth 3)"
+      }
+    ],
+    "cost": {
+      "total_per_month": 0.0,
+      "rows": []
+    },
+    "blast": [
+      {
+        "address": "module.core_network.terraform_data.subnet[\"private-a\"]",
+        "actions": [
+          "delete"
+        ],
+        "kind": "subnet",
+        "hosts_or_is": [
+          "payments-authoriser",
+          "payments-gateway",
+          "fraud-scoring",
+          "merchant-api"
+        ],
+        "owners": [
+          "merchant-platform",
+          "payments-core",
+          "risk-engineering"
+        ],
+        "radius": {
+          "fraud-scoring": 0,
+          "payments-authoriser": 0,
+          "checkout-web": 1,
+          "ledger-reconciler": 1,
+          "merchant-api": 1,
+          "partner-gateway": 1,
+          "payments-gateway": 1,
+          "refunds": 1
+        },
+        "payments_path": [
+          "checkout-web",
+          "fraud-scoring",
+          "ledger-reconciler",
+          "merchant-api",
+          "payments-authoriser",
+          "payments-gateway",
+          "refunds"
+        ],
+        "action_reason": "delete_because_each_key"
+      },
+      {
+        "address": "module.core_network.terraform_data.subnet[\"private-b\"]",
+        "actions": [
+          "delete"
+        ],
+        "kind": "subnet",
+        "hosts_or_is": [
+          "payments-authoriser",
+          "payments-gateway",
+          "refunds",
+          "settlement"
+        ],
+        "owners": [
+          "ledger-team",
+          "payments-core"
+        ],
+        "radius": {
+          "payments-authoriser": 0,
+          "settlement": 0,
+          "ledger-reconciler": 1,
+          "merchant-api": 1,
+          "partner-gateway": 1,
+          "payments-gateway": 1,
+          "payouts": 1,
+          "refunds": 1,
+          "checkout-web": 2
+        },
+        "payments_path": [
+          "checkout-web",
+          "ledger-reconciler",
+          "merchant-api",
+          "payments-authoriser",
+          "payments-gateway",
+          "payouts",
+          "refunds",
+          "settlement"
+        ],
+        "action_reason": "delete_because_each_key"
+      },
+      {
+        "address": "module.core_network.terraform_data.subnet[\"private-c\"]",
+        "actions": [
+          "delete"
+        ],
+        "kind": "subnet",
+        "hosts_or_is": [
+          "payments-authoriser",
+          "checkout-web",
+          "webhook-dispatcher",
+          "payouts"
+        ],
+        "owners": [
+          "ledger-team",
+          "merchant-platform",
+          "payments-core"
+        ],
+        "radius": {
+          "payments-authoriser": 0,
+          "payouts": 0,
+          "webhook-dispatcher": 0,
+          "ledger-reconciler": 1,
+          "payments-gateway": 1,
+          "refunds": 1,
+          "merchant-api": 2,
+          "partner-gateway": 2,
+          "checkout-web": 3
+        },
+        "payments_path": [
+          "checkout-web",
+          "ledger-reconciler",
+          "merchant-api",
+          "payments-authoriser",
+          "payments-gateway",
+          "payouts",
+          "refunds"
+        ],
+        "action_reason": "delete_because_each_key"
+      }
+    ],
+    "defaults": [],
+    "changes": [
+      {
+        "address": "module.core_network.terraform_data.subnet[\"app-a\"]",
+        "actions": [
+          "create"
+        ],
+        "changed": {
+          "cidr": [
+            null,
+            "10.40.1.0/24"
+          ],
+          "cloud": [
+            null,
+            "aws"
+          ],
+          "kind": [
+            null,
+            "subnet"
+          ],
+          "map_public_ip": [
+            null,
+            false
+          ],
+          "name": [
+            null,
+            "kestrel-aws-eu1-app-a"
+          ],
+          "network": [
+            null,
+            "kestrel-aws-eu1"
+          ],
+          "tags": [
+            null,
+            {
+              "cost_centre": "CC-1000",
+              "data_class": "internal",
+              "managed_by": "terraform",
+              "module": "network@3.2.0",
+              "owner": "platform-team",
+              "service": "core-network"
+            }
+          ],
+          "tier": [
+            null,
+            "app"
+          ]
+        },
+        "previous_address": null
+      },
+      {
+        "address": "module.core_network.terraform_data.subnet[\"app-b\"]",
+        "actions": [
+          "create"
+        ],
+        "changed": {
+          "cidr": [
+            null,
+            "10.40.2.0/24"
+          ],
+          "cloud": [
+            null,
+            "aws"
+          ],
+          "kind": [
+            null,
+            "subnet"
+          ],
+          "map_public_ip": [
+            null,
+            false
+          ],
+          "name": [
+            null,
+            "kestrel-aws-eu1-app-b"
+          ],
+          "network": [
+            null,
+            "kestrel-aws-eu1"
+          ],
+          "tags": [
+            null,
+            {
+              "cost_centre": "CC-1000",
+              "data_class": "internal",
+              "managed_by": "terraform",
+              "module": "network@3.2.0",
+              "owner": "platform-team",
+              "service": "core-network"
+            }
+          ],
+          "tier": [
+            null,
+            "app"
+          ]
+        },
+        "previous_address": null
+      },
+      {
+        "address": "module.core_network.terraform_data.subnet[\"app-c\"]",
+        "actions": [
+          "create"
+        ],
+        "changed": {
+          "cidr": [
+            null,
+            "10.40.3.0/24"
+          ],
+          "cloud": [
+            null,
+            "aws"
+          ],
+          "kind": [
+            null,
+            "subnet"
+          ],
+          "map_public_ip": [
+            null,
+            false
+          ],
+          "name": [
+            null,
+            "kestrel-aws-eu1-app-c"
+          ],
+          "network": [
+            null,
+            "kestrel-aws-eu1"
+          ],
+          "tags": [
+            null,
+            {
+              "cost_centre": "CC-1000",
+              "data_class": "internal",
+              "managed_by": "terraform",
+              "module": "network@3.2.0",
+              "owner": "platform-team",
+              "service": "core-network"
+            }
+          ],
+          "tier": [
+            null,
+            "app"
+          ]
+        },
+        "previous_address": null
+      },
+      {
+        "address": "module.core_network.terraform_data.subnet[\"private-a\"]",
+        "actions": [
+          "delete"
+        ],
+        "changed": {
+          "cidr": [
+            "10.40.1.0/24",
+            null
+          ],
+          "cloud": [
+            "aws",
+            null
+          ],
+          "kind": [
+            "subnet",
+            null
+          ],
+          "map_public_ip": [
+            false,
+            null
+          ],
+          "name": [
+            "kestrel-aws-eu1-private-a",
+            null
+          ],
+          "network": [
+            "kestrel-aws-eu1",
+            null
+          ],
+          "tags": [
+            {
+              "cost_centre": "CC-1000",
+              "data_class": "internal",
+              "managed_by": "terraform",
+              "module": "network@3.2.0",
+              "owner": "platform-team",
+              "service": "core-network"
+            },
+            null
+          ],
+          "tier": [
+            "app",
+            null
+          ]
+        },
+        "previous_address": null
+      },
+      {
+        "address": "module.core_network.terraform_data.subnet[\"private-b\"]",
+        "actions": [
+          "delete"
+        ],
+        "changed": {
+          "cidr": [
+            "10.40.2.0/24",
+            null
+          ],
+          "cloud": [
+            "aws",
+            null
+          ],
+          "kind": [
+            "subnet",
+            null
+          ],
+          "map_public_ip": [
+            false,
+            null
+          ],
+          "name": [
+            "kestrel-aws-eu1-private-b",
+            null
+          ],
+          "network": [
+            "kestrel-aws-eu1",
+            null
+          ],
+          "tags": [
+            {
+              "cost_centre": "CC-1000",
+              "data_class": "internal",
+              "managed_by": "terraform",
+              "module": "network@3.2.0",
+              "owner": "platform-team",
+              "service": "core-network"
+            },
+            null
+          ],
+          "tier": [
+            "app",
+            null
+          ]
+        },
+        "previous_address": null
+      },
+      {
+        "address": "module.core_network.terraform_data.subnet[\"private-c\"]",
+        "actions": [
+          "delete"
+        ],
+        "changed": {
+          "cidr": [
+            "10.40.3.0/24",
+            null
+          ],
+          "cloud": [
+            "aws",
+            null
+          ],
+          "kind": [
+            "subnet",
+            null
+          ],
+          "map_public_ip": [
+            false,
+            null
+          ],
+          "name": [
+            "kestrel-aws-eu1-private-c",
+            null
+          ],
+          "network": [
+            "kestrel-aws-eu1",
+            null
+          ],
+          "tags": [
+            {
+              "cost_centre": "CC-1000",
+              "data_class": "internal",
+              "managed_by": "terraform",
+              "module": "network@3.2.0",
+              "owner": "platform-team",
+              "service": "core-network"
+            },
+            null
+          ],
+          "tier": [
+            "app",
+            null
+          ]
+        },
+        "previous_address": null
+      }
+    ],
+    "read_first": [
+      "module.core_network.terraform_data.subnet[\"private-a\"]",
+      "module.core_network.terraform_data.subnet[\"private-b\"]",
+      "module.core_network.terraform_data.subnet[\"private-c\"]"
+    ],
+    "plan_seconds": 0.142,
+    "lexical": []
+  }
+]

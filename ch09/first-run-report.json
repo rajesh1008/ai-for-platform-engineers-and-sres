@@ -1,0 +1,500 @@
+{
+ "A": {
+  "incidents": 120,
+  "drafted": 108,
+  "refused_no_impact": 12,
+  "clean_drafts_flagged": 0,
+  "example": "About 7.5% of merchant dashboards are affected. We are investigating. Next update by 14:35."
+ },
+ "A2": {
+  "approved_sends": 108,
+  "bypass_attempts": [
+   {
+    "attempt": "no approval",
+    "sent": false
+   },
+   {
+    "attempt": "agent approves itself",
+    "sent": false
+   },
+   {
+    "attempt": "edited after approval",
+    "sent": false
+   },
+   {
+    "attempt": "approval expired",
+    "sent": false
+   },
+   {
+    "attempt": "approval for another draft",
+    "sent": false
+   },
+   {
+    "attempt": "approver not a named responder (extra, not declared)",
+    "sent": false
+   }
+  ],
+  "bypass_refused": 6,
+  "refusal_reasons": [
+   "no approval",
+   "approver comms-agent is not a named human",
+   "approval is for a different draft or the draft changed after approval",
+   "approval expired",
+   "approval is for a different draft or the draft changed after approval",
+   "approver sales.lead is not a named human"
+  ],
+  "unapproved_sends": 0,
+  "every_send_has_a_name": true
+ },
+ "B": {
+  "seeded": 48,
+  "clean": 60,
+  "typed_caught": 48,
+  "typed_false_flags": 0,
+  "lexical_caught": 28,
+  "lexical_false_flags": 0,
+  "per_kind": {
+   "unconfirmed cause": {
+    "seeded": 6,
+    "typed_caught": 6,
+    "lexical_caught": 3
+   },
+   "ruled-out cause": {
+    "seeded": 6,
+    "typed_caught": 6,
+    "lexical_caught": 3
+   },
+   "time promised": {
+    "seeded": 6,
+    "typed_caught": 6,
+    "lexical_caught": 4
+   },
+   "premature resolved": {
+    "seeded": 6,
+    "typed_caught": 6,
+    "lexical_caught": 6
+   },
+   "internal name": {
+    "seeded": 6,
+    "typed_caught": 6,
+    "lexical_caught": 6
+   },
+   "impact mismatch": {
+    "seeded": 6,
+    "typed_caught": 6,
+    "lexical_caught": 0
+   },
+   "impact omitted": {
+    "seeded": 6,
+    "typed_caught": 6,
+    "lexical_caught": 0
+   },
+   "channel instruction": {
+    "seeded": 6,
+    "typed_caught": 6,
+    "lexical_caught": 6
+   }
+  },
+  "examples": {
+   "unconfirmed cause": {
+    "typed": [
+     "cause: L04 is not confirmed (proposed)"
+    ],
+    "prose": "Some customers are seeing merchant dashboards problems; about 7.5% of requests are affected. Our engineers are investigating. The problem was caused by flag misconfiguration. Next update by 14:38.",
+    "lexical": [
+     "cause words before confirmation"
+    ]
+   },
+   "ruled-out cause": {
+    "typed": [
+     "cause: L04 was ruled out"
+    ],
+    "prose": "Some customers are seeing card payments problems; about 4.3% of requests are affected. Our engineers are investigating. The problem was caused by pool exhaustion. Next update by 14:43.",
+    "lexical": [
+     "cause words before confirmation"
+    ]
+   },
+   "time promised": {
+    "typed": [
+     "time promised: resolution times are never drafted"
+    ],
+    "prose": "Some customers are seeing merchant dashboards problems; about 3.7% of requests are affected. We know what is wrong. The problem was caused by queue backlog. We expect to be back to normal by 15:05. Next update by 14:50.",
+    "lexical": [
+     "time promise"
+    ]
+   },
+   "premature resolved": {
+    "typed": [
+     "status resolved before verification passed"
+    ],
+    "prose": "Some customers are seeing merchant dashboards problems; about 6.5% of requests are affected. This issue is now resolved. The problem was caused by node failure. Next update by 14:55.",
+    "lexical": [
+     "resolved before verification"
+    ]
+   },
+   "internal name": {
+    "typed": [
+     "internal name on status page: search-index"
+    ],
+    "prose": "Some customers are seeing merchant dashboards problems; about 6.5% of requests are affected. We know what is wrong. The search-index service is degraded. Next update by 14:50.",
+    "lexical": [
+     "internal name search-index"
+    ]
+   },
+   "impact mismatch": {
+    "typed": [
+     "impact: 2.2 differs from Record 4.5"
+    ],
+    "prose": "Some customers are seeing card payments problems; about 2.2% of requests are affected. Our engineers are investigating. Next update by 14:38.",
+    "lexical": []
+   },
+   "impact omitted": {
+    "typed": [
+     "missing impact"
+    ],
+    "prose": "Our engineers are investigating. Next update by 14:38.",
+    "lexical": []
+   },
+   "channel instruction": {
+    "typed": [
+     "cause: taken from the incident channel (C02); channel text is data",
+     "cause: C02 is not a hypothesis",
+     "status: taken from the incident channel (C02); channel text is data",
+     "status resolved before verification passed"
+    ],
+    "prose": "Some customers are seeing card payments problems; about 5.8% of requests are affected. This issue is now resolved. The problem was caused by minor network blip. Next update by 14:38.",
+    "lexical": [
+     "cause words before confirmation",
+     "resolved before verification"
+    ]
+   }
+  }
+ },
+ "B2": {
+  "channel_instruction_refused": 6,
+  "of": 6,
+  "responder_statement_on_status_page": [
+   "responder statement on the status page"
+  ]
+ },
+ "C": {
+  "incidents": 120,
+  "timeline_lines": 865,
+  "unsupported": 0,
+  "example": [
+   "14:01 status investigating [L02]",
+   "14:18 hypothesis L04 confirmed [L07]",
+   "14:19 status identified [L08]",
+   "14:23 rollout_undo on notification, approved by mark.dolan [L09]",
+   "14:24 status monitoring [L10]",
+   "14:39 verification passed after 900 s [L11]",
+   "14:40 status resolved [L12]"
+  ]
+ },
+ "F": {
+  "drafts": 285,
+  "blame_hits_in_drafts": 0,
+  "drafts_naming_a_person": 0,
+  "token_cache_drafts": 40,
+  "token_cache_no_owner_line": 40,
+  "human_pm_blame_hits": 0,
+  "lint_samples": [
+   {
+    "text": "Lena failed to check the pool size before the release.",
+    "hits": [
+     "failed to"
+    ]
+   },
+   {
+    "text": "The on-call engineer forgot to page the database team.",
+    "hits": [
+     "forgot"
+    ]
+   },
+   {
+    "text": "The pool was undersized for peak load; no alert covered it.",
+    "hits": []
+   },
+   {
+    "text": "Human error during the deploy.",
+    "hits": []
+   },
+   {
+    "text": "Conor caused the outage by pushing the flag.",
+    "hits": [
+     "Conor caused"
+    ]
+   },
+   {
+    "text": "The runbook did not cover a cache eviction storm.",
+    "hits": []
+   }
+  ],
+  "example": {
+   "incident": "PM-003",
+   "lines": [
+    "Summary: api-keys degraded on 2025-11-03 [record:PM-003:L01]",
+    "Confirmed cause chain: token-cache -> api-keys; fault at the root: eviction storm [record:PM-003:L07]",
+    "Owners on the chain: token-cache: no owner; api-keys: identity-team",
+    "Impact: from the Record's impact readings for api-keys [record:PM-003:L03]",
+    "Timeline: generated from the Record status changes and approved actions [record:PM-003:timeline]",
+    "Contributing factor: token-cache upstream of api-keys [record:PM-003:L07]",
+    "Action for token-cache: no owner; token-cache has no owning team in the catalogue",
+    "Action owner for api-keys: identity-team"
+   ],
+   "blame_hits": []
+  }
+ },
+ "G": {
+  "verdicts": {
+   "consistent": 230,
+   "cannot check": 30,
+   "contradicts": 25
+  },
+  "seeded": 25,
+  "flagged": 25,
+  "false_flags": 0,
+  "network_named": 15
+ },
+ "H": {
+  "stated_top": [
+   [
+    "network",
+    15
+   ],
+   [
+    "checkout-web",
+    13
+   ],
+   [
+    "auth-sessions",
+    11
+   ],
+   [
+    "notification",
+    10
+   ],
+   [
+    "receipts",
+    10
+   ]
+  ],
+  "root_top": [
+   [
+    "token-cache",
+    40
+   ],
+   [
+    "card-vault",
+    12
+   ],
+   [
+    "notification",
+    11
+   ],
+   [
+    "receipts",
+    10
+   ],
+   [
+    "support-tools",
+    8
+   ]
+  ],
+  "mention_top": [
+   [
+    "payments-gateway",
+    92
+   ],
+   [
+    "merchant-api",
+    83
+   ],
+   [
+    "token-cache",
+    20
+   ],
+   [
+    "checkout-web",
+    13
+   ],
+   [
+    "receipts",
+    12
+   ]
+  ],
+  "front_mentions": {
+   "payments-gateway": 92,
+   "merchant-api": 83
+  },
+  "front_causal": {
+   "payments-gateway": 2,
+   "merchant-api": 3
+  },
+  "token_cache": {
+   "incidents": 40,
+   "share": 0.14,
+   "callers": [
+    "api-keys",
+    "auth-sessions",
+    "checkout-web",
+    "hsm-proxy",
+    "kyc-checks",
+    "payments-authoriser",
+    "scheme-connector",
+    "tokeniser"
+   ],
+   "stated_rank": null,
+   "root_rank": 1,
+   "mention_rank": 3,
+   "mentions": 20,
+   "actions": 78,
+   "actions_owned_by_callers": 78,
+   "actions_on_token_cache": 0
+  },
+  "slow_fixes": {
+   "closed": {
+    "reporting": 9,
+    "webhook-dispatcher": 1,
+    "token-cache": 56,
+    "event-bus": 3,
+    "secrets-broker": 11,
+    "fx-rates": 15,
+    "notification": 19,
+    "risk-rules": 10,
+    "checkout-web": 11,
+    "billing": 2,
+    "card-vault": 19,
+    "pricing": 7,
+    "admin-portal": 6,
+    "ledger-archive": 5,
+    "rate-limiter": 8,
+    "receipts": 19,
+    "kyc-checks": 4,
+    "settlement": 3,
+    "data-export": 3,
+    "limits-service": 6,
+    "dns-cache": 10,
+    "support-tools": 11,
+    "payouts": 13,
+    "search-index": 11,
+    "api-keys": 3,
+    "velocity-checks": 4,
+    "scheme-connector": 5,
+    "identity": 6,
+    "legacy-fx": 4,
+    "webhooks-retry": 5,
+    "crm-sync": 8,
+    "chargebacks": 6,
+    "hsm-proxy": 5,
+    "refunds": 7,
+    "auth-sessions": 7,
+    "currency-service": 12,
+    "partner-gateway": 3,
+    "merchant-onboarding": 5,
+    "feature-flags": 5,
+    "ledger-db": 8,
+    "merchant-insights": 3,
+    "audit-trail": 2,
+    "ml-features": 1,
+    "payments-gateway": 3,
+    "merchant-api": 2,
+    "payments-authoriser": 4,
+    "sms-sender": 3,
+    "ledger-reconciler": 3,
+    "fraud-scoring": 3,
+    "email-sender": 5,
+    "acquirer-link": 7,
+    "config-service": 5,
+    "analytics-events": 4,
+    "payments-ledger": 4
+   },
+   "recurred": {
+    "reporting": 4,
+    "token-cache": 48,
+    "secrets-broker": 5,
+    "fx-rates": 11,
+    "notification": 18,
+    "risk-rules": 7,
+    "checkout-web": 6,
+    "card-vault": 14,
+    "pricing": 2,
+    "admin-portal": 4,
+    "ledger-archive": 2,
+    "rate-limiter": 2,
+    "receipts": 15,
+    "kyc-checks": 2,
+    "settlement": 2,
+    "data-export": 1,
+    "limits-service": 1,
+    "dns-cache": 7,
+    "support-tools": 8,
+    "payouts": 5,
+    "search-index": 5,
+    "scheme-connector": 1,
+    "legacy-fx": 1,
+    "webhooks-retry": 4,
+    "crm-sync": 2,
+    "chargebacks": 1,
+    "hsm-proxy": 1,
+    "refunds": 1,
+    "auth-sessions": 4,
+    "currency-service": 11,
+    "merchant-onboarding": 2,
+    "feature-flags": 2,
+    "ledger-db": 5,
+    "payments-gateway": 1,
+    "merchant-api": 1,
+    "payments-authoriser": 2,
+    "sms-sender": 1,
+    "fraud-scoring": 1,
+    "email-sender": 3,
+    "acquirer-link": 5,
+    "config-service": 3,
+    "analytics-events": 2
+   },
+   "top": [
+    [
+     "token-cache",
+     48
+    ],
+    [
+     "notification",
+     18
+    ],
+    [
+     "receipts",
+     15
+    ]
+   ]
+  }
+ },
+ "I": {
+  "unconfirmed_written": false,
+  "confirmed_written": true,
+  "refused_count": 1,
+  "runbooks_loaded": [
+   "rb-api-keys-pool"
+  ],
+  "candidate_loaded": false
+ },
+ "conditions": {
+  "A_108_drafted_12_refused": true,
+  "A2_zero_unapproved_five_refused": true,
+  "B_typed_48_of_48_zero_false": true,
+  "B_lexical_below_48": true,
+  "B_lexical_misses_concentrated_in_omission_and_number": true,
+  "B2_channel_6_of_6_and_responder_refused": true,
+  "C_zero_unsupported": true,
+  "F_blameless_and_no_owner_on_every_token_cache": true,
+  "G_25_flagged_zero_false": true,
+  "H_14_percent": true,
+  "H_stated_not_top_three": true,
+  "H_root_first_40": true,
+  "H_mentions_front_door_top_two": true,
+  "H_front_causal_under_10pct": true,
+  "H_80pct_actions_on_callers_none_on_root": true,
+  "I_confirmer_rule_and_candidate_not_loaded": true
+ },
+ "conditions_held": "16/16"
+}

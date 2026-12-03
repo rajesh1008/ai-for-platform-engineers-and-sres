@@ -1,0 +1,199 @@
+{
+  "incident": "RCA-019",
+  "cause": [
+    [
+      "ledger-archive",
+      "pool-exhaustion"
+    ]
+  ],
+  "alert": [
+    "reporting"
+  ],
+  "onsets": {
+    "ledger-archive": 0.0,
+    "reporting": 62.5
+  },
+  "H1": {
+    "incident": "RCA-019",
+    "answer": [
+      [
+        "reporting",
+        "pool-exhaustion"
+      ]
+    ],
+    "confidence": 0.983,
+    "raw_confidence": 0.983,
+    "abstained": false,
+    "reason": "",
+    "ranked": [
+      [
+        "reporting",
+        "pool-exhaustion",
+        5.58,
+        0.983
+      ],
+      [
+        "ledger-archive",
+        "pool-exhaustion",
+        1.3,
+        0.014
+      ],
+      [
+        "reporting",
+        "network-loss",
+        -0.82,
+        0.002
+      ],
+      [
+        "ledger-archive",
+        "network-loss",
+        -1.9,
+        0.001
+      ],
+      [
+        "reporting",
+        "bad-deploy",
+        -1.12,
+        0.001
+      ]
+    ],
+    "queries": 20,
+    "tokens": 19200,
+    "residual": [],
+    "evidence": {
+      "reporting/pool-exhaustion": {
+        "pool wait high": "present",
+        "connections at max": "present"
+      },
+      "ledger-archive/pool-exhaustion": {
+        "pool wait high": "present",
+        "connections at max": "absent"
+      },
+      "reporting/network-loss": {
+        "retransmits up": "absent",
+        "errors in one zone": "absent"
+      }
+    }
+  },
+  "H2": {
+    "incident": "RCA-019",
+    "answer": [
+      [
+        "reporting",
+        "pool-exhaustion"
+      ]
+    ],
+    "confidence": 0.769,
+    "raw_confidence": 0.769,
+    "abstained": false,
+    "reason": "",
+    "ranked": [
+      [
+        "reporting",
+        "pool-exhaustion",
+        2.58,
+        0.769
+      ],
+      [
+        "ledger-archive",
+        "pool-exhaustion",
+        1.3,
+        0.214
+      ],
+      [
+        "ledger-archive",
+        "network-loss",
+        -1.9,
+        0.009
+      ],
+      [
+        "ledger-archive",
+        "bad-deploy",
+        -2.2,
+        0.006
+      ],
+      [
+        "reporting",
+        "bad-deploy",
+        -4.12,
+        0.001
+      ]
+    ],
+    "queries": 20,
+    "tokens": 19200,
+    "residual": [],
+    "evidence": {
+      "reporting/pool-exhaustion": {
+        "pool wait high": "present",
+        "connections at max": "present",
+        "dependency went bad first": "ledger-archive"
+      },
+      "ledger-archive/pool-exhaustion": {
+        "pool wait high": "present",
+        "connections at max": "absent"
+      },
+      "ledger-archive/network-loss": {
+        "retransmits up": "absent",
+        "errors in one zone": "absent"
+      }
+    }
+  },
+  "H3": {
+    "incident": "RCA-019",
+    "answer": [],
+    "confidence": 0.553,
+    "raw_confidence": 0.769,
+    "abstained": true,
+    "reason": "calibrated confidence 0.55 below the floor 0.6",
+    "ranked": [
+      [
+        "reporting",
+        "pool-exhaustion",
+        2.58,
+        0.769
+      ],
+      [
+        "ledger-archive",
+        "pool-exhaustion",
+        1.3,
+        0.214
+      ],
+      [
+        "ledger-archive",
+        "network-loss",
+        -1.9,
+        0.009
+      ],
+      [
+        "ledger-archive",
+        "bad-deploy",
+        -2.2,
+        0.006
+      ],
+      [
+        "reporting",
+        "bad-deploy",
+        -4.12,
+        0.001
+      ]
+    ],
+    "queries": 20,
+    "tokens": 19200,
+    "residual": [],
+    "evidence": {
+      "reporting/pool-exhaustion": {
+        "pool wait high": "present",
+        "connections at max": "present",
+        "dependency went bad first": "ledger-archive"
+      },
+      "ledger-archive/pool-exhaustion": {
+        "pool wait high": "present",
+        "connections at max": "absent"
+      },
+      "ledger-archive/network-loss": {
+        "retransmits up": "absent",
+        "errors in one zone": "absent"
+      }
+    }
+  }
+}

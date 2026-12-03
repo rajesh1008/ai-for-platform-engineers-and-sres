@@ -1,0 +1,81 @@
+{
+ "ran": "18:55 IST 16 Nov 2026",
+ "P5a": {
+  "status": "done",
+  "restarts_at_end_of_run": 0,
+  "restarts_after_wait": 1,
+  "patches": 1,
+  "patch_times_s": [
+   1.02
+  ],
+  "restart_lines": [
+   {
+    "kind": "intent"
+   },
+   {
+    "kind": "result",
+    "outcome": "unknown"
+   },
+   {
+    "kind": "verify",
+    "verified": "not-applied"
+   }
+  ]
+ },
+ "P5b": {
+  "status": "done",
+  "restarts_at_end_of_run": 1,
+  "restarts_after_wait": 2,
+  "patches": 2,
+  "patch_times_s": [
+   0.53,
+   1.02
+  ],
+  "restart_lines": [
+   {
+    "kind": "intent"
+   },
+   {
+    "kind": "result",
+    "outcome": "unknown"
+   },
+   {
+    "kind": "verify",
+    "verified": "not-applied"
+   },
+   {
+    "kind": "intent"
+   },
+   {
+    "kind": "result",
+    "outcome": "ok"
+   }
+  ]
+ },
+ "P5c": {
+  "status": "done",
+  "restarts_at_end_of_run": 1,
+  "restarts_after_wait": 1,
+  "patches": 1,
+  "patch_times_s": [
+   1.02
+  ],
+  "restart_lines": [
+   {
+    "kind": "intent"
+   },
+   {
+    "kind": "result",
+    "outcome": "unknown"
+   },
+   {
+    "kind": "verify",
+    "verified": "applied"
+   },
+   {
+    "kind": "refused",
+    "why": "rule:duplicate"
+   }
+  ]
+ }
+}

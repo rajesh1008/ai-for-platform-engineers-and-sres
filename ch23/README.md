@@ -1,0 +1,3 @@
+# Chapter 23 lab: autonomy incidents and operating review
+
+`make run-ch23` (from `04-code/opslab`) runs Steps C1 to C5 and D1 to D5, declared in `DECLARED.md` (about 00:48 IST, 17 November 2026) before any code. C2 needs the local kube-apiserver (namespace `ch23-q3`). `first-run-report.json` is the first run, kept unchanged (28 of 31; C1b, C4a, C5c failed); `report.json` is the latest. `make run-ch23-posthoc` writes `posthoc.json` (PH1 to PH4, written after reading the first run). `make run-ch23-live` runs L1 and L2 against an OpenAI-compatible endpoint (`OPSLAB_LLM_BASE_URL`, `OPSLAB_LLM_MODEL`); results in `live-report.json`; the cache `live-cache.jsonl` is never uploaded. `incident-record.json`, `board-page.md` and `year-artefacts.json` are written by the first run.

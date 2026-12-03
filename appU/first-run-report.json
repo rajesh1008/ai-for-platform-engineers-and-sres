@@ -1,0 +1,537 @@
+{
+ "appendix": "U",
+ "seed": 2026,
+ "declared": 8,
+ "passed": [
+  "U1",
+  "U2",
+  "U3",
+  "U4",
+  "U5",
+  "U6",
+  "U7",
+  "U8"
+ ],
+ "failed": [],
+ "results": {
+  "U1": {
+   "passed": true,
+   "detail": "Chapter 25 reproduced: Table 25.1 tokens and concurrency, Table 25.2 ITL floors, E1 cost, G1 load time",
+   "rows": [
+    {
+     "model": "Llama 3 8B",
+     "weights": "bf16",
+     "kv": "bf16",
+     "tp": 1,
+     "weights_gib": 14.96,
+     "kv_gib": 55.04,
+     "tokens": 450911,
+     "feasible": true,
+     "conc_8192": 55
+    },
+    {
+     "model": "Llama 3 8B",
+     "weights": "bf16",
+     "kv": "fp8",
+     "tp": 1,
+     "weights_gib": 14.96,
+     "kv_gib": 55.04,
+     "tokens": 901823,
+     "feasible": true,
+     "conc_8192": 110
+    },
+    {
+     "model": "Llama 3 70B",
+     "weights": "bf16",
+     "kv": "bf16",
+     "tp": 2,
+     "weights_gib": 65.7,
+     "kv_gib": 4.3,
+     "tokens": 28148,
+     "feasible": true,
+     "conc_8192": 3
+    },
+    {
+     "model": "Llama 3 70B",
+     "weights": "fp8",
+     "kv": "bf16",
+     "tp": 2,
+     "weights_gib": 32.85,
+     "kv_gib": 37.15,
+     "tokens": 243450,
+     "feasible": true,
+     "conc_8192": 29
+    },
+    {
+     "model": "Llama 3 70B",
+     "weights": "bf16",
+     "kv": "bf16",
+     "tp": 4,
+     "weights_gib": 32.85,
+     "kv_gib": 37.15,
+     "tokens": 486900,
+     "feasible": true,
+     "conc_8192": 59
+    },
+    {
+     "model": "Llama 3 70B",
+     "weights": "fp8",
+     "kv": "bf16",
+     "tp": 4,
+     "weights_gib": 16.43,
+     "kv_gib": 53.57,
+     "tokens": 702202,
+     "feasible": true,
+     "conc_8192": 85
+    },
+    {
+     "model": "Llama 3 70B",
+     "weights": "bf16",
+     "kv": "bf16",
+     "tp": 8,
+     "weights_gib": 16.43,
+     "kv_gib": 53.57,
+     "tokens": 1404404,
+     "feasible": true,
+     "conc_8192": 171
+    },
+    {
+     "model": "Llama 3 405B",
+     "weights": "fp8",
+     "kv": "bf16",
+     "tp": 8,
+     "weights_gib": 47.25,
+     "kv_gib": 22.75,
+     "tokens": 378699,
+     "feasible": true,
+     "conc_8192": 46
+    },
+    {
+     "model": "Llama 3 405B",
+     "weights": "bf16",
+     "kv": "bf16",
+     "tp": 8,
+     "weights_gib": 94.49,
+     "kv_gib": -24.49,
+     "tokens": 0,
+     "feasible": false,
+     "conc_8192": 0
+    }
+   ],
+   "itl_ms": {
+    "1": 4.83,
+    "8": 5.11,
+    "64": 7.36,
+    "128": 9.92,
+    "256": 15.05
+   },
+   "cost_per_m": 0.288817,
+   "load_s_70b_bf16_1GBps": 141.1
+  },
+  "U2": {
+   "passed": true,
+   "detail": "simulated knee in [14, 16); attainment >= 0.99 at 0.8 x knee for three seeds; roofline >= 2 x the knee's tokens/s",
+   "knee": 14.5,
+   "grid": {
+    "14.0": {
+     "n": 3757,
+     "completed": 3757,
+     "good": 3757,
+     "goodput_rps": 13.9148,
+     "throughput_rps": 13.9148,
+     "out_tokens_per_s": 3847.1074,
+     "ttft_p50": 0.257,
+     "ttft_p99": 1.0367,
+     "tpot_p50": 0.0479,
+     "tpot_p99": 0.0722,
+     "slo_attainment": 1.0,
+     "preemptions": 0
+    },
+    "14.25": {
+     "n": 3826,
+     "completed": 3826,
+     "good": 3826,
+     "goodput_rps": 14.1704,
+     "throughput_rps": 14.1704,
+     "out_tokens_per_s": 3922.2593,
+     "ttft_p50": 0.2877,
+     "ttft_p99": 1.1421,
+     "tpot_p50": 0.0505,
+     "tpot_p99": 0.0733,
+     "slo_attainment": 1.0,
+     "preemptions": 8
+    },
+    "14.5": {
+     "n": 3915,
+     "completed": 3915,
+     "good": 3915,
+     "goodput_rps": 14.5,
+     "throughput_rps": 14.5,
+     "out_tokens_per_s": 4002.2185,
+     "ttft_p50": 0.3564,
+     "ttft_p99": 1.4843,
+     "tpot_p50": 0.0537,
+     "tpot_p99": 0.0736,
+     "slo_attainment": 1.0,
+     "preemptions": 20
+    },
+    "14.75": {
+     "n": 4009,
+     "completed": 4009,
+     "good": 3862,
+     "goodput_rps": 14.3037,
+     "throughput_rps": 14.8481,
+     "out_tokens_per_s": 4132.3963,
+     "ttft_p50": 0.4349,
+     "ttft_p99": 3.2538,
+     "tpot_p50": 0.0566,
+     "tpot_p99": 0.0734,
+     "slo_attainment": 0.9633,
+     "preemptions": 24
+    }
+   },
+   "planning_rate": 11.600000000000001,
+   "seeds": {
+    "2026": {
+     "n": 3112,
+     "completed": 3112,
+     "good": 3112,
+     "goodput_rps": 11.5259,
+     "throughput_rps": 11.5259,
+     "out_tokens_per_s": 3171.9963,
+     "ttft_p50": 0.133,
+     "ttft_p99": 0.6505,
+     "tpot_p50": 0.0297,
+     "tpot_p99": 0.049,
+     "slo_attainment": 1.0,
+     "preemptions": 0
+    },
+    "2027": {
+     "n": 3061,
+     "completed": 3061,
+     "good": 3061,
+     "goodput_rps": 11.337,
+     "throughput_rps": 11.337,
+     "out_tokens_per_s": 3158.1556,
+     "ttft_p50": 0.1459,
+     "ttft_p99": 0.8299,
+     "tpot_p50": 0.0285,
+     "tpot_p99": 0.057,
+     "slo_attainment": 1.0,
+     "preemptions": 0
+    },
+    "2028": {
+     "n": 3254,
+     "completed": 3254,
+     "good": 3254,
+     "goodput_rps": 12.0519,
+     "throughput_rps": 12.0519,
+     "out_tokens_per_s": 3341.7556,
+     "ttft_p50": 0.1451,
+     "ttft_p99": 1.6131,
+     "tpot_p50": 0.0332,
+     "tpot_p99": 0.0595,
+     "slo_attainment": 1.0,
+     "preemptions": 0
+    }
+   },
+   "roofline_tok_s_b256": 17009.2,
+   "knee_tok_s": 4002.2,
+   "roofline_over_knee": 4.25,
+   "mean_out_tokens": 276.02
+  },
+  "U3": {
+   "passed": true,
+   "detail": "70B FP8 TP=1: H100 no, H200 yes; ITL ratio = bandwidth ratio within 1%; 8B loads on L40S and its b64 roofline < 30% of H100's",
+   "h100_70b_fp8_tp1": {
+    "model": "Llama 3 70B",
+    "tp": 1,
+    "weight_dtype": "fp8",
+    "kv_dtype": "bf16",
+    "weights_per_gpu_gib": 65.70480763912201,
+    "available_per_gpu_gib": 65.05522537231445,
+    "kv_per_gpu_gib": -0.6495822668075562,
+    "kv_tokens_per_replica": 0,
+    "feasible": false
+   },
+   "h200_70b_fp8_tp1": {
+    "model": "Llama 3 70B",
+    "tp": 1,
+    "weight_dtype": "fp8",
+    "kv_dtype": "bf16",
+    "weights_per_gpu_gib": 65.70480763912201,
+    "available_per_gpu_gib": 116.18483471870422,
+    "kv_per_gpu_gib": 50.480027079582214,
+    "kv_tokens_per_replica": 165412,
+    "feasible": true
+   },
+   "itl_ratio": 1.43284,
+   "bw_ratio": 1.43284,
+   "l40s_over_h100_b64": 0.2579,
+   "table_8b": [
+    {
+     "gpu": "H100 SXM",
+     "kv_tokens": 410404,
+     "conc_8192": 50,
+     "conc_1024": 400,
+     "itl_b1_ms": 4.834,
+     "tok_s_b64": 8697.8,
+     "bound_b64": "memory",
+     "parity_price_ratio": 1.0
+    },
+    {
+     "gpu": "H200 SXM",
+     "kv_tokens": 829258,
+     "conc_8192": 101,
+     "conc_1024": 809,
+     "itl_b1_ms": 3.374,
+     "tok_s_b64": 12462.5,
+     "bound_b64": "memory",
+     "parity_price_ratio": 1.4328
+    },
+    {
+     "gpu": "L40S",
+     "kv_tokens": 190677,
+     "conc_8192": 23,
+     "conc_1024": 186,
+     "itl_b1_ms": 18.743,
+     "tok_s_b64": 2243.3,
+     "bound_b64": "memory",
+     "parity_price_ratio": 0.2579
+    }
+   ],
+   "table_70b": [
+    {
+     "gpu": "H100 SXM",
+     "weights": "fp8",
+     "tp": 1,
+     "feasible": false,
+     "kv_tokens": 0,
+     "conc_8192": 0
+    },
+    {
+     "gpu": "H100 SXM",
+     "weights": "bf16",
+     "tp": 2,
+     "feasible": false,
+     "kv_tokens": 0,
+     "conc_8192": 0
+    },
+    {
+     "gpu": "H100 SXM",
+     "weights": "fp8",
+     "tp": 2,
+     "feasible": true,
+     "kv_tokens": 211044,
+     "conc_8192": 25
+    },
+    {
+     "gpu": "H200 SXM",
+     "weights": "fp8",
+     "tp": 1,
+     "feasible": true,
+     "kv_tokens": 165412,
+     "conc_8192": 20
+    },
+    {
+     "gpu": "H200 SXM",
+     "weights": "bf16",
+     "tp": 2,
+     "feasible": true,
+     "kv_tokens": 330825,
+     "conc_8192": 40
+    },
+    {
+     "gpu": "H200 SXM",
+     "weights": "fp8",
+     "tp": 2,
+     "feasible": true,
+     "kv_tokens": 546127,
+     "conc_8192": 66
+    }
+   ],
+   "convention_8b_kv_tokens": {
+    "gib": 450911,
+    "gb": 410404
+   }
+  },
+  "U4": {
+   "passed": true,
+   "detail": "5,000 random cases: f x knee respected with all up and with spares lost; monotone; >= 1 + spares; interruptions scale with TP",
+   "violations": [],
+   "n_violations": 0,
+   "per_gpu_day": 0.0002486617476851852,
+   "per_replica_day": {
+    "1": 0.0002486617476851852,
+    "2": 0.0004973234953703704,
+    "4": 0.0009946469907407408,
+    "8": 0.0019892939814814816
+   },
+   "per_year_32_gpus": {
+    "1": 2.9,
+    "2": 2.9,
+    "4": 2.9,
+    "8": 2.9
+   },
+   "worked": {
+    "peak": 30,
+    "knee": 14.5,
+    "f": 0.8,
+    "spares": 1,
+    "replicas": 4,
+    "per_replica_at_peak": 10.0
+   }
+  },
+  "U5": {
+   "passed": true,
+   "detail": "cost identity (1/L); hourly plan uses fewer GPU-hours than static and no fewer than the ideal; energy identity at 700 W",
+   "cost_at_knee": 0.277624,
+   "cost_at_0_3": 0.925413,
+   "ratio": 3.333333,
+   "static": {
+    "replicas": 4,
+    "gpu_hours": 96,
+    "dollars_per_day": 384.0,
+    "out_tokens_per_day": 353740914.023,
+    "requests_per_day": 1281600,
+    "cost_per_m_out_tokens": 1.0855,
+    "cost_per_k_requests": 0.2996,
+    "average_load": 0.2557
+   },
+   "hourly": {
+    "replicas_by_hour": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     3,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     3,
+     3,
+     3,
+     2,
+     2,
+     2,
+     2
+    ],
+    "gpu_hours": 70,
+    "dollars_per_day": 280.0,
+    "out_tokens_per_day": 353740914.023,
+    "requests_per_day": 1281600,
+    "cost_per_m_out_tokens": 0.7915,
+    "cost_per_k_requests": 0.2185,
+    "average_load": 0.3507
+   },
+   "ideal_replica_hours": 44,
+   "kwh_per_m_out_tokens_at_700w": 0.0486,
+   "wh_per_k_requests_at_700w": 13.41
+  },
+  "U6": {
+   "passed": true,
+   "detail": "break-even identity holds; cheaper exactly when L > L*; prices at which L* > 0.8 reported",
+   "break_even": {
+    "1.0x @ $0.10": {
+     "break_even_load": 2.7762,
+     "cannot_win": true,
+     "static_plan_wins": false,
+     "hourly_plan_wins": false
+    },
+    "1.0x @ $0.25": {
+     "break_even_load": 1.1105,
+     "cannot_win": true,
+     "static_plan_wins": false,
+     "hourly_plan_wins": false
+    },
+    "1.0x @ $0.50": {
+     "break_even_load": 0.5552,
+     "cannot_win": false,
+     "static_plan_wins": false,
+     "hourly_plan_wins": false
+    },
+    "1.0x @ $1.00": {
+     "break_even_load": 0.2776,
+     "cannot_win": false,
+     "static_plan_wins": false,
+     "hourly_plan_wins": true
+    },
+    "1.5x @ $0.10": {
+     "break_even_load": 4.1644,
+     "cannot_win": true,
+     "static_plan_wins": false,
+     "hourly_plan_wins": false
+    },
+    "1.5x @ $0.25": {
+     "break_even_load": 1.6657,
+     "cannot_win": true,
+     "static_plan_wins": false,
+     "hourly_plan_wins": false
+    },
+    "1.5x @ $0.50": {
+     "break_even_load": 0.8329,
+     "cannot_win": true,
+     "static_plan_wins": false,
+     "hourly_plan_wins": false
+    },
+    "1.5x @ $1.00": {
+     "break_even_load": 0.4164,
+     "cannot_win": false,
+     "static_plan_wins": false,
+     "hourly_plan_wins": false
+    }
+   },
+   "static_load": 0.2557,
+   "hourly_load": 0.3507
+  },
+  "U7": {
+   "passed": true,
+   "detail": "Chapter 25 timing 300 + 57 + 180 = 537 s; a plan at f_max absorbs the ramp, f_max + 0.05 does not",
+   "capacity_arrives_s": 537,
+   "f_max": 0.8638,
+   "peak_ratio_at_f_max": 1.0,
+   "peak_ratio_at_plus_005": 1.05,
+   "headroom_rps": 7.9,
+   "n": 4,
+   "knee": 14.5,
+   "ramp_rps_per_min": 2.0,
+   "load_seconds": {
+    "1 GB/s": {
+     "m70_bf16": 141.1,
+     "m70_fp8": 70.55,
+     "m8_bf16": 16.06
+    },
+    "7 GB/s": {
+     "m70_bf16": 20.16,
+     "m70_fp8": 10.08,
+     "m8_bf16": 2.29
+    },
+    "25 GB/s": {
+     "m70_bf16": 5.64,
+     "m70_fp8": 2.82,
+     "m8_bf16": 0.64
+    }
+   }
+  },
+  "U8": {
+   "passed": true,
+   "detail": "module imports no network or process library; the calculator runs with sockets disabled",
+   "imports": [
+    "__future__",
+    "dataclasses",
+    "math"
+   ]
+  }
+ },
+ "generated": "2026-12-02 15:11:25 IST",
+ "cpu_s": 36.37
+}

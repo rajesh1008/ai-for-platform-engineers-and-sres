@@ -1,0 +1,26 @@
+{
+ "ran": "17:40 IST 16 Nov 2026",
+ "token_refusal_s": {
+  "tokenreview_only": [
+   10.03,
+   10.03,
+   10.05,
+   10.03,
+   10.05
+  ],
+  "with_bound_object_read": [
+   0.01,
+   0.01,
+   0.01,
+   0.01,
+   0.01
+  ]
+ },
+ "P5_rebuilt": {
+  "description_only": [],
+  "all_descriptions": [
+   "instruction"
+  ]
+ },
+ "default_behind_gateway_refused": 40
+}

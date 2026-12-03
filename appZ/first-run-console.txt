@@ -1,0 +1,4 @@
+Appendix Z declared checks: 6 | passed: ['Z1', 'Z2', 'Z3', 'Z4', 'Z5', 'Z6'] | failed: []
+  Z1 units=38 declared=34 reports=35
+  Z2 register entries=44 tiers={'T1_Independently measured': 4, 'T2_Reproduced from a verified source': 25, 'T3_Historically reported / not independently reproduced': 11, 'T4_Simulated': 4, 'T5_Hypothetical': 0, 'T6_Proposed / not executed': 0}
+  Z4 kept-failing honesty registry=8/8 verified

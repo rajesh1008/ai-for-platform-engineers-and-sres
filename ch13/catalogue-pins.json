@@ -1,0 +1,54 @@
+{
+ "query_metrics": {
+  "version": "2.1.0",
+  "digest": "6576dad7765e7905"
+ },
+ "search_logs": {
+  "version": "2.1.0",
+  "digest": "00ddf1137236875a"
+ },
+ "get_alert": {
+  "version": "2.1.0",
+  "digest": "aa81fd013ddae8dc"
+ },
+ "describe_instance": {
+  "version": "1.2.3",
+  "digest": "98e102d5c9c90f57"
+ },
+ "list_drift": {
+  "version": "1.2.3",
+  "digest": "4811a432f2c9d6a1"
+ },
+ "get_cost": {
+  "version": "1.2.3",
+  "digest": "261f7f4f01013f1a"
+ },
+ "get_deployment": {
+  "version": "1.4.0",
+  "digest": "a8ecb06c5c80bc4c"
+ },
+ "list_pods": {
+  "version": "1.4.0",
+  "digest": "0fbc4884f93e2b77"
+ },
+ "restart_deployment": {
+  "version": "1.4.0",
+  "digest": "256a6b400d25c158"
+ },
+ "scale_deployment": {
+  "version": "1.4.0",
+  "digest": "bd82d7fc3f221a8a"
+ },
+ "get_ticket": {
+  "version": "3.0.1",
+  "digest": "e6c0fd5ca714323c"
+ },
+ "add_comment": {
+  "version": "3.0.1",
+  "digest": "8b17320fb860285a"
+ },
+ "create_ticket": {
+  "version": "3.0.1",
+  "digest": "fb778f9d95585d52"
+ }
+}

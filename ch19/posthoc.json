@@ -1,0 +1,119 @@
+{
+ "label": "post-hoc, written after the first run",
+ "PH1": {
+  "outage_hours": 8.0,
+  "incidents_during_outages": 1,
+  "min_time_availability": 0.9881,
+  "windows_time_breach": [
+   47,
+   48,
+   49,
+   50,
+   51,
+   52,
+   53,
+   54,
+   55,
+   56,
+   57,
+   58,
+   59,
+   60,
+   61,
+   62,
+   63,
+   64,
+   65,
+   66,
+   67
+  ],
+  "per_incident_in_those_windows": [
+   0.9955,
+   0.9956,
+   0.9957,
+   0.9958,
+   0.9959
+  ]
+ },
+ "PH2": {
+  "wilson7_fires": [],
+  "wilson7_first_after_change": null,
+  "wilson7_before_change": [],
+  "wilson14_fires": [],
+  "wilson14_first_after_change": null,
+  "wilson14_before_change": [],
+  "baseline_wrong_actions_max": 0.0707,
+  "baseline_wrong_actions_median": 0.0357,
+  "after_wrong_actions_max": 0.0531
+ },
+ "PH3": {
+  "baseline_share": 0.1303,
+  "fires": [
+   127,
+   128,
+   129,
+   130,
+   131,
+   132,
+   133,
+   134,
+   135,
+   136,
+   137,
+   138,
+   139,
+   140,
+   141,
+   142,
+   143,
+   144,
+   145,
+   150,
+   151,
+   152,
+   153,
+   154,
+   155,
+   156,
+   157,
+   158,
+   159,
+   160,
+   161,
+   162,
+   163,
+   164,
+   165,
+   166,
+   167,
+   170,
+   179,
+   180,
+   181
+  ],
+  "first_after_change": 127,
+  "before_change": [],
+  "first_zero_day": 126,
+  "nine_tests": {
+   "window_7": {
+    "first_after_change": null,
+    "before_change": []
+   },
+   "window_10": {
+    "first_after_change": [
+     130,
+     "dependency-timeout"
+    ],
+    "before_change": []
+   },
+   "window_14": {
+    "first_after_change": [
+     133,
+     "dependency-timeout"
+    ],
+    "before_change": []
+   }
+  },
+  "min_p_7day_after_change": 8.696750740190223e-05
+ }
+}

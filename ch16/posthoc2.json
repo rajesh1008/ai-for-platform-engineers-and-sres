@@ -1,0 +1,199 @@
+{
+ "ran": "20:16 IST 16 Nov 2026",
+ "P5": {
+  "checkout-web": {
+   "trailing_dec25_oct26": 0.0704,
+   "record_field_backtest_year": 0.0705
+  },
+  "payments-authoriser": {
+   "trailing_dec25_oct26": 0.0446,
+   "record_field_backtest_year": 0.0454
+  },
+  "search-api": {
+   "trailing_dec25_oct26": 0.0976,
+   "record_field_backtest_year": 0.0926
+  },
+  "catalogue-api": {
+   "trailing_dec25_oct26": 0.0772,
+   "record_field_backtest_year": 0.09
+  },
+  "auth-api": {
+   "trailing_dec25_oct26": 0.0438,
+   "record_field_backtest_year": 0.0445
+  },
+  "payments-ledger": {
+   "trailing_dec25_oct26": 0.0599,
+   "record_field_backtest_year": 0.0598
+  },
+  "reporting-batch": {
+   "trailing_dec25_oct26": 0.1485,
+   "record_field_backtest_year": 0.1491
+  },
+  "notifications": {
+   "trailing_dec25_oct26": 0.1053,
+   "record_field_backtest_year": 0.1021
+  }
+ },
+ "P6": {
+  "checkout-web": {
+   "current_cores": 544.0,
+   "nov_peak_demand": 542.3,
+   "F1": {
+    "capacity": 235.9,
+    "provisioned": 240.0,
+    "change_core_days": -9120,
+    "short_days_nov": 5,
+    "short_days_bf_week": 5,
+    "worst_demand_over_provisioned": 2.259
+   },
+   "F2": {
+    "capacity": 627.8,
+    "provisioned": 632.0,
+    "change_core_days": 2640,
+    "short_days_nov": 0,
+    "short_days_bf_week": 0,
+    "worst_demand_over_provisioned": 0.858
+   }
+  },
+  "payments-authoriser": {
+   "current_cores": 272.0,
+   "nov_peak_demand": 253.6,
+   "F1": {
+    "capacity": 143.6,
+    "provisioned": 144.0,
+    "change_core_days": -3840,
+    "short_days_nov": 5,
+    "short_days_bf_week": 5,
+    "worst_demand_over_provisioned": 1.761
+   },
+   "F2": {
+    "capacity": 292.8,
+    "provisioned": 296.0,
+    "change_core_days": 720,
+    "short_days_nov": 0,
+    "short_days_bf_week": 0,
+    "worst_demand_over_provisioned": 0.857
+   }
+  },
+  "search-api": {
+   "current_cores": 624.0,
+   "nov_peak_demand": 747.5,
+   "F1": {
+    "capacity": 328.1,
+    "provisioned": 336.0,
+    "change_core_days": -8640,
+    "short_days_nov": 5,
+    "short_days_bf_week": 5,
+    "worst_demand_over_provisioned": 2.225
+   },
+   "F2": {
+    "capacity": 812.2,
+    "provisioned": 816.0,
+    "change_core_days": 5760,
+    "short_days_nov": 0,
+    "short_days_bf_week": 0,
+    "worst_demand_over_provisioned": 0.916
+   }
+  },
+  "catalogue-api": {
+   "current_cores": 184.0,
+   "nov_peak_demand": 182.3,
+   "F1": {
+    "capacity": 108.0,
+    "provisioned": 112.0,
+    "change_core_days": -2160,
+    "short_days_nov": 5,
+    "short_days_bf_week": 5,
+    "worst_demand_over_provisioned": 1.628
+   },
+   "F2": {
+    "capacity": 190.0,
+    "provisioned": 192.0,
+    "change_core_days": 240,
+    "short_days_nov": 0,
+    "short_days_bf_week": 0,
+    "worst_demand_over_provisioned": 0.95
+   }
+  },
+  "auth-api": {
+   "current_cores": 112.0,
+   "nov_peak_demand": 98.2,
+   "F1": {
+    "capacity": 78.4,
+    "provisioned": 80.0,
+    "change_core_days": -960,
+    "short_days_nov": 4,
+    "short_days_bf_week": 4,
+    "worst_demand_over_provisioned": 1.228
+   },
+   "F2": {
+    "capacity": 109.4,
+    "provisioned": 112.0,
+    "change_core_days": 0,
+    "short_days_nov": 0,
+    "short_days_bf_week": 0,
+    "worst_demand_over_provisioned": 0.877
+   }
+  },
+  "payments-ledger": {
+   "current_cores": 112.0,
+   "nov_peak_demand": 115.7,
+   "F1": {
+    "capacity": 98.6,
+    "provisioned": 104.0,
+    "change_core_days": -240,
+    "short_days_nov": 1,
+    "short_days_bf_week": 1,
+    "worst_demand_over_provisioned": 1.112
+   },
+   "F2": {
+    "capacity": 118.4,
+    "provisioned": 120.0,
+    "change_core_days": 240,
+    "short_days_nov": 0,
+    "short_days_bf_week": 0,
+    "worst_demand_over_provisioned": 0.964
+   }
+  },
+  "reporting-batch": {
+   "current_cores": 144.0,
+   "nov_peak_demand": 121.3,
+   "F1": {
+    "capacity": 65.0,
+    "provisioned": 72.0,
+    "change_core_days": -2160,
+    "short_days_nov": 1,
+    "short_days_bf_week": 1,
+    "worst_demand_over_provisioned": 1.685
+   },
+   "F2": {
+    "capacity": 105.3,
+    "provisioned": 112.0,
+    "change_core_days": -960,
+    "short_days_nov": 1,
+    "short_days_bf_week": 1,
+    "worst_demand_over_provisioned": 1.083
+   }
+  },
+  "notifications": {
+   "current_cores": 72.0,
+   "nov_peak_demand": 60.5,
+   "F1": {
+    "capacity": 49.7,
+    "provisioned": 56.0,
+    "change_core_days": -480,
+    "short_days_nov": 2,
+    "short_days_bf_week": 2,
+    "worst_demand_over_provisioned": 1.08
+   },
+   "F2": {
+    "capacity": 76.0,
+    "provisioned": 80.0,
+    "change_core_days": 240,
+    "short_days_nov": 0,
+    "short_days_bf_week": 0,
+    "worst_demand_over_provisioned": 0.756
+   }
+  }
+ }
+}

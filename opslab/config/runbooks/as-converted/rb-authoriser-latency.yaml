@@ -1,0 +1,76 @@
+# As converted from the wiki page, before validation (Chapter 5 lab, step A). Seeded defect: retired flag (page last edited 26 months before)
+id: rb-authoriser-latency
+version: 1
+owner: payments-core
+applies_to:
+  services:
+  - payments-authoriser
+  alerts:
+  - AuthoriserP99High
+parameters:
+  service:
+    source: alert.labels:service
+    type: service
+  namespace:
+    source: alert.labels:namespace
+    type: namespace
+preconditions:
+- read: alert_firing
+  op: ==
+  value: true
+flags:
+- authoriser.cache.legacy_eviction
+steps:
+- tool: get_recent_changes
+  tier: 1
+  args:
+    service: '{service}'
+- tool: query_metrics
+  tier: 1
+  args:
+    service: '{service}'
+    metric: p99_ms
+- tool: get_events
+  tier: 1
+  args:
+    namespace: '{namespace}'
+- tool: set_flag
+  tier: 3
+  changes: true
+  flags:
+  - authoriser.cache.legacy_eviction
+  args:
+    name: authoriser.cache.legacy_eviction
+    value: false
+  expect:
+    read: metric
+    service: '{service}'
+    name: p99_ms
+    op: <
+    value: 500
+    within_s: 120
+  rollback:
+    tool: set_flag
+    args:
+      name: authoriser.cache.legacy_eviction
+      value: true
+- tool: query_metrics
+  tier: 1
+  args:
+    service: payments-ledger
+    metric: p99_ms
+  note: 'if the eviction change did not help, the cause is probably a downstream timeout: look at the ledger'
+postconditions:
+- read: metric
+  service: '{service}'
+  name: p99_ms
+  op: <
+  value: 500
+  within_s: 600
+escalation:
+  rota: payments-core-primary
+  when: postcondition-failed
+tests:
+- fixture: authoriser-cache-shrunk
+  expect: resolved
+notes: 'Step 4: disable the legacy eviction path and wait two minutes.'

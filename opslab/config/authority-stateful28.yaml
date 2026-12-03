@@ -1,0 +1,21 @@
+# Chapter 28: the stateful-systems lines of Kestrel's Authority Matrix (Signature 25, proposed).
+# Tiers: 1 observe, 2 propose, 3 act with approval, 4 act within a Bound. "agent: false" = human only.
+# compensable: true means the line names its compensation; compensable: false is a PIVOT (Chapter 26): it runs last, only with a
+# person's approval digest bound to the state it was approved against, and a failure after it escalates, never compensates.
+actions:
+  read_schema_and_usage:  {tier: 1, agent: true,  compensable: true,  bound: "read-only; query-log and catalogue reads"}
+  add_nullable_column:    {tier: 4, agent: true,  compensable: true,  compensation: "drop the added column", bound: "additive only; lock_timeout set; one table per plan; replica lag under the Bound"}
+  deploy_dual_write:      {tier: 3, agent: true,  compensable: true,  compensation: "redeploy the previous version", bound: "owner's approval of the application change"}
+  backfill_batch:         {tier: 4, agent: true,  compensable: true,  compensation: "null the new columns", bound: "batch size; pause above replica-lag Bound; idempotent by predicate"}
+  switch_reads:           {tier: 3, agent: true,  compensable: true,  compensation: "switch reads back (dual-write retained)", bound: "owner's approval"}
+  rename_to_tombstone:    {tier: 3, agent: true,  compensable: true,  compensation: "rename the column back (writes kept in sync)", bound: "soak length at least the longest period of any known reader or a named unobserved window"}
+  archive_column:         {tier: 4, agent: true,  compensable: true,  compensation: "drop the archive", bound: "archive hash recorded in the Proposal"}
+  drop_column:            {tier: 3, agent: true,  compensable: false, requires: [approval_digest, soak_gate, archive], bound: "approved state digest; failure escalates"}
+  promote_replica:        {tier: 3, agent: true,  compensable: false, requires: [approval_digest, lag_within_bound, fencing], bound: "stated loss in transactions equals computed loss; epoch fenced"}
+  drain_link:             {tier: 3, agent: true,  compensable: true,  compensation: "undrain; what-if model must allow", bound: "model: no link over 100 per cent, no partition; waves; commit confirmed"}
+  commit_confirmed:       {tier: 4, agent: true,  compensable: true,  compensation: "automatic rollback when the timer expires", bound: "timer set; confirm only after a reachability probe"}
+  withdraw_prefix:        {tier: 3, agent: true,  compensable: true,  compensation: "re-announce (subject to damping)", bound: "at most one flap per prefix per 24 minutes (RFC 7196 Juniper constants)"}
+  approve_pivot:          {tier: 3, agent: false, compensable: true,  who: "the owning team's database or network owner; binds to the state digest"}
+  engage_switch:          {tier: 1, agent: false, compensable: true,  who: "any on-call human; scopes: change, cluster or network domain, campaign, fleet"}
+  release_switch:         {tier: 3, agent: false, compensable: true,  who: "whoever owns the scope"}
+never: [widen_own_bound, release_switch_as_agent, approve_own_pivot, drop_without_archive, promote_without_fencing, disable_replication_checks]

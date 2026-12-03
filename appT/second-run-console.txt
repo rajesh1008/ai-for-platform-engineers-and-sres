@@ -1,0 +1,9 @@
+T1 PASS - all cookbook and rule-file PromQL parses; all 6 malformed variants fail
+T2 PASS - reference rate/increase equal hand-computed 2.0/600, 2.0/600, 0.95/285 within 1e-9; increase = rate x range
+T3 PASS - quantiles 0.8333333/1/1; NaN cases; pooled quantile closer to the truth than the mean of per-instance quantiles
+T4 PASS - Table 5-8 budgets 2%, 5%, 10%; thresholds 0.0144, 0.006, 0.001 at 99.9%
+T5 PASS - (amended) first fire within 1 min of analytic; two-window rule clears within 6 min; long window alone within 2 min of 60(1-thr/level)+1
+T6 PASS - all LogQL and TraceQL cookbook queries pass the structural lint; all 6 malformed variants fail
+T7 PASS - catalogue under 20,000 series; an unbounded proposal_id label is refused
+T8 PASS - no network or process library imported by cookbook_t or appT
+passed 8 failed []

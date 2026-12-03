@@ -1,0 +1,22 @@
+id: rb-limits-service-throttle
+version: 2
+owner: risk-engineering
+applies_to: {services: [limits-service], alerts: [LimitsThrottleHigh]}
+parameters:
+  service:   {source: "alert.labels:service", type: service}
+  namespace: {source: "alert.labels:namespace", type: namespace}
+preconditions:
+  - {read: alert_firing, op: "==", value: true}
+flags: [limits.burst_multiplier]
+steps:
+  - {tool: query_metrics, tier: 1, args: {service: "{service}", metric: throttle_rate}}
+  - {tool: get_recent_changes, tier: 1, args: {service: "{service}"}}
+  - {tool: get_flag, tier: 1, args: {name: limits.burst_multiplier}, flags: [limits.burst_multiplier]}
+  - {tool: post_incident_note, tier: 4, args: {incident: current, text: "limits-service throttle rate, changes and burst multiplier attached; escalating to owner"}}
+postconditions:
+  - {read: escalated, op: "==", value: true}
+escalation: {rota: risk-engineering-primary, when: always}
+tests:
+  - {fixture: limits-throttle, expect: escalated}
+  - {fixture: limits-throttle-cleared, expect: precondition-failed}
+notes: "Read-only. Limits are a risk control; changing them is a risk-engineering decision, never an operations step."

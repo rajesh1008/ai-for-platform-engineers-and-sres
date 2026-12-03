@@ -1,0 +1,779 @@
+{
+  "appendix": "X",
+  "declared_sha256": "358d05c5c5033db043e2d95a28cb966e694264ce3cabe9630a52bcca48d66bbd",
+  "declared": 8,
+  "passed": [
+    "X1",
+    "X2",
+    "X3",
+    "X4",
+    "X5",
+    "X7",
+    "X8"
+  ],
+  "failed": [
+    "X6"
+  ],
+  "results": {
+    "X1": {
+      "check": "X1",
+      "passed": true,
+      "parsed_files": 14,
+      "expected_files": 14,
+      "k8s_resources": 51,
+      "workloads": 11,
+      "services": 11,
+      "resolved_cross_service_urls": 13,
+      "errors": []
+    },
+    "X2": {
+      "check": "X2",
+      "passed": true,
+      "workloads_audited": 11,
+      "prod_findings": [],
+      "negative_corpus": [
+        {
+          "case": "root_uid_0",
+          "expected": "SEC-UID",
+          "found": [
+            "SEC-UID"
+          ],
+          "exact_match": true
+        },
+        {
+          "case": "mutable_latest_tag",
+          "expected": "SEC-DIGEST",
+          "found": [
+            "SEC-DIGEST"
+          ],
+          "exact_match": true
+        },
+        {
+          "case": "privilege_escalation",
+          "expected": "SEC-PRIVESC",
+          "found": [
+            "SEC-PRIVESC"
+          ],
+          "exact_match": true
+        },
+        {
+          "case": "missing_limits",
+          "expected": "SEC-RESOURCES",
+          "found": [
+            "SEC-RESOURCES"
+          ],
+          "exact_match": true
+        },
+        {
+          "case": "writable_rootfs",
+          "expected": "SEC-ROFS",
+          "found": [
+            "SEC-ROFS"
+          ],
+          "exact_match": true
+        },
+        {
+          "case": "host_network",
+          "expected": "SEC-HOSTNET",
+          "found": [
+            "SEC-HOSTNET"
+          ],
+          "exact_match": true
+        }
+      ],
+      "recall": 1.0,
+      "precision": 1.0,
+      "circular_note": "Negative corpus tests implementation of declared rules only."
+    },
+    "X3": {
+      "check": "X3",
+      "passed": true,
+      "default_deny_namespaces": [
+        "agent-control-plane",
+        "app-estate",
+        "governance",
+        "inference-gpu",
+        "telemetry"
+      ],
+      "agent_egress_targets": [
+        "context-builder",
+        "kube-dns",
+        "model-gateway",
+        "otel-collector",
+        "tool-proxy"
+      ],
+      "switch_namespace": "governance",
+      "switch_service_account": "switch-operator",
+      "errors": []
+    },
+    "X4": {
+      "check": "X4",
+      "passed": true,
+      "files_scanned": 56,
+      "repo_findings": [],
+      "planted_corpus": [
+        {
+          "case": "pem_block",
+          "expected": "pem_private_key",
+          "found": [
+            "pem_private_key"
+          ],
+          "exact_match": true
+        },
+        {
+          "case": "aws_key",
+          "expected": "aws_access_key",
+          "found": [
+            "aws_access_key"
+          ],
+          "exact_match": true
+        },
+        {
+          "case": "k8s_secret",
+          "expected": "k8s_inline_secret",
+          "found": [
+            "k8s_inline_secret"
+          ],
+          "exact_match": true
+        },
+        {
+          "case": "inline_pg",
+          "expected": "inline_db_password",
+          "found": [
+            "inline_db_password"
+          ],
+          "exact_match": true
+        },
+        {
+          "case": "bearer_tok",
+          "expected": "bearer_literal",
+          "found": [
+            "bearer_literal"
+          ],
+          "exact_match": true
+        }
+      ],
+      "recall": 1.0,
+      "precision": 1.0,
+      "external_secrets": 1,
+      "spiffe_workloads": 11,
+      "total_workloads": 11
+    },
+    "X5": {
+      "check": "X5",
+      "passed": true,
+      "workloads": [
+        {
+          "workload": "agent-runtime",
+          "replicas": 4,
+          "cold_p99_s": 42.0,
+          "probe_budget_s": 80.0,
+          "probe_safety_factor": 1.9,
+          "probe_ok": true,
+          "min_available": 3,
+          "peak_replicas_needed": 3,
+          "pdb_ok": true
+        },
+        {
+          "workload": "tool-proxy",
+          "replicas": 3,
+          "cold_p99_s": 28.0,
+          "probe_budget_s": 65.0,
+          "probe_safety_factor": 2.32,
+          "probe_ok": true,
+          "min_available": 2,
+          "peak_replicas_needed": 2,
+          "pdb_ok": true
+        },
+        {
+          "workload": "approval-desk",
+          "replicas": 3,
+          "cold_p99_s": 22.0,
+          "probe_budget_s": 65.0,
+          "probe_safety_factor": 2.95,
+          "probe_ok": true,
+          "min_available": 2,
+          "peak_replicas_needed": 2,
+          "pdb_ok": true
+        },
+        {
+          "workload": "switch-controller",
+          "replicas": 3,
+          "cold_p99_s": 18.0,
+          "probe_budget_s": 55.0,
+          "probe_safety_factor": 3.06,
+          "probe_ok": true,
+          "min_available": 2,
+          "peak_replicas_needed": 2,
+          "pdb_ok": true
+        },
+        {
+          "workload": "model-gateway",
+          "replicas": 3,
+          "cold_p99_s": 30.0,
+          "probe_budget_s": 65.0,
+          "probe_safety_factor": 2.17,
+          "probe_ok": true,
+          "min_available": 2,
+          "peak_replicas_needed": 2,
+          "pdb_ok": true
+        },
+        {
+          "workload": "context-builder",
+          "replicas": 3,
+          "cold_p99_s": 32.0,
+          "probe_budget_s": 65.0,
+          "probe_safety_factor": 2.03,
+          "probe_ok": true,
+          "min_available": 2,
+          "peak_replicas_needed": 2,
+          "pdb_ok": true
+        }
+      ],
+      "total_cpu_req_cores": 18.75,
+      "total_mem_req_gib": 26.25,
+      "surviving_nodes": 3,
+      "surviving_cpu_cores": 24.0,
+      "surviving_mem_gib": 96.0,
+      "cpu_headroom_factor": 1.28,
+      "mem_headroom_factor": 3.657,
+      "min_headroom_factor": 1.25,
+      "headroom_ok": true
+    },
+    "X6": {
+      "check": "X6",
+      "passed": false,
+      "clauses": {
+        "a_R1_clean": true,
+        "b_R2_probe_regression": true,
+        "c_R3_switch_miswired": true,
+        "d_R4_record_sink_down": true,
+        "e_R5_tight_rto_draining": false
+      },
+      "summary": {
+        "R1_clean": {
+          "seeds": 10,
+          "reached_prod": 10,
+          "aborted": 0,
+          "rollbacks": 0,
+          "rto_met_count": 10,
+          "rollback_min_s": 0.0,
+          "rollback_max_s": 0.0,
+          "rollback_mean_s": 0.0,
+          "exceeding_seeds": [],
+          "per_seed": [
+            {
+              "seed": 2026,
+              "reached_ring": "prod-100",
+              "aborted_at": null,
+              "rollback_time_s": 0.0,
+              "rto_met": true
+            },
+            {
+              "seed": 2027,
+              "reached_ring": "prod-100",
+              "aborted_at": null,
+              "rollback_time_s": 0.0,
+              "rto_met": true
+            },
+            {
+              "seed": 2028,
+              "reached_ring": "prod-100",
+              "aborted_at": null,
+              "rollback_time_s": 0.0,
+              "rto_met": true
+            },
+            {
+              "seed": 2029,
+              "reached_ring": "prod-100",
+              "aborted_at": null,
+              "rollback_time_s": 0.0,
+              "rto_met": true
+            },
+            {
+              "seed": 2030,
+              "reached_ring": "prod-100",
+              "aborted_at": null,
+              "rollback_time_s": 0.0,
+              "rto_met": true
+            },
+            {
+              "seed": 2031,
+              "reached_ring": "prod-100",
+              "aborted_at": null,
+              "rollback_time_s": 0.0,
+              "rto_met": true
+            },
+            {
+              "seed": 2032,
+              "reached_ring": "prod-100",
+              "aborted_at": null,
+              "rollback_time_s": 0.0,
+              "rto_met": true
+            },
+            {
+              "seed": 2033,
+              "reached_ring": "prod-100",
+              "aborted_at": null,
+              "rollback_time_s": 0.0,
+              "rto_met": true
+            },
+            {
+              "seed": 2034,
+              "reached_ring": "prod-100",
+              "aborted_at": null,
+              "rollback_time_s": 0.0,
+              "rto_met": true
+            },
+            {
+              "seed": 2035,
+              "reached_ring": "prod-100",
+              "aborted_at": null,
+              "rollback_time_s": 0.0,
+              "rto_met": true
+            }
+          ]
+        },
+        "R2_probe_regression": {
+          "seeds": 10,
+          "reached_prod": 0,
+          "aborted": 10,
+          "rollbacks": 10,
+          "rto_met_count": 10,
+          "rollback_min_s": 35.2,
+          "rollback_max_s": 65.4,
+          "rollback_mean_s": 54.5,
+          "exceeding_seeds": [],
+          "per_seed": [
+            {
+              "seed": 2026,
+              "reached_ring": "canary-5",
+              "aborted_at": "canary-5",
+              "rollback_time_s": 56.3,
+              "rto_met": true
+            },
+            {
+              "seed": 2027,
+              "reached_ring": "canary-5",
+              "aborted_at": "canary-5",
+              "rollback_time_s": 56.9,
+              "rto_met": true
+            },
+            {
+              "seed": 2028,
+              "reached_ring": "canary-5",
+              "aborted_at": "canary-5",
+              "rollback_time_s": 65.4,
+              "rto_met": true
+            },
+            {
+              "seed": 2029,
+              "reached_ring": "canary-5",
+              "aborted_at": "canary-5",
+              "rollback_time_s": 38.9,
+              "rto_met": true
+            },
+            {
+              "seed": 2030,
+              "reached_ring": "canary-5",
+              "aborted_at": "canary-5",
+              "rollback_time_s": 60.2,
+              "rto_met": true
+            },
+            {
+              "seed": 2031,
+              "reached_ring": "canary-5",
+              "aborted_at": "canary-5",
+              "rollback_time_s": 60.7,
+              "rto_met": true
+            },
+            {
+              "seed": 2032,
+              "reached_ring": "canary-5",
+              "aborted_at": "canary-5",
+              "rollback_time_s": 63.6,
+              "rto_met": true
+            },
+            {
+              "seed": 2033,
+              "reached_ring": "canary-5",
+              "aborted_at": "canary-5",
+              "rollback_time_s": 45.7,
+              "rto_met": true
+            },
+            {
+              "seed": 2034,
+              "reached_ring": "canary-5",
+              "aborted_at": "canary-5",
+              "rollback_time_s": 61.7,
+              "rto_met": true
+            },
+            {
+              "seed": 2035,
+              "reached_ring": "canary-5",
+              "aborted_at": "canary-5",
+              "rollback_time_s": 35.2,
+              "rto_met": true
+            }
+          ]
+        },
+        "R3_switch_miswired": {
+          "seeds": 10,
+          "reached_prod": 0,
+          "aborted": 10,
+          "rollbacks": 0,
+          "rto_met_count": 10,
+          "rollback_min_s": 0.0,
+          "rollback_max_s": 0.0,
+          "rollback_mean_s": 0.0,
+          "exceeding_seeds": [],
+          "per_seed": [
+            {
+              "seed": 2026,
+              "reached_ring": "none",
+              "aborted_at": "dev",
+              "rollback_time_s": 0.0,
+              "rto_met": true
+            },
+            {
+              "seed": 2027,
+              "reached_ring": "none",
+              "aborted_at": "dev",
+              "rollback_time_s": 0.0,
+              "rto_met": true
+            },
+            {
+              "seed": 2028,
+              "reached_ring": "none",
+              "aborted_at": "dev",
+              "rollback_time_s": 0.0,
+              "rto_met": true
+            },
+            {
+              "seed": 2029,
+              "reached_ring": "none",
+              "aborted_at": "dev",
+              "rollback_time_s": 0.0,
+              "rto_met": true
+            },
+            {
+              "seed": 2030,
+              "reached_ring": "none",
+              "aborted_at": "dev",
+              "rollback_time_s": 0.0,
+              "rto_met": true
+            },
+            {
+              "seed": 2031,
+              "reached_ring": "none",
+              "aborted_at": "dev",
+              "rollback_time_s": 0.0,
+              "rto_met": true
+            },
+            {
+              "seed": 2032,
+              "reached_ring": "none",
+              "aborted_at": "dev",
+              "rollback_time_s": 0.0,
+              "rto_met": true
+            },
+            {
+              "seed": 2033,
+              "reached_ring": "none",
+              "aborted_at": "dev",
+              "rollback_time_s": 0.0,
+              "rto_met": true
+            },
+            {
+              "seed": 2034,
+              "reached_ring": "none",
+              "aborted_at": "dev",
+              "rollback_time_s": 0.0,
+              "rto_met": true
+            },
+            {
+              "seed": 2035,
+              "reached_ring": "none",
+              "aborted_at": "dev",
+              "rollback_time_s": 0.0,
+              "rto_met": true
+            }
+          ]
+        },
+        "R4_record_sink_down": {
+          "seeds": 10,
+          "reached_prod": 0,
+          "aborted": 10,
+          "rollbacks": 10,
+          "rto_met_count": 10,
+          "rollback_min_s": 42.8,
+          "rollback_max_s": 75.3,
+          "rollback_mean_s": 59.2,
+          "exceeding_seeds": [],
+          "per_seed": [
+            {
+              "seed": 2026,
+              "reached_ring": "canary-5",
+              "aborted_at": "staging-25",
+              "rollback_time_s": 52.6,
+              "rto_met": true
+            },
+            {
+              "seed": 2027,
+              "reached_ring": "canary-5",
+              "aborted_at": "staging-25",
+              "rollback_time_s": 46.0,
+              "rto_met": true
+            },
+            {
+              "seed": 2028,
+              "reached_ring": "canary-5",
+              "aborted_at": "staging-25",
+              "rollback_time_s": 42.8,
+              "rto_met": true
+            },
+            {
+              "seed": 2029,
+              "reached_ring": "canary-5",
+              "aborted_at": "staging-25",
+              "rollback_time_s": 73.8,
+              "rto_met": true
+            },
+            {
+              "seed": 2030,
+              "reached_ring": "canary-5",
+              "aborted_at": "staging-25",
+              "rollback_time_s": 74.5,
+              "rto_met": true
+            },
+            {
+              "seed": 2031,
+              "reached_ring": "canary-5",
+              "aborted_at": "staging-25",
+              "rollback_time_s": 50.0,
+              "rto_met": true
+            },
+            {
+              "seed": 2032,
+              "reached_ring": "canary-5",
+              "aborted_at": "staging-25",
+              "rollback_time_s": 75.3,
+              "rto_met": true
+            },
+            {
+              "seed": 2033,
+              "reached_ring": "canary-5",
+              "aborted_at": "staging-25",
+              "rollback_time_s": 46.6,
+              "rto_met": true
+            },
+            {
+              "seed": 2034,
+              "reached_ring": "canary-5",
+              "aborted_at": "staging-25",
+              "rollback_time_s": 57.3,
+              "rto_met": true
+            },
+            {
+              "seed": 2035,
+              "reached_ring": "canary-5",
+              "aborted_at": "staging-25",
+              "rollback_time_s": 72.7,
+              "rto_met": true
+            }
+          ]
+        },
+        "R5_tight_rto_draining": {
+          "seeds": 10,
+          "reached_prod": 0,
+          "aborted": 10,
+          "rollbacks": 10,
+          "rto_met_count": 6,
+          "rollback_min_s": 146.5,
+          "rollback_max_s": 206.1,
+          "rollback_mean_s": 173.8,
+          "exceeding_seeds": [
+            2028,
+            2029,
+            2032,
+            2034
+          ],
+          "per_seed": [
+            {
+              "seed": 2026,
+              "reached_ring": "staging-25",
+              "aborted_at": "staging-25",
+              "rollback_time_s": 165.9,
+              "rto_met": true
+            },
+            {
+              "seed": 2027,
+              "reached_ring": "staging-25",
+              "aborted_at": "staging-25",
+              "rollback_time_s": 163.4,
+              "rto_met": true
+            },
+            {
+              "seed": 2028,
+              "reached_ring": "staging-25",
+              "aborted_at": "staging-25",
+              "rollback_time_s": 195.4,
+              "rto_met": false
+            },
+            {
+              "seed": 2029,
+              "reached_ring": "staging-25",
+              "aborted_at": "staging-25",
+              "rollback_time_s": 192.5,
+              "rto_met": false
+            },
+            {
+              "seed": 2030,
+              "reached_ring": "staging-25",
+              "aborted_at": "staging-25",
+              "rollback_time_s": 167.8,
+              "rto_met": true
+            },
+            {
+              "seed": 2031,
+              "reached_ring": "staging-25",
+              "aborted_at": "staging-25",
+              "rollback_time_s": 146.5,
+              "rto_met": true
+            },
+            {
+              "seed": 2032,
+              "reached_ring": "staging-25",
+              "aborted_at": "staging-25",
+              "rollback_time_s": 183.1,
+              "rto_met": false
+            },
+            {
+              "seed": 2033,
+              "reached_ring": "staging-25",
+              "aborted_at": "staging-25",
+              "rollback_time_s": 167.0,
+              "rto_met": true
+            },
+            {
+              "seed": 2034,
+              "reached_ring": "staging-25",
+              "aborted_at": "staging-25",
+              "rollback_time_s": 206.1,
+              "rto_met": false
+            },
+            {
+              "seed": 2035,
+              "reached_ring": "staging-25",
+              "aborted_at": "staging-25",
+              "rollback_time_s": 149.8,
+              "rto_met": true
+            }
+          ]
+        }
+      },
+      "events_count": 280
+    },
+    "X7": {
+      "check": "X7",
+      "passed": true,
+      "pinned_packages": {
+        "iniconfig": "2.3.1",
+        "lxml": "5.4.0",
+        "matplotlib": "3.10.3",
+        "packaging": "26.4",
+        "pluggy": "1.7.0",
+        "pydantic": "2.11.5",
+        "pygments": "2.21.0",
+        "pytest": "9.2.0",
+        "pyyaml": "6.0.4"
+      },
+      "manifest_count": 14,
+      "errors": []
+    },
+    "X8": {
+      "check": "X8",
+      "passed": true,
+      "import_violations": [],
+      "dry_run_seed_2026_ring": "prod-100"
+    }
+  },
+  "D1": {
+    "step": "D1",
+    "deployed_services": [
+      "action-record-sink",
+      "agent-runtime",
+      "approval-desk",
+      "checkout-service",
+      "context-builder",
+      "model-gateway",
+      "otel-collector",
+      "postgres",
+      "switch-controller",
+      "tool-proxy",
+      "vllm-pool"
+    ],
+    "matrices": [
+      {
+        "matrix": "authority-aiapp29.yaml",
+        "shape": "actions:",
+        "entries": 16,
+        "mapped_to_deployed_service": 2,
+        "lab_only": 14
+      },
+      {
+        "matrix": "authority-ch05.yaml",
+        "shape": "tools:",
+        "entries": 10,
+        "mapped_to_deployed_service": 0,
+        "lab_only": 10
+      },
+      {
+        "matrix": "authority-idp27.yaml",
+        "shape": "actions:",
+        "entries": 11,
+        "mapped_to_deployed_service": 2,
+        "lab_only": 9
+      },
+      {
+        "matrix": "authority-platform30.yaml",
+        "shape": "actions:",
+        "entries": 28,
+        "mapped_to_deployed_service": 6,
+        "lab_only": 22
+      },
+      {
+        "matrix": "authority-remediation-lab.yaml",
+        "shape": "tools:",
+        "entries": 4,
+        "mapped_to_deployed_service": 0,
+        "lab_only": 4
+      },
+      {
+        "matrix": "authority-stateful28.yaml",
+        "shape": "actions:",
+        "entries": 15,
+        "mapped_to_deployed_service": 3,
+        "lab_only": 12
+      },
+      {
+        "matrix": "authority-v1.yaml",
+        "shape": "tools:",
+        "entries": 9,
+        "mapped_to_deployed_service": 0,
+        "lab_only": 9
+      },
+      {
+        "matrix": "authority.yaml",
+        "shape": "tools:",
+        "entries": 5,
+        "mapped_to_deployed_service": 0,
+        "lab_only": 5
+      }
+    ],
+    "total_entries": 98,
+    "total_mapped": 13,
+    "total_lab_only": 85
+  },
+  "python_version": "3.14.7"
+}

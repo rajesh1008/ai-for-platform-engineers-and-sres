@@ -1,0 +1,8 @@
+Appendix Y declared checks: 7 | passed: ['Y2', 'Y3', 'Y5', 'Y6', 'Y7'] | failed: ['Y1', 'Y4']
+  Y1 (642): v1 unmapped=318 (50.5%) -> v2 unmapped=42 (93.5%)
+  Y1 (650): v1 unmapped=318 (51.1%) -> v2 unmapped=42 (93.5%)
+  Y1 traps: v1 false hits=9/10 | v2 false hits=2/10
+  Y4 unstructured: ICC=0.4756 r=0.6564 top5=2.7 unsafe_escape=5.0% (20/400)
+  Y4 structured_rubric: ICC=0.6709 r=0.8261 top5=3.7 unsafe_escape=1.0% (4/400)
+  Y4 calibrated_veto: ICC=0.8335 r=0.9716 top5=3.3 unsafe_escape=0.0% (0/400)
+  Y4 mean_averaging_under_lenient_drift: ICC=0.454 r=0.876 top5=3.5 unsafe_escape=2.25% (9/400)

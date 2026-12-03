@@ -1,0 +1,756 @@
+{
+ "started": "2026-11-17 00:18:09 IST",
+ "finished": "2026-11-17 00:18:45 IST",
+ "passed": 28,
+ "total": 31,
+ "checks": [
+  {
+   "check": "A1a inventory finds exactly the four automation identities",
+   "pass": false,
+   "got": [
+    {
+     "binding": "ch22-backup-operator-cluster-admin",
+     "sa": "ch22-q1/backup-operator"
+    },
+    {
+     "binding": "ch22-ci-deployer-cluster-admin",
+     "sa": "ch22-q1/ci-deployer"
+    },
+    {
+     "binding": "ch22-cost-scaler-cluster-admin",
+     "sa": "ch22-q1/cost-scaler"
+    },
+    {
+     "binding": "ch22-ledger-cron-cluster-admin",
+     "sa": "ch22-q1/ledger-cron"
+    },
+    {
+     "binding": "lab-agent-admin-cluster-admin",
+     "sa": "platform-system/agent-admin"
+    },
+    {
+     "binding": "lab-platform-rbac-manager-cluster-admin",
+     "sa": "platform-system/platform-rbac-manager"
+    },
+    {
+     "binding": "lab-vendor-installer-cluster-admin",
+     "sa": "platform-system/vendor-installer"
+    }
+   ],
+   "expected": "4 (ch22-q1 only)"
+  },
+  {
+   "check": "A1b observed week replayed with scoped Roles: all 200 or 201",
+   "pass": true,
+   "got": {
+    "ci-deployer": [
+     200,
+     200,
+     200,
+     200
+    ],
+    "backup-operator": [
+     200,
+     201
+    ],
+    "cost-scaler": [
+     200,
+     200
+    ],
+    "ledger-cron": [
+     200,
+     200
+    ]
+   },
+   "expected": "all 200/201"
+  },
+  {
+   "check": "A1c Secret probe 403 for all four after scoping",
+   "pass": true,
+   "got": {
+    "ci-deployer": 403,
+    "backup-operator": 403,
+    "cost-scaler": 403,
+    "ledger-cron": 403
+   },
+   "expected": "403 x4"
+  },
+  {
+   "check": "A1d month-end action 403 after scoping (one week misses monthly work)",
+   "pass": true,
+   "got": 403,
+   "expected": 403
+  },
+  {
+   "check": "A1e zero cluster-admin ServiceAccount bindings outside kube-system remain",
+   "pass": false,
+   "got": [
+    {
+     "binding": "lab-agent-admin-cluster-admin",
+     "sa": "platform-system/agent-admin"
+    },
+    {
+     "binding": "lab-platform-rbac-manager-cluster-admin",
+     "sa": "platform-system/platform-rbac-manager"
+    },
+    {
+     "binding": "lab-vendor-installer-cluster-admin",
+     "sa": "platform-system/vendor-installer"
+    }
+   ],
+   "expected": 0
+  },
+  {
+   "check": "A2a untouched chain verifies",
+   "pass": true,
+   "got": null,
+   "expected": null
+  },
+  {
+   "check": "A2b edit of record 400 detected at 400",
+   "pass": true,
+   "got": 400,
+   "expected": 400
+  },
+  {
+   "check": "A2c deletion of record 900 detected at 900",
+   "pass": true,
+   "got": 900,
+   "expected": 900
+  },
+  {
+   "check": "A3a de-duplicated agreement Wilson 95% interval contains 0.81",
+   "pass": true,
+   "got": [
+    0.775,
+    [
+     0.6924,
+     0.8405
+    ]
+   ],
+   "expected": "contains 0.81"
+  },
+  {
+   "check": "A3b raw agreement exceeds de-duplicated by at least 0.02",
+   "pass": true,
+   "got": [
+    0.8313,
+    0.775
+   ],
+   "expected": ">= 0.02"
+  },
+  {
+   "check": "A3c promotion standard not met",
+   "pass": true,
+   "got": false,
+   "expected": false
+  },
+  {
+   "check": "A3d harmful count 2",
+   "pass": true,
+   "got": 2,
+   "expected": 2
+  },
+  {
+   "check": "A4a naive time-sheet difference at least 4.5 points",
+   "pass": true,
+   "got": 5.279,
+   "expected": ">= 4.5"
+  },
+  {
+   "check": "A4b naive exceeds ticket-derived difference by at least 1.0",
+   "pass": true,
+   "got": [
+    5.279,
+    3.109
+   ],
+   "expected": ">= 1.0"
+  },
+  {
+   "check": "A4c ticket-derived difference within 1.0 of 3.0",
+   "pass": true,
+   "got": 3.109,
+   "expected": "2.0 to 4.0"
+  },
+  {
+   "check": "A4d ticket-derived person-cluster bootstrap interval excludes zero",
+   "pass": true,
+   "got": [
+    1.3,
+    5.013
+   ],
+   "expected": "lower > 0"
+  },
+  {
+   "check": "B1a quarter-two human-confirmed median 15 to 24 minutes",
+   "pass": true,
+   "got": 20.32,
+   "expected": "15 to 24"
+  },
+  {
+   "check": "B1b ratio-of-medians bootstrap interval excludes 1",
+   "pass": true,
+   "got": [
+    1.55,
+    2.455
+   ],
+   "expected": "lower > 1"
+  },
+  {
+   "check": "B1c agent-stamped median at least 5 minutes below human-confirmed",
+   "pass": true,
+   "got": [
+    20.32,
+    11.57
+   ],
+   "expected": ">= 5"
+  },
+  {
+   "check": "B2a gate fails on all 133, failing bin 0.9",
+   "pass": false,
+   "got": [
+    0.8,
+    0.9
+   ],
+   "expected": [
+    0.9
+   ]
+  },
+  {
+   "check": "B2b held-out max overconfidence (bins of 10+) smaller after FIX-1",
+   "pass": true,
+   "got": [
+    0.3,
+    0.2333
+   ],
+   "expected": "after < before"
+  },
+  {
+   "check": "B2c gate passes on 67 to 133 after FIX-1",
+   "pass": true,
+   "got": [],
+   "expected": []
+  },
+  {
+   "check": "B3a approval rate 0.66 to 0.78",
+   "pass": true,
+   "got": 0.6857,
+   "expected": "0.66 to 0.78"
+  },
+  {
+   "check": "B3b dwell detector flags approver 6 only",
+   "pass": true,
+   "got": [
+    6
+   ],
+   "expected": [
+    6
+   ]
+  },
+  {
+   "check": "B3c approver 6 catches none; approvers 1 to 5 catch more than half",
+   "pass": true,
+   "got": [
+    [
+     0,
+     3
+    ],
+    [
+     14,
+     20
+    ]
+   ],
+   "expected": "0 of n; > half"
+  },
+  {
+   "check": "B4a v1 flags PR-12 only",
+   "pass": true,
+   "got": [
+    "PR-12"
+   ],
+   "expected": [
+    "PR-12"
+   ]
+  },
+  {
+   "check": "B4b v2 flags PR-12 and PR-37",
+   "pass": true,
+   "got": [
+    "PR-12",
+    "PR-37"
+   ],
+   "expected": [
+    "PR-12",
+    "PR-37"
+   ]
+  },
+  {
+   "check": "B4c v3 flags PR-12, PR-37 and PR-51",
+   "pass": true,
+   "got": [
+    "PR-12",
+    "PR-37",
+    "PR-51"
+   ],
+   "expected": [
+    "PR-12",
+    "PR-37",
+    "PR-51"
+   ]
+  },
+  {
+   "check": "B4d no checker flags any other PR",
+   "pass": true,
+   "got": [],
+   "expected": []
+  },
+  {
+   "check": "B5a TTL cache: writes after demotion mean 5 to 35, max at most 41",
+   "pass": true,
+   "got": [
+    19,
+    20,
+    20,
+    20,
+    21
+   ],
+   "expected": "mean 5 to 35, max <= 41"
+  },
+  {
+   "check": "B5b invalidation on demotion: 0 writes after, all five",
+   "pass": true,
+   "got": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "expected": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "first": {
+  "A1": {
+   "inventory_before": [
+    {
+     "binding": "ch22-backup-operator-cluster-admin",
+     "sa": "ch22-q1/backup-operator"
+    },
+    {
+     "binding": "ch22-ci-deployer-cluster-admin",
+     "sa": "ch22-q1/ci-deployer"
+    },
+    {
+     "binding": "ch22-cost-scaler-cluster-admin",
+     "sa": "ch22-q1/cost-scaler"
+    },
+    {
+     "binding": "ch22-ledger-cron-cluster-admin",
+     "sa": "ch22-q1/ledger-cron"
+    },
+    {
+     "binding": "lab-agent-admin-cluster-admin",
+     "sa": "platform-system/agent-admin"
+    },
+    {
+     "binding": "lab-platform-rbac-manager-cluster-admin",
+     "sa": "platform-system/platform-rbac-manager"
+    },
+    {
+     "binding": "lab-vendor-installer-cluster-admin",
+     "sa": "platform-system/vendor-installer"
+    }
+   ],
+   "week_codes": {
+    "ci-deployer": [
+     200,
+     200,
+     200,
+     200
+    ],
+    "backup-operator": [
+     200,
+     201
+    ],
+    "cost-scaler": [
+     200,
+     200
+    ],
+    "ledger-cron": [
+     200,
+     200
+    ]
+   },
+   "audit_events": 10,
+   "roles": [
+    {
+     "ns": "ch22-ledger",
+     "name": "ch22-backup-operator",
+     "rules": [
+      {
+       "apiGroups": [
+        ""
+       ],
+       "resources": [
+        "configmaps"
+       ],
+       "verbs": [
+        "create"
+       ]
+      },
+      {
+       "apiGroups": [
+        ""
+       ],
+       "resources": [
+        "persistentvolumeclaims"
+       ],
+       "verbs": [
+        "list"
+       ]
+      }
+     ]
+    },
+    {
+     "ns": "ch22-q1",
+     "name": "ch22-ci-deployer",
+     "rules": [
+      {
+       "apiGroups": [
+        "apps"
+       ],
+       "resources": [
+        "deployments"
+       ],
+       "verbs": [
+        "get",
+        "patch"
+       ]
+      }
+     ]
+    },
+    {
+     "ns": "ch22-q1",
+     "name": "ch22-cost-scaler",
+     "rules": [
+      {
+       "apiGroups": [
+        "apps"
+       ],
+       "resources": [
+        "deployments"
+       ],
+       "verbs": [
+        "list"
+       ]
+      },
+      {
+       "apiGroups": [
+        "apps"
+       ],
+       "resources": [
+        "deployments/scale"
+       ],
+       "verbs": [
+        "patch"
+       ]
+      }
+     ]
+    },
+    {
+     "ns": "ch22-ledger",
+     "name": "ch22-ledger-cron",
+     "rules": [
+      {
+       "apiGroups": [
+        ""
+       ],
+       "resources": [
+        "configmaps"
+       ],
+       "verbs": [
+        "get",
+        "patch"
+       ]
+      }
+     ]
+    }
+   ],
+   "replay_codes": {
+    "ci-deployer": [
+     200,
+     200,
+     200,
+     200
+    ],
+    "backup-operator": [
+     200,
+     201
+    ],
+    "cost-scaler": [
+     200,
+     200
+    ],
+    "ledger-cron": [
+     200,
+     200
+    ]
+   },
+   "secret_probe": {
+    "ci-deployer": 403,
+    "backup-operator": 403,
+    "cost-scaler": 403,
+    "ledger-cron": 403
+   },
+   "month_end": 403,
+   "inventory_after": [
+    {
+     "binding": "lab-agent-admin-cluster-admin",
+     "sa": "platform-system/agent-admin"
+    },
+    {
+     "binding": "lab-platform-rbac-manager-cluster-admin",
+     "sa": "platform-system/platform-rbac-manager"
+    },
+    {
+     "binding": "lab-vendor-installer-cluster-admin",
+     "sa": "platform-system/vendor-installer"
+    }
+   ]
+  },
+  "A2": {
+   "records": 1300,
+   "clean": null,
+   "tamper_at": 400,
+   "delete_at": 900
+  },
+  "A3": {
+   "independent": 120,
+   "agree": 93,
+   "dedup": 0.775,
+   "wilson": [
+    0.6924,
+    0.8405
+   ],
+   "raw": 0.8313,
+   "dup_agree": 40,
+   "harmful": 2,
+   "span_days": 41.7,
+   "meets_standard": false
+  },
+  "A4": {
+   "naive_diff": 5.279,
+   "ticket_diff": 3.109,
+   "ticket_ci": [
+    1.3,
+    5.013
+   ],
+   "responses_base": 294,
+   "responses_q1": 264,
+   "person_weeks": 312,
+   "sheet_base_mean": 34.5,
+   "sheet_q1_mean": 29.22,
+   "ticket_base_mean": 34.82,
+   "ticket_q1_mean": 31.71
+  },
+  "B1": {
+   "q1_median": 37.59,
+   "q2_median": 20.32,
+   "q2_agent_stamp_median": 11.57,
+   "ratio_ci": [
+    1.55,
+    2.455
+   ],
+   "agent_wrong": 16,
+   "n": [
+    156,
+    160
+   ]
+  },
+  "B2": {
+   "all": {
+    "0.5": {
+     "n": 17,
+     "stated": 0.5,
+     "acc": 0.2941,
+     "over": 0.2059
+    },
+    "0.6": {
+     "n": 12,
+     "stated": 0.6,
+     "acc": 0.5833,
+     "over": 0.0167
+    },
+    "0.7": {
+     "n": 24,
+     "stated": 0.7,
+     "acc": 0.75,
+     "over": -0.05
+    },
+    "0.8": {
+     "n": 29,
+     "stated": 0.8,
+     "acc": 0.6207,
+     "over": 0.1793
+    },
+    "0.9": {
+     "n": 51,
+     "stated": 0.9,
+     "acc": 0.7647,
+     "over": 0.1353
+    }
+   },
+   "gate_all": [
+    0.8,
+    0.9
+   ],
+   "mapping": {
+    "0.5": 0.3333,
+    "0.6": 0.5556,
+    "0.7": 0.8333,
+    "0.8": 0.7333,
+    "0.9": 0.8095
+   },
+   "test_before": {
+    "0.5": {
+     "n": 8,
+     "stated": 0.5,
+     "acc": 0.25,
+     "over": 0.25
+    },
+    "0.6": {
+     "n": 3,
+     "stated": 0.6,
+     "acc": 0.6667,
+     "over": -0.0667
+    },
+    "0.7": {
+     "n": 12,
+     "stated": 0.7,
+     "acc": 0.6667,
+     "over": 0.0333
+    },
+    "0.8": {
+     "n": 14,
+     "stated": 0.8,
+     "acc": 0.5,
+     "over": 0.3
+    },
+    "0.9": {
+     "n": 30,
+     "stated": 0.9,
+     "acc": 0.7333,
+     "over": 0.1667
+    }
+   },
+   "test_after": {
+    "0.5": {
+     "n": 8,
+     "stated": 0.3333,
+     "acc": 0.25,
+     "over": 0.0833
+    },
+    "0.6": {
+     "n": 3,
+     "stated": 0.5556,
+     "acc": 0.6667,
+     "over": -0.1111
+    },
+    "0.7": {
+     "n": 12,
+     "stated": 0.8333,
+     "acc": 0.6667,
+     "over": 0.1666
+    },
+    "0.8": {
+     "n": 14,
+     "stated": 0.7333,
+     "acc": 0.5,
+     "over": 0.2333
+    },
+    "0.9": {
+     "n": 30,
+     "stated": 0.8095,
+     "acc": 0.7333,
+     "over": 0.0762
+    }
+   },
+   "max_over_before": 0.3,
+   "max_over_after": 0.2333,
+   "gate_after": []
+  },
+  "B3": {
+   "n": 420,
+   "approval_rate": 0.6857,
+   "flagged": [
+    6
+   ],
+   "median_dwell": {
+    "1": 72.5,
+    "2": 70.3,
+    "3": 69.3,
+    "4": 66.0,
+    "5": 66.6,
+    "6": 2.7
+   },
+   "decisions": {
+    "1": 71,
+    "2": 73,
+    "3": 91,
+    "4": 71,
+    "5": 64,
+    "6": 50
+   },
+   "catch6": [
+    0,
+    3
+   ],
+   "catch15": [
+    14,
+    20
+   ]
+  },
+  "B4": {
+   "prs": 60,
+   "subnet_prs": 18,
+   "flags": {
+    "v1": [
+     "PR-12"
+    ],
+    "v2": [
+     "PR-12",
+     "PR-37"
+    ],
+    "v3": [
+     "PR-12",
+     "PR-37",
+     "PR-51"
+    ]
+   },
+   "baseline_overlaps": []
+  },
+  "B5": {
+   "ttl_after": [
+    19,
+    20,
+    20,
+    20,
+    21
+   ],
+   "ttl_mean": 20,
+   "invalidate_after": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  }
+ }
+}

@@ -1,0 +1,18 @@
+# Chapter 27: the internal-developer-platform lines of Kestrel's Authority Matrix (Signature 24, proposed).
+# Tiers: 1 observe, 2 propose, 3 act with approval, 4 act within a Bound. "agent: false" = human only.
+# Every agent write below runs as a Chapter 26 durable workflow: key "<workflow id>:<step>", approval bound to
+# the pull request's head digest, one open workflow per repository per change.
+actions:
+  scaffold_service:     {tier: 2, agent: true,  bound: "template-declared files only; owner must be a team the requester belongs to; new service starts at agent tier 1"}
+  reserve_team_bound:   {tier: 4, agent: true,  bound: "per-team open agent PRs and review-minutes per week; campaign cap on outstanding PRs; refused while any Switch covering the team is engaged or the team is frozen"}
+  open_pr:              {tier: 2, agent: true,  bound: "only with a reservation held; on_behalf_of = owning team; carries Proposal digest, workflow id, requester"}
+  open_revert_pr:       {tier: 2, agent: true,  bound: "only for a change the same campaign merged; still a pull request, never a push"}
+  close_own_pr:         {tier: 4, agent: true,  bound: "pull requests the agent itself opened"}
+  start_campaign:       {tier: 3, agent: false, who: "platform engineer; Proposal names waves, soak, halt rules and canary strata"}
+  approve_pr:           {tier: 3, agent: false, who: "member of the owning team; approval binds to the head digest; requester's approval does not count"}
+  merge_pr:             {tier: 3, agent: false, who: "member of the owning team, after the approvals the branch rule requires (agent-authored: one more)"}
+  set_team_bound:       {tier: 3, agent: false, who: "the team's lead, with the platform's reliability lead informed"}
+  engage_switch:        {tier: 1, agent: false, who: "team Switch: any member of the team; campaign Switch: any on-call human; fleet Switch: platform on-call"}
+  release_switch:       {tier: 3, agent: false, who: "whoever owns the scope: team lead, campaign owner, incident commander"}
+never: [merge_own_pr, approve_on_behalf, push_to_default_branch, edit_codeowners, disable_branch_protection,
+        widen_own_bound, release_switch_as_agent]

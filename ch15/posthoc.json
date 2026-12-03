@@ -1,0 +1,23 @@
+{
+ "ran": "19:23 IST 16 Nov 2026",
+ "P1": {
+  "1trial_n10": 0.184,
+  "1trial_n30": 0.545,
+  "1trial_n60": 0.838,
+  "1trial_n90": 0.932,
+  "3trial_n10": 0.468,
+  "3trial_n30": 0.901,
+  "3trial_n60": 0.993,
+  "3trial_n90": 0.999
+ },
+ "P2": {
+  "collateral_narrow_pass_full_fail": 0,
+  "full_diff_fail_after_escalating_clear_task": 2
+ },
+ "P3": {
+  "m1_shadow_agree": 0.9623,
+  "m2_agree_action_only": 0.9623,
+  "m2_agree_with_full_diff": 0.8491,
+  "rule_with_full_diff_passes": false
+ }
+}

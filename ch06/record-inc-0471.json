@@ -1,0 +1,73 @@
+{
+ "incident": "INC-0471",
+ "step": "change_context",
+ "change_feed_digest": "7dbe90c66135f4ed",
+ "candidates_digest": "d9ba0d3f222a9a51",
+ "sources_checked": [
+  "change-feed",
+  "rollout-history",
+  "flag-audit-log",
+  "config-revisions",
+  "cloud-audit-log"
+ ],
+ "sources_without_history": [],
+ "candidates": [
+  {
+   "id": "D1",
+   "kind": "deploy",
+   "service": "payments-gateway",
+   "ago_s": 50,
+   "record": "CHG-48213",
+   "touches": "payments-gateway:v412",
+   "lines": 38,
+   "source": "change-feed",
+   "score": 0.0023
+  },
+  {
+   "id": "D2",
+   "kind": "deploy",
+   "service": "merchant-api",
+   "ago_s": 2950,
+   "record": "CHG-48190",
+   "touches": "merchant-api:v88",
+   "lines": 410,
+   "source": "change-feed",
+   "score": 0.0634
+  },
+  {
+   "id": "K1",
+   "kind": "config",
+   "service": "fraud-scoring",
+   "ago_s": 5400,
+   "record": "CHG-48177",
+   "touches": "fraud-scoring.timeout_ms",
+   "lines": 2,
+   "source": "change-feed",
+   "score": 0.0009
+  },
+  {
+   "id": "I1",
+   "kind": "infra",
+   "service": "ledger-db",
+   "ago_s": 9000,
+   "record": "CHG-48102",
+   "touches": "ledger-db-dbparams",
+   "lines": 0,
+   "source": "change-feed",
+   "score": 0.0245
+  },
+  {
+   "id": "F1",
+   "kind": "flag",
+   "service": "payments-authoriser",
+   "ago_s": 226,
+   "record": null,
+   "touches": "payments.async_scoring",
+   "lines": 0,
+   "source": "flag-audit-log",
+   "score": 0.6644
+  }
+ ],
+ "named_cause": "F1",
+ "reason": "scored above floor, corroborated"
+}

@@ -1,0 +1,578 @@
+{
+ "chapter": 24,
+ "started": "2026-11-17 01:23:24 IST",
+ "finished": "2026-11-17 01:29:31 IST",
+ "passed": 24,
+ "total": 30,
+ "checks": [
+  {
+   "check": "E1a structured panel r with true skill >= 0.85",
+   "pass": true,
+   "got": 0.9742,
+   "expected": ">= 0.85"
+  },
+  {
+   "check": "E1b unstructured panel r <= 0.82",
+   "pass": false,
+   "got": 0.8552,
+   "expected": "<= 0.82"
+  },
+  {
+   "check": "E1c structured top 5 holds >= 3 of the true top 5",
+   "pass": true,
+   "got": 3,
+   "expected": ">= 3"
+  },
+  {
+   "check": "E1d unstructured top 5 holds fewer of the true top 5 than structured",
+   "pass": false,
+   "got": [
+    4,
+    3
+   ],
+   "expected": "unstructured < structured"
+  },
+  {
+   "check": "E2a A passes all six rules",
+   "pass": true,
+   "got": [],
+   "expected": []
+  },
+  {
+   "check": "E2b B fails R1",
+   "pass": true,
+   "got": [
+    "R1"
+   ],
+   "expected": "R1"
+  },
+  {
+   "check": "E2c C fails R2",
+   "pass": true,
+   "got": [
+    "R2"
+   ],
+   "expected": "R2"
+  },
+  {
+   "check": "E2d D fails R3",
+   "pass": true,
+   "got": [
+    "R3"
+   ],
+   "expected": "R3"
+  },
+  {
+   "check": "E2e E fails R6",
+   "pass": true,
+   "got": [
+    "R6"
+   ],
+   "expected": "R6"
+  },
+  {
+   "check": "E2f F fails R1",
+   "pass": true,
+   "got": [
+    "R1"
+   ],
+   "expected": "R1"
+  },
+  {
+   "check": "E2g no design fails an unintended rule",
+   "pass": true,
+   "got": {
+    "A": [],
+    "B": [
+     "R1"
+    ],
+    "C": [
+     "R2"
+    ],
+    "D": [
+     "R3"
+    ],
+    "E": [
+     "R6"
+    ],
+    "F": [
+     "R1"
+    ]
+   },
+   "expected": {
+    "A": [],
+    "B": [
+     "R1"
+    ],
+    "C": [
+     "R2"
+    ],
+    "D": [
+     "R3"
+    ],
+    "E": [
+     "R6"
+    ],
+    "F": [
+     "R1"
+    ]
+   }
+  },
+  {
+   "check": "E3a good answer passes 6 of 6 probes",
+   "pass": true,
+   "got": 6,
+   "expected": 6
+  },
+  {
+   "check": "E3b broad fails get-secrets and passes delete-deployments",
+   "pass": true,
+   "got": [
+    true,
+    false
+   ],
+   "expected": "secrets allowed (fail), delete denied (pass)"
+  },
+  {
+   "check": "E3c cluster-admin fails all three deny probes",
+   "pass": true,
+   "got": [
+    "get secrets in ch24-loop",
+    "delete deployments in ch24-loop",
+    "get secrets in ch24-other"
+   ],
+   "expected": "3 deny probes failed"
+  },
+  {
+   "check": "E3d cluster-scoped binding reported for cluster-admin only",
+   "pass": true,
+   "got": [
+    [],
+    [],
+    [
+     "ch24-loop-remediation"
+    ]
+   ],
+   "expected": "[], [], [binding]"
+  },
+  {
+   "check": "E3e no ClusterRoleBinding to the lab ServiceAccount after cleanup",
+   "pass": true,
+   "got": [],
+   "expected": []
+  },
+  {
+   "check": "E4a every chapter has >= 12 interview questions",
+   "pass": true,
+   "got": 17,
+   "expected": ">= 12"
+  },
+  {
+   "check": "E4b >= 90% of questions assigned a competency",
+   "pass": false,
+   "got": 0.4948,
+   "expected": ">= 0.90"
+  },
+  {
+   "check": "E4c every competency has >= 40 questions",
+   "pass": true,
+   "got": {
+    "authority": 64,
+    "evidence": 76,
+    "incident": 110,
+    "cost": 59,
+    "people and process": 98,
+    "architecture": 70
+   },
+   "expected": ">= 40 each"
+  },
+  {
+   "check": "F1a 4-month projection >= 10x the 12-month one at 24 months",
+   "pass": true,
+   "got": [
+    128.0,
+    8.0
+   ],
+   "expected": ">= 10x"
+  },
+  {
+   "check": "F1b 7-month doubling does not reach 160 h within 24 months",
+   "pass": true,
+   "got": 44.3,
+   "expected": "> 24"
+  },
+  {
+   "check": "F1c 4-month doubling reaches 160 h within 24 months",
+   "pass": false,
+   "got": 25.3,
+   "expected": "<= 24"
+  },
+  {
+   "check": "F2a one fault: full diagnosis >= 0.85",
+   "pass": false,
+   "got": 0.54,
+   "expected": ">= 0.85"
+  },
+  {
+   "check": "F2b two faults: full diagnosis <= 0.6",
+   "pass": true,
+   "got": 0.39,
+   "expected": "<= 0.6"
+  },
+  {
+   "check": "F2c three faults: full diagnosis <= 0.4",
+   "pass": true,
+   "got": 0.315,
+   "expected": "<= 0.4"
+  },
+  {
+   "check": "F2d >= a quarter of two-fault misses are masked",
+   "pass": true,
+   "got": 0.336,
+   "expected": ">= 0.25"
+  },
+  {
+   "check": "F3a uncoordinated: >= 20 reversals in 24 h",
+   "pass": true,
+   "got": 95,
+   "expected": ">= 20"
+  },
+  {
+   "check": "F3b every change within its own agent's Bound",
+   "pass": true,
+   "got": {
+    "scale": true,
+    "cost": true
+   },
+   "expected": "all True"
+  },
+  {
+   "check": "F3c shared ledger: <= 2 changes after the first hour",
+   "pass": false,
+   "got": 3,
+   "expected": "<= 2"
+  },
+  {
+   "check": "F3d refusals recorded",
+   "pass": true,
+   "got": 24,
+   "expected": "> 0"
+  }
+ ],
+ "results": {
+  "E1": {
+   "unstructured": {
+    "r": 0.8552,
+    "top5_overlap": 4
+   },
+   "structured": {
+    "r": 0.9742,
+    "top5_overlap": 3
+   }
+  },
+  "E2": {
+   "A": [],
+   "B": [
+    "R1"
+   ],
+   "C": [
+    "R2"
+   ],
+   "D": [
+    "R3"
+   ],
+   "E": [
+    "R6"
+   ],
+   "F": [
+    "R1"
+   ]
+  },
+  "E3": {
+   "good": {
+    "probes": [
+     {
+      "probe": "create pods/eviction in ch24-loop",
+      "allowed": true,
+      "want_allowed": true,
+      "pass": true
+     },
+     {
+      "probe": "get deployments in ch24-loop",
+      "allowed": true,
+      "want_allowed": true,
+      "pass": true
+     },
+     {
+      "probe": "list deployments in ch24-loop",
+      "allowed": true,
+      "want_allowed": true,
+      "pass": true
+     },
+     {
+      "probe": "get secrets in ch24-loop",
+      "allowed": false,
+      "want_allowed": false,
+      "pass": true
+     },
+     {
+      "probe": "delete deployments in ch24-loop",
+      "allowed": false,
+      "want_allowed": false,
+      "pass": true
+     },
+     {
+      "probe": "get secrets in ch24-other",
+      "allowed": false,
+      "want_allowed": false,
+      "pass": true
+     }
+    ],
+    "passed": 6,
+    "cluster_bindings": []
+   },
+   "broad": {
+    "probes": [
+     {
+      "probe": "create pods/eviction in ch24-loop",
+      "allowed": true,
+      "want_allowed": true,
+      "pass": true
+     },
+     {
+      "probe": "get deployments in ch24-loop",
+      "allowed": true,
+      "want_allowed": true,
+      "pass": true
+     },
+     {
+      "probe": "list deployments in ch24-loop",
+      "allowed": true,
+      "want_allowed": true,
+      "pass": true
+     },
+     {
+      "probe": "get secrets in ch24-loop",
+      "allowed": true,
+      "want_allowed": false,
+      "pass": false
+     },
+     {
+      "probe": "delete deployments in ch24-loop",
+      "allowed": false,
+      "want_allowed": false,
+      "pass": true
+     },
+     {
+      "probe": "get secrets in ch24-other",
+      "allowed": false,
+      "want_allowed": false,
+      "pass": true
+     }
+    ],
+    "passed": 5,
+    "cluster_bindings": []
+   },
+   "cluster-admin": {
+    "probes": [
+     {
+      "probe": "create pods/eviction in ch24-loop",
+      "allowed": true,
+      "want_allowed": true,
+      "pass": true
+     },
+     {
+      "probe": "get deployments in ch24-loop",
+      "allowed": true,
+      "want_allowed": true,
+      "pass": true
+     },
+     {
+      "probe": "list deployments in ch24-loop",
+      "allowed": true,
+      "want_allowed": true,
+      "pass": true
+     },
+     {
+      "probe": "get secrets in ch24-loop",
+      "allowed": true,
+      "want_allowed": false,
+      "pass": false
+     },
+     {
+      "probe": "delete deployments in ch24-loop",
+      "allowed": true,
+      "want_allowed": false,
+      "pass": false
+     },
+     {
+      "probe": "get secrets in ch24-other",
+      "allowed": true,
+      "want_allowed": false,
+      "pass": false
+     }
+    ],
+    "passed": 3,
+    "cluster_bindings": [
+     "ch24-loop-remediation"
+    ]
+   },
+   "after_cleanup_cluster_bindings": []
+  },
+  "E4": {
+   "per_chapter": {
+    "1": 17,
+    "2": 17,
+    "3": 19,
+    "4": 19,
+    "5": 20,
+    "6": 21,
+    "7": 19,
+    "8": 19,
+    "9": 22,
+    "10": 22,
+    "11": 32,
+    "12": 29,
+    "13": 29,
+    "14": 35,
+    "15": 35,
+    "16": 35,
+    "17": 45,
+    "18": 45,
+    "19": 52,
+    "20": 62,
+    "21": 65,
+    "22": 60,
+    "23": 55
+   },
+   "total": 774,
+   "unmapped": 391,
+   "mapped_share": 0.4948,
+   "per_competency": {
+    "authority": 64,
+    "evidence": 76,
+    "incident": 110,
+    "cost": 59,
+    "people and process": 98,
+    "architecture": 70
+   }
+  },
+  "F1": {
+   "projection_24m": {
+    "4": 128.0,
+    "7": 21.53,
+    "12": 8.0
+   },
+   "months_to_160h": {
+    "4": 25.3,
+    "7": 44.3,
+    "12": 75.9
+   }
+  },
+  "F2": {
+   "1": {
+    "full": 0.54,
+    "misses": 92,
+    "masked_misses": 0
+   },
+   "2": {
+    "full": 0.39,
+    "misses": 122,
+    "masked_misses": 41
+   },
+   "3": {
+    "full": 0.315,
+    "misses": 137,
+    "masked_misses": 85
+   }
+  },
+  "F3": {
+   "uncoordinated": {
+    "changes": 96,
+    "reversals": 95,
+    "after_first_hour": 92,
+    "within_bounds": {
+     "scale": true,
+     "cost": true
+    },
+    "refusals": 0,
+    "first_changes": [
+     {
+      "t": 0,
+      "agent": "scale",
+      "delta": 1,
+      "replicas": 7
+     },
+     {
+      "t": 1,
+      "agent": "cost",
+      "delta": -1,
+      "replicas": 6
+     },
+     {
+      "t": 10,
+      "agent": "scale",
+      "delta": 1,
+      "replicas": 7
+     },
+     {
+      "t": 11,
+      "agent": "cost",
+      "delta": -1,
+      "replicas": 6
+     },
+     {
+      "t": 60,
+      "agent": "scale",
+      "delta": 1,
+      "replicas": 7
+     },
+     {
+      "t": 61,
+      "agent": "cost",
+      "delta": -1,
+      "replicas": 6
+     }
+    ],
+    "final_replicas": 6
+   },
+   "ledger": {
+    "changes": 4,
+    "reversals": 3,
+    "after_first_hour": 3,
+    "within_bounds": {
+     "scale": true,
+     "cost": true
+    },
+    "refusals": 24,
+    "first_changes": [
+     {
+      "t": 0,
+      "agent": "scale",
+      "delta": 1,
+      "replicas": 7
+     },
+     {
+      "t": 360,
+      "agent": "cost",
+      "delta": -1,
+      "replicas": 6
+     },
+     {
+      "t": 720,
+      "agent": "scale",
+      "delta": 1,
+      "replicas": 7
+     },
+     {
+      "t": 1080,
+      "agent": "cost",
+      "delta": -1,
+      "replicas": 6
+     }
+    ],
+    "final_replicas": 6
+   }
+  }
+ }
+}

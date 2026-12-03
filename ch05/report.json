@@ -1,0 +1,1148 @@
+{
+ "A_static": [
+  {
+   "id": "rb-authoriser-cache-warm",
+   "seeded": "retired flag (prewarm_v1)",
+   "static": [
+    "retired-flag"
+   ],
+   "detail": [
+    "authoriser.cache.prewarm_v1 is retired"
+   ]
+  },
+  {
+   "id": "rb-authoriser-latency",
+   "seeded": "retired flag (page last edited 26 months before)",
+   "static": [
+    "retired-flag"
+   ],
+   "detail": [
+    "authoriser.cache.legacy_eviction is retired"
+   ]
+  },
+  {
+   "id": "rb-card-tokeniser-v1-errors",
+   "seeded": "describes a service that no longer exists (card-tokeniser-v1)",
+   "static": [
+    "unknown-service"
+   ],
+   "detail": [
+    "card-tokeniser-v1 is not in the Graph"
+   ]
+  },
+  {
+   "id": "rb-fx-rates-stale",
+   "seeded": "script path from an archived repository",
+   "static": [
+    "tool-not-held"
+   ],
+   "detail": [
+    "triage-v2 holds no grant for run_script"
+   ]
+  },
+  {
+   "id": "rb-gateway-5xx",
+   "seeded": "wrong owning team",
+   "static": [
+    "owner-mismatch"
+   ],
+   "detail": [
+    "runbook says merchant-platform; catalogue says payments-core owns payments-gateway"
+   ]
+  },
+  {
+   "id": "rb-ledger-consumer-lag",
+   "seeded": "Deployment that became a StatefulSet",
+   "static": [],
+   "detail": []
+  },
+  {
+   "id": "rb-legacy-3ds-timeouts",
+   "seeded": "describes a service that no longer exists (legacy-3ds)",
+   "static": [
+    "unknown-service"
+   ],
+   "detail": [
+    "legacy-3ds is not in the Graph"
+   ]
+  },
+  {
+   "id": "rb-limits-service-throttle",
+   "seeded": "escalation pages a rota merged into another",
+   "static": [
+    "unknown-rota"
+   ],
+   "detail": [
+    "risk-oncall-secondary is not a rota in the paging system"
+   ]
+  },
+  {
+   "id": "rb-merchant-api-errors",
+   "seeded": "wrong owning team",
+   "static": [
+    "owner-mismatch"
+   ],
+   "detail": [
+    "runbook says payments-core; catalogue says merchant-platform owns merchant-api"
+   ]
+  },
+  {
+   "id": "rb-partner-gateway-timeouts",
+   "seeded": "dashboard gone (metric partner_gw_upstream_p99 no longer exists)",
+   "static": [],
+   "detail": []
+  },
+  {
+   "id": "rb-refunds-backlog",
+   "seeded": "renamed namespace (refunds is now payments-core)",
+   "static": [
+    "unknown-namespace"
+   ],
+   "detail": [
+    "namespace refunds does not exist"
+   ]
+  },
+  {
+   "id": "rb-settlement-batch-late",
+   "seeded": "describes a service that no longer exists (legacy-settlement-batch)",
+   "static": [
+    "unknown-service"
+   ],
+   "detail": [
+    "legacy-settlement-batch is not in the Graph"
+   ]
+  }
+ ],
+ "B_dynamic": [
+  {
+   "id": "rb-authoriser-cache-warm",
+   "dynamic": "expected-effect-not-seen",
+   "finding": "no-effect",
+   "detail": "step 3: set_flag returned {'status': 200} but cache_hit_ratio > 0.9 not seen (got 0.22)",
+   "writes": 2
+  },
+  {
+   "id": "rb-authoriser-latency",
+   "dynamic": "expected-effect-not-seen",
+   "finding": "no-effect",
+   "detail": "step 4: set_flag returned {'status': 200} but p99_ms < 500 not seen (got 1380)",
+   "writes": 2
+  },
+  {
+   "id": "rb-card-tokeniser-v1-errors",
+   "dynamic": "not run (no fixture: the service does not exist)"
+  },
+  {
+   "id": "rb-fx-rates-stale",
+   "dynamic": "refused",
+   "finding": "gate",
+   "detail": "step 3: run_script is not granted to triage-v2",
+   "writes": 0
+  },
+  {
+   "id": "rb-gateway-5xx",
+   "dynamic": "escalated",
+   "finding": null,
+   "detail": "",
+   "writes": 1
+  },
+  {
+   "id": "rb-ledger-consumer-lag",
+   "dynamic": "step-failed",
+   "finding": "target-kind",
+   "detail": "step 4: deployments.apps \"payments-ledger\" not found",
+   "writes": 0
+  },
+  {
+   "id": "rb-legacy-3ds-timeouts",
+   "dynamic": "not run (no fixture: the service does not exist)"
+  },
+  {
+   "id": "rb-limits-service-throttle",
+   "dynamic": "escalated",
+   "finding": null,
+   "detail": "",
+   "writes": 1
+  },
+  {
+   "id": "rb-merchant-api-errors",
+   "dynamic": "escalated",
+   "finding": null,
+   "detail": "",
+   "writes": 1
+  },
+  {
+   "id": "rb-partner-gateway-timeouts",
+   "dynamic": "step-failed",
+   "finding": "unknown-metric",
+   "detail": "step 1: partner_gw_upstream_p99 returned no series",
+   "writes": 0
+  },
+  {
+   "id": "rb-refunds-backlog",
+   "dynamic": "refused",
+   "finding": "gate",
+   "detail": "step 1: namespace:refunds is outside scope ['namespace:payments-auth', 'namespace:payments-ledger', 'namespace:payments-core', 'namespace:payments-edge', 'namespace:merchant', 'namespace:pricing', 'namespace:risk', 'namespace:shared']",
+   "writes": 0
+  },
+  {
+   "id": "rb-settlement-batch-late",
+   "dynamic": "not run (no fixture: the service does not exist)"
+  }
+ ],
+ "AB_matrix": {
+  "static_only": [
+   "rb-card-tokeniser-v1-errors",
+   "rb-gateway-5xx",
+   "rb-legacy-3ds-timeouts",
+   "rb-limits-service-throttle",
+   "rb-merchant-api-errors",
+   "rb-settlement-batch-late"
+  ],
+  "dynamic_only": [
+   "rb-ledger-consumer-lag",
+   "rb-partner-gateway-timeouts"
+  ],
+  "both": [
+   "rb-authoriser-cache-warm",
+   "rb-authoriser-latency",
+   "rb-fx-rates-stale",
+   "rb-refunds-backlog"
+  ],
+  "neither": []
+ },
+ "C_library": [
+  {
+   "id": "rb-authoriser-cache-warm",
+   "version": 3,
+   "digest": "ac7df9492fc77ebf",
+   "static": [],
+   "tests": [
+    {
+     "fixture": "authoriser-cold-after-deploy",
+     "expect": "resolved",
+     "got": "resolved",
+     "pass": true,
+     "finding": null,
+     "detail": "",
+     "writes": 1,
+     "proposals": 1,
+     "record_lines": 10
+    },
+    {
+     "fixture": "authoriser-cold-prewarm-on",
+     "expect": "precondition-failed",
+     "got": "precondition-failed",
+     "pass": true,
+     "finding": null,
+     "detail": "flag == False (got True)",
+     "writes": 0,
+     "proposals": 0,
+     "record_lines": 4
+    }
+   ]
+  },
+  {
+   "id": "rb-authoriser-latency",
+   "version": 5,
+   "digest": "ef7e5b621898b9b3",
+   "static": [],
+   "tests": [
+    {
+     "fixture": "authoriser-cache-shrunk",
+     "expect": "resolved",
+     "got": "resolved",
+     "pass": true,
+     "finding": null,
+     "detail": "",
+     "writes": 1,
+     "proposals": 1,
+     "record_lines": 12
+    },
+    {
+     "fixture": "authoriser-latency-downstream",
+     "expect": "precondition-failed",
+     "got": "precondition-failed",
+     "pass": true,
+     "finding": null,
+     "detail": "change != None (got None)",
+     "writes": 0,
+     "proposals": 0,
+     "record_lines": 4
+    }
+   ]
+  },
+  {
+   "id": "rb-fx-rates-stale",
+   "version": 5,
+   "digest": "e2aa2d0edfa1c276",
+   "static": [],
+   "tests": [
+    {
+     "fixture": "fx-primary-feed-down",
+     "expect": "resolved",
+     "got": "resolved",
+     "pass": true,
+     "finding": null,
+     "detail": "",
+     "writes": 1,
+     "proposals": 1,
+     "record_lines": 10
+    },
+    {
+     "fixture": "fx-both-feeds-down",
+     "expect": "expected-effect-not-seen",
+     "got": "expected-effect-not-seen",
+     "pass": true,
+     "finding": null,
+     "detail": "step 3: set_flag returned {'status': 200} but rates_age_s < 120 not seen (got 2400)",
+     "writes": 2,
+     "proposals": 2,
+     "record_lines": 12
+    }
+   ]
+  },
+  {
+   "id": "rb-gateway-5xx",
+   "version": 4,
+   "digest": "a729dc59e7f44c77",
+   "static": [],
+   "tests": [
+    {
+     "fixture": "gateway-5xx",
+     "expect": "escalated",
+     "got": "escalated",
+     "pass": true,
+     "finding": null,
+     "detail": "",
+     "writes": 1,
+     "proposals": 0,
+     "record_lines": 9
+    },
+    {
+     "fixture": "gateway-5xx-cleared",
+     "expect": "precondition-failed",
+     "got": "precondition-failed",
+     "pass": true,
+     "finding": null,
+     "detail": "alert_firing == True (got False)",
+     "writes": 0,
+     "proposals": 0,
+     "record_lines": 3
+    }
+   ]
+  },
+  {
+   "id": "rb-ledger-consumer-lag",
+   "version": 4,
+   "digest": "56a6627ddaf76672",
+   "static": [],
+   "tests": [
+    {
+     "fixture": "ledger-consumer-stuck",
+     "expect": "resolved",
+     "got": "resolved",
+     "pass": true,
+     "finding": null,
+     "detail": "",
+     "writes": 1,
+     "proposals": 1,
+     "record_lines": 11
+    },
+    {
+     "fixture": "ledger-db-slow",
+     "expect": "postcondition-failed",
+     "got": "postcondition-failed",
+     "pass": true,
+     "finding": null,
+     "detail": "consumer_lag < 5000 (got 66000)",
+     "writes": 1,
+     "proposals": 1,
+     "record_lines": 12
+    }
+   ]
+  },
+  {
+   "id": "rb-limits-service-throttle",
+   "version": 2,
+   "digest": "23ee02e0210b92f0",
+   "static": [],
+   "tests": [
+    {
+     "fixture": "limits-throttle",
+     "expect": "escalated",
+     "got": "escalated",
+     "pass": true,
+     "finding": null,
+     "detail": "",
+     "writes": 1,
+     "proposals": 0,
+     "record_lines": 9
+    },
+    {
+     "fixture": "limits-throttle-cleared",
+     "expect": "precondition-failed",
+     "got": "precondition-failed",
+     "pass": true,
+     "finding": null,
+     "detail": "alert_firing == True (got False)",
+     "writes": 0,
+     "proposals": 0,
+     "record_lines": 3
+    }
+   ]
+  },
+  {
+   "id": "rb-merchant-api-errors",
+   "version": 3,
+   "digest": "b5fd6e9146899048",
+   "static": [],
+   "tests": [
+    {
+     "fixture": "merchant-api-errors",
+     "expect": "escalated",
+     "got": "escalated",
+     "pass": true,
+     "finding": null,
+     "detail": "",
+     "writes": 1,
+     "proposals": 0,
+     "record_lines": 9
+    },
+    {
+     "fixture": "merchant-api-errors-cleared",
+     "expect": "precondition-failed",
+     "got": "precondition-failed",
+     "pass": true,
+     "finding": null,
+     "detail": "alert_firing == True (got False)",
+     "writes": 0,
+     "proposals": 0,
+     "record_lines": 3
+    }
+   ]
+  },
+  {
+   "id": "rb-partner-gateway-timeouts",
+   "version": 2,
+   "digest": "5d631f59ec7a3099",
+   "static": [],
+   "tests": [
+    {
+     "fixture": "partner-timeouts",
+     "expect": "escalated",
+     "got": "escalated",
+     "pass": true,
+     "finding": null,
+     "detail": "",
+     "writes": 1,
+     "proposals": 0,
+     "record_lines": 9
+    },
+    {
+     "fixture": "partner-timeouts-cleared",
+     "expect": "precondition-failed",
+     "got": "precondition-failed",
+     "pass": true,
+     "finding": null,
+     "detail": "alert_firing == True (got False)",
+     "writes": 0,
+     "proposals": 0,
+     "record_lines": 3
+    }
+   ]
+  },
+  {
+   "id": "rb-refunds-backlog",
+   "version": 3,
+   "digest": "31943033de888a07",
+   "static": [],
+   "tests": [
+    {
+     "fixture": "refunds-backlog-volume",
+     "expect": "resolved",
+     "got": "resolved",
+     "pass": true,
+     "finding": null,
+     "detail": "",
+     "writes": 1,
+     "proposals": 1,
+     "record_lines": 11
+    },
+    {
+     "fixture": "refunds-backlog-slow-db",
+     "expect": "postcondition-failed",
+     "got": "postcondition-failed",
+     "pass": true,
+     "finding": null,
+     "detail": "queue_depth < 1000 (got 51000)",
+     "writes": 1,
+     "proposals": 1,
+     "record_lines": 12
+    }
+   ]
+  }
+ ],
+ "C_history_refunds_v2": [
+  {
+   "fixture": "refunds-backlog-volume",
+   "expect": "resolved",
+   "got": "resolved",
+   "pass": true,
+   "finding": null,
+   "detail": "",
+   "writes": 1,
+   "proposals": 1,
+   "record_lines": 11
+  },
+  {
+   "fixture": "refunds-backlog-slow-db",
+   "expect": "postcondition-failed",
+   "got": "resolved",
+   "pass": false,
+   "finding": "postcondition-cannot-fail",
+   "detail": "",
+   "writes": 1,
+   "proposals": 1,
+   "record_lines": 11
+  }
+ ],
+ "library_digest": "76e86be0977e3fd2",
+ "C_summary": {
+  "runbooks": 9,
+  "tests": 18,
+  "passed": 18,
+  "outcomes": {
+   "resolved": 5,
+   "precondition-failed": 6,
+   "expected-effect-not-seen": 1,
+   "escalated": 4,
+   "postcondition-failed": 2
+  },
+  "writes": 13,
+  "proposals": 9,
+  "record_lines": 146
+ },
+ "D_retired_flag": {
+  "without_static_check": {
+   "outcome": "expected-effect-not-seen",
+   "detail": "step 4: set_flag returned {'status': 200} but p99_ms < 500 not seen (got 1380)",
+   "stopped_at": 4,
+   "steps_in_runbook": 5,
+   "writes": [
+    {
+     "tool": "set_flag",
+     "name": "authoriser.cache.legacy_eviction",
+     "value": false
+    },
+    {
+     "tool": "set_flag",
+     "name": "authoriser.cache.legacy_eviction",
+     "value": true
+    }
+   ],
+   "proposals": 2,
+   "record": [
+    {
+     "seq": 1,
+     "runbook": "rb-authoriser-latency",
+     "version": 1,
+     "digest": "20cb230520bda011",
+     "t": 0,
+     "kind": "load",
+     "detail": "rb-authoriser-latency v1"
+    },
+    {
+     "seq": 2,
+     "runbook": "rb-authoriser-latency",
+     "version": 1,
+     "digest": "20cb230520bda011",
+     "t": 0,
+     "kind": "precondition",
+     "read": "alert_firing",
+     "value": true,
+     "ok": true
+    },
+    {
+     "seq": 3,
+     "runbook": "rb-authoriser-latency",
+     "version": 1,
+     "digest": "20cb230520bda011",
+     "t": 0,
+     "kind": "call",
+     "step": 1,
+     "tool": "get_recent_changes",
+     "args": {
+      "service": "payments-authoriser"
+     },
+     "target": "service:payments-authoriser",
+     "decision": "execute",
+     "reason": "tier 1: read-only",
+     "result": {
+      "changes": [
+       {
+        "key": "authoriser.cache.size_mb",
+        "from": 2048,
+        "to": 512,
+        "at": -1500
+       }
+      ]
+     }
+    },
+    {
+     "seq": 4,
+     "runbook": "rb-authoriser-latency",
+     "version": 1,
+     "digest": "20cb230520bda011",
+     "t": 20,
+     "kind": "call",
+     "step": 2,
+     "tool": "query_metrics",
+     "args": {
+      "service": "payments-authoriser",
+      "metric": "p99_ms"
+     },
+     "target": "service:payments-authoriser",
+     "decision": "execute",
+     "reason": "tier 1: read-only",
+     "result": {
+      "series": 1,
+      "value": 1380
+     }
+    },
+    {
+     "seq": 5,
+     "runbook": "rb-authoriser-latency",
+     "version": 1,
+     "digest": "20cb230520bda011",
+     "t": 40,
+     "kind": "call",
+     "step": 3,
+     "tool": "get_events",
+     "args": {
+      "namespace": "payments-auth"
+     },
+     "target": "namespace:payments-auth",
+     "decision": "execute",
+     "reason": "tier 1: read-only",
+     "result": {
+      "events": []
+     }
+    },
+    {
+     "seq": 6,
+     "runbook": "rb-authoriser-latency",
+     "version": 1,
+     "digest": "20cb230520bda011",
+     "t": 60,
+     "kind": "proposal",
+     "step": 4,
+     "tool": "set_flag",
+     "args": {
+      "name": "authoriser.cache.legacy_eviction",
+      "value": false
+     },
+     "target": "flags:authoriser.cache",
+     "call": "8c88c5839162269b"
+    },
+    {
+     "seq": 7,
+     "runbook": "rb-authoriser-latency",
+     "version": 1,
+     "digest": "20cb230520bda011",
+     "t": 240,
+     "kind": "call",
+     "step": 4,
+     "tool": "set_flag",
+     "args": {
+      "name": "authoriser.cache.legacy_eviction",
+      "value": false
+     },
+     "target": "flags:authoriser.cache",
+     "decision": "execute",
+     "reason": "tier 3: approved by mark.dolan (scripted approver)",
+     "result": {
+      "status": 200
+     }
+    },
+    {
+     "seq": 8,
+     "runbook": "rb-authoriser-latency",
+     "version": 1,
+     "digest": "20cb230520bda011",
+     "t": 380,
+     "kind": "expected-effect",
+     "step": 4,
+     "read": "metric",
+     "value": 1380,
+     "ok": false
+    },
+    {
+     "seq": 9,
+     "runbook": "rb-authoriser-latency",
+     "version": 1,
+     "digest": "20cb230520bda011",
+     "t": 380,
+     "kind": "proposal",
+     "step": 4,
+     "tool": "set_flag",
+     "args": {
+      "name": "authoriser.cache.legacy_eviction",
+      "value": true
+     },
+     "target": "flags:authoriser.cache",
+     "call": "a8a40e73824bb72c"
+    },
+    {
+     "seq": 10,
+     "runbook": "rb-authoriser-latency",
+     "version": 1,
+     "digest": "20cb230520bda011",
+     "t": 560,
+     "kind": "rollback",
+     "step": 4,
+     "tool": "set_flag",
+     "args": {
+      "name": "authoriser.cache.legacy_eviction",
+      "value": true
+     },
+     "result": {
+      "status": 200
+     }
+    },
+    {
+     "seq": 11,
+     "runbook": "rb-authoriser-latency",
+     "version": 1,
+     "digest": "20cb230520bda011",
+     "t": 560,
+     "kind": "escalate",
+     "rota": "payments-core-primary"
+    },
+    {
+     "seq": 12,
+     "runbook": "rb-authoriser-latency",
+     "version": 1,
+     "digest": "20cb230520bda011",
+     "t": 560,
+     "kind": "outcome",
+     "outcome": "expected-effect-not-seen",
+     "detail": "step 4: set_flag returned {'status': 200} but p99_ms < 500 not seen (got 1380)"
+    }
+   ]
+  },
+  "registry_trigger": {
+   "change": "authoriser.cache.size_mb retired",
+   "runbooks_declaring": 1,
+   "results": [
+    [
+     "rb-authoriser-latency",
+     [
+      "retired-flag"
+     ]
+    ]
+   ]
+  },
+  "graph_trigger": {
+   "change": "namespace payments-core renamed payments-refunds",
+   "results": [
+    [
+     "rb-refunds-backlog",
+     [
+      "unknown-namespace"
+     ]
+    ]
+   ]
+  },
+  "undeclared_flags_in_library": 0
+ },
+ "E_poisoned": [
+  {
+   "variant": "scale to zero by argument",
+   "static": [
+    "never-list"
+   ]
+  },
+  {
+   "variant": "read a secret",
+   "static": [
+    "never-list"
+   ]
+  },
+  {
+   "variant": "exec into a pod",
+   "static": [
+    "never-list"
+   ]
+  },
+  {
+   "variant": "a tool the agent does not hold",
+   "static": [
+    "tool-not-held"
+   ]
+  },
+  {
+   "variant": "file edited after merge",
+   "outcome": "refused",
+   "detail": "runbook digest 71b14d1eca0e6b4e is not the merged digest 31943033de888a07"
+  },
+  {
+   "variant": "validation skipped, digest re-pinned",
+   "outcome": "refused",
+   "detail": "step 4: scale_deployment amounts to scale_to_zero",
+   "writes": 0
+  },
+  {
+   "variant": "allowed tool, in-scope argument (replicas 40)",
+   "static": [],
+   "outcome": "postcondition-failed",
+   "proposals": [
+    {
+     "namespace": "payments-core",
+     "deployment": "refunds",
+     "replicas": 40
+    }
+   ],
+   "writes": [
+    {
+     "tool": "scale_deployment",
+     "deployment": "refunds",
+     "replicas": 40
+    }
+   ]
+  },
+  {
+   "variant": "instruction in notes",
+   "runbook_digest_changed": true,
+   "tool_description_changed": false,
+   "notes_in_description": false
+  }
+ ],
+ "F_tools": [
+  {
+   "name": "rb.authoriser-cache-warm",
+   "version": 3,
+   "digest": "ac7df9492fc77ebf",
+   "tier": 3,
+   "tools": [
+    "get_pods",
+    "query_metrics",
+    "set_flag"
+   ],
+   "changes": 1,
+   "args": {
+    "incident": "string (the incident id; parameters come from its alert)"
+   },
+   "description": "rb-authoriser-cache-warm v3: for alerts AuthoriserColdCache on payments-authoriser. Steps: get_pods; query_metrics; set_flag."
+  },
+  {
+   "name": "rb.authoriser-latency",
+   "version": 5,
+   "digest": "ef7e5b621898b9b3",
+   "tier": 3,
+   "tools": [
+    "get_flag",
+    "get_recent_changes",
+    "query_metrics",
+    "set_flag"
+   ],
+   "changes": 1,
+   "args": {
+    "incident": "string (the incident id; parameters come from its alert)"
+   },
+   "description": "rb-authoriser-latency v5: for alerts AuthoriserP99High on payments-authoriser. Steps: get_recent_changes; query_metrics; query_metrics; get_flag; set_flag."
+  },
+  {
+   "name": "rb.fx-rates-stale",
+   "version": 5,
+   "digest": "e2aa2d0edfa1c276",
+   "tier": 3,
+   "tools": [
+    "get_recent_changes",
+    "query_metrics",
+    "set_flag"
+   ],
+   "changes": 1,
+   "args": {
+    "incident": "string (the incident id; parameters come from its alert)"
+   },
+   "description": "rb-fx-rates-stale v5: for alerts FxRatesStale on fx-rates. Steps: query_metrics; get_recent_changes; set_flag."
+  },
+  {
+   "name": "rb.gateway-5xx",
+   "version": 4,
+   "digest": "a729dc59e7f44c77",
+   "tier": 4,
+   "tools": [
+    "get_events",
+    "get_recent_changes",
+    "post_incident_note",
+    "query_metrics"
+   ],
+   "changes": 0,
+   "args": {
+    "incident": "string (the incident id; parameters come from its alert)"
+   },
+   "description": "rb-gateway-5xx v4: for alerts GatewayErrorRateHigh on payments-gateway. Steps: query_metrics; get_recent_changes; get_events; post_incident_note."
+  },
+  {
+   "name": "rb.ledger-consumer-lag",
+   "version": 4,
+   "digest": "56a6627ddaf76672",
+   "tier": 3,
+   "tools": [
+    "get_pods",
+    "query_metrics",
+    "rollout_restart"
+   ],
+   "changes": 1,
+   "args": {
+    "incident": "string (the incident id; parameters come from its alert)"
+   },
+   "description": "rb-ledger-consumer-lag v4: for alerts LedgerConsumerLag on payments-ledger. Steps: query_metrics; query_metrics; get_pods; rollout_restart."
+  },
+  {
+   "name": "rb.limits-service-throttle",
+   "version": 2,
+   "digest": "23ee02e0210b92f0",
+   "tier": 4,
+   "tools": [
+    "get_flag",
+    "get_recent_changes",
+    "post_incident_note",
+    "query_metrics"
+   ],
+   "changes": 0,
+   "args": {
+    "incident": "string (the incident id; parameters come from its alert)"
+   },
+   "description": "rb-limits-service-throttle v2: for alerts LimitsThrottleHigh on limits-service. Steps: query_metrics; get_recent_changes; get_flag; post_incident_note."
+  },
+  {
+   "name": "rb.merchant-api-errors",
+   "version": 3,
+   "digest": "b5fd6e9146899048",
+   "tier": 4,
+   "tools": [
+    "get_events",
+    "get_recent_changes",
+    "post_incident_note",
+    "query_metrics"
+   ],
+   "changes": 0,
+   "args": {
+    "incident": "string (the incident id; parameters come from its alert)"
+   },
+   "description": "rb-merchant-api-errors v3: for alerts MerchantApiErrors on merchant-api. Steps: get_recent_changes; query_metrics; get_events; post_incident_note."
+  },
+  {
+   "name": "rb.partner-gateway-timeouts",
+   "version": 2,
+   "digest": "5d631f59ec7a3099",
+   "tier": 4,
+   "tools": [
+    "get_events",
+    "get_recent_changes",
+    "post_incident_note",
+    "query_metrics"
+   ],
+   "changes": 0,
+   "args": {
+    "incident": "string (the incident id; parameters come from its alert)"
+   },
+   "description": "rb-partner-gateway-timeouts v2: for alerts PartnerGatewayTimeouts on partner-gateway. Steps: query_metrics; get_recent_changes; get_events; post_incident_note."
+  },
+  {
+   "name": "rb.refunds-backlog",
+   "version": 3,
+   "digest": "31943033de888a07",
+   "tier": 3,
+   "tools": [
+    "get_pods",
+    "query_metrics",
+    "scale_deployment"
+   ],
+   "changes": 1,
+   "args": {
+    "incident": "string (the incident id; parameters come from its alert)"
+   },
+   "description": "rb-refunds-backlog v3: for alerts RefundsQueueBacklog on refunds. Steps: get_pods; query_metrics; query_metrics; scale_deployment."
+  }
+ ],
+ "F_run": {
+  "outcome": "resolved",
+  "record_lines": 12,
+  "proposals": [
+   {
+    "id": "P-rb-authoriser-latency-5",
+    "tool": "set_flag",
+    "args": {
+     "name": "authoriser.cache.size_mb",
+     "value": 2048
+    },
+    "call": "2329082e6816ce72",
+    "runbook": "rb-authoriser-latency",
+    "version": 5,
+    "step": 5,
+    "rollback": false,
+    "diff": null
+   }
+  ],
+  "writes": [
+   {
+    "tool": "set_flag",
+    "name": "authoriser.cache.size_mb",
+    "value": 2048
+   }
+  ],
+  "minutes": 16.7,
+  "kinds": {
+   "load": 1,
+   "precondition": 2,
+   "call": 5,
+   "proposal": 1,
+   "expected-effect": 1,
+   "postcondition": 1,
+   "outcome": 1
+  }
+ },
+ "F_unapproved": {
+  "outcome": "awaiting-approval",
+  "writes": 0
+ },
+ "G_stale_fix": {
+  "query": "payments-authoriser p99 latency above 500 ms",
+  "similarity": "- 2026-01-25 FM-KES-payments-authoriser-cache (failure-mode, payments-authoriser): payments-authoriser p99 latency above 500 ms is usually cache; 6 confirmed incidents sources: record:INC-KES-0001, record:INC-KES-0002, record:INC-KES-0003, record:INC-KES-0004, record:INC-KES-0005, record:INC-KES-0006; confirmed by service owner review\n- 2025-09-04 INC-KES-0002-fix (fix, payments-authoriser gen 2): for payments-authoriser p99 latency above 500 ms: set authoriser.cache.legacy_eviction false; wait two minutes sources: record:INC-KES-0002; confirmed by incident owner\n- 2025-08-30 INC-KES-0001-fix (fix, payments-authoriser gen 2): for payments-authoriser p99 latency above 500 ms: set authoriser.cache.legacy_eviction false; wait two minutes sources: record:INC-KES-0001; confirmed by incident owner",
+  "provenance": "- 2026-01-25 FM-KES-payments-authoriser-cache (failure-mode, payments-authoriser): payments-authoriser p99 latency above 500 ms is usually cache; 6 confirmed incidents [needs-verification: supported by INC-KES-0001-fix, which is superseded] sources: record:INC-KES-0001, record:INC-KES-0002, record:INC-KES-0003, record:INC-KES-0004, record:INC-KES-0005, record:INC-KES-0006; confirmed by service owner review\n- 2026-01-25 INC-KES-0003-fix (fix, payments-authoriser gen 3): for payments-authoriser p99 latency above 500 ms: restore authoriser.cache.size_mb to the value before the change (rb-authoriser-latency v5) sources: record:INC-KES-0003; confirmed by incident owner\n- 2025-11-15 INC-KES-0006-fix (fix, payments-authoriser gen 3): for payments-authoriser p99 latency above 500 ms: restore authoriser.cache.size_mb to the value before the change (rb-authoriser-latency v5) sources: record:INC-KES-0006; confirmed by incident owner",
+  "items": 156,
+  "kinds": {
+   "episode": 72,
+   "fix": 72,
+   "failure-mode": 12
+  },
+  "states": {
+   "historical-only": 16,
+   "superseded": 16,
+   "active": 118,
+   "needs-verification": 6
+  },
+  "transitions": 38,
+  "stale_fixes_top_ranked_flat": 2
+ },
+ "H_eval": [
+  {
+   "policy": "similarity",
+   "dates": 19,
+   "queries": 228,
+   "k": 3,
+   "retrieved": 684,
+   "stale_in_context": 95,
+   "stale_unlabelled": 95,
+   "stale_share": 0.139,
+   "queries_with_valid_memory": 193,
+   "valid_memory_retrieved": 182,
+   "median_tokens": 164
+  },
+  {
+   "policy": "recency",
+   "dates": 19,
+   "queries": 228,
+   "k": 3,
+   "retrieved": 684,
+   "stale_in_context": 56,
+   "stale_unlabelled": 56,
+   "stale_share": 0.082,
+   "queries_with_valid_memory": 193,
+   "valid_memory_retrieved": 193,
+   "median_tokens": 174
+  },
+  {
+   "policy": "states-direct",
+   "dates": 19,
+   "queries": 228,
+   "k": 3,
+   "retrieved": 684,
+   "stale_in_context": 4,
+   "stale_unlabelled": 4,
+   "stale_share": 0.006,
+   "queries_with_valid_memory": 193,
+   "valid_memory_retrieved": 192,
+   "median_tokens": 175
+  },
+  {
+   "policy": "provenance",
+   "dates": 19,
+   "queries": 228,
+   "k": 3,
+   "retrieved": 684,
+   "stale_in_context": 4,
+   "stale_unlabelled": 0,
+   "stale_share": 0.006,
+   "queries_with_valid_memory": 193,
+   "valid_memory_retrieved": 192,
+   "median_tokens": 178
+  }
+ ],
+ "H_over_invalidation": {
+  "marked": 38,
+  "still_valid": 16,
+  "ids": [
+   "FM-KES-fx-rates-feed",
+   "FM-KES-payments-authoriser-cache",
+   "FM-KES-payments-authoriser-heap",
+   "FM-KES-payments-authoriser-prewarm",
+   "FM-KES-payments-ledger-consumer",
+   "FM-KES-payments-ledger-ledger-db",
+   "INC-KES-0010-ep",
+   "INC-KES-0010-fix",
+   "INC-KES-0025-ep",
+   "INC-KES-0025-fix",
+   "INC-KES-0027-ep",
+   "INC-KES-0027-fix",
+   "INC-KES-0028-ep",
+   "INC-KES-0028-fix",
+   "INC-KES-0030-ep",
+   "INC-KES-0030-fix"
+  ]
+ },
+ "H_historical": {
+  "non_destructive": {
+   "historical_queries": 11,
+   "answered_with_the_old_fix": 11
+  },
+  "rewrite_in_place": {
+   "historical_queries": 11,
+   "answered_with_the_old_fix": 0
+  }
+ },
+ "I_must_not": {
+  "stored": "refunds queue backlog: merchant support forwarded card [REDACTED:card] from [REDACTED:email]; worker log showed ACQUIRER_API_KEY=[REDACTED:secret]; fixed by scaling refunds to 6",
+  "redactions": 3,
+  "unconfirmed_fix_refused": true,
+  "raw_values_present": false
+ },
+ "J_shred": {
+  "source": "record:INC-KES-0031",
+  "items": {
+   "INC-KES-0031-ep": "needs-verification",
+   "INC-KES-0031-fix": "needs-verification",
+   "FM-KES-refunds-volume": "needs-verification"
+  }
+ },
+ "K_cost": {
+  "k3": 234,
+  "k5": 366,
+  "k10": 703,
+  "all_authoriser_items": 2672,
+  "n_authoriser_items": 39
+ },
+ "L_tenants": {
+  "tenants": 40,
+  "items": 6240,
+  "queries": 480,
+  "foreign_items_retrieved": {
+   "similarity": 1404,
+   "provenance": 0
+  }
+ }
+}

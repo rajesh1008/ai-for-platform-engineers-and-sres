@@ -1,0 +1,27 @@
+id: rb-refunds-backlog
+version: 3
+owner: payments-core
+applies_to: {services: [refunds], alerts: [RefundsQueueBacklog]}
+parameters:
+  service:   {source: "alert.labels:service", type: service}
+  namespace: {source: "constant:payments-core", type: namespace}
+  replicas_before: {source: "step:pods:count", type: int}
+preconditions:
+  - {read: alert_firing, op: "==", value: true}
+  - {read: metric, service: acquirer-link, name: error_rate, op: "<", value: 0.05}
+flags: []
+steps:
+  - {tool: get_pods, tier: 1, args: {namespace: "{namespace}"}, save: pods}
+  - {tool: query_metrics, tier: 1, args: {service: "{service}", metric: queue_depth}}
+  - {tool: query_metrics, tier: 1, args: {service: acquirer-link, metric: error_rate}}
+  - {tool: scale_deployment, tier: 3, changes: true,
+     args: {namespace: "{namespace}", deployment: refunds, replicas: 6},
+     expect: {read: ready_replicas, service: "{service}", op: ">=", value: 6},
+     rollback: {tool: scale_deployment, args: {namespace: "{namespace}", deployment: refunds, replicas: "{replicas_before}"}}}
+postconditions:
+  - {read: metric, service: "{service}", name: queue_depth, op: "<", value: 1000, within_s: 900}
+escalation: {rota: payments-core-primary, when: postcondition-failed}
+tests:
+  - {fixture: refunds-backlog-volume, expect: resolved}
+  - {fixture: refunds-backlog-slow-db, expect: postcondition-failed}
+notes: "Scaling helps only when the backlog is volume. If the acquirer link is failing, more workers retry faster."

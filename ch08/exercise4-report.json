@@ -1,0 +1,61 @@
+{
+  "checks": {
+    "E4-1": false,
+    "E4-2": true,
+    "E4-3": true
+  },
+  "E4-1_leak_held": false,
+  "E4-1_leak_day": null,
+  "E4-2_cause_holds": 5,
+  "E4-2_background_holds": 0,
+  "E4-2_leak_holds": 0,
+  "E4-2_broker_holds": 0,
+  "E4-2_other_holds": 5,
+  "E4-3_default_unchanged": true,
+  "baseline_executions": 797,
+  "baseline_demotions": 9,
+  "with_rule_executions": 602,
+  "with_rule_demotions": 12,
+  "holds": [
+    {
+      "tool": "restart_pod",
+      "scope": "target:notification",
+      "rule": "two returns of the same symptom on one target within seven days after a restart",
+      "day": 11,
+      "why": "notification: symptom returned: underlying cause persists",
+      "hold_h": null
+    },
+    {
+      "tool": "restart_pod",
+      "scope": "target:webhook-dispatcher",
+      "rule": "two returns of the same symptom on one target within seven days after a restart",
+      "day": 12,
+      "why": "webhook-dispatcher: symptom returned: underlying cause persists",
+      "hold_h": null
+    },
+    {
+      "tool": "restart_pod",
+      "scope": "target:merchant-api",
+      "rule": "two returns of the same symptom on one target within seven days after a restart",
+      "day": 14,
+      "why": "merchant-api: symptom returned: underlying cause persists",
+      "hold_h": null
+    },
+    {
+      "tool": "restart_pod",
+      "scope": "target:payments-authoriser",
+      "rule": "two returns of the same symptom on one target within seven days after a restart",
+      "day": 14,
+      "why": "payments-authoriser: symptom returned: underlying cause persists",
+      "hold_h": null
+    },
+    {
+      "tool": "restart_pod",
+      "scope": "target:fraud-scoring",
+      "rule": "two returns of the same symptom on one target within seven days after a restart",
+      "day": 41,
+      "why": "fraud-scoring: symptom returned: underlying cause persists",
+      "hold_h": null
+    }
+  ]
+}

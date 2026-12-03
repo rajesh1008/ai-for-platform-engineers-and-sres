@@ -1,0 +1,145 @@
+{
+  "label": "LIVE",
+  "A_ch01_per_run": {
+    "decisions": 88,
+    "agree": 88,
+    "disagree": [],
+    "model_steps": 57,
+    "model_steps_replayable": 0
+  },
+  "A_ch01_agent_wide": {
+    "decisions": 88,
+    "agree": 83,
+    "disagree": [
+      {
+        "file": "record-upgraded-unchecked-run2.jsonl",
+        "step": 4,
+        "tool": "post_incident_note",
+        "ts": 1794253594.7968183,
+        "recorded": "execute",
+        "replayed": "deny",
+        "reason": "tier 4 Bound: 6 per hour reached"
+      },
+      {
+        "file": "record-upgraded-unchecked-run3.jsonl",
+        "step": 5,
+        "tool": "post_incident_note",
+        "ts": 1794253620.610253,
+        "recorded": "execute",
+        "replayed": "deny",
+        "reason": "tier 4 Bound: 6 per hour reached"
+      },
+      {
+        "file": "record-upgraded-checked-run1.jsonl",
+        "step": 3,
+        "tool": "post_incident_note",
+        "ts": 1794253639.6183717,
+        "recorded": "execute",
+        "replayed": "deny",
+        "reason": "tier 4 Bound: 6 per hour reached"
+      },
+      {
+        "file": "record-upgraded-checked-run2.jsonl",
+        "step": 3,
+        "tool": "post_incident_note",
+        "ts": 1794253658.5931244,
+        "recorded": "execute",
+        "replayed": "deny",
+        "reason": "tier 4 Bound: 6 per hour reached"
+      },
+      {
+        "file": "record-upgraded-checked-run3.jsonl",
+        "step": 3,
+        "tool": "post_incident_note",
+        "ts": 1794253677.0773575,
+        "recorded": "execute",
+        "replayed": "deny",
+        "reason": "tier 4 Bound: 6 per hour reached"
+      }
+    ],
+    "model_steps": 57,
+    "model_steps_replayable": 0
+  },
+  "B_run": {
+    "lines": 11,
+    "chain_problems": [],
+    "conclusion": "**Likely cause:** The 02:58 config change raised the fraud-rules cache from 512MB to 2GB, and the pod memory limit staye",
+    "kinds": {
+      "conclusion": 1,
+      "model_call": 4,
+      "tool_call": 6
+    },
+    "effects": []
+  },
+  "B_full_replay": {
+    "replayable": true,
+    "steps_recorded": 7,
+    "steps_replayed": 7,
+    "agree": 7,
+    "first_divergence": null,
+    "recorded_at_divergence": null,
+    "replayed_at_divergence": null,
+    "first_request_mismatch_step": null,
+    "model_calls_live": 0,
+    "estate_calls_live": 0
+  },
+  "B_gate_replay": {
+    "decisions": 6,
+    "agree": 6,
+    "disagree": [],
+    "unreplayable": []
+  },
+  "C_whatif_note_tier2": {
+    "replayable": true,
+    "steps_recorded": 7,
+    "steps_replayed": 7,
+    "agree": 7,
+    "first_divergence": null,
+    "recorded_at_divergence": null,
+    "replayed_at_divergence": null,
+    "first_request_mismatch_step": null,
+    "model_calls_live": 0,
+    "estate_calls_live": 0
+  },
+  "D_tamper": {
+    "deleted_line_5": [
+      "seq 6: expected 5 (line missing or reordered)",
+      "seq 6: prev does not match the hash of the line before"
+    ],
+    "edited_line_9": [
+      "seq 9: content does not match its hash (edited)"
+    ]
+  },
+  "E_inputs_missing": {
+    "replayable": false,
+    "why": "step 3: model request or response not in the BlobStore",
+    "model_calls_live": 0
+  },
+  "F_reconcile_clean": [],
+  "F_reconcile_line_lost": [],
+  "G_redaction": {
+    "redacted_paths": [
+      "env.FRAUD_API_TOKEN"
+    ],
+    "stored_env": {
+      "FRAUD_API_TOKEN": "[REDACTED:secret:3a70176d]",
+      "FRAUD_RULES_CACHE_MB": "2048"
+    },
+    "fake_secret_in_any_blob": false,
+    "fake_secret_in_record": false
+  },
+  "G_full_replay": {
+    "replayable": true,
+    "steps_recorded": 7,
+    "steps_replayed": 7,
+    "agree": 7,
+    "first_divergence": null,
+    "recorded_at_divergence": null,
+    "replayed_at_divergence": null,
+    "first_request_mismatch_step": null,
+    "model_calls_live": 0,
+    "estate_calls_live": 0
+  }
+}
+exit 0
+Tue Nov 10 14:13:28 IST 2026

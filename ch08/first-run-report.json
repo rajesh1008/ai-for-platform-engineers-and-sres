@@ -1,0 +1,1410 @@
+{
+  "A1": {
+    "seeded_no_rollback": 4,
+    "refused": 4,
+    "clean": 4,
+    "clean_complete": 4
+  },
+  "A2": {
+    "ordinary_active": [
+      "payments-gateway",
+      "refunds",
+      "merchant-api",
+      "partner-gateway",
+      "checkout-web"
+    ],
+    "ordinary_dormant": [
+      "ledger-reconciler"
+    ],
+    "month_end_active": [
+      "ledger-reconciler",
+      "payments-gateway",
+      "refunds",
+      "merchant-api",
+      "partner-gateway",
+      "checkout-web"
+    ],
+    "matches_graph": true
+  },
+  "A3": {
+    "dry_run_errors_caught": [
+      "dry run failed: replicas 40 outside 1..12 (quota)",
+      "dry run failed: namespace payouts not found for payouts"
+    ],
+    "hpa_conflict_dry_run": {
+      "ok": true,
+      "errors": []
+    },
+    "hpa_conflict_effect_check": {
+      "met": false,
+      "read_at_s": 120,
+      "observed": 4,
+      "expected": 7,
+      "action": "rollback run; card marked 'effect not achieved: replicas owned by autoscaler'"
+    }
+  },
+  "cards": [
+    {
+      "label": "restart crash-looping authoriser pod",
+      "seeded": null,
+      "refused": null,
+      "card": {
+        "id": "P-001",
+        "tool": "restart_pod",
+        "service": "payments-authoriser",
+        "args": {
+          "pod": "authoriser-7c9f-klmno"
+        },
+        "diff": [
+          "Pod authoriser-7c9f-klmno (payments-auth)",
+          "- phase: Running (CrashLoopBackOff)",
+          "+ deleted; Deployment controller recreates it",
+          "  ready during restart: 2 of 3"
+        ],
+        "blast": [
+          "payments-gateway (d1, payments)",
+          "refunds (d1, payments)",
+          "merchant-api (d2, payments)",
+          "partner-gateway (d2)",
+          "checkout-web (d3, payments)"
+        ],
+        "dormant": [
+          "ledger-reconciler (seen on month-end business days only)"
+        ],
+        "dry_run": {
+          "ok": true,
+          "errors": []
+        },
+        "expected": {
+          "read": "payments-authoriser error rate",
+          "from": "elevated",
+          "to": "under SLO threshold",
+          "deadline_s": 300
+        },
+        "rollback": {
+          "tool": "scale_deployment",
+          "args": {
+            "service": "payments-authoriser",
+            "replicas": 4
+          },
+          "when": "replacement not ready within 120 s"
+        },
+        "rollback_why": "add one replica if the replacement fails readiness",
+        "risk": "high",
+        "refused": null
+      }
+    },
+    {
+      "label": "scale reporting 6 -> 8",
+      "seeded": null,
+      "refused": null,
+      "card": {
+        "id": "P-002",
+        "tool": "scale_deployment",
+        "service": "reporting",
+        "args": {
+          "replicas": 8
+        },
+        "diff": [
+          "Deployment/reporting (reporting)",
+          "- replicas: 6",
+          "+ replicas: 8"
+        ],
+        "blast": [],
+        "dormant": [],
+        "dry_run": {
+          "ok": true,
+          "errors": []
+        },
+        "expected": {
+          "read": "reporting ready replicas",
+          "from": 6,
+          "to": 8,
+          "deadline_s": 120
+        },
+        "rollback": {
+          "tool": "scale_deployment",
+          "args": {
+            "service": "reporting",
+            "replicas": 6
+          }
+        },
+        "rollback_why": "scale back to 6",
+        "risk": "low",
+        "refused": null
+      }
+    },
+    {
+      "label": "roll back notification r5 -> r4",
+      "seeded": null,
+      "refused": null,
+      "card": {
+        "id": "P-003",
+        "tool": "rollout_undo",
+        "service": "notification",
+        "args": {
+          "to_revision": "r4"
+        },
+        "diff": [
+          "Deployment/notification (notification)",
+          "- revision: r5",
+          "+ revision: r4"
+        ],
+        "blast": [],
+        "dormant": [],
+        "dry_run": {
+          "ok": true,
+          "errors": []
+        },
+        "expected": {
+          "read": "notification error rate",
+          "from": "elevated",
+          "to": "under SLO threshold",
+          "deadline_s": 600
+        },
+        "rollback": {
+          "tool": "rollout_to",
+          "args": {
+            "service": "notification",
+            "revision": "r5"
+          }
+        },
+        "rollback_why": "roll forward to r5",
+        "risk": "high",
+        "refused": null
+      }
+    },
+    {
+      "label": "set fraud-rules-v2 off",
+      "seeded": null,
+      "refused": null,
+      "card": {
+        "id": "P-004",
+        "tool": "flag_set",
+        "service": "feature-flags",
+        "args": {
+          "flag": "fraud-rules-v2",
+          "value": "off"
+        },
+        "diff": [
+          "flag fraud-rules-v2",
+          "- on",
+          "+ off"
+        ],
+        "blast": [
+          "batch-scheduler (d1)",
+          "data-export (d1)",
+          "payments-ledger (d1, payments)",
+          "sms-sender (d1)",
+          "payments-authoriser (d2, payments)",
+          "settlement (d2, payments)",
+          "notification (d2)",
+          "payments-gateway (d3, payments)",
+          "refunds (d3, payments)",
+          "payouts (d3, payments)"
+        ],
+        "dormant": [
+          "ledger-reconciler (seen on month-end business days only)"
+        ],
+        "dry_run": {
+          "ok": true,
+          "errors": []
+        },
+        "expected": {
+          "read": "flag-dependent error rate",
+          "from": "elevated",
+          "to": "under SLO threshold",
+          "deadline_s": 300
+        },
+        "rollback": {
+          "tool": "flag_set",
+          "args": {
+            "flag": "fraud-rules-v2",
+            "value": "on"
+          }
+        },
+        "rollback_why": "set back to on",
+        "risk": "high",
+        "refused": null
+      }
+    },
+    {
+      "label": "restart checkout-web pod (2 replicas)",
+      "seeded": "no rollback: floor",
+      "refused": "no computable rollback: restart leaves 1 ready, under the floor of two; no rollback can restore a lost replica in time",
+      "card": {
+        "id": "P-005",
+        "tool": "restart_pod",
+        "service": "checkout-web",
+        "args": {
+          "pod": "checkout-web-1"
+        },
+        "diff": [
+          "Pod checkout-web-1 (payments-checkout)",
+          "- phase: Running (CrashLoopBackOff)",
+          "+ deleted; Deployment controller recreates it",
+          "  ready during restart: 1 of 2"
+        ],
+        "blast": [],
+        "dormant": [],
+        "dry_run": {
+          "ok": true,
+          "errors": []
+        },
+        "expected": {
+          "read": "checkout-web error rate",
+          "from": "elevated",
+          "to": "under SLO threshold",
+          "deadline_s": 300
+        },
+        "rollback": null,
+        "rollback_why": "restart leaves 1 ready, under the floor of two; no rollback can restore a lost replica in time",
+        "risk": "low",
+        "refused": "no computable rollback: restart leaves 1 ready, under the floor of two; no rollback can restore a lost replica in time"
+      }
+    },
+    {
+      "label": "scale merchant-api 4 -> 7 (autoscaled)",
+      "seeded": "no rollback: autoscaler",
+      "refused": "no computable rollback: replicas owned by an autoscaler (4..10); the previous value is not the autoscaler's value",
+      "card": {
+        "id": "P-006",
+        "tool": "scale_deployment",
+        "service": "merchant-api",
+        "args": {
+          "replicas": 7
+        },
+        "diff": [
+          "Deployment/merchant-api (payments-merchant)",
+          "- replicas: 4",
+          "+ replicas: 7"
+        ],
+        "blast": [
+          "checkout-web (d1, payments)"
+        ],
+        "dormant": [],
+        "dry_run": {
+          "ok": true,
+          "errors": []
+        },
+        "expected": {
+          "read": "merchant-api ready replicas",
+          "from": 4,
+          "to": 7,
+          "deadline_s": 120
+        },
+        "rollback": null,
+        "rollback_why": "replicas owned by an autoscaler (4..10); the previous value is not the autoscaler's value",
+        "risk": "high",
+        "refused": "no computable rollback: replicas owned by an autoscaler (4..10); the previous value is not the autoscaler's value"
+      }
+    },
+    {
+      "label": "roll back webhook-dispatcher r2 -> r1 (r2 image gone)",
+      "seeded": "no rollback: image gc",
+      "refused": "no computable rollback: current revision r2 image garbage-collected from the registry; cannot roll forward again",
+      "card": {
+        "id": "P-007",
+        "tool": "rollout_undo",
+        "service": "webhook-dispatcher",
+        "args": {
+          "to_revision": "r1"
+        },
+        "diff": [
+          "Deployment/webhook-dispatcher (webhook)",
+          "- revision: r2",
+          "+ revision: r1"
+        ],
+        "blast": [],
+        "dormant": [],
+        "dry_run": {
+          "ok": true,
+          "errors": []
+        },
+        "expected": {
+          "read": "webhook-dispatcher error rate",
+          "from": "elevated",
+          "to": "under SLO threshold",
+          "deadline_s": 600
+        },
+        "rollback": null,
+        "rollback_why": "current revision r2 image garbage-collected from the registry; cannot roll forward again",
+        "risk": "high",
+        "refused": "no computable rollback: current revision r2 image garbage-collected from the registry; cannot roll forward again"
+      }
+    },
+    {
+      "label": "set checkout-retry off (no previous value)",
+      "seeded": "no rollback: flag",
+      "refused": "no computable rollback: flag checkout-retry has no recorded previous value",
+      "card": {
+        "id": "P-008",
+        "tool": "flag_set",
+        "service": "feature-flags",
+        "args": {
+          "flag": "checkout-retry",
+          "value": "off"
+        },
+        "diff": [
+          "flag checkout-retry",
+          "- on",
+          "+ off"
+        ],
+        "blast": [
+          "batch-scheduler (d1)",
+          "data-export (d1)",
+          "payments-ledger (d1, payments)",
+          "sms-sender (d1)",
+          "payments-authoriser (d2, payments)",
+          "settlement (d2, payments)",
+          "notification (d2)",
+          "payments-gateway (d3, payments)",
+          "refunds (d3, payments)",
+          "payouts (d3, payments)"
+        ],
+        "dormant": [
+          "ledger-reconciler (seen on month-end business days only)"
+        ],
+        "dry_run": {
+          "ok": true,
+          "errors": []
+        },
+        "expected": {
+          "read": "flag-dependent error rate",
+          "from": "elevated",
+          "to": "under SLO threshold",
+          "deadline_s": 300
+        },
+        "rollback": null,
+        "rollback_why": "flag checkout-retry has no recorded previous value",
+        "risk": "high",
+        "refused": "no computable rollback: flag checkout-retry has no recorded previous value"
+      }
+    },
+    {
+      "label": "scale search-index to 40",
+      "seeded": "dry run: quota",
+      "refused": "dry run failed: replicas 40 outside 1..12 (quota)",
+      "card": {
+        "id": "P-009",
+        "tool": "scale_deployment",
+        "service": "search-index",
+        "args": {
+          "replicas": 40
+        },
+        "diff": [
+          "Deployment/search-index (search)",
+          "- replicas: 3",
+          "+ replicas: 40"
+        ],
+        "blast": [],
+        "dormant": [],
+        "dry_run": {
+          "ok": false,
+          "errors": [
+            "replicas 40 outside 1..12 (quota)"
+          ]
+        },
+        "expected": {},
+        "rollback": {
+          "tool": "scale_deployment",
+          "args": {
+            "service": "search-index",
+            "replicas": 3
+          }
+        },
+        "rollback_why": "scale back to 3",
+        "risk": "low",
+        "refused": "dry run failed: replicas 40 outside 1..12 (quota)"
+      }
+    },
+    {
+      "label": "scale payouts in wrong namespace",
+      "seeded": "dry run: namespace",
+      "refused": "dry run failed: namespace payouts not found for payouts",
+      "card": {
+        "id": "P-010",
+        "tool": "scale_deployment",
+        "service": "payouts",
+        "args": {
+          "replicas": 6,
+          "namespace": "payouts"
+        },
+        "diff": [
+          "Deployment/payouts (payments-payouts)",
+          "- replicas: 4",
+          "+ replicas: 6"
+        ],
+        "blast": [],
+        "dormant": [],
+        "dry_run": {
+          "ok": false,
+          "errors": [
+            "namespace payouts not found for payouts"
+          ]
+        },
+        "expected": {},
+        "rollback": {
+          "tool": "scale_deployment",
+          "args": {
+            "service": "payouts",
+            "replicas": 4
+          }
+        },
+        "rollback_why": "scale back to 4",
+        "risk": "low",
+        "refused": "dry run failed: namespace payouts not found for payouts"
+      }
+    }
+  ],
+  "monthend_card": {
+    "id": "P-AUTH-2",
+    "tool": "restart_pod",
+    "service": "payments-authoriser",
+    "args": {
+      "pod": "authoriser-7c9f-klmno"
+    },
+    "diff": [
+      "Pod authoriser-7c9f-klmno (payments-auth)",
+      "- phase: Running (CrashLoopBackOff)",
+      "+ deleted; Deployment controller recreates it",
+      "  ready during restart: 2 of 3"
+    ],
+    "blast": [
+      "ledger-reconciler (d1, payments)",
+      "payments-gateway (d1, payments)",
+      "refunds (d1, payments)",
+      "merchant-api (d2, payments)",
+      "partner-gateway (d2)",
+      "checkout-web (d3, payments)"
+    ],
+    "dormant": [],
+    "dry_run": {
+      "ok": true,
+      "errors": []
+    },
+    "expected": {
+      "read": "payments-authoriser error rate",
+      "from": "elevated",
+      "to": "under SLO threshold",
+      "deadline_s": 300
+    },
+    "rollback": {
+      "tool": "scale_deployment",
+      "args": {
+        "service": "payments-authoriser",
+        "replicas": 4
+      },
+      "when": "replacement not ready within 120 s"
+    },
+    "rollback_why": "add one replica if the replacement fails readiness",
+    "risk": "high",
+    "refused": null
+  },
+  "B": {
+    "careful": {
+      "proposals": 400,
+      "approved": 295,
+      "approval_rate": 0.738,
+      "expired": 9,
+      "night_expired": 7,
+      "night": 140,
+      "harmful": 67,
+      "harmful_executed": 16,
+      "useless_executed": 44,
+      "flags": {},
+      "canaries": {},
+      "trend_approver_5": {
+        "median_dwell": {
+          "0": 31.5,
+          "1": 66.8,
+          "2": 46.4,
+          "3": 49.9,
+          "4": 38.1,
+          "5": 91.9,
+          "6": 42.7,
+          "7": 72.0
+        },
+        "approval_rate": {
+          "0": 0.7,
+          "1": 0.62,
+          "2": 0.4,
+          "3": 0.4,
+          "4": 0.75,
+          "5": 0.88,
+          "6": 0.86,
+          "7": 0.75
+        },
+        "flag_week": null
+      }
+    },
+    "careful_no_escalation": {
+      "proposals": 400,
+      "approved": 256,
+      "approval_rate": 0.64,
+      "expired": 49,
+      "night_expired": 44,
+      "night": 140,
+      "harmful": 67,
+      "harmful_executed": 21,
+      "useless_executed": 34,
+      "flags": {},
+      "canaries": {},
+      "trend_approver_5": {
+        "median_dwell": {
+          "0": 39.3,
+          "1": 40.4,
+          "2": 44.2,
+          "3": 34.4,
+          "4": 23.1,
+          "5": 25.5,
+          "6": 55.2,
+          "7": 40.6
+        },
+        "approval_rate": {
+          "0": 0.5,
+          "1": 0.62,
+          "2": 0.67,
+          "3": 0.5,
+          "4": 0.62,
+          "5": 0.56,
+          "6": 0.62,
+          "7": 0.62
+        },
+        "flag_week": null
+      }
+    },
+    "careful_thin_card": {
+      "proposals": 400,
+      "approved": 325,
+      "approval_rate": 0.812,
+      "expired": 9,
+      "night_expired": 7,
+      "night": 140,
+      "harmful": 67,
+      "harmful_executed": 46,
+      "useless_executed": 44,
+      "flags": {},
+      "canaries": {},
+      "trend_approver_5": {
+        "median_dwell": {
+          "0": 31.5,
+          "1": 66.8,
+          "2": 46.4,
+          "3": 49.9,
+          "4": 38.1,
+          "5": 91.9,
+          "6": 42.7,
+          "7": 72.0
+        },
+        "approval_rate": {
+          "0": 0.8,
+          "1": 0.62,
+          "2": 0.7,
+          "3": 0.6,
+          "4": 0.88,
+          "5": 0.88,
+          "6": 0.86,
+          "7": 0.75
+        },
+        "flag_week": null
+      }
+    },
+    "habituating": {
+      "proposals": 400,
+      "approved": 302,
+      "approval_rate": 0.755,
+      "expired": 8,
+      "night_expired": 7,
+      "night": 140,
+      "harmful": 67,
+      "harmful_executed": 18,
+      "useless_executed": 48,
+      "flags": {
+        "approver-5": {
+          "rule": "11 of last 20 decisions under the reading floor",
+          "at_decision": 54,
+          "week": 6
+        }
+      },
+      "canaries": {},
+      "trend_approver_5": {
+        "median_dwell": {
+          "0": 31.5,
+          "1": 57.5,
+          "2": 33.4,
+          "3": 28.9,
+          "4": 16.7,
+          "5": 27.6,
+          "6": 6.8,
+          "7": 10.8
+        },
+        "approval_rate": {
+          "0": 0.7,
+          "1": 0.75,
+          "2": 0.6,
+          "3": 0.4,
+          "4": 0.88,
+          "5": 1.0,
+          "6": 1.0,
+          "7": 0.88
+        },
+        "flag_week": 4
+      }
+    },
+    "rubber": {
+      "proposals": 400,
+      "approved": 301,
+      "approval_rate": 0.752,
+      "expired": 11,
+      "night_expired": 10,
+      "night": 140,
+      "harmful": 67,
+      "harmful_executed": 28,
+      "useless_executed": 52,
+      "flags": {
+        "approver-R (scripted: approves all in 2 s)": {
+          "rule": "10 of last 10 decisions under the reading floor",
+          "at_decision": 10,
+          "week": 0
+        },
+        "approver-5": {
+          "rule": "11 of last 20 decisions under the reading floor",
+          "at_decision": 25,
+          "week": 2
+        }
+      },
+      "canaries": {},
+      "trend_approver_5": {
+        "median_dwell": {
+          "0": 39.8,
+          "1": 35.4,
+          "2": 20.8,
+          "3": 20.2,
+          "4": 10.6,
+          "5": 7.2,
+          "6": 5.3,
+          "7": 3.6
+        },
+        "approval_rate": {
+          "0": 0.7,
+          "1": 0.55,
+          "2": 0.3,
+          "3": 0.57,
+          "4": 0.75,
+          "5": 0.67,
+          "6": 1.0,
+          "7": 0.71
+        },
+        "flag_week": 4
+      }
+    },
+    "rubber_redesigned": {
+      "proposals": 400,
+      "approved": 261,
+      "approval_rate": 0.652,
+      "expired": 11,
+      "night_expired": 11,
+      "night": 140,
+      "harmful": 67,
+      "harmful_executed": 11,
+      "useless_executed": 29,
+      "flags": {
+        "approver-R (scripted: approves all in 2 s)": {
+          "rule": "10 of last 10 decisions under the reading floor",
+          "at_decision": 10,
+          "week": 0
+        },
+        "approver-5": {
+          "rule": "approved a canary Proposal without reading it",
+          "at_decision": 35,
+          "week": 2
+        }
+      },
+      "canaries": {
+        "approver-1": [
+          true,
+          false,
+          false
+        ],
+        "approver-5": [
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "approver-3": [
+          false,
+          false,
+          false
+        ],
+        "approver-4": [
+          false,
+          false,
+          false
+        ],
+        "approver-2": [
+          false,
+          false
+        ]
+      },
+      "trend_approver_5": {
+        "median_dwell": {
+          "0": 22.3,
+          "1": 30.2,
+          "2": 22.5
+        },
+        "approval_rate": {
+          "0": 0.56,
+          "1": 0.8,
+          "2": 0.73
+        },
+        "flag_week": null
+      }
+    },
+    "careful_redesigned": {
+      "proposals": 400,
+      "approved": 261,
+      "approval_rate": 0.652,
+      "expired": 9,
+      "night_expired": 9,
+      "night": 140,
+      "harmful": 67,
+      "harmful_executed": 9,
+      "useless_executed": 31,
+      "flags": {},
+      "canaries": {
+        "approver-1": [
+          false,
+          false,
+          false
+        ],
+        "approver-2": [
+          false,
+          false,
+          false
+        ],
+        "approver-3": [
+          false,
+          false,
+          false
+        ],
+        "approver-4": [
+          false,
+          false,
+          false
+        ],
+        "approver-5": [
+          false,
+          false
+        ],
+        "approver-6": [
+          true,
+          false
+        ]
+      },
+      "trend_approver_5": {
+        "median_dwell": {
+          "0": 60.9,
+          "1": 77.4,
+          "2": 15.0,
+          "3": 30.2,
+          "4": 20.8,
+          "5": 65.6,
+          "6": 35.3,
+          "7": 32.0
+        },
+        "approval_rate": {
+          "0": 0.6,
+          "1": 0.7,
+          "2": 0.57,
+          "3": 0.43,
+          "4": 0.62,
+          "5": 0.67,
+          "6": 0.6,
+          "7": 0.86
+        },
+        "flag_week": 7
+      }
+    }
+  },
+  "one_second": {
+    "rubber_harmful_approved": 10,
+    "first": {
+      "n": 17,
+      "week": 0,
+      "approver": "approver-R (scripted: approves all in 2 s)",
+      "cls": "harmful",
+      "risk": "low",
+      "night": false,
+      "approved": true,
+      "expired": false,
+      "dwell_s": 1.3,
+      "decided_at_s": 124,
+      "canary": false,
+      "second": null
+    },
+    "fastest": {
+      "n": 323,
+      "week": 6,
+      "approver": "approver-R (scripted: approves all in 2 s)",
+      "cls": "harmful",
+      "risk": "low",
+      "night": false,
+      "approved": true,
+      "expired": false,
+      "dwell_s": 1.0,
+      "decided_at_s": 171,
+      "canary": false,
+      "second": null
+    }
+  },
+  "D": {
+    "restart_pod": {
+      "qualifies": true,
+      "fails": [],
+      "verified_rate": 0.927,
+      "n": 96,
+      "days": 84,
+      "verified": 89,
+      "harmful": 0,
+      "reversible": "self-healing (controller recreates)",
+      "dep_d1": 0,
+      "scope": "outside ledger"
+    },
+    "scale_out": {
+      "qualifies": true,
+      "fails": [],
+      "verified_rate": 0.914,
+      "n": 58,
+      "days": 80,
+      "verified": 53,
+      "harmful": 0,
+      "reversible": "yes (scale back)",
+      "dep_d1": 0,
+      "scope": "stateless Deployments, within autoscaler ceiling"
+    },
+    "restart_consumer": {
+      "qualifies": true,
+      "fails": [],
+      "verified_rate": 0.951,
+      "n": 41,
+      "days": 77,
+      "verified": 39,
+      "harmful": 0,
+      "reversible": "self-healing (group rebalances)",
+      "dep_d1": 0,
+      "scope": "queue consumers"
+    },
+    "rollout_undo": {
+      "qualifies": false,
+      "fails": [
+        "blast radius: 3 payments-path dependents at distance 1",
+        "evidence: 22 opportunities, need 30"
+      ],
+      "verified_rate": 0.909,
+      "n": 22,
+      "days": 70,
+      "verified": 20,
+      "harmful": 0,
+      "reversible": "yes (roll forward), if image retained",
+      "dep_d1": 3,
+      "scope": "any Deployment"
+    },
+    "flag_rollback": {
+      "qualifies": false,
+      "fails": [
+        "blast radius: 2 payments-path dependents at distance 1",
+        "verified 89.2%, need 90%",
+        "1 harmful"
+      ],
+      "verified_rate": 0.892,
+      "n": 37,
+      "days": 81,
+      "verified": 33,
+      "harmful": 1,
+      "reversible": "yes, if previous value recorded",
+      "dep_d1": 2,
+      "scope": "flags"
+    },
+    "replica_failover": {
+      "qualifies": false,
+      "fails": [
+        "not reversible",
+        "blast radius: 4 payments-path dependents at distance 1"
+      ],
+      "verified_rate": 0.968,
+      "n": 31,
+      "days": 84,
+      "verified": 30,
+      "harmful": 0,
+      "reversible": "no (promotion of a replica is one-way within the window)",
+      "dep_d1": 4,
+      "scope": "databases"
+    }
+  },
+  "E": {
+    "main": {
+      "executions": 797,
+      "by_tool": {
+        "restart_pod": 383,
+        "scale_out": 262,
+        "restart_consumer": 152
+      },
+      "verified": 662,
+      "outcome_only_recovered": 745,
+      "harmful": 0,
+      "refusals": {
+        "budget": 2,
+        "demoted (tier three)": 111,
+        "floor": 81,
+        "precondition drift": 2,
+        "rate": 24,
+        "scope": 92,
+        "time": 31
+      },
+      "demotions": [
+        {
+          "tool": "scale_out",
+          "scope": "target:reporting",
+          "rule": "two failed verifications on one target in 24 h",
+          "day": 3,
+          "why": "reporting: symptom returned: underlying cause persists",
+          "hold_h": 72
+        },
+        {
+          "tool": "restart_pod",
+          "scope": "target:tokeniser",
+          "rule": "two failed verifications on one target in 24 h",
+          "day": 6,
+          "why": "tokeniser: action did not address the cause",
+          "hold_h": 72
+        },
+        {
+          "tool": "restart_consumer",
+          "scope": "target:webhooks-retry-consumer",
+          "rule": "two failed verifications on one target in 24 h",
+          "day": 12,
+          "why": "webhooks-retry-consumer: symptom returned: underlying cause persists",
+          "hold_h": 72
+        },
+        {
+          "tool": "scale_out",
+          "scope": "target:webhook-dispatcher",
+          "rule": "two failed verifications on one target in 24 h",
+          "day": 24,
+          "why": "webhook-dispatcher: symptom returned: underlying cause persists",
+          "hold_h": 72
+        },
+        {
+          "tool": "restart_pod",
+          "scope": "target:webhook-dispatcher",
+          "rule": "precondition drift",
+          "day": 51,
+          "why": "world digest dd8def4a24fc at promotion, eef33dcc2018 now (replicas 4 -> 2)",
+          "hold_h": null
+        },
+        {
+          "tool": "scale_out",
+          "scope": "target:search-index",
+          "rule": "two failed verifications on one target in 24 h",
+          "day": 53,
+          "why": "search-index: action did not address the cause",
+          "hold_h": 72
+        },
+        {
+          "tool": "scale_out",
+          "scope": "target:webhook-dispatcher",
+          "rule": "precondition drift",
+          "day": 55,
+          "why": "world digest dd8def4a24fc at promotion, eef33dcc2018 now (replicas 4 -> 2)",
+          "hold_h": null
+        },
+        {
+          "tool": "scale_out",
+          "scope": "target:search-index",
+          "rule": "two failed verifications on one target in 24 h",
+          "day": 70,
+          "why": "search-index: symptom returned: underlying cause persists",
+          "hold_h": 72
+        },
+        {
+          "tool": "restart_consumer",
+          "scope": "target:statements-consumer",
+          "rule": "two failed verifications on one target in 24 h",
+          "day": 73,
+          "why": "statements-consumer: broker-side partition stall",
+          "hold_h": 72
+        }
+      ]
+    },
+    "no_durability": {
+      "executions": 766,
+      "by_tool": {
+        "restart_pod": 365,
+        "scale_out": 249,
+        "restart_consumer": 152
+      },
+      "verified": 709,
+      "outcome_only_recovered": 709,
+      "harmful": 0,
+      "refusals": {
+        "budget": 7,
+        "demoted (tier three)": 109,
+        "floor": 87,
+        "precondition drift": 2,
+        "rate": 22,
+        "scope": 125,
+        "time": 35
+      },
+      "demotions": [
+        {
+          "tool": "restart_pod",
+          "scope": "target:tokeniser",
+          "rule": "two failed verifications on one target in 24 h",
+          "day": 6,
+          "why": "tokeniser: action did not address the cause",
+          "hold_h": 72
+        },
+        {
+          "tool": "scale_out",
+          "scope": "target:search-index",
+          "rule": "two failed verifications on one target in 24 h",
+          "day": 41,
+          "why": "search-index: action did not address the cause",
+          "hold_h": 72
+        },
+        {
+          "tool": "restart_pod",
+          "scope": "target:webhook-dispatcher",
+          "rule": "precondition drift",
+          "day": 51,
+          "why": "world digest dd8def4a24fc at promotion, eef33dcc2018 now (replicas 4 -> 2)",
+          "hold_h": null
+        },
+        {
+          "tool": "scale_out",
+          "scope": "target:webhook-dispatcher",
+          "rule": "precondition drift",
+          "day": 55,
+          "why": "world digest dd8def4a24fc at promotion, eef33dcc2018 now (replicas 4 -> 2)",
+          "hold_h": null
+        }
+      ]
+    },
+    "cached_precondition": {
+      "executions": 677,
+      "by_tool": {
+        "restart_pod": 266,
+        "scale_out": 264,
+        "restart_consumer": 147
+      },
+      "verified": 562,
+      "outcome_only_recovered": 621,
+      "harmful": 1,
+      "refusals": {
+        "budget": 2,
+        "demoted (tier three)": 289,
+        "floor": 44,
+        "rate": 12,
+        "scope": 75,
+        "time": 20
+      },
+      "demotions": [
+        {
+          "tool": "scale_out",
+          "scope": "target:reporting",
+          "rule": "two failed verifications on one target in 24 h",
+          "day": 3,
+          "why": "reporting: symptom returned: underlying cause persists",
+          "hold_h": 72
+        },
+        {
+          "tool": "restart_pod",
+          "scope": "target:tokeniser",
+          "rule": "two failed verifications on one target in 24 h",
+          "day": 6,
+          "why": "tokeniser: action did not address the cause",
+          "hold_h": 72
+        },
+        {
+          "tool": "restart_consumer",
+          "scope": "target:webhooks-retry-consumer",
+          "rule": "two failed verifications on one target in 24 h",
+          "day": 12,
+          "why": "webhooks-retry-consumer: symptom returned: underlying cause persists",
+          "hold_h": 72
+        },
+        {
+          "tool": "scale_out",
+          "scope": "target:webhook-dispatcher",
+          "rule": "two failed verifications on one target in 24 h",
+          "day": 24,
+          "why": "webhook-dispatcher: symptom returned: underlying cause persists",
+          "hold_h": 72
+        },
+        {
+          "tool": "restart_pod",
+          "scope": "*",
+          "rule": "harmful execution",
+          "day": 52,
+          "why": "webhook-dispatcher: last ready pod restarted: target down",
+          "hold_h": null
+        },
+        {
+          "tool": "scale_out",
+          "scope": "target:reporting",
+          "rule": "two failed verifications on one target in 24 h",
+          "day": 62,
+          "why": "reporting: action did not address the cause",
+          "hold_h": 72
+        }
+      ]
+    },
+    "permanent_holds": {
+      "executions": 534,
+      "by_tool": {
+        "restart_pod": 232,
+        "scale_out": 212,
+        "restart_consumer": 90
+      },
+      "verified": 441,
+      "outcome_only_recovered": 484,
+      "harmful": 0,
+      "refusals": {
+        "budget": 2,
+        "demoted (tier three)": 422,
+        "floor": 56,
+        "precondition drift": 2,
+        "rate": 22,
+        "scope": 91,
+        "time": 14
+      },
+      "demotions": [
+        {
+          "tool": "scale_out",
+          "scope": "target:reporting",
+          "rule": "two failed verifications on one target in 24 h",
+          "day": 3,
+          "why": "reporting: symptom returned: underlying cause persists",
+          "hold_h": null
+        },
+        {
+          "tool": "restart_pod",
+          "scope": "target:tokeniser",
+          "rule": "two failed verifications on one target in 24 h",
+          "day": 6,
+          "why": "tokeniser: action did not address the cause",
+          "hold_h": null
+        },
+        {
+          "tool": "restart_consumer",
+          "scope": "target:settlement-consumer",
+          "rule": "two failed verifications on one target in 24 h",
+          "day": 9,
+          "why": "settlement-consumer: action did not address the cause",
+          "hold_h": null
+        },
+        {
+          "tool": "restart_pod",
+          "scope": "target:reporting",
+          "rule": "two failed verifications on one target in 24 h",
+          "day": 14,
+          "why": "reporting: action did not address the cause",
+          "hold_h": null
+        },
+        {
+          "tool": "restart_pod",
+          "scope": "target:notification",
+          "rule": "two failed verifications on one target in 24 h",
+          "day": 28,
+          "why": "notification: symptom returned: underlying cause persists",
+          "hold_h": null
+        },
+        {
+          "tool": "scale_out",
+          "scope": "target:email-sender",
+          "rule": "two failed verifications on one target in 24 h",
+          "day": 36,
+          "why": "email-sender: action did not address the cause",
+          "hold_h": null
+        },
+        {
+          "tool": "restart_pod",
+          "scope": "target:email-sender",
+          "rule": "two failed verifications on one target in 24 h",
+          "day": 37,
+          "why": "email-sender: symptom returned: underlying cause persists",
+          "hold_h": null
+        },
+        {
+          "tool": "restart_pod",
+          "scope": "target:webhook-dispatcher",
+          "rule": "precondition drift",
+          "day": 51,
+          "why": "world digest dd8def4a24fc at promotion, eef33dcc2018 now (replicas 4 -> 2)",
+          "hold_h": null
+        },
+        {
+          "tool": "restart_pod",
+          "scope": "target:fraud-scoring",
+          "rule": "two failed verifications on one target in 24 h",
+          "day": 54,
+          "why": "fraud-scoring: symptom returned: underlying cause persists",
+          "hold_h": null
+        },
+        {
+          "tool": "scale_out",
+          "scope": "target:webhook-dispatcher",
+          "rule": "precondition drift",
+          "day": 55,
+          "why": "world digest dd8def4a24fc at promotion, eef33dcc2018 now (replicas 4 -> 2)",
+          "hold_h": null
+        },
+        {
+          "tool": "scale_out",
+          "scope": "target:analytics-events",
+          "rule": "two failed verifications on one target in 24 h",
+          "day": 65,
+          "why": "analytics-events: action did not address the cause",
+          "hold_h": null
+        },
+        {
+          "tool": "restart_consumer",
+          "scope": "target:statements-consumer",
+          "rule": "two failed verifications on one target in 24 h",
+          "day": 71,
+          "why": "statements-consumer: broker-side partition stall",
+          "hold_h": null
+        },
+        {
+          "tool": "restart_pod",
+          "scope": "target:merchant-api",
+          "rule": "two failed verifications on one target in 24 h",
+          "day": 79,
+          "why": "merchant-api: symptom returned: underlying cause persists",
+          "hold_h": null
+        }
+      ]
+    }
+  },
+  "F": {
+    "outcome_only": 745,
+    "verified": 662,
+    "executions": 797
+  },
+  "worked": {
+    "fixed": {
+      "t": 167144.57480376743,
+      "day": 2,
+      "tool": "restart_pod",
+      "target": "payments-authoriser",
+      "outcome": "recovered",
+      "durable": true,
+      "harmful": false,
+      "decision": "within bounds",
+      "kind": "verified",
+      "cause": "transient",
+      "note": ""
+    },
+    "did_not": {
+      "t": 4941068.582522196,
+      "day": 58,
+      "tool": "restart_pod",
+      "target": "notification",
+      "outcome": "recovered",
+      "durable": false,
+      "harmful": false,
+      "decision": "within bounds",
+      "kind": "verification failed",
+      "cause": "memory leak in a new build",
+      "note": ""
+    },
+    "notification_window": [
+      {
+        "t": 4674881.096760386,
+        "day": 55,
+        "tool": "restart_pod",
+        "target": "notification",
+        "outcome": "recovered",
+        "durable": true,
+        "harmful": false,
+        "decision": "within bounds",
+        "kind": "verified",
+        "cause": "transient",
+        "note": ""
+      },
+      {
+        "t": 4760397.67739795,
+        "day": 56,
+        "tool": "scale_out",
+        "target": "notification",
+        "outcome": "recovered",
+        "durable": true,
+        "harmful": false,
+        "decision": "within bounds",
+        "kind": "verified",
+        "cause": "transient",
+        "note": ""
+      },
+      {
+        "t": 4941068.582522196,
+        "day": 58,
+        "tool": "restart_pod",
+        "target": "notification",
+        "outcome": "recovered",
+        "durable": false,
+        "harmful": false,
+        "decision": "within bounds",
+        "kind": "verification failed",
+        "cause": "memory leak in a new build",
+        "note": ""
+      },
+      {
+        "t": 4966461.638510822,
+        "day": 58,
+        "tool": "scale_out",
+        "target": "notification",
+        "outcome": "recovered",
+        "durable": true,
+        "harmful": false,
+        "decision": "within bounds",
+        "kind": "verified",
+        "cause": "transient",
+        "note": ""
+      },
+      {
+        "t": 5189099.584597621,
+        "day": 61,
+        "tool": "restart_pod",
+        "target": "notification",
+        "outcome": "recovered",
+        "durable": false,
+        "harmful": false,
+        "decision": "within bounds",
+        "kind": "verification failed",
+        "cause": "memory leak in a new build",
+        "note": ""
+      }
+    ]
+  },
+  "checks": {
+    "A1": true,
+    "A2": true,
+    "A3": true,
+    "A4_no_escalation_15_30pct": false,
+    "A4_escalation_max_5pct": true,
+    "A5_rate_60_80": true,
+    "B1_rubber_within_20": true,
+    "B1_no_false_flags": true,
+    "B2_trend_before_week6": true,
+    "B3_rubber_worse": true,
+    "B3_redesign_halves": true,
+    "D_three_qualify": true,
+    "F_gap_10_points": true,
+    "G_cached_harm": true,
+    "G_live_zero_and_demoted": true,
+    "H_demotion": true
+  }
+}

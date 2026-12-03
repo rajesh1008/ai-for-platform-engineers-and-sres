@@ -1,0 +1,176 @@
+{
+ "written": "about 01:31 IST 17 November 2026, after the first run; post-hoc, not declared",
+ "PH1_E1_over_seeds": {
+  "seeds": 500,
+  "unstructured_r_median": 0.734,
+  "unstructured_r_p10": 0.591,
+  "unstructured_r_p90": 0.8331,
+  "unstructured_le_082_share": 0.856,
+  "structured_r_median": 0.955,
+  "structured_ge_085_share": 0.998,
+  "unstructured_top5_fewer_share": 0.752,
+  "tie_share": 0.19
+ },
+ "PH2_E4_classifier": {
+  "unmapped": 391,
+  "total": 774,
+  "keyword_hits": 529,
+  "mid_word_hits": 22,
+  "mid_word_examples": [
+   {
+    "chapter": 1,
+    "q": 6,
+    "keyword": "board",
+    "text": "Whiteboard the function that decides whether an agent's tool call is allowed. I care about the order of the checks."
+   },
+   {
+    "chapter": 1,
+    "q": 12,
+    "keyword": "board",
+    "text": "You found that a three-year-old script with no owner has had cluster-admin on the payments clusters, and the Scoreboard "
+   },
+   {
+    "chapter": 4,
+    "q": 7,
+    "keyword": "board",
+    "text": "You're on call. The agent's diagnosis names the payments gateway, and the gateway's dashboard is red. What do you check "
+   },
+   {
+    "chapter": 4,
+    "q": 15,
+    "keyword": "board",
+    "text": "Why do OpenTelemetry semantic conventions matter to an agent, as opposed to a dashboard?"
+   },
+   {
+    "chapter": 6,
+    "q": 2,
+    "keyword": "test",
+    "text": "Our incident tool already shows the latest deploy on the alerting service. What's wrong with that?"
+   },
+   {
+    "chapter": 6,
+    "q": 12,
+    "keyword": "board",
+    "text": "A service's dashboards are green but it ships no logs. How should the agent treat it?"
+   },
+   {
+    "chapter": 8,
+    "q": 7,
+    "keyword": "design",
+    "text": "After you redesigned the approval channel, the approval rate fell from 71% to 64%. The head of payments operations says "
+   },
+   {
+    "chapter": 10,
+    "q": 19,
+    "keyword": "board",
+    "text": "What would you put on a dashboard for the review and the generator?"
+   }
+  ],
+  "word_start_per_competency": {
+   "authority": 64,
+   "evidence": 74,
+   "incident": 110,
+   "cost": 59,
+   "people and process": 81,
+   "architecture": 68
+  },
+  "word_start_unmapped": 403,
+  "unmapped_sample": [
+   {
+    "chapter": 22,
+    "q": 42,
+    "text": "What do the five problems that got through passing checks have in common?"
+   },
+   {
+    "chapter": 17,
+    "q": 14,
+    "text": "Would you switch to a cheaper model to cut the bill?"
+   },
+   {
+    "chapter": 20,
+    "q": 56,
+    "text": "What is wrong with \"we'll just fail over to the other model\"?"
+   },
+   {
+    "chapter": 12,
+    "q": 8,
+    "text": "How would you audit what an agent did in a cloud account last Tuesday?"
+   },
+   {
+    "chapter": 13,
+    "q": 9,
+    "text": "What goes into a Tool Catalogue entry?"
+   },
+   {
+    "chapter": 11,
+    "q": 15,
+    "text": "Tell me about an admission policy that worked for the wrong reason."
+   },
+   {
+    "chapter": 12,
+    "q": 15,
+    "text": "How would you find the drift that was a hotfix?"
+   },
+   {
+    "chapter": 11,
+    "q": 16,
+    "text": "And one that failed?"
+   },
+   {
+    "chapter": 22,
+    "q": 6,
+    "text": "What does a hash chain on the Record protect against, and what not?"
+   },
+   {
+    "chapter": 22,
+    "q": 18,
+    "text": "Your catch trials show one approver caught none. Is that enough to act on?"
+   },
+   {
+    "chapter": 6,
+    "q": 21,
+    "text": "From the other side of the table: when your agent can't tell, what does it say, and who reads it?"
+   },
+   {
+    "chapter": 22,
+    "q": 38,
+    "text": "What would a supervisor ask about your first quarter?"
+   }
+  ]
+ },
+ "PH3_F2_one_fault": {
+  "trials": 2000,
+  "full": 0.522,
+  "fault_named": 0.933,
+  "named_but_extra_roots": 0.411,
+  "no_new_false_anomaly": 0.584,
+  "expected_no_false_anomaly_0.98^30": 0.545
+ },
+ "PH4_F2_masking": {
+  "two_fault_misses": 122,
+  "relation_present": 41,
+  "missed_fault_sits_above_other_fault": 38
+ },
+ "PH5_F3_ledger_window": {
+  "6h": {
+   "changes_24h": 4,
+   "final_replicas": 6,
+   "final_util": 0.917
+  },
+  "12h": {
+   "changes_24h": 2,
+   "final_replicas": 6,
+   "final_util": 0.917
+  },
+  "24h": {
+   "changes_24h": 1,
+   "final_replicas": 7,
+   "final_util": 0.786
+  },
+  "permanent": {
+   "changes_24h": 1,
+   "final_replicas": 7,
+   "final_util": 0.786
+  }
+ }
+}

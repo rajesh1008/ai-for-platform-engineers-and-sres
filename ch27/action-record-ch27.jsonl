@@ -1,0 +1,26 @@
+{"kind": "intent", "on_behalf_of": "notifications", "step": "w1:r1:reserve:notifications-svc01", "wf": "campaign-aece70f5c61b"}
+{"kind": "outcome", "on_behalf_of": "notifications", "result": {"ok": true}, "step": "w1:r1:reserve:notifications-svc01", "wf": "campaign-aece70f5c61b"}
+{"kind": "intent", "on_behalf_of": "notifications", "step": "open:notifications-svc01", "wf": "campaign-aece70f5c61b"}
+{"kind": "outcome", "on_behalf_of": "notifications", "result": {"pr": 1}, "step": "open:notifications-svc01", "wf": "campaign-aece70f5c61b"}
+{"kind": "intent", "on_behalf_of": "ledger", "step": "w1:r1:reserve:ledger-svc01", "wf": "campaign-aece70f5c61b"}
+{"kind": "outcome", "on_behalf_of": "ledger", "result": {"ok": true}, "step": "w1:r1:reserve:ledger-svc01", "wf": "campaign-aece70f5c61b"}
+{"kind": "intent", "on_behalf_of": "ledger", "step": "open:ledger-svc01", "wf": "campaign-aece70f5c61b"}
+{"kind": "outcome", "on_behalf_of": "ledger", "result": {"pr": 2}, "step": "open:ledger-svc01", "wf": "campaign-aece70f5c61b"}
+{"kind": "intent", "on_behalf_of": "mobile-api", "step": "w1:r1:reserve:mobile-api-svc01", "wf": "campaign-aece70f5c61b"}
+{"kind": "outcome", "on_behalf_of": "mobile-api", "result": {"ok": true}, "step": "w1:r1:reserve:mobile-api-svc01", "wf": "campaign-aece70f5c61b"}
+{"kind": "intent", "on_behalf_of": "mobile-api", "step": "open:mobile-api-svc01", "wf": "campaign-aece70f5c61b"}
+{"kind": "outcome", "on_behalf_of": "mobile-api", "result": {"pr": 3}, "step": "open:mobile-api-svc01", "wf": "campaign-aece70f5c61b"}
+{"kind": "intent", "on_behalf_of": "notifications", "step": "settle:notifications-svc01", "wf": "campaign-aece70f5c61b"}
+{"kind": "outcome", "on_behalf_of": "notifications", "result": {"ok": true}, "step": "settle:notifications-svc01", "wf": "campaign-aece70f5c61b"}
+{"kind": "intent", "on_behalf_of": "ledger", "step": "settle:ledger-svc01", "wf": "campaign-aece70f5c61b"}
+{"kind": "outcome", "on_behalf_of": "ledger", "result": {"ok": true}, "step": "settle:ledger-svc01", "wf": "campaign-aece70f5c61b"}
+{"kind": "intent", "on_behalf_of": "mobile-api", "step": "settle:mobile-api-svc01", "wf": "campaign-aece70f5c61b"}
+{"kind": "outcome", "on_behalf_of": "mobile-api", "result": {"ok": true}, "step": "settle:mobile-api-svc01", "wf": "campaign-aece70f5c61b"}
+{"kind": "intent", "on_behalf_of": "notifications", "step": "halt:revert:notifications-svc01", "wf": "campaign-aece70f5c61b"}
+{"kind": "outcome", "on_behalf_of": "notifications", "result": {"pr": 4}, "step": "halt:revert:notifications-svc01", "wf": "campaign-aece70f5c61b"}
+{"kind": "intent", "on_behalf_of": "ledger", "step": "halt:settle:ledger-svc01", "wf": "campaign-aece70f5c61b"}
+{"kind": "outcome", "on_behalf_of": "ledger", "result": {"ok": true}, "step": "halt:settle:ledger-svc01", "wf": "campaign-aece70f5c61b"}
+{"kind": "intent", "on_behalf_of": "mobile-api", "step": "halt:settle:mobile-api-svc01", "wf": "campaign-aece70f5c61b"}
+{"kind": "outcome", "on_behalf_of": "mobile-api", "result": {"ok": true}, "step": "halt:settle:mobile-api-svc01", "wf": "campaign-aece70f5c61b"}
+{"kind": "intent", "on_behalf_of": "notifications", "step": "halt:settle:notifications-svc01", "wf": "campaign-aece70f5c61b"}
+{"kind": "outcome", "on_behalf_of": "notifications", "result": {"ok": true}, "step": "halt:settle:notifications-svc01", "wf": "campaign-aece70f5c61b"}

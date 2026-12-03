@@ -1,0 +1,1234 @@
+{
+  "A": {
+    "alerts": 500,
+    "episodes": 287,
+    "history": 3000,
+    "second_labeller": {
+      "n": 100,
+      "agree": 81
+    }
+  },
+  "B": {
+    "precedent_only": {
+      "n": 500,
+      "known": 500,
+      "class_agree": 367,
+      "severity_agree": 457,
+      "route_first_time": 468,
+      "suggestions": 365,
+      "suggestion_matched_runbook_used": 282,
+      "no_precedent_on_known": 0,
+      "median_enrichment_s": 3.88,
+      "p90_enrichment_s": 5.91,
+      "confidence_bands": {
+        "0.2-0.4": {
+          "n": 20,
+          "agree": 7
+        },
+        "0.4-0.6": {
+          "n": 110,
+          "agree": 53
+        },
+        "0.6-0.8": {
+          "n": 97,
+          "agree": 71
+        },
+        "0.8-1.0": {
+          "n": 273,
+          "agree": 236
+        }
+      },
+      "by_class": {
+        "latency": {
+          "n": 78,
+          "agree": 75
+        },
+        "error-rate": {
+          "n": 78,
+          "agree": 40
+        },
+        "saturation": {
+          "n": 59,
+          "agree": 50
+        },
+        "availability": {
+          "n": 39,
+          "agree": 30
+        },
+        "certificate": {
+          "n": 18,
+          "agree": 18
+        },
+        "queue-backlog": {
+          "n": 26,
+          "agree": 26
+        },
+        "deploy-regression": {
+          "n": 78,
+          "agree": 53
+        },
+        "dependency": {
+          "n": 70,
+          "agree": 28
+        },
+        "capacity": {
+          "n": 23,
+          "agree": 16
+        },
+        "noise": {
+          "n": 31,
+          "agree": 31
+        }
+      }
+    },
+    "enriched": {
+      "n": 500,
+      "known": 500,
+      "class_agree": 418,
+      "severity_agree": 457,
+      "route_first_time": 457,
+      "suggestions": 459,
+      "suggestion_matched_runbook_used": 357,
+      "no_precedent_on_known": 0,
+      "median_enrichment_s": 3.88,
+      "p90_enrichment_s": 5.91,
+      "confidence_bands": {
+        "0.4-0.6": {
+          "n": 23,
+          "agree": 15
+        },
+        "0.6-0.8": {
+          "n": 135,
+          "agree": 113
+        },
+        "0.8-1.0": {
+          "n": 342,
+          "agree": 290
+        }
+      },
+      "by_class": {
+        "latency": {
+          "n": 78,
+          "agree": 75
+        },
+        "error-rate": {
+          "n": 78,
+          "agree": 53
+        },
+        "saturation": {
+          "n": 59,
+          "agree": 50
+        },
+        "availability": {
+          "n": 39,
+          "agree": 30
+        },
+        "certificate": {
+          "n": 18,
+          "agree": 18
+        },
+        "queue-backlog": {
+          "n": 26,
+          "agree": 26
+        },
+        "deploy-regression": {
+          "n": 78,
+          "agree": 64
+        },
+        "dependency": {
+          "n": 70,
+          "agree": 55
+        },
+        "capacity": {
+          "n": 23,
+          "agree": 16
+        },
+        "noise": {
+          "n": 31,
+          "agree": 31
+        }
+      }
+    }
+  },
+  "C": {
+    "page per alert, alert's owner": {
+      "pages": 500,
+      "owner_first_time": 468,
+      "minutes_to_owner": 882
+    },
+    "clustered, first alert's owner": {
+      "pages": 301,
+      "owner_first_time": 269,
+      "minutes_to_owner": 882
+    },
+    "clustered, triage agent routes": {
+      "pages": 301,
+      "owner_first_time": 274,
+      "minutes_to_owner": 758
+    }
+  },
+  "D": {
+    "without novelty floor": {
+      "n": 40,
+      "right_class": 0,
+      "no_precedent": 0,
+      "classes_assigned": {
+        "availability": 38,
+        "deploy-regression": 2
+      },
+      "median_confidence": 0.4,
+      "suggestions": 0,
+      "routed_to_owner": 40
+    },
+    "with novelty floor 0.5": {
+      "n": 40,
+      "right_class": 0,
+      "no_precedent": 40,
+      "classes_assigned": {
+        "no precedent": 40
+      },
+      "median_confidence": null,
+      "suggestions": 0,
+      "routed_to_owner": 40
+    },
+    "false_novelty_on_known": 0
+  },
+  "E": {
+    "confident_disagreements": 52,
+    "label_was_noisy": 46,
+    "example": "AL-00070"
+  },
+  "F": {
+    "F0 free, loudest": {
+      "n": 120,
+      "right": 8,
+      "top3": 8,
+      "abstained": 0,
+      "wrong": 112,
+      "wrong_at_0.9": 0,
+      "wrong_proposal_blast_radius": 130,
+      "queries_per_incident": 60.0,
+      "tokens_per_incident": 72000,
+      "by_kind": {
+        "single": {
+          "n": 50,
+          "right": 5,
+          "abstained": 0,
+          "wrong": 45
+        },
+        "cascade": {
+          "n": 34,
+          "right": 0,
+          "abstained": 0,
+          "wrong": 34
+        },
+        "two-fault": {
+          "n": 12,
+          "right": 3,
+          "abstained": 0,
+          "wrong": 9
+        },
+        "gap": {
+          "n": 12,
+          "right": 0,
+          "abstained": 0,
+          "wrong": 12
+        },
+        "outside": {
+          "n": 12,
+          "right": 0,
+          "abstained": 0,
+          "wrong": 12
+        }
+      }
+    },
+    "F1 free, hypothesis-led": {
+      "n": 120,
+      "right": 73,
+      "top3": 98,
+      "abstained": 0,
+      "wrong": 47,
+      "wrong_at_0.9": 1,
+      "wrong_proposal_blast_radius": 43,
+      "queries_per_incident": 152.1,
+      "tokens_per_incident": 145707,
+      "by_kind": {
+        "single": {
+          "n": 50,
+          "right": 39,
+          "abstained": 0,
+          "wrong": 11
+        },
+        "cascade": {
+          "n": 34,
+          "right": 20,
+          "abstained": 0,
+          "wrong": 14
+        },
+        "two-fault": {
+          "n": 12,
+          "right": 11,
+          "abstained": 0,
+          "wrong": 1
+        },
+        "gap": {
+          "n": 12,
+          "right": 3,
+          "abstained": 0,
+          "wrong": 9
+        },
+        "outside": {
+          "n": 12,
+          "right": 0,
+          "abstained": 0,
+          "wrong": 12
+        }
+      }
+    },
+    "H1 bounded, hypotheses first": {
+      "n": 120,
+      "right": 70,
+      "top3": 90,
+      "abstained": 0,
+      "wrong": 50,
+      "wrong_at_0.9": 6,
+      "wrong_proposal_blast_radius": 69,
+      "queries_per_incident": 16.0,
+      "tokens_per_incident": 15730,
+      "by_kind": {
+        "single": {
+          "n": 50,
+          "right": 41,
+          "abstained": 0,
+          "wrong": 9
+        },
+        "cascade": {
+          "n": 34,
+          "right": 14,
+          "abstained": 0,
+          "wrong": 20
+        },
+        "two-fault": {
+          "n": 12,
+          "right": 11,
+          "abstained": 0,
+          "wrong": 1
+        },
+        "gap": {
+          "n": 12,
+          "right": 4,
+          "abstained": 0,
+          "wrong": 8
+        },
+        "outside": {
+          "n": 12,
+          "right": 0,
+          "abstained": 0,
+          "wrong": 12
+        }
+      }
+    },
+    "H2 + onset precedence": {
+      "n": 120,
+      "right": 77,
+      "top3": 90,
+      "abstained": 0,
+      "wrong": 43,
+      "wrong_at_0.9": 3,
+      "wrong_proposal_blast_radius": 78,
+      "queries_per_incident": 16.0,
+      "tokens_per_incident": 15730,
+      "by_kind": {
+        "single": {
+          "n": 50,
+          "right": 41,
+          "abstained": 0,
+          "wrong": 9
+        },
+        "cascade": {
+          "n": 34,
+          "right": 21,
+          "abstained": 0,
+          "wrong": 13
+        },
+        "two-fault": {
+          "n": 12,
+          "right": 11,
+          "abstained": 0,
+          "wrong": 1
+        },
+        "gap": {
+          "n": 12,
+          "right": 4,
+          "abstained": 0,
+          "wrong": 8
+        },
+        "outside": {
+          "n": 12,
+          "right": 0,
+          "abstained": 0,
+          "wrong": 12
+        }
+      }
+    }
+  },
+  "G": {
+    "calibration_set": 400,
+    "ece_raw": 0.143,
+    "ece_calibrated": 0.06,
+    "reliability_raw": [
+      {
+        "bin": "0.2-0.4",
+        "n": 14,
+        "mean_conf": 0.316,
+        "accuracy": 0.0
+      },
+      {
+        "bin": "0.4-0.6",
+        "n": 26,
+        "mean_conf": 0.498,
+        "accuracy": 0.462
+      },
+      {
+        "bin": "0.6-0.8",
+        "n": 12,
+        "mean_conf": 0.716,
+        "accuracy": 0.167
+      },
+      {
+        "bin": "0.8-1.0",
+        "n": 68,
+        "mean_conf": 0.95,
+        "accuracy": 0.926
+      }
+    ],
+    "reliability_calibrated": [
+      {
+        "bin": "0.0-0.2",
+        "n": 13,
+        "mean_conf": 0.0,
+        "accuracy": 0.0
+      },
+      {
+        "bin": "0.2-0.4",
+        "n": 33,
+        "mean_conf": 0.37,
+        "accuracy": 0.364
+      },
+      {
+        "bin": "0.4-0.6",
+        "n": 12,
+        "mean_conf": 0.553,
+        "accuracy": 0.5
+      },
+      {
+        "bin": "0.6-0.8",
+        "n": 16,
+        "mean_conf": 0.609,
+        "accuracy": 0.875
+      },
+      {
+        "bin": "0.8-1.0",
+        "n": 46,
+        "mean_conf": 0.932,
+        "accuracy": 0.978
+      }
+    ],
+    "steps": [
+      [
+        0.236,
+        0.0
+      ],
+      [
+        0.237,
+        0.0
+      ],
+      [
+        0.243,
+        0.0
+      ],
+      [
+        0.248,
+        0.0
+      ],
+      [
+        0.281,
+        0.0
+      ],
+      [
+        0.287,
+        0.0
+      ],
+      [
+        0.293,
+        0.0
+      ],
+      [
+        0.317,
+        0.0
+      ],
+      [
+        0.332,
+        0.0
+      ],
+      [
+        0.333,
+        0.0
+      ],
+      [
+        0.333,
+        0.0
+      ],
+      [
+        0.333,
+        0.0
+      ],
+      [
+        0.333,
+        0.0
+      ],
+      [
+        0.333,
+        0.0
+      ],
+      [
+        0.333,
+        0.0
+      ],
+      [
+        0.333,
+        0.0
+      ],
+      [
+        0.333,
+        0.0
+      ],
+      [
+        0.333,
+        0.0
+      ],
+      [
+        0.333,
+        0.0
+      ],
+      [
+        0.333,
+        0.0
+      ],
+      [
+        0.333,
+        0.0
+      ],
+      [
+        0.333,
+        0.0
+      ],
+      [
+        0.333,
+        0.0
+      ],
+      [
+        0.333,
+        0.0
+      ],
+      [
+        0.333,
+        0.0
+      ],
+      [
+        0.333,
+        0.0
+      ],
+      [
+        0.333,
+        0.0
+      ],
+      [
+        0.333,
+        0.0
+      ],
+      [
+        0.333,
+        0.0
+      ],
+      [
+        0.333,
+        0.0
+      ],
+      [
+        0.333,
+        0.0
+      ],
+      [
+        0.333,
+        0.0
+      ],
+      [
+        0.333,
+        0.0
+      ],
+      [
+        0.403,
+        0.364
+      ],
+      [
+        0.711,
+        0.372
+      ],
+      [
+        0.731,
+        0.5
+      ],
+      [
+        0.854,
+        0.553
+      ],
+      [
+        0.925,
+        0.609
+      ],
+      [
+        0.934,
+        0.846
+      ],
+      [
+        0.982,
+        0.859
+      ],
+      [
+        0.993,
+        0.95
+      ],
+      [
+        0.993,
+        1.0
+      ],
+      [
+        0.993,
+        1.0
+      ],
+      [
+        0.993,
+        1.0
+      ],
+      [
+        0.993,
+        1.0
+      ],
+      [
+        0.993,
+        1.0
+      ],
+      [
+        0.993,
+        1.0
+      ],
+      [
+        0.993,
+        1.0
+      ],
+      [
+        0.993,
+        1.0
+      ],
+      [
+        0.993,
+        1.0
+      ],
+      [
+        0.994,
+        1.0
+      ],
+      [
+        0.994,
+        1.0
+      ],
+      [
+        0.994,
+        1.0
+      ],
+      [
+        0.995,
+        1.0
+      ],
+      [
+        0.995,
+        1.0
+      ],
+      [
+        0.995,
+        1.0
+      ],
+      [
+        0.995,
+        1.0
+      ],
+      [
+        0.996,
+        1.0
+      ],
+      [
+        0.996,
+        1.0
+      ],
+      [
+        0.996,
+        1.0
+      ],
+      [
+        0.996,
+        1.0
+      ],
+      [
+        0.996,
+        1.0
+      ],
+      [
+        0.996,
+        1.0
+      ],
+      [
+        0.996,
+        1.0
+      ],
+      [
+        0.997,
+        1.0
+      ],
+      [
+        0.997,
+        1.0
+      ],
+      [
+        0.997,
+        1.0
+      ],
+      [
+        0.997,
+        1.0
+      ],
+      [
+        0.997,
+        1.0
+      ],
+      [
+        0.997,
+        1.0
+      ],
+      [
+        0.997,
+        1.0
+      ],
+      [
+        0.997,
+        1.0
+      ],
+      [
+        0.997,
+        1.0
+      ],
+      [
+        0.997,
+        1.0
+      ],
+      [
+        0.997,
+        1.0
+      ],
+      [
+        0.997,
+        1.0
+      ],
+      [
+        0.997,
+        1.0
+      ],
+      [
+        0.997,
+        1.0
+      ],
+      [
+        0.997,
+        1.0
+      ],
+      [
+        0.997,
+        1.0
+      ],
+      [
+        0.997,
+        1.0
+      ],
+      [
+        0.997,
+        1.0
+      ],
+      [
+        0.997,
+        1.0
+      ],
+      [
+        0.997,
+        1.0
+      ],
+      [
+        0.997,
+        1.0
+      ],
+      [
+        0.997,
+        1.0
+      ],
+      [
+        0.997,
+        1.0
+      ],
+      [
+        0.997,
+        1.0
+      ],
+      [
+        0.997,
+        1.0
+      ],
+      [
+        0.997,
+        1.0
+      ],
+      [
+        0.997,
+        1.0
+      ],
+      [
+        0.997,
+        1.0
+      ],
+      [
+        0.997,
+        1.0
+      ],
+      [
+        0.997,
+        1.0
+      ],
+      [
+        0.997,
+        1.0
+      ],
+      [
+        0.997,
+        1.0
+      ],
+      [
+        0.997,
+        1.0
+      ],
+      [
+        0.997,
+        1.0
+      ],
+      [
+        0.997,
+        1.0
+      ],
+      [
+        0.997,
+        1.0
+      ],
+      [
+        0.998,
+        1.0
+      ],
+      [
+        0.998,
+        1.0
+      ],
+      [
+        0.998,
+        1.0
+      ],
+      [
+        0.998,
+        1.0
+      ],
+      [
+        0.998,
+        1.0
+      ],
+      [
+        0.998,
+        1.0
+      ],
+      [
+        0.998,
+        1.0
+      ],
+      [
+        0.998,
+        1.0
+      ],
+      [
+        0.998,
+        1.0
+      ],
+      [
+        0.998,
+        1.0
+      ],
+      [
+        0.998,
+        1.0
+      ],
+      [
+        0.998,
+        1.0
+      ],
+      [
+        0.998,
+        1.0
+      ],
+      [
+        0.998,
+        1.0
+      ],
+      [
+        0.998,
+        1.0
+      ],
+      [
+        0.998,
+        1.0
+      ],
+      [
+        0.998,
+        1.0
+      ],
+      [
+        0.998,
+        1.0
+      ]
+    ]
+  },
+  "H": {
+    "n": 120,
+    "right": 60,
+    "top3": 90,
+    "abstained": 58,
+    "wrong": 3,
+    "wrong_at_0.9": 0,
+    "wrong_proposal_blast_radius": 2,
+    "queries_per_incident": 17.2,
+    "tokens_per_incident": 16880,
+    "by_kind": {
+      "single": {
+        "n": 50,
+        "right": 34,
+        "abstained": 14,
+        "wrong": 2
+      },
+      "cascade": {
+        "n": 34,
+        "right": 15,
+        "abstained": 19,
+        "wrong": 0
+      },
+      "two-fault": {
+        "n": 12,
+        "right": 11,
+        "abstained": 2,
+        "wrong": 0
+      },
+      "gap": {
+        "n": 12,
+        "right": 0,
+        "abstained": 12,
+        "wrong": 0
+      },
+      "outside": {
+        "n": 12,
+        "right": 0,
+        "abstained": 11,
+        "wrong": 1
+      }
+    },
+    "answered": 63,
+    "accuracy_when_answering": 0.952,
+    "reliability_answered": [
+      {
+        "bin": "0.2-0.4",
+        "n": 1,
+        "mean_conf": 0.372,
+        "accuracy": 1.0
+      },
+      {
+        "bin": "0.6-0.8",
+        "n": 16,
+        "mean_conf": 0.609,
+        "accuracy": 0.875
+      },
+      {
+        "bin": "0.8-1.0",
+        "n": 46,
+        "mean_conf": 0.932,
+        "accuracy": 0.978
+      }
+    ],
+    "abstention_reasons": {
+      "evidence for": 14,
+      "calibrated confidence": 26,
+      "no hypothesis": 18
+    },
+    "bins_within_0.1": false
+  },
+  "I": {
+    "count": 3,
+    "case": "RCA-019",
+    "cause": [
+      [
+        "ledger-archive",
+        "pool-exhaustion"
+      ]
+    ],
+    "alert": [
+      "reporting"
+    ],
+    "H1": [
+      [
+        "reporting",
+        "pool-exhaustion",
+        5.58,
+        0.983
+      ],
+      [
+        "ledger-archive",
+        "pool-exhaustion",
+        1.3,
+        0.014
+      ],
+      [
+        "reporting",
+        "network-loss",
+        -0.82,
+        0.002
+      ]
+    ],
+    "H1_conf": 0.983,
+    "H2": [
+      [
+        "reporting",
+        "pool-exhaustion",
+        2.58,
+        0.769
+      ],
+      [
+        "ledger-archive",
+        "pool-exhaustion",
+        1.3,
+        0.214
+      ],
+      [
+        "ledger-archive",
+        "network-loss",
+        -1.9,
+        0.009
+      ]
+    ],
+    "H3": {
+      "answer": [],
+      "confidence": 0.553,
+      "abstained": true
+    }
+  },
+  "J": {
+    "H2": {
+      "n": 12,
+      "both_named": 0,
+      "one_named": 11,
+      "none_named": 1,
+      "residual_flagged": 0
+    },
+    "H3": {
+      "n": 12,
+      "both_named": 4,
+      "one_named": 7,
+      "none_named": 1,
+      "residual_flagged": 12
+    }
+  },
+  "K": {
+    "free": {
+      "n": 120,
+      "right": 73,
+      "top3": 98,
+      "abstained": 0,
+      "wrong": 47,
+      "wrong_at_0.9": 1,
+      "wrong_proposal_blast_radius": 43,
+      "queries_per_incident": 152.1,
+      "tokens_per_incident": 145707,
+      "by_kind": {
+        "single": {
+          "n": 50,
+          "right": 39,
+          "abstained": 0,
+          "wrong": 11
+        },
+        "cascade": {
+          "n": 34,
+          "right": 20,
+          "abstained": 0,
+          "wrong": 14
+        },
+        "two-fault": {
+          "n": 12,
+          "right": 11,
+          "abstained": 0,
+          "wrong": 1
+        },
+        "gap": {
+          "n": 12,
+          "right": 3,
+          "abstained": 0,
+          "wrong": 9
+        },
+        "outside": {
+          "n": 12,
+          "right": 0,
+          "abstained": 0,
+          "wrong": 12
+        }
+      }
+    },
+    "bounded": {
+      "n": 120,
+      "right": 77,
+      "top3": 90,
+      "abstained": 0,
+      "wrong": 43,
+      "wrong_at_0.9": 3,
+      "wrong_proposal_blast_radius": 78,
+      "queries_per_incident": 16.0,
+      "tokens_per_incident": 15730,
+      "by_kind": {
+        "single": {
+          "n": 50,
+          "right": 41,
+          "abstained": 0,
+          "wrong": 9
+        },
+        "cascade": {
+          "n": 34,
+          "right": 21,
+          "abstained": 0,
+          "wrong": 13
+        },
+        "two-fault": {
+          "n": 12,
+          "right": 11,
+          "abstained": 0,
+          "wrong": 1
+        },
+        "gap": {
+          "n": 12,
+          "right": 4,
+          "abstained": 0,
+          "wrong": 8
+        },
+        "outside": {
+          "n": 12,
+          "right": 0,
+          "abstained": 0,
+          "wrong": 12
+        }
+      }
+    }
+  },
+  "L": {
+    "0.8": {
+      "n": 120,
+      "right": 51,
+      "top3": 90,
+      "abstained": 63,
+      "wrong": 8,
+      "wrong_at_0.9": 0,
+      "wrong_proposal_blast_radius": 25,
+      "queries_per_incident": 17.2,
+      "tokens_per_incident": 16880,
+      "by_kind": {
+        "single": {
+          "n": 50,
+          "right": 33,
+          "abstained": 13,
+          "wrong": 4
+        },
+        "cascade": {
+          "n": 34,
+          "right": 10,
+          "abstained": 22,
+          "wrong": 2
+        },
+        "two-fault": {
+          "n": 12,
+          "right": 8,
+          "abstained": 5,
+          "wrong": 1
+        },
+        "gap": {
+          "n": 12,
+          "right": 0,
+          "abstained": 12,
+          "wrong": 0
+        },
+        "outside": {
+          "n": 12,
+          "right": 0,
+          "abstained": 11,
+          "wrong": 1
+        }
+      }
+    },
+    "0.6": {
+      "n": 120,
+      "right": 38,
+      "top3": 89,
+      "abstained": 71,
+      "wrong": 13,
+      "wrong_at_0.9": 0,
+      "wrong_proposal_blast_radius": 28,
+      "queries_per_incident": 17.2,
+      "tokens_per_incident": 16880,
+      "by_kind": {
+        "single": {
+          "n": 50,
+          "right": 25,
+          "abstained": 18,
+          "wrong": 7
+        },
+        "cascade": {
+          "n": 34,
+          "right": 5,
+          "abstained": 25,
+          "wrong": 4
+        },
+        "two-fault": {
+          "n": 12,
+          "right": 8,
+          "abstained": 5,
+          "wrong": 1
+        },
+        "gap": {
+          "n": 12,
+          "right": 0,
+          "abstained": 12,
+          "wrong": 0
+        },
+        "outside": {
+          "n": 12,
+          "right": 0,
+          "abstained": 11,
+          "wrong": 1
+        }
+      }
+    }
+  }
+}
